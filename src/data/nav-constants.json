@@ -1,0 +1,40 @@
+{
+	"LOGIN_BUTTON": {
+		"NAME": "Botão de Login",
+		"TOOL_TIP_TEXT": "Entrar",
+		"LINK": "/login"
+	},
+	"STUDENT_AREA": {
+		"NAME": "Botão da Área do Aluno",
+		"TOOL_TIP_TEXT": "Área do Aluno",
+		"LINK": "https://aluno.meucurso.com.br"
+	},
+	"HELP_CENTER": {
+		"NAME": "Botão da Central de Ajuda",
+		"TOOL_TIP_TEXT": "Central de Ajuda",
+		"LINK": "/central-de-ajuda"
+	},
+	"CART": {
+		"NAME": "Botão de Carrinho",
+		"TOOL_TIP_TEXT": "Carrinho",
+		"LINK": "/carrinho"
+	},
+	"LINKS": [
+		{
+			"TEXT": "Advocacia do Futuro",
+			"LINK": "/adv-do-futuro"
+		},
+		{
+			"TEXT": "Livraria",
+			"LINK": "/livraria"
+		},
+		{
+			"TEXT": "Embaixadores / Parceiros",
+			"LINK": "/embaixadores"
+		},
+		{
+			"TEXT": "Blog MeuCurso",
+			"LINK": "https://blog.meucurso.com.br/"
+		}
+	]
+}

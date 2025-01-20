@@ -1,7 +1,13 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+	reactStrictMode: process.env.NODE_ENV === "development",
+	images: {
+		remotePatterns: [{
+			protocol: "https",
+			hostname: "arquivos.meucurso.com.br",
+		}]
+	}
 };
 
 export default nextConfig;
