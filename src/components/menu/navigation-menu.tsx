@@ -63,7 +63,7 @@ const SubheaderNavigation = () => {
 				<HoverCardTrigger asChild>
 					<Button
 						variant={"outline"}
-						className="flex w-max items-center gap-10 border-2 border-foreground"
+						className="flex w-max items-center border border-foreground rounded-sm"
 					>
 						<div className="flex items-center gap-2">
 							<Atom />

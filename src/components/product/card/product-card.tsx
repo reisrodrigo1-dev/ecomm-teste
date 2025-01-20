@@ -2,23 +2,19 @@ import { cn } from "@/lib/utils";
 import Image from "next/image";
 import Link from "next/link";
 import { memo } from "react";
-import { DiscountBadge } from "../../price/discount-badge";
-import { Price } from "../../price/price";
+import { DiscountBadge } from "@/components/price/discount-badge";
+import { Price } from "@/components/price/price";
 import { Button } from "../../ui/button";
 import { Card, CardContent, CardFooter, CardHeader } from "../../ui/card";
 import { ProductLabel } from "./product-label";
 
 interface ProductCardProps {
-	image: string;
-	price: number | string;
-	name: string;
-	link: string;
-	fullPrice: number | string;
+	product: Product
 	className?: string;
 }
 
 const ProductCard = memo(
-	({ link, image, price, name, fullPrice, className }: ProductCardProps) => {
+	({ product, className }: ProductCardProps) => {
 		return (
 			<Card
 				className={cn(
@@ -27,7 +23,7 @@ const ProductCard = memo(
 				)}
 			>
 				<Link
-					href={link}
+					href={`/products/${product.URLKey}`}
 					className="group relative"
 				>
 					<CardHeader className="group relative p-0">
@@ -37,23 +33,23 @@ const ProductCard = memo(
 						/>
 						<picture className="relative h-52 w-full scale-90 transform duration-200 group-hover:scale-100 ">
 							<Image
-								src={image}
+								src={product.SmallImageUrl}
 								fill
-								alt={name}
+								alt={product.Name}
 								className="rounded-3xl"
 								sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
 							/>
 						</picture>
 						<ProductLabel
 							className="absolute bottom-0 z-10 w-full p-3 text-center"
-							name={name}
+							name={product.Name}
 						/>
 					</CardHeader>
 				</Link>
 				<CardContent>
 					<Price
-						fullPrice={fullPrice}
-						price={price}
+						fullPrice={product.Price}
+						price={product.SpecialPrice}
 					/>
 				</CardContent>
 				<CardFooter className="flex justify-between">

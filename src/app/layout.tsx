@@ -3,7 +3,6 @@ import { Open_Sans } from "next/font/google";
 import "./globals.css";
 import { ToggleSwitcher } from "@/components/ui/toggle-switcher";
 import { ThemeProvider } from "next-themes";
-import Script from "next/script";
 import { Header } from "../components/header/header";
 
 const openSans = Open_Sans({
@@ -33,7 +32,7 @@ export default function RootLayout({
 					defaultTheme="light"
 					enableSystem
 				>
-					<div className="relative h-screen bg-background">
+					<div className="relative h-screen bg-background px-6">
 						<Header />
 						<main className="container m-auto flex h-max max-w-7xl">
 							{children}

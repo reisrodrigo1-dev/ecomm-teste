@@ -34,11 +34,7 @@ const ProductCarousel = memo(
 							<div className="p-2 pl-4 md:pl-7">
 								<ProductCard
 									className="max-w-72"
-									fullPrice={item.Price}
-									price={item.SpecialPrice}
-									image={item.SmallImageUrl}
-									link={item.URLKey}
-									name={item.Name}
+									product={item}
 								/>
 							</div>
 						</CarouselItem>
