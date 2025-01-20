@@ -4,7 +4,7 @@ import {
 	HoverCardContent,
 	HoverCardTrigger,
 } from "@/components/ui/hover-card";
-import { Atom, ChevronRight } from "lucide-react";
+import { GraduationCap, CaretRight } from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
 
 interface links {
@@ -66,10 +66,10 @@ const SubheaderNavigation = () => {
 						className="flex w-max items-center border border-foreground rounded-sm"
 					>
 						<div className="flex items-center gap-2">
-							<Atom />
+							<GraduationCap size={24} />
 							Projects
 						</div>
-						<ChevronRight className="transition-transform duration-200 group-hover:rotate-90" />
+						<CaretRight size={18} className="transition-transform duration-200 group-hover:rotate-90" />
 					</Button>
 				</HoverCardTrigger>
 				<HoverCardContent
@@ -88,7 +88,7 @@ const SubheaderNavigation = () => {
 										variant={"ghost"}
 									>
 										{item.title}
-										<ChevronRight />
+										<CaretRight />
 									</Button>
 								</HoverCardTrigger>
 								<HoverCardContent
