@@ -1,21 +1,49 @@
+"use client";
 import { SearchIcon } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { type FormEvent, useState } from "react";
+import { Button } from "../ui/button";
 
 const SearchBar = () => {
+	const [query, setQuery] = useState("");
+	const navigate = useRouter();
+	const handleOnSubmit = (e: FormEvent) => {
+		e.preventDefault();
+		navigate.push(`/search?name=${encodeURIComponent(query)}`);
+	};
+
 	return (
-		<label
-			className="flex h-11 max-w-2xl flex-1 items-center gap-3 rounded-3xl
-		 				border-[1px] border-gray-400/45 
-		 				p-1 px-[14px] text-sm 
-						cursor-pointer
-						focus-within:border-red-700
-						hover:border-2 hover:border-red-700"
+		<form
+			onSubmit={handleOnSubmit}
+			name="search"
+			id="search"
+			className="flex w-full max-w-[670px] items-center justify-center"
 		>
-			<SearchIcon className="text-gray-400/60" />
-			<input
-				className="flex outline-none"
-				placeholder="Pesquisar..."
-			/>
-		</label>
+			<label className="flex h-11 flex-1 cursor-text items-center gap-3 rounded-full border-[1px] border-gray-400/45 p-1 px-[14px] text-sm focus-within:border-red-700 hover:border-2 hover:border-red-700">
+				<Button
+					type="submit"
+					variant={"ghost"}
+					className="p-0 hover:bg-transparent"
+					disabled={!query}
+				>
+					<h2>
+						<SearchIcon
+							size={20}
+							className="text-gray-400/60"
+						/>
+						<span className="sr-only">Botão de pesquisar</span>
+					</h2>
+				</Button>
+				<input
+					className="flex bg-transparent outline-none"
+					placeholder="Pesquisar..."
+					name="search"
+					id="search"
+					value={query}
+					onChange={(e) => setQuery(e.target.value)}
+				/>
+			</label>
+		</form>
 	);
 };
 

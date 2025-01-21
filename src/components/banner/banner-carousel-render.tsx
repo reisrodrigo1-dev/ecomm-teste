@@ -8,7 +8,6 @@ interface BannerCarouselRenderProps {
 
 const BannerCarouselRender = async ({ id }: BannerCarouselRenderProps) => {
 	const banners = await getBanners(id);
-	console.log(banners);
 
 	return (
 		<div>

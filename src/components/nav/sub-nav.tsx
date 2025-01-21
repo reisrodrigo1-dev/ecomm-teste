@@ -1,13 +1,13 @@
-import { LINKS } from "@/data/nav-constants.json";
+import DATA from "@/data/nav-constants.json";
 import Link from "next/link";
 import { SubheaderNavigation } from "../menu/navigation-menu";
 
 const SubNav = () => {
 	return (
-		<div className="flex items-center justify-between">
+		<div className="flex items-center justify-between px-6">
 			<SubheaderNavigation />
 			<div className="flex gap-8">
-				{LINKS.map((item) => (
+				{DATA.LINKS.map((item) => (
 					<Link
 						href={item.LINK}
 						key={item.TEXT}

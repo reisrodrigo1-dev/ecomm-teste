@@ -1,6 +1,6 @@
 "use client";
 import type { ReactNode } from "react";
-import { CART, LOGIN_BUTTON } from "../../data/nav-constants.json";
+import DATA from "../../data/nav-constants.json";
 import { Button } from "../ui/button";
 import {
 	Tooltip,
@@ -16,6 +16,8 @@ interface CustomTooltipProps {
 }
 
 const CustomTooltip = ({ children, content, alt }: CustomTooltipProps) => {
+	const { CART, LOGIN_BUTTON } = DATA;
+
 	const handleAction = () => {
 		switch (alt) {
 			case LOGIN_BUTTON.NAME:

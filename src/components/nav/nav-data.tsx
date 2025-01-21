@@ -1,11 +1,6 @@
 import { ShoppingCart, User } from "lucide-react";
 import type { ReactNode } from "react";
-import {
-	CART,
-	HELP_CENTER,
-	LOGIN_BUTTON,
-	STUDENT_AREA,
-} from "../../data/nav-constants.json";
+import DATA from "../../data/nav-constants.json";
 
 interface INAV_MAPPING {
 	id: string;
@@ -17,32 +12,32 @@ interface INAV_MAPPING {
 
 const NAV_MAPPING: INAV_MAPPING[] = [
 	{
-		id: LOGIN_BUTTON.NAME,
-		alt: LOGIN_BUTTON.NAME,
+		id: DATA.LOGIN_BUTTON.NAME,
+		alt: DATA.LOGIN_BUTTON.NAME,
 		icon: <User className="text-gray-300" />,
 		link: null,
-		tooltip: LOGIN_BUTTON.TOOL_TIP_TEXT,
+		tooltip: DATA.LOGIN_BUTTON.TOOL_TIP_TEXT,
 	},
 	{
-		id: STUDENT_AREA.NAME,
-		alt: STUDENT_AREA.NAME,
+		id: DATA.STUDENT_AREA.NAME,
+		alt: DATA.STUDENT_AREA.NAME,
 		icon: <User />,
-		link: STUDENT_AREA.LINK,
-		tooltip: STUDENT_AREA.TOOL_TIP_TEXT,
+		link: DATA.STUDENT_AREA.LINK,
+		tooltip: DATA.STUDENT_AREA.TOOL_TIP_TEXT,
 	},
 	{
-		id: HELP_CENTER.NAME,
-		alt: HELP_CENTER.NAME,
+		id: DATA.HELP_CENTER.NAME,
+		alt: DATA.HELP_CENTER.NAME,
 		icon: <User />,
-		link: HELP_CENTER.LINK,
-		tooltip: HELP_CENTER.TOOL_TIP_TEXT,
+		link: DATA.HELP_CENTER.LINK,
+		tooltip: DATA.HELP_CENTER.TOOL_TIP_TEXT,
 	},
 	{
-		id: CART.NAME,
-		alt: CART.NAME,
+		id: DATA.CART.NAME,
+		alt: DATA.CART.NAME,
 		icon: <ShoppingCart />,
 		link: null,
-		tooltip: CART.TOOL_TIP_TEXT,
+		tooltip: DATA.CART.TOOL_TIP_TEXT,
 	},
 ];
 

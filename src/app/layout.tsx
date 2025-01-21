@@ -26,17 +26,15 @@ export default function RootLayout({
 			lang="en"
 			suppressHydrationWarning
 		>
-			<body className={`${openSans.className} antialiased`}>
+			<body className={`${openSans.className} antialiased transition-all `}>
 				<ThemeProvider
 					attribute={"class"}
 					defaultTheme="light"
 					enableSystem
 				>
-					<div className="relative h-screen bg-background px-6">
+					<div className="relative h-screen bg-background">
 						<Header />
-						<main className="container m-auto flex h-max max-w-7xl">
-							{children}
-						</main>
+						<main className="container m-auto flex h-max">{children}</main>
 						<ToggleSwitcher />
 					</div>
 				</ThemeProvider>

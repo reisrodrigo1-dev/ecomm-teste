@@ -8,6 +8,9 @@ import * as React from "react";
 
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { CaretLeft, CaretRight } from "@phosphor-icons/react/dist/ssr";
+import { useTimer } from "react-timer-hook";
+import { Progress } from "./progress";
 
 type CarouselApi = UseEmblaCarouselType[1];
 type UseCarouselParameters = Parameters<typeof useEmblaCarousel>;
@@ -265,7 +268,7 @@ const CarouselNext = React.forwardRef<
 				"absolute size-8 rounded-full md:size-10",
 				orientation === "horizontal"
 					? "-right-5 md:-right-12 -translate-y-1/2 top-1/2"
-					: "-bottom-12 left-1/2 -translate-x-1/2 rotate-90",
+					: "-bottom-12 -translate-x-1/2 left-1/2 rotate-90",
 				className,
 			)}
 			disabled={!canScrollNext}
@@ -279,6 +282,119 @@ const CarouselNext = React.forwardRef<
 });
 CarouselNext.displayName = "CarouselNext";
 
+const CarouselFixedPrev = React.forwardRef<
+	HTMLButtonElement,
+	React.ComponentProps<typeof Button>
+>(({ className, variant = "default", size = "icon", ...props }, ref) => {
+	const { canScrollPrev, scrollPrev } = useCarousel();
+
+	return (
+		<Button
+			className={cn(
+				"relative size-8 rounded-full md:size-14 [&__svg]:text-xl",
+				className,
+			)}
+			type="button"
+			variant={"outline"}
+			disabled={!canScrollPrev}
+			onClick={scrollPrev}
+			{...props}
+		>
+			<CaretLeft className="absolute" />
+			<span className="sr-only">Previous slide</span>
+		</Button>
+	);
+});
+
+CarouselFixedPrev.displayName = "CarouselFixedPrev";
+
+const CarouselFixedNext = React.forwardRef<
+	HTMLButtonElement,
+	React.ComponentProps<typeof Button>
+>(({ className, variant = "default", size = "icon", ...props }, ref) => {
+	const { scrollNext, canScrollNext } = useCarousel();
+
+	return (
+		<Button
+			variant={"outline"}
+			disabled={!canScrollNext}
+			onClick={scrollNext}
+			className={cn(
+				"relative size-8 rounded-full md:size-14 [&__svg]:text-xl",
+				className,
+			)}
+			{...props}
+		>
+			<CaretRight className="absolute" />
+			<span className="sr-only">Previous slide</span>
+		</Button>
+	);
+});
+
+CarouselFixedNext.displayName = "CarouselFixedNext";
+
+const CarouselDotsButtons = React.forwardRef<
+	HTMLDivElement,
+	React.HTMLAttributes<HTMLDivElement>
+>(({ className, ...props }, ref) => {
+	const { api } = useCarousel();
+
+	const [updateState, setUpdateState] = React.useState(false);
+	const toggleUpdateState = React.useCallback(() => {
+		setUpdateState((prevState) => !prevState);
+	}, []);
+
+	React.useEffect(() => {
+		if (api) {
+			api.on("select", toggleUpdateState);
+			api.on("reInit", toggleUpdateState);
+
+			return () => {
+				api.off("select", toggleUpdateState);
+				api.off("reInit", toggleUpdateState);
+			};
+		}
+	}, [api, toggleUpdateState]);
+
+	const numberOfSlides = api?.scrollSnapList().length || 0;
+	const currentSlide = api?.selectedScrollSnap() || 0;
+
+	if (numberOfSlides > 1) {
+		return (
+			<div
+				ref={ref}
+				className={`flex justify-center ${className}`}
+			>
+				{Array.from({ length: numberOfSlides }, (_, i) => (
+					<Button
+						// biome-ignore lint/suspicious/noArrayIndexKey: <explanation>
+						key={i}
+						aria-label={`Go to slide ${i + 1}`}
+						onClick={() => {
+							api?.scrollTo(i);
+							api?.plugins().autoplay.reset();
+						}}
+						variant={"ghost"}
+						className=""
+					>
+						<div
+							className={cn(
+								"relative z-0 mx-4 h-1.5 w-1.5 cursor-pointer rounded-full bg-neutral-400 p-0 transition-all",
+								i === currentSlide && "w-36",
+							)}
+						>
+							{i === currentSlide && (
+								<div className="relative left-0 z-10 h-1.5 w-36 animate-fill-slow rounded-full bg-foreground" />
+							)}
+						</div>
+					</Button>
+				))}
+			</div>
+		);
+	}
+});
+CarouselDotsButtons.displayName = "CarouselDotsButtons";
+
 export {
 	type CarouselApi,
 	Carousel,
@@ -286,4 +402,7 @@ export {
 	CarouselItem,
 	CarouselPrevious,
 	CarouselNext,
+	CarouselFixedNext,
+	CarouselFixedPrev,
+	CarouselDotsButtons,
 };

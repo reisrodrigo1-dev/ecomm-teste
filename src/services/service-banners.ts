@@ -12,8 +12,6 @@ const getBanners = async (id: number): Promise<Banner[]> => {
         },
     );
 
-    console.log(response)
-
     return await response.json();
 };
 

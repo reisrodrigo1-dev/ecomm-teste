@@ -1,7 +1,12 @@
-import Autoplay from "embla-carousel-react";
-import type { ReactNode } from "react";
+"use client";
+import Autoplay from "embla-carousel-autoplay";
 import React from "react";
-import { Carousel, CarouselContent, CarouselItem } from "../ui/carousel";
+import {
+	Carousel,
+	CarouselContent,
+	CarouselDotsButtons,
+	CarouselItem,
+} from "../ui/carousel";
 import { Banner } from "./banner";
 
 interface BannerCarouselProps {
@@ -9,21 +14,28 @@ interface BannerCarouselProps {
 }
 
 const BannerCarousel = ({ banner }: BannerCarouselProps) => {
+	const autoplay = Autoplay({
+		delay: 9000,
+		playOnInit: true,
+		stopOnInteraction: false,
+	});
+
 	return (
 		<Carousel
 			opts={{
 				loop: true,
 				active: true,
+				skipSnaps: true,
 				align: "end",
 			}}
-			autoplay
-			autoplayInterval={5000}
+			plugins={[autoplay]}
+			className="w-[1232px] "
 		>
-			<CarouselContent className="">
+			<CarouselContent className="m-0 max-w-[1232px] gap-0">
 				{banner?.map((item) => (
 					<CarouselItem
 						key={item.BannerId}
-						className=" basis-auto border-none p-0"
+						className="flex w-[1232px] justify-center border-none p-0"
 					>
 						<Banner
 							src={item?.BannerLargeURL ?? ""}
@@ -33,6 +45,7 @@ const BannerCarousel = ({ banner }: BannerCarouselProps) => {
 					</CarouselItem>
 				))}
 			</CarouselContent>
+			<CarouselDotsButtons />
 		</Carousel>
 	);
 };

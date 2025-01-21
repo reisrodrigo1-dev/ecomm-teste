@@ -11,14 +11,16 @@ const Banner = ({ src, link, name }: BannerProps) => {
 	return (
 		<Link
 			href={link}
-			className="flex w-full"
+			className="flex"
 		>
-			<picture className="">
+			<picture>
 				<Image
-					width={1323}
-					height={400}
+					priority
 					alt={name}
+					width={1273}
+					height={400}
 					src={src}
+					sizes="(max-width: 768px) 100vw, (max-width: 1200px) 100vw, 100vw"
 				/>
 			</picture>
 		</Link>

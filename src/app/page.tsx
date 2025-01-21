@@ -11,7 +11,6 @@ export default async function Home() {
 			<h1 className="font-bold text-2xl text-muted-foreground">
 				MeuCurso - Do seu jeito. No seu tempo.
 			</h1>
-			
 			<CategoryTabs
 				mapItems={categoryEnum}
 				defaultValue={ProductIds.OAB.toString()}
