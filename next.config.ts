@@ -5,7 +5,8 @@ const nextConfig: NextConfig = {
 	images: {
 		remotePatterns: [{
 			protocol: "https",
-			hostname: "arquivos.meucurso.com.br",
+			hostname: "*meucurso.com.br*",
+
 		}]
 	}
 };

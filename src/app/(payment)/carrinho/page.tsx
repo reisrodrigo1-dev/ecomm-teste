@@ -1,5 +1,5 @@
 interface PageProps {}
 
 export default function CarrinhoPage(props: PageProps) {
-	return <>Carrinho</>;
+	return <div className="text-primary">Carrinho</div>;
 }

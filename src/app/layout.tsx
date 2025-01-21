@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Open_Sans } from "next/font/google";
 import "./globals.css";
+import { Footer } from "@/components/footer/footer";
 import { ToggleSwitcher } from "@/components/ui/toggle-switcher";
 import { ThemeProvider } from "next-themes";
 import { Header } from "../components/header/header";
@@ -32,10 +33,13 @@ export default function RootLayout({
 					defaultTheme="light"
 					enableSystem
 				>
-					<div className="relative h-screen bg-background">
+					<div className="relative h-max min-h-screen bg-background ">
 						<Header />
-						<main className="container m-auto flex h-max">{children}</main>
+						<main className="container m-auto flex h-max mb-10">
+							{children}
+						</main>
 						<ToggleSwitcher />
+						<Footer />
 					</div>
 				</ThemeProvider>
 			</body>

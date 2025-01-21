@@ -1,0 +1,35 @@
+import { Card, CardHeader, CardTitle } from "../ui/card";
+import { Separator } from "../ui/separator";
+import { PaymentCoupon } from "./payment-coupon";
+
+interface PaymentCardProps {
+	totalOrder: number;
+	discountAmount: number;
+	total: number;
+}
+
+const PaymentDetails = ({
+	discountAmount,
+	total,
+	totalOrder,
+}: PaymentCardProps) => {
+	return (
+		<div className="col gap-4 [&>div>p]:flex-1 [&>div>p]:text-gray-400 [&>div]:flex [&>div]:gap-4">
+			<div>
+				<p>Subtotal:</p>
+				<h3>{totalOrder || 0}</h3>
+			</div>
+			<div>
+				<p>Cupom:</p>
+				<h3>{discountAmount}</h3>
+			</div>
+			<Separator />
+			<div>
+				<p>Total:</p>
+				<h3>{total || 0}</h3>
+			</div>
+		</div>
+	);
+};
+
+export { PaymentDetails, type PaymentCardProps };

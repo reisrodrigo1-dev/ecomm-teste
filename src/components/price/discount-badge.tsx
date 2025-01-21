@@ -2,11 +2,18 @@ import { cn } from "@/lib/utils";
 import { Badge } from "../ui/badge";
 
 interface DiscountBadgeProps {
-	discount: string | number;
+	specialPrice: number;
+	price: number;
 	className?: string;
 }
 
-const DiscountBadge = ({ discount, className }: DiscountBadgeProps) => {
+const DiscountBadge = ({
+	price,
+	specialPrice,
+	className,
+}: DiscountBadgeProps) => {
+	const discount = (((specialPrice - price) / price) * 100).toFixed();
+
 	return (
 		<Badge className={cn(className, "bg-accent-primary")}>
 			{discount}% OFF
