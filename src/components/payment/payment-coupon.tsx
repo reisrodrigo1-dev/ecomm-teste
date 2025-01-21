@@ -21,6 +21,7 @@ const PaymentCoupon = (props: PaymentCouponProps) => {
 		return (
 			<div className="col gap-4">
 				<Input
+					className="placeholder:text-gray-400 focus:outline-1 focus:ring-1"
 					placeholder="cupom"
 					value={coupon.couponValue}
 					onChange={(e) =>
@@ -35,7 +36,7 @@ const PaymentCoupon = (props: PaymentCouponProps) => {
 					variant={"outline"}
 					type="button"
 					onClick={() => console.log("oi")}
-					className="w-full border-accent-primary text-accent-primary"
+					className="w-full border-accent-primary text-accent-primary hover:text-accent-primary"
 				>
 					Inserir cupom
 				</Button>

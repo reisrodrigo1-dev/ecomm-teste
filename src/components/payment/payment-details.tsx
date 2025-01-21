@@ -14,7 +14,7 @@ const PaymentDetails = ({
 	totalOrder,
 }: PaymentCardProps) => {
 	return (
-		<div className="col gap-4 [&>div>p]:flex-1 [&>div>p]:text-gray-400 [&>div]:flex [&>div]:gap-4">
+		<div className="col gap-4 [&>div]:flex [&>div]:gap-4 [&_div_p]:flex-1 [&_div_p]:text-gray-400">
 			<div>
 				<p>Subtotal:</p>
 				<h3>{totalOrder || 0}</h3>

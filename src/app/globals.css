@@ -88,5 +88,9 @@
 	.col {
 	  @apply flex flex-col;
 	}
+
+	.contain {
+		@apply flex px-10
+	}
   }
   

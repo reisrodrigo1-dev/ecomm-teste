@@ -7,38 +7,39 @@ interface Product {
     SmallImageUrl: string
     LargeImageUrl: string
     ShortDescription: string
-    Order: any
+    Order?: any
     ProductTypeId: number
     ProductGroupId: number
     DateUpdated: string
     DateInserted: string
-    CampaignId: any
-    CampaignApplied: any
+    CampaignId?: any
+    CampaignApplied?: any
     URLKey: string
-    ProductParentSku: any
-    MetaTitle: any
-    MetaDescription: any
-    CategoryProducts: CategoryProduct[]
+    ProductParentSku?: any
+    MetaTitle?: any
+    MetaDescription?: any
+    CategoryProducts?: CategoryProduct[]
     Children: any[]
     DescriptionFileUrl: string
     InStock: boolean
-    StartDate: any
-    EndDate: any
-    UnitsQuantity: any
-    Online: any
-    Description: any
+    StartDate?: any
+    EndDate?: any
+    UnitsQuantity?: any
+    Online?: any
+    Description?: any
     Categories: Category[]
-    ProductImageDetailsUrl: any
-    CourseCoordinatorUrl: any
+    ProductImageDetailsUrl?: any
+    CourseCoordinatorUrl?: any
     ApiEcommerceFrontEndTypes: number
-    CoordinatorName: any
-    ProductEcommerceAttributes: any
+    CoordinatorName?: any
+    ProductEcommerceAttributes?: any
     ProductVideoClasses: any[]
     Teachers: Teacher[]
     ProductAreas: any[]
-    VideoTag: any
-    Modules: any
-    ClassSchedule: any
-    ProductLeadCapture: any
-    CommingSoon: boolean
+    VideoTag?: any
+    Modules?: any
+    ClassSchedule?: any
+    ProductLeadCapture?: any
+    CommingSoon: boolean,
+    ProductModules: any[]
 }

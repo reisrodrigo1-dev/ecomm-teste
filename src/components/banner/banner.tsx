@@ -9,16 +9,13 @@ interface BannerProps {
 
 const Banner = ({ src, link, name }: BannerProps) => {
 	return (
-		<Link
-			href={link}
-			className="flex"
-		>
+		<Link href={link}>
 			<picture>
 				<Image
 					priority
 					alt={name}
-					width={1273}
-					height={400}
+					height={800}
+					width={1840}
 					src={src}
 					sizes="(max-width: 768px) 100vw, (max-width: 1200px) 100vw, 100vw"
 				/>

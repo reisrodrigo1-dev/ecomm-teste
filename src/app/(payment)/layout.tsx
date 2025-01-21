@@ -9,7 +9,7 @@ interface LayoutProps {
 
 export default function Layout({ children }: LayoutProps) {
 	return (
-		<div>
+		<div className="col w-full p-10">
 			<CartHeader />
 			<div className="flex py-10">
 				<div className="flex-1">{children}</div>

@@ -29,13 +29,12 @@ const BannerCarousel = ({ banner }: BannerCarouselProps) => {
 				align: "end",
 			}}
 			plugins={[autoplay]}
-			className="w-[1232px] "
 		>
-			<CarouselContent className="m-0 max-w-[1232px] gap-0">
+			<CarouselContent className="m-0 max-w-[1840px] gap-0">
 				{banner?.map((item) => (
 					<CarouselItem
 						key={item.BannerId}
-						className="flex w-[1232px] justify-center border-none p-0"
+						className="flex border-none p-0"
 					>
 						<Banner
 							src={item?.BannerLargeURL ?? ""}

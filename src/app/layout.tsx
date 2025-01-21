@@ -35,9 +35,7 @@ export default function RootLayout({
 				>
 					<div className="relative h-max min-h-screen bg-background ">
 						<Header />
-						<main className="container m-auto flex h-max mb-10">
-							{children}
-						</main>
+						<main className="contain m-auto mb-10 flex h-max">{children}</main>
 						<ToggleSwitcher />
 						<Footer />
 					</div>
