@@ -10,21 +10,20 @@ export default {
 	theme: {
 		extend: {
 			animation: {
-				"fill-slow": "fill 9s linear"
+				"fill-slow": "fill 9s linear",
 			},
 			keyframes: {
 				fill: {
 					"0%": {
-						width: "0%"
-
+						width: "0%",
 					},
 					"100%": {
-						width: "100%"
-					}
-				}
+						width: "100%",
+					},
+				},
 			},
 			screens: {
-				normal: '1440px'
+				normal: "1440px",
 			},
 			colors: {
 				background: "hsl(var(--background))",
@@ -33,7 +32,7 @@ export default {
 					oab: "hsl(var(--oab))",
 					pos: "hsl(var(--pos))",
 					contests: "hsl(var(--contests))",
-					practical: "hsl(var(--practical))"
+					practical: "hsl(var(--practical))",
 				},
 				card: {
 					DEFAULT: "hsl(var(--card))",
@@ -58,7 +57,7 @@ export default {
 				accent: {
 					DEFAULT: "hsl(var(--accent))",
 					foreground: "hsl(var(--accent-foreground))",
-					primary: "hsl(var(--accent-primary))"
+					primary: "hsl(var(--accent-primary))",
 				},
 				destructive: {
 					DEFAULT: "hsl(var(--destructive))",
@@ -84,12 +83,10 @@ export default {
 		},
 	},
 	safelist: [
-		'bg-courses-oab',
-		'bg-courses-pos',
-		'bg-courses-practical',
-		'bg-courses-contests'
+		"bg-courses-oab",
+		"bg-courses-pos",
+		"bg-courses-practical",
+		"bg-courses-contests",
 	],
-	plugins: [
-		require("tailwindcss-animate"),
-	],
+	plugins: [require("tailwindcss-animate")],
 } satisfies Config;

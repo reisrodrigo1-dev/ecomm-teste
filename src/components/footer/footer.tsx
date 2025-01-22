@@ -81,7 +81,7 @@ const Footer = () => {
 							title="Ajuda"
 							titleLink="/central-de-ajuda"
 						/>
-						<RaSeal />
+						{/* <RaSeal /> */}
 					</div>
 				</section>
 				<hr className="my-10 w-full border-white border-t-2" />

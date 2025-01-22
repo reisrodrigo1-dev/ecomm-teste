@@ -1,4 +1,4 @@
 interface ILoginRequest {
-    Email: string;
-    Password: string;
+	Email: string;
+	Password: string;
 }

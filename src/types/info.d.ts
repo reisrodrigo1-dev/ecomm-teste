@@ -1,4 +1,4 @@
 interface InfoChild {
-    infoTitle: string;
-    infoLink: string;
+	infoTitle: string;
+	infoLink: string;
 }

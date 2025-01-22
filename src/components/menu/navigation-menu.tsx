@@ -69,7 +69,10 @@ const SubheaderNavigation = () => {
 							<GraduationCap size={24} />
 							Projects
 						</div>
-						<CaretRight size={18} className="transition-transform duration-200 group-hover:rotate-90" />
+						<CaretRight
+							size={18}
+							className="transition-transform duration-200 group-hover:rotate-90"
+						/>
 					</Button>
 				</HoverCardTrigger>
 				<HoverCardContent

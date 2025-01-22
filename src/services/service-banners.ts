@@ -2,17 +2,17 @@ import { env } from "@/env";
 import { getToken } from "./service-token";
 
 const getBanners = async (id: number): Promise<Banner[]> => {
-    const token = await getToken();
-    const response = await fetch(
-        `${env.API_ECOMM_PREFIX}/Banners/List?bannerCategoryId=${id}`,
-        {
-            headers: {
-                Authorization: `Bearer ${token}`,
-            },
-        },
-    );
+	const token = await getToken();
+	const response = await fetch(
+		`${env.API_ECOMM_PREFIX}/Banners/List?bannerCategoryId=${id}`,
+		{
+			headers: {
+				Authorization: `Bearer ${token}`,
+			},
+		},
+	);
 
-    return await response.json();
+	return await response.json();
 };
 
-export { getBanners }
+export { getBanners };
