@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import { Badge, badgeVariants } from "../ui/badge";
 import { Separator } from "../ui/separator";
 
-const CartSteps = () => {
+const CheckoutSteps = () => {
 	const path = usePathname();
 	const isActive = path === "/checkout";
 
@@ -30,4 +30,4 @@ const CartSteps = () => {
 	);
 };
 
-export { CartSteps };
+export { CheckoutSteps };

@@ -1,6 +1,7 @@
 FROM node:22-alpine AS base
 
 RUN npm install -g pnpm
+
 # Install dependencies only when needed
 FROM base AS deps
 # Check https://github.com/nodejs/docker-node/tree/b4117f9333da4138b03a546ec926ef50a31506c3#nodealpine to understand why libc6-compat might be needed.
@@ -17,10 +18,10 @@ COPY pnpm-lock.yaml ./
 ENV NODE_ENV=development
 
 
-RUN pnpm fetch
+RUN pnpm fetch 
 
 
-RUN pnpm install -r --prefer-offline 
+RUN pnpm install -r --prefer-offline
 
 # Rebuild the source code only when needed
 FROM base AS builder

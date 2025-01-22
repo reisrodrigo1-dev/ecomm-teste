@@ -2,9 +2,9 @@ import { ShoppingCart } from "lucide-react";
 import Link from "next/link";
 import { CartSteps } from "./cart-steps";
 
-const CartHeader = () => {
+const CheckoutHeader = () => {
 	return (
-		<div className="flex justify-between flex-1">
+		<div className="flex flex-1 justify-between">
 			<Link
 				href={"/"}
 				className="flex items-baseline gap-2 font-semibold text-accent-primary"
@@ -17,4 +17,4 @@ const CartHeader = () => {
 	);
 };
 
-export { CartHeader };
+export { CheckoutHeader };

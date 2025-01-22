@@ -18,17 +18,6 @@ interface CustomTooltipProps {
 const CustomTooltip = ({ children, content, alt }: CustomTooltipProps) => {
 	const { CART, LOGIN_BUTTON } = DATA;
 
-	const handleAction = () => {
-		switch (alt) {
-			case LOGIN_BUTTON.NAME:
-				return alert("login");
-			case CART.NAME:
-				return alert("carrinho");
-			default:
-				return null;
-		}
-	};
-
 	return (
 		<TooltipProvider delayDuration={100}>
 			<Tooltip>
@@ -38,9 +27,8 @@ const CustomTooltip = ({ children, content, alt }: CustomTooltipProps) => {
 						variant={"secondary"}
 						size={"icon"}
 						aria-description={alt}
-						onClick={handleAction}
 					>
-						<span className="active:animate-ping">{children}</span>
+						{children}
 					</Button>
 				</TooltipTrigger>
 				<TooltipContent className="max-w-[300px] rounded-lg border-none bg-[#2B3445]/80 shadow-none">

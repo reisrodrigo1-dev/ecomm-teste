@@ -1,6 +1,7 @@
 import { ShoppingCart, User } from "lucide-react";
 import type { ReactNode } from "react";
 import DATA from "../../data/nav-constants.json";
+import { CartSheet } from "../cart/cart-sheet";
 
 interface INAV_MAPPING {
 	id: string;
@@ -35,7 +36,11 @@ const NAV_MAPPING: INAV_MAPPING[] = [
 	{
 		id: DATA.CART.NAME,
 		alt: DATA.CART.NAME,
-		icon: <ShoppingCart />,
+		icon: (
+			<CartSheet>
+				<ShoppingCart />
+			</CartSheet>
+		),
 		link: null,
 		tooltip: DATA.CART.TOOL_TIP_TEXT,
 	},

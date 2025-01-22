@@ -1,4 +1,4 @@
-import { CartHeader } from "@/components/cart/cart-header";
+import { CheckoutHeader } from "@/components/checkout/checkout-header";
 import { Footer } from "@/components/footer/footer";
 import { PaymentCard } from "@/components/payment/payment-card";
 import type { ReactNode } from "react";
@@ -10,7 +10,7 @@ interface LayoutProps {
 export default function Layout({ children }: LayoutProps) {
 	return (
 		<div className="col w-full p-10">
-			<CartHeader />
+			<CheckoutHeader />
 			<div className="flex py-10">
 				<div className="flex-1">{children}</div>
 				<PaymentCard />
