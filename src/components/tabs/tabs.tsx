@@ -45,7 +45,7 @@ const CategoryTabs = ({ mapItems, defaultValue, children }: ICategoryTabs) => {
 					className="hidden data-[state=active]:block"
 				>
 					<section className="col my-8 items-center justify-center gap-4">
-						<h2 className="font-bold text-3xl text-muted-foreground my-6">
+						<h2 className="my-6 font-bold text-3xl text-muted-foreground">
 							{item.title}
 						</h2>
 						{children(item.id)}

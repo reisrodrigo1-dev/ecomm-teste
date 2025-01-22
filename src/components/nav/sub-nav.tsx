@@ -4,7 +4,7 @@ import { SubheaderNavigation } from "../menu/navigation-menu";
 
 const SubNav = () => {
 	return (
-		<div className="flex items-center justify-between px-6">
+		<div className="flex items-center justify-between">
 			<SubheaderNavigation />
 			<div className="flex gap-8">
 				{DATA.LINKS.map((item) => (

@@ -375,7 +375,7 @@ const CarouselDotsButtons = React.forwardRef<
 							api?.plugins().autoplay.reset();
 						}}
 						variant={"ghost"}
-						className=""
+						className=" "
 					>
 						<div
 							className={cn(

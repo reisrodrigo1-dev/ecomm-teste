@@ -1,3 +1,4 @@
+import { cn } from "@/lib/utils";
 import Link from "next/link";
 
 interface InfoColumnProps {
@@ -17,7 +18,10 @@ const InfoColumn = ({ infos, title, titleLink }: InfoColumnProps) => {
 				{infos.map((item) => (
 					<h4
 						key={item.infoTitle}
-						className="flex gap-2 font-medium text-xs hover:brightness-75"
+						className={cn(
+							"flex gap-2 font-medium text-xs",
+							item.infoLink && "hover:brightness-75",
+						)}
 					>
 						{item.infoLink && (
 							<Link href={item.infoLink}>{item.infoTitle}</Link>

@@ -7,7 +7,7 @@ import { NAV_MAPPING } from "./nav-data";
 
 const Nav = () => {
 	return (
-		<nav className="flex w-full items-center justify-between px-6">
+		<nav className="flex w-full items-center justify-between">
 			<Link
 				href="/"
 				className="grayscale dark:invert"

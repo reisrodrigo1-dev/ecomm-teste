@@ -34,6 +34,7 @@
 		--pos: 217 42% 25%;
 		--contests: 263 88% 30%;
 		--practical: 30 56% 54%;
+		--footer: 217 22% 17%
 	}
 	.dark {
 		--background: 0 0% 7%;
@@ -65,6 +66,7 @@
 		--pos: 217 42% 25%;
 		--contests: 263 88% 30%;
 		--practical: 30 56% 54%;
+		--footer: 217 22% 17%
 	}
 }
 
@@ -88,9 +90,8 @@
 	.col {
 	  @apply flex flex-col;
 	}
-
 	.contain {
-		@apply flex px-10
+		@apply flex w-full px-10 lg:max-w-[1440px] 2xl:max-w-[1840px]
 	}
   }
   
