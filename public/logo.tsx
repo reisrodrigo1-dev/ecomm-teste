@@ -7,7 +7,7 @@ const Logo = ({
 	width,
 	height,
 	className,
-}: { width: number; height: number; className: string }) => {
+}: { width: number; height: number; className?: string }) => {
 	return (
 		<Image
 			alt="MeuCurso Logo"
@@ -15,7 +15,7 @@ const Logo = ({
 			priority
 			width={width}
 			height={height}
-			className={className}
+			className={className ?? ""}
 			src={MEU_CURSO_LOGO}
 		/>
 	);
