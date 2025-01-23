@@ -5,11 +5,17 @@ interface InfoColumnProps {
 	title: string;
 	titleLink: string;
 	infos: InfoChild[];
+	className?: string;
 }
 
-const InfoColumn = ({ infos, title, titleLink }: InfoColumnProps) => {
+const InfoColumn = ({
+	infos,
+	title,
+	titleLink,
+	className,
+}: InfoColumnProps) => {
 	return (
-		<div className="col gap-3">
+		<div className={cn("col gap-3", className)}>
 			<h3 className="font-semibold">
 				{titleLink && <Link href={titleLink}>{title}</Link>}
 				{!titleLink && title}

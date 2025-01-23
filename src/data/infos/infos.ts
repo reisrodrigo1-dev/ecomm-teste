@@ -9,19 +9,25 @@ const sobre: InfoChild[] = [
 	{ infoTitle: "/Professor", infoLink: "/Professor" },
 ];
 
+const atendimento: InfoChild[] = [
+	{
+		infoTitle: "Segunda a Sexta: das 08:00 às 20:00",
+		infoLink: "",
+	},
+	{
+		infoTitle: "Sábado das 08:00 às 13:00",
+		infoLink: "",
+	},
+];
+
+
 const contato: InfoChild[] = [
-	{
-		infoTitle: "Atendimento presencial: Sábado das 08:00 às 13:00",
-		infoLink: "",
-	},
-	{
-		infoTitle: "Atendimento presencial: 2ª a 6ª: das 08:00 às 20:00",
-		infoLink: "",
-	},
 	{ infoTitle: "Email: contato@meucurso.com.br", infoLink: "" },
 	{ infoTitle: "Ouvidoria: ouvidoria@meucurso.com.br", infoLink: "" },
-	{ infoTitle: "Telefone: (11) 4200-4460", infoLink: "" },
-];
+	{ infoTitle: "Telefone: (11) 4200-4460", infoLink: "" }
+]
+
+
 
 const ajuda: InfoChild[] = [
 	{ infoTitle: "Central de Ajuda", infoLink: "/central-de-ajuda" },
@@ -29,4 +35,4 @@ const ajuda: InfoChild[] = [
 	{ infoTitle: "Requisitos Minimos", infoLink: "/central-de-ajuda" },
 ];
 
-export { contato, sobre, ajuda };
+export { contato, sobre, ajuda, atendimento };

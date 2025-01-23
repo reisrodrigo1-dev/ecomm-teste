@@ -33,10 +33,12 @@ export default function RootLayout({
 					defaultTheme="light"
 					enableSystem
 				>
-					<div className="relative h-max min-h-screen bg-background ">
+					<div className=" h-max min-h-screen bg-background ">
 						<Header />
-						<main className="contain m-auto mb-10 flex h-max">{children}</main>
-						<ToggleSwitcher />
+						<main className="contain relative m-auto mb-10 flex h-max">
+							{children}
+							<ToggleSwitcher />
+						</main>
 						<Footer />
 					</div>
 				</ThemeProvider>

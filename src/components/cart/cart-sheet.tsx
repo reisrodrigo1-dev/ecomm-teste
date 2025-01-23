@@ -22,7 +22,7 @@ const CartSheet = ({ children }: CartSheetProps) => {
 			<SheetPortal>
 				<SheetContent className="p-0">
 					<SheetHeader className="border-b border-b-gray-400/20 p-6 drop-shadow-md">
-						<SheetTitle className="flex items-center justify-center gap-4">
+						<SheetTitle className="flex items-center gap-4">
 							<ShoppingCart
 								size={24}
 								weight="fill"
