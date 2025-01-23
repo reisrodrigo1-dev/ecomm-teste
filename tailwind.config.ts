@@ -9,19 +9,6 @@ export default {
 	],
 	theme: {
 		extend: {
-			animation: {
-				"fill-slow": "fill 9s linear",
-			},
-			keyframes: {
-				fill: {
-					"0%": {
-						width: "0%",
-					},
-					"100%": {
-						width: "100%",
-					},
-				},
-			},
 			screens: {
 				normal: "1440px",
 			},
