@@ -1,6 +1,6 @@
 import { ShoppingCart } from "lucide-react";
 import Link from "next/link";
-import { CartSteps } from "./cart-steps";
+import { CheckoutSteps } from "./checkout-steps";
 
 const CheckoutHeader = () => {
 	return (
@@ -12,7 +12,7 @@ const CheckoutHeader = () => {
 				<ShoppingCart />
 				<p>Continuar comprando</p>
 			</Link>
-			<CartSteps />
+			<CheckoutSteps />
 		</div>
 	);
 };
