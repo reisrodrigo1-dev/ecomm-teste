@@ -26,7 +26,7 @@ const CategoryTabs = ({ mapItems, defaultValue, children }: ICategoryTabs) => {
 			<TabsList className="mx-auto flex w-max items-center rounded-full bg-white shadow-[0_15px_49px_-15px_rgba(0,0,0,0.89)] data-[state=active]:text-background">
 				{mapItems.map((item) => (
 					<TabsTrigger
-						className="px-4 py-3 font-bold"
+						className="cursor-pointer px-4 py-3 font-bold"
 						key={item.id}
 						value={item.id.toString()}
 						data-color={item.color}
