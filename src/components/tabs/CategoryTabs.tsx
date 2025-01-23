@@ -38,7 +38,6 @@ const CategoryTabs = ({ mapItems, defaultValue, children }: ICategoryTabs) => {
 
 			{mapItems.map((item) => (
 				<TabsContent
-					forceMount
 					key={item.id}
 					value={item.id.toString()}
 					className="hidden data-[state=active]:block"
