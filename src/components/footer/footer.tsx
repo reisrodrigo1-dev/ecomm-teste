@@ -1,4 +1,4 @@
-import { ajuda, contato, sobre } from "@/data/infos/infos";
+import { ajuda, atendimento, contato, sobre } from "@/data/infos/infos";
 import { SocialLinks } from "@/data/social-links/social-links";
 import {
 	FacebookLogo,
@@ -16,7 +16,7 @@ import { InfoColumn } from "./info-column";
 const Footer = () => {
 	return (
 		<footer className="col flex items-center justify-center bg-footer text-white">
-			<div className="col contain max-w-screen-normal py-10">
+			<div className="col contain max-w- py-10">
 				<section className="flex w-full justify-between">
 					<div className="col items-center">
 						<Link href={"/"}>
@@ -70,11 +70,20 @@ const Footer = () => {
 						title="Sobre o MeuCurso"
 						titleLink="/"
 					/>
-					<InfoColumn
-						infos={contato}
-						title="Atendimento"
-						titleLink=""
-					/>
+					<div className="col justify-between">
+						<InfoColumn
+							infos={atendimento}
+							title="Atendimento Presencial"
+							titleLink=""
+							className="gap-1 [&_h]"
+						/>
+						<InfoColumn
+							infos={contato}
+							title="Contato"
+							titleLink=""
+							className="gap-1"
+						/>
+					</div>
 					<div>
 						<InfoColumn
 							infos={ajuda}

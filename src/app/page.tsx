@@ -1,8 +1,8 @@
 import { BannerCarouselRender } from "@/components/banner/banner-carousel-render";
 import { ProductCarouselRender } from "@/components/product/carousel/product-carousel-render";
-import { CategoryTabs } from "@/components/tabs/tabs";
-import { BannerId } from "@/data/ids/banners-ids";
-import { ProductIds, categoryEnum } from "@/data/ids/products-ids";
+import { CategoryTabs } from "@/components/tabs/CategoryTabs";
+import { BannerId } from "@/data/banners-data";
+import { ProductIds, categoryEnum } from "@/data/course-data";
 
 export default async function Home() {
 	return (
