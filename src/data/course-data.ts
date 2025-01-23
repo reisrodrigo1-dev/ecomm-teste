@@ -1,4 +1,4 @@
-enum ProductIds {
+enum CategoryIds {
 	OAB = 203,
 	OAB2 = 161,
 	SIM = 159,
@@ -9,7 +9,7 @@ enum ProductIds {
 
 }
 
-enum ProductNames {
+enum CategoryNames {
 	OAB = "OAB 1ª FASE",
 	OAB2 = "OAB 2ª FASE",
 	SIM = "SIMULADOS",
@@ -20,34 +20,34 @@ enum ProductNames {
 
 const categoryEnum = [
 	{
-		id: ProductIds.OAB,
-		name: ProductNames.OAB,
+		id: CategoryIds.OAB,
+		name: CategoryNames.OAB,
 		title: "OAB 1ª FASE",
 		color: "bg-course-oab-primary",
 	},
 	{
-		id: ProductIds.OAB2,
-		name: ProductNames.OAB2,
+		id: CategoryIds.OAB2,
+		name: CategoryNames.OAB2,
 		title: "OAB 2ª FASE",
 		color: "bg-course-oab-primary",
 	},
 	{
-		id: ProductIds.POS,
-		name: ProductNames.POS,
+		id: CategoryIds.POS,
+		name: CategoryNames.POS,
 		title: "Pós-Graduação FADEG",
 		color: "bg-course-pos-primary",
 	},
 	{
-		id: ProductIds.CONT,
-		name: ProductNames.CONT,
+		id: CategoryIds.CONT,
+		name: CategoryNames.CONT,
 		title: "Concursos Públicos",
 		color: "bg-course-contests-primary",
 	},
 	{
-		id: ProductIds.PRACT,
-		name: ProductNames.PRACT,
+		id: CategoryIds.PRACT,
+		name: CategoryNames.PRACT,
 		title: "Atualizações e Práticas",
 		color: "bg-course-practical-primary",
 	},
 ];
-export { ProductIds, ProductNames, categoryEnum };
+export { CategoryIds, CategoryNames, categoryEnum };

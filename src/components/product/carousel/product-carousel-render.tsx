@@ -3,13 +3,13 @@ import { Suspense } from "react";
 import { ProductCarousel } from "./product-carousel";
 
 interface ProductCarouselRenderProps {
-	productId: number;
+	category: number;
 }
 
 const ProductCarouselRender = async ({
-	productId,
+	category,
 }: ProductCarouselRenderProps) => {
-	const data = await getProducts(productId);
+	const data = await getProducts(category);
 	return (
 		<ProductCarousel
 			products={data}

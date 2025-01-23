@@ -2,7 +2,7 @@ import { BannerCarouselRender } from "@/components/banner/banner-carousel-render
 import { ProductCarouselRender } from "@/components/product/carousel/product-carousel-render";
 import { CategoryTabs } from "@/components/tabs/CategoryTabs";
 import { BannerId } from "@/data/banners-data";
-import { ProductIds, categoryEnum } from "@/data/course-data";
+import { CategoryIds, categoryEnum } from "@/data/course-data";
 
 export default async function Home() {
 	return (
@@ -14,9 +14,9 @@ export default async function Home() {
 				</h1> */}
 				<CategoryTabs
 					mapItems={categoryEnum}
-					defaultValue={ProductIds.OAB.toString()}
+					defaultValue={CategoryIds.OAB.toString()}
 				>
-					{(id) => <ProductCarouselRender productId={id} />}
+					{(id) => <ProductCarouselRender category={id} />}
 				</CategoryTabs>
 			</div>
 		</div>

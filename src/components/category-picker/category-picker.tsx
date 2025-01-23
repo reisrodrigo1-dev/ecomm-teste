@@ -1,49 +1,49 @@
 "use client";
-import { ProductIds } from "@/data/course-data";
+import { CategoryIds } from "@/data/course-data";
 import { cn } from "@/lib/utils";
 import { useState } from "react";
 import { Button } from "../ui/button";
 
 const CategoryPicker = () => {
-	const [category, setCategory] = useState<ProductIds>(ProductIds.CONT);
+	const [category, setCategory] = useState<CategoryIds>(CategoryIds.CONT);
 
-	const handleSetCategory = (id: ProductIds) => {
+	const handleSetCategory = (id: CategoryIds) => {
 		setCategory(id);
 	};
 	return (
 		<div className="flex w-full justify-evenly border border-black">
 			<Button
 				className={cn(
-					category === ProductIds.CONT && "bg-[#3C098E] hover:bg-[#3C098E]/80",
+					category === CategoryIds.CONT && "bg-[#3C098E] hover:bg-[#3C098E]/80",
 					"",
 				)}
 				variant={"ghost"}
-				onClick={() => handleSetCategory(ProductIds.CONT)}
+				onClick={() => handleSetCategory(CategoryIds.CONT)}
 				type="button"
 			>
 				Cont
 			</Button>
 			<Button
 				className={cn()}
-				onClick={() => handleSetCategory(ProductIds.OAB)}
+				onClick={() => handleSetCategory(CategoryIds.OAB)}
 			>
 				Oab
 			</Button>
 			<Button
 				className={cn()}
-				onClick={() => handleSetCategory(ProductIds.OAB2)}
+				onClick={() => handleSetCategory(CategoryIds.OAB2)}
 			>
 				Oab2
 			</Button>
 			<Button
 				className={cn()}
-				onClick={() => handleSetCategory(ProductIds.POS)}
+				onClick={() => handleSetCategory(CategoryIds.POS)}
 			>
 				Pos
 			</Button>
 			<Button
 				className={cn()}
-				onClick={() => handleSetCategory(ProductIds.SIM)}
+				onClick={() => handleSetCategory(CategoryIds.SIM)}
 			>
 				Simulados
 			</Button>

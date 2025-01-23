@@ -33,9 +33,9 @@ export default function RootLayout({
 					defaultTheme="light"
 					enableSystem
 				>
-					<div className="pointer-events-auto h-max min-h-screen bg-background forced-color-adjust-auto ">
+					<div className="col pointer-events-auto min-h-screen bg-background">
 						<Header />
-						<main className="contain relative m-auto mb-10 flex h-max">
+						<main className="col relative mb-10 flex-1">
 							{children}
 							<ToggleSwitcher />
 						</main>
