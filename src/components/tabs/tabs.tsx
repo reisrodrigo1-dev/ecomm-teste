@@ -24,7 +24,7 @@ interface ICategoryTabs {
 const CategoryTabs = ({ mapItems, defaultValue, children }: ICategoryTabs) => {
 	return (
 		<Tabs defaultValue={defaultValue}>
-			<TabsList className="mx-auto flex w-max items-center rounded-full bg-white shadow-[0_15px_49px_-15px_rgba(0,0,0,0.89)] *:data-[state=active]:text-background">
+			<TabsList className="mx-auto flex w-max items-center rounded-full bg-white shadow-[0_15px_49px_-15px_rgba(0,0,0,0.89)] data-[state=active]:*:text-background">
 				{mapItems.map((item) => (
 					<TabsTrigger
 						className="px-4 py-3 font-bold"

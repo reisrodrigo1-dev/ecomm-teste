@@ -4,7 +4,7 @@ import {
 	HoverCardContent,
 	HoverCardTrigger,
 } from "@/components/ui/hover-card";
-import { GraduationCap, CaretRight } from "@phosphor-icons/react/dist/ssr";
+import { CaretRight, GraduationCap } from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
 
 interface links {
@@ -87,7 +87,7 @@ const SubheaderNavigation = () => {
 							<HoverCard openDelay={1}>
 								<HoverCardTrigger asChild>
 									<Button
-										className="flex w-full justify-between items-center "
+										className="flex w-full items-center justify-between "
 										variant={"ghost"}
 									>
 										{item.title}

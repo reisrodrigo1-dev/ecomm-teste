@@ -16,7 +16,7 @@ import { InfoColumn } from "./info-column";
 const Footer = () => {
 	return (
 		<footer className="col flex items-center justify-center bg-footer text-white">
-			<div className="col contain max-w-screen-normal py-10">
+			<div className="col contain max-w-(--breakpoint-normal) py-10">
 				<section className="flex w-full justify-between">
 					<div className="col items-center">
 						<Link href={"/"}>

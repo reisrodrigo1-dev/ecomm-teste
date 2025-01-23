@@ -23,15 +23,17 @@ const CustomTooltip = ({ children, content, alt }: CustomTooltipProps) => {
 			<Tooltip>
 				<TooltipTrigger asChild>
 					<Button
-						className=""
 						variant={"secondary"}
 						size={"icon"}
 						aria-description={alt}
+						className="group"
 					>
 						{children}
 					</Button>
 				</TooltipTrigger>
+
 				<TooltipContent className="max-w-[300px] rounded-lg border-none bg-[#2B3445]/80 shadow-none">
+					<div className="group-active:animate-ping group-active:bg-slate-300/20" />
 					<p className="text-white text-xs">{content}</p>
 				</TooltipContent>
 			</Tooltip>

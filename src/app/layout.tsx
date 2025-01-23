@@ -33,7 +33,7 @@ export default function RootLayout({
 					defaultTheme="light"
 					enableSystem
 				>
-					<div className=" h-max min-h-screen bg-background ">
+					<div className=" pointer-events-auto h-max min-h-screen bg-background forced-color-adjust-auto ">
 						<Header />
 						<main className="contain relative m-auto mb-10 flex h-max">
 							{children}

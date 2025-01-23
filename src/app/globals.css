@@ -1,6 +1,18 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+@config '../../tailwind.config.ts';
+
+@utility card {
+  @apply flex flex-col p-4 rounded-md shadow-lg shadow-black/25 w-max dark:shadow-none dark:border-[1px] dark:border-gray-300/15;
+}
+
+@utility col {
+  @apply flex flex-col;
+}
+
+@utility contain {
+  @apply flex w-full px-10 lg:max-w-[1440px] 2xl:max-w-[1840px];
+}
 
 @layer base {
 	:root {
@@ -81,17 +93,4 @@
     @apply bg-background text-foreground;
   }
 }
-
-
-@layer components {
-	.card {
-	  @apply flex flex-col p-4 rounded-md shadow-lg shadow-black/25 w-max dark:shadow-none dark:border-[1px] dark:border-gray-300/15;
-	}
-	.col {
-	  @apply flex flex-col;
-	}
-	.contain {
-		@apply flex w-full px-10 lg:max-w-[1440px] 2xl:max-w-[1840px]
-	}
-  }
   
