@@ -22,7 +22,7 @@ const CartSheet = ({ children }: CartSheetProps) => {
 	return (
 		<Sheet key={12}>
 			<SheetTrigger asChild>{children}</SheetTrigger>
-			<SheetContent className="p-0">
+			<SheetContent className="p-0 *:z-20">
 				<SheetHeader className="border-b border-b-gray-400/20 p-6">
 					<SheetTitle className="flex items-center gap-4">
 						<ShoppingCart
@@ -30,13 +30,13 @@ const CartSheet = ({ children }: CartSheetProps) => {
 							weight="fill"
 							className="text-accent-primary"
 						/>
-						<span>asdad</span>
+						<span>Cart</span>
 					</SheetTitle>
 					<SheetDescription className="sr-only">
 						Barra lateral de carrinho
 					</SheetDescription>
 				</SheetHeader>
-				<div className="p-6">asda</div>
+				<div className="p-6">Teste</div>
 			</SheetContent>
 		</Sheet>
 	);

@@ -72,23 +72,6 @@
 		}
 	}
 }
-
-@utility card {
-	@apply flex flex-col p-4 rounded-md shadow-lg shadow-black/25 w-max dark:shadow-none dark:border-[1px] dark:border-gray-300/15;
-}
-
-@utility col {
-	@apply flex flex-col;
-}
-
-@utility contain {
-	@apply flex w-full px-10 2xl:max-w-large;
-}
-
-@utility gradient-oab {
-	@apply bg-linear-to-r/srgb from-course-oab-gradient-primary from-5% to-course-oab-gradient-secondary to-95%;
-}
-
 @layer theme {
 	.dark {
 		--color-background: oklch(18.15% 0 0);
@@ -120,4 +103,20 @@
 	body {
 		@apply bg-background text-foreground;
 	}
+}
+
+@utility card {
+	@apply flex flex-col p-4 rounded-md shadow-lg shadow-black/25 w-max dark:shadow-none dark:border-[1px] dark:border-gray-300/15;
+}
+
+@utility col {
+	@apply flex flex-col;
+}
+
+@utility contain {
+	@apply flex w-full px-10 2xl:max-w-large;
+}
+
+@utility gradient-oab {
+	@apply bg-linear-to-r/srgb from-course-oab-gradient-primary from-5% to-course-oab-gradient-secondary to-95%;
 }

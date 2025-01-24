@@ -6,6 +6,13 @@ import {
 } from "@/components/ui/animated-tabs";
 
 import type { ReactNode } from "react";
+import {
+	Sheet,
+	SheetContent,
+	SheetDescription,
+	SheetTitle,
+	SheetTrigger,
+} from "../ui/sheet";
 
 interface MappingItems {
 	id: number;
@@ -36,8 +43,18 @@ const CategoryTabs = ({ mapItems, defaultValue, children }: ICategoryTabs) => {
 				))}
 			</TabsList>
 
+			<Sheet>
+				<SheetTrigger>teste</SheetTrigger>
+				<SheetContent>
+					<SheetTitle>asdaa</SheetTitle>
+					<SheetDescription>cuzinho</SheetDescription>
+					sexo
+				</SheetContent>
+			</Sheet>
+
 			{mapItems.map((item) => (
 				<TabsContent
+					forceMount
 					key={item.id}
 					value={item.id.toString()}
 					className="hidden data-[state=active]:block"
