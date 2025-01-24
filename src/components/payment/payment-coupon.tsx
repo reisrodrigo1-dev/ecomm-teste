@@ -35,7 +35,6 @@ const PaymentCoupon = (props: PaymentCouponProps) => {
 				<Button
 					variant={"outline"}
 					type="button"
-					onClick={() => console.log("oi")}
 					className="w-full border-accent-primary text-accent-primary hover:text-accent-primary"
 				>
 					Inserir cupom

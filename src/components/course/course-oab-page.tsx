@@ -1,4 +1,4 @@
-import { CategoryNames } from "@/data/course-data";
+import { CategoryNames, FrontendId } from "@/data/course-data";
 import { ProductHeader } from "../product/header/product-header";
 import { RaSeal } from "../special/ra-seal";
 import { CourseAttributes } from "./attributes/course-attributes";
@@ -11,6 +11,7 @@ const CourseOabPage = ({ product }: CourseOabPageProps) => {
 	return (
 		<div>
 			<ProductHeader
+				frontType={FrontendId.OAB}
 				productName={product?.Name}
 				categoryTitle={CategoryNames.OAB}
 				coordinatorImage={product.ProductImageDetailsUrl}
@@ -21,7 +22,6 @@ const CourseOabPage = ({ product }: CourseOabPageProps) => {
 					ProductEcommerceAttributes={product.ProductEcommerceAttributes}
 				/>
 			</div>
-			{/* <RaSeal /> */}
 		</div>
 	);
 };

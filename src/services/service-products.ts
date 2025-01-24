@@ -17,6 +17,7 @@ const getProducts = async (id: number): Promise<Product[]> => {
 };
 
 const getSingleProductBySlug = async (urlkey: string): Promise<Product> => {
+
 	const serverToken = await getToken();
 
 	const data = await fetch(

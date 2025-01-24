@@ -6,7 +6,14 @@ enum CategoryIds {
 	POS = 3,
 	PRACT = 12,
 	ASS = 288,
+}
 
+enum FrontendId {
+	OAB = 2,
+	OAB2 = 3,
+	POS = 3,
+	CONT = 7,
+	PRACT = 12,
 }
 
 enum CategoryNames {
@@ -50,4 +57,4 @@ const categoryEnum = [
 		color: "bg-course-practical-primary",
 	},
 ];
-export { CategoryIds, CategoryNames, categoryEnum };
+export { CategoryIds, CategoryNames, FrontendId, categoryEnum };

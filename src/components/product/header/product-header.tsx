@@ -1,6 +1,6 @@
 import { BreadcrumbsProduct } from "@/components/breadcrumbs/breadcrumbs-product";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
-import type { CategoryNames } from "@/data/course-data";
+import type { CategoryNames, FrontendId } from "@/data/course-data";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
 import type { HTMLAttributes } from "react";
@@ -9,6 +9,7 @@ interface ProductHeaderProps extends HTMLAttributes<HTMLDivElement> {
 	productName: string;
 	categoryTitle: CategoryNames;
 	coordinatorImage: string;
+	frontType: FrontendId;
 }
 
 const ProductHeader = ({
@@ -16,17 +17,18 @@ const ProductHeader = ({
 	categoryTitle,
 	productName,
 	className,
+	frontType,
 	...props
 }: ProductHeaderProps) => {
 	return (
 		<div
 			className={cn(
-				"flex justify-center gap-10 p-10 pb-0 text-white",
+				"flex items-baseline justify-center gap-10 p-10 pb-0 text-white",
 				className,
 			)}
 			{...props}
 		>
-			<div className="contain justify-between p-0 2xl:justify-around">
+			<div className="contain max-h-[400px] justify-between p-0 2xl:justify-around">
 				<div className="col items-start gap-10">
 					<BreadcrumbsProduct
 						productName={productName}
@@ -36,16 +38,13 @@ const ProductHeader = ({
 						{productName}
 					</h1>
 				</div>
-				<div className="w-[600px]">
-					<AspectRatio ratio={4 / 3}>
-						<Image
-							alt="Coordinator image"
-							src={coordinatorImage}
-							className="object-cover"
-							fill
-						/>
-					</AspectRatio>
-				</div>
+				<Image
+					width={600}
+					height={400}
+					alt="Coordinator image"
+					src={coordinatorImage}
+					className="object-cover"
+				/>
 			</div>
 		</div>
 	);
