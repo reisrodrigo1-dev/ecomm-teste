@@ -26,7 +26,7 @@ const SubNavMenu = () => {
 				<HoverCardTrigger asChild>
 					<Button
 						variant={"outline"}
-						className="flex w-max items-center rounded-sm border-foreground/25"
+						className="flex w-max items-center rounded-xs border-foreground/25"
 					>
 						<GraduationCap size={24} />
 						<h3>Cursos</h3>
