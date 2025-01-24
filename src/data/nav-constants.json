@@ -21,19 +21,19 @@
 	},
 	"LINKS": [
 		{
-			"TEXT": "Teste",
+			"TEXT": "Advocacia do Futuro",
 			"LINK": "/adv-do-futuro"
 		},
 		{
-			"TEXT": "teste",
+			"TEXT": "Livraria",
 			"LINK": "/livraria"
 		},
 		{
-			"TEXT": "teste",
+			"TEXT": "Embaixadores / Parceiros",
 			"LINK": "/embaixadores"
 		},
 		{
-			"TEXT": "teste",
+			"TEXT": "Blog MeuCurso",
 			"LINK": "https://blog.meucurso.com.br/"
 		}
 	]

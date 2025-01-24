@@ -22,7 +22,7 @@ const CartSheet = ({ children }: CartSheetProps) => {
 	return (
 		<Sheet key={12}>
 			<SheetTrigger asChild>{children}</SheetTrigger>
-			<SheetContent className="p-0 *:z-20">
+			<SheetContent className="p-0">
 				<SheetHeader className="border-b border-b-gray-400/20 p-6">
 					<SheetTitle className="flex items-center gap-4">
 						<ShoppingCart

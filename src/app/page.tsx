@@ -7,18 +7,18 @@ import { CategoryIds, categoryEnum } from "@/data/course-data";
 export default async function Home() {
 	return (
 		<div className="col w-full items-center justify-center">
-			{/* <BannerCarouselRender id={BannerId.HOME} /> */}
-			{/* <div className="col items-center justify-center gap-10 pt-10"> */}
-			{/* <h1 className="font-bold text-2xl text-muted-foreground">
+			<BannerCarouselRender id={BannerId.HOME} />
+			<div className="col items-center justify-center gap-10 pt-10">
+				{/* <h1 className="font-bold text-2xl text-muted-foreground">
 					MeuCurso - Do seu jeito. No seu tempo.
 				</h1> */}
-			{/* <CategoryTabs
+				<CategoryTabs
 					mapItems={categoryEnum}
 					defaultValue={CategoryIds.OAB.toString()}
-				> */}
-			{/* {(id) => <ProductCarouselRender category={id} />} */}
-			{/* </CategoryTabs>
-			</div> */}
+				>
+					{(id) => <ProductCarouselRender category={id} />}
+				</CategoryTabs>
+			</div>
 		</div>
 	);
 }

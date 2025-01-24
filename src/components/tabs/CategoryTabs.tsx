@@ -42,16 +42,6 @@ const CategoryTabs = ({ mapItems, defaultValue, children }: ICategoryTabs) => {
 					</TabsTrigger>
 				))}
 			</TabsList>
-
-			<Sheet>
-				<SheetTrigger>teste</SheetTrigger>
-				<SheetContent>
-					<SheetTitle>asdaa</SheetTitle>
-					<SheetDescription>cuzinho</SheetDescription>
-					sexo
-				</SheetContent>
-			</Sheet>
-
 			{mapItems.map((item) => (
 				<TabsContent
 					forceMount
