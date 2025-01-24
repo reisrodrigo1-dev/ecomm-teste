@@ -19,7 +19,7 @@ const BreadcrumbsProduct = ({
 }: BreadcrumbsProps) => {
 	return (
 		<Breadcrumb className="font-semibold">
-			<BreadcrumbList>
+			<BreadcrumbList className="">
 				<BreadcrumbItem>
 					<BreadcrumbLink href="/">Ínicio</BreadcrumbLink>
 				</BreadcrumbItem>

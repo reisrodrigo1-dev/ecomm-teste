@@ -20,10 +20,13 @@ const ProductHeader = ({
 }: ProductHeaderProps) => {
 	return (
 		<div
-			className={cn("flex justify-center gap-10 p-10 pb-0", className)}
+			className={cn(
+				"flex justify-center gap-10 p-10 pb-0 text-white",
+				className,
+			)}
 			{...props}
 		>
-			<div className="contain justify-between 2xl:justify-around p-0">
+			<div className="contain justify-between p-0 2xl:justify-around">
 				<div className="col items-start gap-10">
 					<BreadcrumbsProduct
 						productName={productName}

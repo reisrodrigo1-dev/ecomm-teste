@@ -17,6 +17,7 @@ export default async function OabProductPage({
 				productName={product?.Name}
 				categoryTitle={CategoryNames.OAB}
 				coordinatorImage={product.ProductImageDetailsUrl}
+				className="gradient-oab"
 			/>
 			OAB {product?.Name}
 		</div>

@@ -1,40 +1,32 @@
-import { Button } from "@/components/ui/button";
 import {
 	HoverCard,
 	HoverCardContent,
 	HoverCardTrigger,
 } from "@/components/ui/hover-card";
-import { getCourseInfos, renderChildren } from "@/services/service-categories";
 import {
 	CaretRight,
 	GraduationCap,
 	SpinnerGap,
 } from "@phosphor-icons/react/dist/ssr";
-import Link from "next/link";
-import { Suspense, use } from "react";
+import { Suspense } from "react";
 import { SubNavMenuChildRender } from "./navigation-menu-render";
 
 const SubNavMenu = () => {
-	const courses = getCourseInfos();
-
 	return (
 		<div className="group">
 			<HoverCard
-				openDelay={1}
+				openDelay={60}
 				closeDelay={100}
 			>
 				<HoverCardTrigger asChild>
-					<Button
-						variant={"outline"}
-						className="flex w-max items-center rounded-xs border-foreground/25"
-					>
+					<div className="btn-outline border-foreground/25">
 						<GraduationCap size={24} />
 						<h3>Cursos</h3>
 						<CaretRight
 							size={18}
 							className="transition-transform duration-200 group-hover:rotate-90"
 						/>
-					</Button>
+					</div>
 				</HoverCardTrigger>
 				<HoverCardContent
 					align="start"
