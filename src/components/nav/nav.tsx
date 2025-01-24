@@ -1,11 +1,16 @@
 import Link from "next/link";
 
+import { ShoppingCart, User } from "@phosphor-icons/react/dist/ssr";
 import { Logo } from "../../../public/logo";
+import DATA from "../../data/nav-constants.json";
+import { CartSheet } from "../cart/cart-sheet";
 import { SearchBar } from "../header/search-bar";
 import { CustomTooltip } from "../tooltip/custom-tooltip";
-import { NAV_MAPPING } from "./nav-data";
+import { Button } from "../ui/button";
 
 const Nav = () => {
+	const { CART, HELP_CENTER, LINKS, LOGIN_BUTTON, STUDENT_AREA } = DATA;
+
 	return (
 		<nav className="sticky top-0 flex w-full items-center justify-between">
 			<Link
@@ -17,21 +22,21 @@ const Nav = () => {
 					width={140}
 				/>
 			</Link>
-
 			<SearchBar />
-
-			{/* ToolTip area */}
 			<div className="flex gap-3">
-				{NAV_MAPPING.map((item) => (
-					<CustomTooltip
-						alt={item.alt}
-						content={item.tooltip}
-						key={item.id}
-					>
-						{!item.link && item.icon}
-						{item.link && <Link href={item.link}>{item.icon}</Link>}
-					</CustomTooltip>
-				))}
+				<CustomTooltip content={LOGIN_BUTTON.TOOL_TIP_TEXT}>
+					<User />
+				</CustomTooltip>
+				<CustomTooltip content={HELP_CENTER.TOOL_TIP_TEXT}>
+					<Link href={HELP_CENTER.LINK}>
+						<User />
+					</Link>
+				</CustomTooltip>
+				<CustomTooltip content={LOGIN_BUTTON.TOOL_TIP_TEXT}>
+					<CartSheet>
+						<ShoppingCart />
+					</CartSheet>
+				</CustomTooltip>
 			</div>
 		</nav>
 	);

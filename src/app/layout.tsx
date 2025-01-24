@@ -3,6 +3,7 @@ import { Open_Sans } from "next/font/google";
 import "./globals.css";
 import { Footer } from "@/components/footer/footer";
 import { ToggleSwitcher } from "@/components/ui/toggle-switcher";
+import { ContextWrapper } from "@/context/context-wrapper";
 import { ThemeProvider } from "next-themes";
 import { Header } from "../components/header/header";
 
@@ -28,11 +29,7 @@ export default function RootLayout({
 			suppressHydrationWarning
 		>
 			<body className={`${openSans.className} antialiased transition-all`}>
-				<ThemeProvider
-					attribute={"class"}
-					defaultTheme="light"
-					enableSystem
-				>
+				<ContextWrapper>
 					<div className="col pointer-events-auto min-h-screen bg-background">
 						<Header />
 						<main className="col relative mb-10 flex-1">
@@ -41,7 +38,7 @@ export default function RootLayout({
 						</main>
 						<Footer />
 					</div>
-				</ThemeProvider>
+				</ContextWrapper>
 			</body>
 		</html>
 	);
