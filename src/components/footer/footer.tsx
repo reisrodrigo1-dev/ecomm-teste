@@ -84,13 +84,13 @@ const Footer = () => {
 							className="gap-1"
 						/>
 					</div>
-					<div>
+					<div className="col justify-between">
 						<InfoColumn
 							infos={ajuda}
 							title="Ajuda"
 							titleLink="/central-de-ajuda"
 						/>
-						{/* <RaSeal /> */}
+						<RaSeal />
 					</div>
 				</section>
 				<hr className="my-10 w-full border-white border-t-2" />

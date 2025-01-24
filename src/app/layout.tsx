@@ -5,6 +5,7 @@ import { Footer } from "@/components/footer/footer";
 import { ToggleSwitcher } from "@/components/ui/toggle-switcher";
 import { ContextWrapper } from "@/context/context-wrapper";
 import { ThemeProvider } from "next-themes";
+import Script from "next/script";
 import { Header } from "../components/header/header";
 
 const openSans = Open_Sans({

@@ -4,9 +4,9 @@ interface Course {
     text: string
     active: boolean
     order: number
-    parentCategoryId?: any
+    parentCategoryId?: number
     UrlKey: string
-    BannerFileUrl?: any
+    BannerFileUrl?: string
     CategoryProducts?: any
     children?: any
     MenuVisible: boolean

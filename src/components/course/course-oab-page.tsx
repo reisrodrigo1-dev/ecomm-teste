@@ -1,5 +1,6 @@
 import { CategoryNames } from "@/data/course-data";
 import { ProductHeader } from "../product/header/product-header";
+import { RaSeal } from "../special/ra-seal";
 import { CourseAttributes } from "./attributes/course-attributes";
 
 interface CourseOabPageProps {
@@ -20,6 +21,7 @@ const CourseOabPage = ({ product }: CourseOabPageProps) => {
 					ProductEcommerceAttributes={product.ProductEcommerceAttributes}
 				/>
 			</div>
+			{/* <RaSeal /> */}
 		</div>
 	);
 };
