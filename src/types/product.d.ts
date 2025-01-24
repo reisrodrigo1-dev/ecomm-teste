@@ -32,7 +32,7 @@ interface Product {
 	CourseCoordinatorUrl?: any;
 	ApiEcommerceFrontEndTypes: number;
 	CoordinatorName?: any;
-	ProductEcommerceAttributes?: any;
+	ProductEcommerceAttributes: string;
 	ProductVideoClasses: any[];
 	Teachers: Teacher[];
 	ProductAreas: any[];
