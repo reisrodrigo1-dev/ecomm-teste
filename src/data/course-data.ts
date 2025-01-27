@@ -8,12 +8,20 @@ enum CategoryIds {
 	ASS = 288,
 }
 
+enum CategoryUrlKey {
+	OAB = 'oab',
+	OAB2 = 'oab2',
+	CONT = 'concursos',
+	POS = 'pos',
+	PRACT = 'autalizacao-e-pratica',
+}
+
 enum FrontendId {
 	OAB = 2,
 	OAB2 = 3,
-	POS = 3,
 	CONT = 7,
-	PRACT = 12,
+	POS = 8,
+	PRACT = 9,
 }
 
 enum CategoryNames {
@@ -57,4 +65,4 @@ const categoryEnum = [
 		color: "bg-course-practical-primary",
 	},
 ];
-export { CategoryIds, CategoryNames, FrontendId, categoryEnum };
+export { CategoryUrlKey, CategoryIds, CategoryNames, FrontendId, categoryEnum };

@@ -1,6 +1,6 @@
 import { DiscountBadge } from "@/components/price/discount-badge";
 import { Price } from "@/components/price/price";
-import { FrontendId } from "@/data/course-data";
+import { CategoryUrlKey, FrontendId } from "@/data/course-data";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
 import Link from "next/link";
@@ -18,13 +18,17 @@ const ProductCard = memo(({ product, className }: ProductCardProps) => {
 	const route = () => {
 		switch (product.ApiEcommerceFrontEndTypes) {
 			case FrontendId.OAB:
-				return "oab";
+				return CategoryUrlKey.OAB;
 			case FrontendId.OAB2:
-				return "oab-2-fase";
+				return CategoryUrlKey.OAB2;
+			case FrontendId.POS:
+				return CategoryUrlKey.POS;
 			case FrontendId.CONT:
-				return "concursos";
+				return CategoryUrlKey.CONT;
 			case FrontendId.PRACT:
-				return "atualizacao-e-pratica";
+				return CategoryUrlKey.PRACT;
+			default:
+				return "default";
 		}
 	};
 
@@ -36,7 +40,7 @@ const ProductCard = memo(({ product, className }: ProductCardProps) => {
 			)}
 		>
 			<Link
-				href={`/produto/${product.URLKey}`}
+				href={`/produto/${route()}/${product.URLKey}`}
 				className="group relative"
 			>
 				<CardHeader className="group relative p-0">
