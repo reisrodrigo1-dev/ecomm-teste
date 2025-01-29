@@ -3,7 +3,7 @@ import Link from "next/link";
 
 interface InfoColumnProps {
 	title: string;
-	titleLink: string;
+	titleLink?: string;
 	infos: InfoChild[];
 	className?: string;
 }

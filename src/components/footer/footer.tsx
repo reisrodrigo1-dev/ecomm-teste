@@ -1,4 +1,10 @@
-import { ajuda, atendimento, contato, sobre } from "@/data/infos/infos";
+import {
+	about,
+	contacstArray,
+	help,
+	onlineAttendantArray,
+	presencialAttendantArray,
+} from "@/data/infos/infos";
 import { SocialLinks } from "@/data/social-links/social-links";
 import {
 	FacebookLogo,
@@ -6,11 +12,8 @@ import {
 	TwitterLogo,
 	YoutubeLogo,
 } from "@phosphor-icons/react/dist/ssr";
-import { Separator } from "@radix-ui/react-separator";
-import Image from "next/image";
 import Link from "next/link";
 import { Logo } from "../../../public/logo";
-import { RaSeal } from "../special/ra-seal";
 import { InfoColumn } from "./info-column";
 
 const Footer = () => {
@@ -66,31 +69,34 @@ const Footer = () => {
 						</div>
 					</div>
 					<InfoColumn
-						infos={sobre}
+						infos={about}
 						title="Sobre o MeuCurso"
 						titleLink="/"
 					/>
 					<div className="col justify-between">
 						<InfoColumn
-							infos={atendimento}
+							infos={presencialAttendantArray}
 							title="Atendimento Presencial"
-							titleLink=""
 							className="gap-1 [&_h]"
 						/>
 						<InfoColumn
-							infos={contato}
-							title="Contato"
-							titleLink=""
-							className="gap-1"
+							infos={onlineAttendantArray}
+							title="Atendimento Online"
+							className="gap-1 [&_h]"
 						/>
 					</div>
-					<div className="col justify-between">
+					<div className="col justify-between gap-4">
 						<InfoColumn
-							infos={ajuda}
+							infos={help}
 							title="Ajuda"
 							titleLink="/central-de-ajuda"
 						/>
-						<RaSeal />
+						<InfoColumn
+							infos={contacstArray}
+							title="Contato"
+							className="gap-1"
+						/>
+						{/* <RaSeal /> */}
 					</div>
 				</section>
 				<hr className="my-10 w-full border-white border-t-2" />

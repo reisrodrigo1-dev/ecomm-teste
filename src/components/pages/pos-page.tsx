@@ -13,13 +13,9 @@ const PosPage = ({ product }: PosPageProps) => {
 	return (
 		<div>
 			<ProductHeader
+				items={{ ...product }}
 				size={{ height: 250, width: 300 }}
-				frontType={FrontendType.POS}
-				productName={product?.Name}
 				categoryTitle={CategoryNames.POS}
-				coordinatorImage={
-					product.ProductImageDetailsUrl || product.CourseCoordinatorUrl
-				}
 				className="gradient-pos"
 			/>
 			<div className="contain pt-10">

@@ -19,8 +19,6 @@ const getProducts = async (id: number): Promise<Product[]> => {
 const getSingleProductBySlug = async (urlkey: string): Promise<Product> => {
 	const serverToken = await getToken();
 
-	console.log(urlkey);
-
 	const data = await fetch(
 		`${env.API_ECOMM_PREFIX}/Products/Id?UrlKey=${urlkey}`,
 		{
