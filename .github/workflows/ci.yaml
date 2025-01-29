@@ -9,14 +9,17 @@ jobs:
     name: Test build
     runs-on: ubuntu-latest
       
-  steps:
-    - name: Check code
-    uses: actions/checkout@v4
+    steps:
+      - name: Check code
+        uses: actions/checkout@v4
 
-    - name: Use nodejs
-    uses: actions/setup-node@v4
-    with:
-      node-version: 22
-      run: npm i -g pnpm@latest
-      run: pnpm fetch
-      run: pnpm build
+      - name: Use nodejs
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install pnpm and dependencies
+        run: |
+          npm i -g pnpm@latest
+          pnpm fetch
+          pnpm build
