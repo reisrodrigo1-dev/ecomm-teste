@@ -19,7 +19,7 @@ const CourseAttributes = ({
 							<div
 								// biome-ignore lint/suspicious/noArrayIndexKey: <explanation>
 								key={key}
-								className="col h-full flex-1 items-center justify-between gap-3 py-6 text-attribute md:row-span-1 md:px-3 md:py-0"
+								className="col h-full items-center gap-3 py-6 text-attribute md:row-span-1 md:px-3 md:py-0"
 							>
 								<CheckCircle
 									size={48}

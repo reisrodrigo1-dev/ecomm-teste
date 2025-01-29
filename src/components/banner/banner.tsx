@@ -12,11 +12,12 @@ const Banner = ({ src, link, name }: BannerProps) => {
 		<Link href={link}>
 			<picture>
 				<Image
-					priority
 					alt={name}
 					height={800}
-					width={1840}
+					width={2500}
 					src={src}
+					placeholder="blur"
+					blurDataURL="/logos/meu_curso_logo.png"
 					sizes="(max-width: 768px) 100vw, (max-width: 1200px) 100vw, 100vw"
 				/>
 			</picture>

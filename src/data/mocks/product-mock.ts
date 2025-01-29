@@ -36,7 +36,7 @@ const productMock: Product = {
 	CourseCoordinatorUrl: null,
 	ApiEcommerceFrontEndTypes: 7,
 	CoordinatorName: null,
-	ProductEcommerceAttributes: 'string',
+	ProductEcommerceAttributes: "string",
 	ProductVideoClasses: [],
 	Teachers: [],
 	ProductAreas: [],

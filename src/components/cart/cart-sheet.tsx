@@ -20,7 +20,7 @@ interface CartSheetProps {
 
 const CartSheet = ({ children }: CartSheetProps) => {
 	return (
-		<Sheet key={12}>
+		<Sheet >
 			<SheetTrigger asChild>{children}</SheetTrigger>
 			<SheetContent className="p-0">
 				<SheetHeader className="border-b border-b-gray-400/20 p-6">

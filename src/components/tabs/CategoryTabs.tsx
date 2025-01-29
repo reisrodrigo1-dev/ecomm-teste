@@ -6,23 +6,9 @@ import {
 } from "@/components/ui/animated-tabs";
 
 import type { ReactNode } from "react";
-import {
-	Sheet,
-	SheetContent,
-	SheetDescription,
-	SheetTitle,
-	SheetTrigger,
-} from "../ui/sheet";
-
-interface MappingItems {
-	id: number;
-	name: string;
-	title: string;
-	color: string;
-}
 
 interface ICategoryTabs {
-	mapItems: MappingItems[];
+	mapItems: InternalCategory[];
 	defaultValue: string;
 	children: (id: number) => ReactNode;
 }
@@ -51,7 +37,7 @@ const CategoryTabs = ({ mapItems, defaultValue, children }: ICategoryTabs) => {
 				>
 					<section className="col my-8 items-center justify-center gap-4">
 						<h2 className="my-6 font-bold text-3xl text-muted-foreground">
-							{item.title}
+							{item.name}
 						</h2>
 						{children(item.id)}
 					</section>

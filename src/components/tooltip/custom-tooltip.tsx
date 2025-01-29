@@ -19,10 +19,8 @@ const CustomTooltip = ({ children, content }: CustomTooltipProps) => {
 		<TooltipProvider delayDuration={100}>
 			<Tooltip>
 				<TooltipTrigger
-					className={buttonVariants({
-						variant: "secondary",
-						className: "[&>svg]:size-4",
-					})}
+					asChild
+
 				>
 					{children}
 				</TooltipTrigger>

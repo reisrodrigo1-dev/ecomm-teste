@@ -50,15 +50,15 @@
 	--color-course-pos-gradient-primary: oklch(31.98% 0.0619 257.99);
 	--color-course-pos-gradient-secondary: oklch(64.5% 0.1364 64.05);
 
-	
 	--color-course-contests-primary: oklch(34.14% 0.1867 288.58);
 	--color-course-contests-gradient-primary: oklch(46.15% 0.0656 192.29);
 	--color-course-contests-gradient-secondary: oklch(31.03% 0.0883 251.64);
 
 	--color-course-practical-primary: oklch(68.6% 0.1147 63.77);
-	--color-course-practical-gradient-primary: oklch(9.62% 0.05617953968784156 285.05227336320166);
+	--color-course-practical-gradient-primary: oklch(
+		9.62% 0.05617953968784156 285.05227336320166
+	);
 	--color-course-practical-gradient-secondary: oklch(48.44% 0.1374 44.31);
-
 
 	/* RADIUS  */
 
@@ -128,7 +128,6 @@
 	@apply flex w-full px-10 2xl:max-w-large;
 }
 
-
 @utility btn {
 	@apply h-10 px-4 py-2 w-full inline-flex items-center cursor-pointer justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50;
 }
@@ -136,7 +135,6 @@
 @utility btn-outline {
 	@apply btn border border-input bg-background hover:bg-accent hover:text-accent-foreground text-accent-foreground;
 }
-
 
 /* COURSE GRADIENTS  */
 

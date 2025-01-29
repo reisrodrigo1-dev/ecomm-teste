@@ -1,6 +1,11 @@
 import { DiscountBadge } from "@/components/price/discount-badge";
 import { Price } from "@/components/price/price";
-import { CategoryUrlKey, FrontendId } from "@/data/course-data";
+import { AspectRatio } from "@/components/ui/aspect-ratio";
+import {
+	CategoryUrlKey,
+	FrontendType,
+	categoryUrlKeysMap,
+} from "@/data/products-data";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
 import Link from "next/link";
@@ -16,32 +21,18 @@ interface ProductCardProps {
 
 const ProductCard = memo(({ product, className }: ProductCardProps) => {
 	const route = () => {
-		switch (product.ApiEcommerceFrontEndTypes) {
-			case FrontendId.OAB:
-				return CategoryUrlKey.OAB;
-			case FrontendId.OAB2:
-				return CategoryUrlKey.OAB2;
-			case FrontendId.POS:
-				return CategoryUrlKey.POS;
-			case FrontendId.CONT:
-				return CategoryUrlKey.CONT;
-			case FrontendId.PRACT:
-				return CategoryUrlKey.PRACT;
-			default:
-				return "default";
-		}
+		return categoryUrlKeysMap[product.ApiEcommerceFrontEndTypes] || "default";
 	};
-
 	return (
 		<Card
 			className={cn(
+				"col h-full select-none overflow-hidden rounded-3xl border-accent shadow-md md:max-w-80 ",
 				className,
-				"flex select-none flex-col overflow-hidden rounded-3xl border-accent shadow-md md:max-w-80",
 			)}
 		>
 			<Link
 				href={`/produto/${route()}/${product.URLKey}`}
-				className="group relative"
+				className="group col relative "
 			>
 				<CardHeader className="group relative p-0">
 					<DiscountBadge
@@ -49,14 +40,18 @@ const ProductCard = memo(({ product, className }: ProductCardProps) => {
 						specialPrice={product.SpecialPrice}
 						className="absolute top-3 left-2 z-20 shadow-md"
 					/>
-					<picture className="relative h-52 w-full scale-90 transform duration-200 group-hover:scale-100 ">
-						<Image
-							src={product.SmallImageUrl}
-							fill
-							alt={product.Name}
-							className="rounded-3xl"
-							sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-						/>
+
+					<picture className="relative h-[200px] w-full scale-90 transform duration-200 group-hover:scale-100">
+						<AspectRatio ratio={3 / 2} >
+							<Image
+								src={product.SmallImageUrl}
+								fill
+								loading="lazy"
+								alt={product.Name}
+								className="rounded-3xl"
+								sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+							/>
+						</AspectRatio>
 					</picture>
 					<ProductLabel
 						className="absolute bottom-0 z-10 w-full p-3 text-center"
@@ -64,7 +59,7 @@ const ProductCard = memo(({ product, className }: ProductCardProps) => {
 					/>
 				</CardHeader>
 			</Link>
-			<CardContent>
+			<CardContent className="col flex-1 justify-center">
 				<Price
 					fullPrice={product.Price}
 					price={product.SpecialPrice}

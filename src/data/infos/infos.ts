@@ -20,14 +20,11 @@ const atendimento: InfoChild[] = [
 	},
 ];
 
-
 const contato: InfoChild[] = [
 	{ infoTitle: "Email: contato@meucurso.com.br", infoLink: "" },
 	{ infoTitle: "Ouvidoria: ouvidoria@meucurso.com.br", infoLink: "" },
-	{ infoTitle: "Telefone: (11) 4200-4460", infoLink: "" }
-]
-
-
+	{ infoTitle: "Telefone: (11) 4200-4460", infoLink: "" },
+];
 
 const ajuda: InfoChild[] = [
 	{ infoTitle: "Central de Ajuda", infoLink: "/central-de-ajuda" },

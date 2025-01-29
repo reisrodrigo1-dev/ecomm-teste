@@ -1,19 +1,22 @@
-import { CategoryNames, FrontendId } from "@/data/course-data";
+import { CategoryNames, FrontendType } from "@/data/products-data";
 import { Star } from "@phosphor-icons/react/dist/ssr";
 import { ProductHeader } from "../product/header/product-header";
 import { RaSeal } from "../special/ra-seal";
 import { CourseAttributes } from "./attributes/course-attributes";
 import { Differential } from "./differential/differential";
 
-interface CourseOabPageProps {
+interface OabPageProps {
 	product: Product;
 }
 
-const CourseOabPage = ({ product }: CourseOabPageProps) => {
+const OabPage = ({ product }: OabPageProps) => {
+	if (product.ApiEcommerceFrontEndTypes !== FrontendType.OAB)
+		throw Error("Curso não encontrado");
 	return (
 		<div className="col w-full items-center">
 			<ProductHeader
-				frontType={FrontendId.OAB}
+				size={{ height: 400, width: 600 }}
+				frontType={FrontendType.OAB}
 				productName={product?.Name}
 				categoryTitle={CategoryNames.OAB}
 				coordinatorImage={product.ProductImageDetailsUrl}
@@ -23,7 +26,7 @@ const CourseOabPage = ({ product }: CourseOabPageProps) => {
 				<CourseAttributes
 					ProductEcommerceAttributes={product.ProductEcommerceAttributes}
 				/>
-				<div className="flex">
+				<div className="my-10 flex">
 					<div className="flex flex-1">
 						Lorem ipsum dolor sit amet, consectetur adipisicing elit.
 						Necessitatibus, est itaque illum, exercitationem officiis alias
@@ -33,7 +36,7 @@ const CourseOabPage = ({ product }: CourseOabPageProps) => {
 					<Differential
 						title="Exclusivo"
 						infos={["teste", "teste"]}
-						icon={<Star weight="fill" />}
+						circleColor="bg-course-oab-gradient-primary"
 					/>
 				</div>
 			</div>
@@ -41,4 +44,4 @@ const CourseOabPage = ({ product }: CourseOabPageProps) => {
 	);
 };
 
-export { CourseOabPage, type CourseOabPageProps };
+export { OabPage, type OabPageProps };

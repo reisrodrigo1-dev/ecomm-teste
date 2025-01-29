@@ -17,10 +17,9 @@ const getProducts = async (id: number): Promise<Product[]> => {
 };
 
 const getSingleProductBySlug = async (urlkey: string): Promise<Product> => {
-
 	const serverToken = await getToken();
 
-	console.log(urlkey)
+	console.log(urlkey);
 
 	const data = await fetch(
 		`${env.API_ECOMM_PREFIX}/Products/Id?UrlKey=${urlkey}`,
@@ -31,9 +30,8 @@ const getSingleProductBySlug = async (urlkey: string): Promise<Product> => {
 		},
 	);
 
-	if (!data.ok) throw new Error("Produto não encontrado")
-	return await data.json()
-
-}
+	if (!data.ok) throw new Error("Produto não encontrado");
+	return await data.json();
+};
 
 export { getProducts, getSingleProductBySlug };

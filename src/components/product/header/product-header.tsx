@@ -1,6 +1,6 @@
 import { BreadcrumbsProduct } from "@/components/breadcrumbs/breadcrumbs-product";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
-import type { CategoryNames, FrontendId } from "@/data/course-data";
+import type { CategoryNames, FrontendType } from "@/data/products-data";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
 import type { HTMLAttributes } from "react";
@@ -8,9 +8,10 @@ import type { HTMLAttributes } from "react";
 interface ProductHeaderProps extends HTMLAttributes<HTMLDivElement> {
 	productName: string;
 	categoryTitle: CategoryNames;
-	coordinatorImage: string;
-	frontType: FrontendId;
+	coordinatorImage?: string | null;
+	frontType: FrontendType;
 	borderColor?: string;
+	size: { height: number; width: number };
 }
 
 const ProductHeader = ({
@@ -20,6 +21,7 @@ const ProductHeader = ({
 	className,
 	frontType,
 	borderColor,
+	size,
 	...props
 }: ProductHeaderProps) => {
 	return (
@@ -33,10 +35,10 @@ const ProductHeader = ({
 		>
 			<div
 				className={cn(
-					"contain max-h-[400px] justify-between 2xl:justify-around",
+					"contain max-h-[450px] justify-between 2xl:justify-around",
 				)}
 			>
-				<div className="col items-start gap-10">
+				<div className="col w-full items-start gap-10">
 					<BreadcrumbsProduct
 						productName={productName}
 						cateogoryTitle={categoryTitle}
@@ -44,7 +46,7 @@ const ProductHeader = ({
 					<h1
 						className={cn(
 							"w-full max-w-[500px] border-amber-400 border-b-8 font-bold text-6xl",
-							!coordinatorImage && "max-w-none pb-5",
+							!coordinatorImage && "max-w-none pb-5 text-center",
 							borderColor,
 						)}
 					>
@@ -53,8 +55,8 @@ const ProductHeader = ({
 				</div>
 				{coordinatorImage && (
 					<Image
-						width={600}
-						height={400}
+						width={size.width}
+						height={size.height}
 						alt="Coordinator image"
 						src={coordinatorImage}
 						className="object-cover"

@@ -1,53 +1,43 @@
 import { AtualizacaoPage } from "@/components/pages/atualizacao-page";
-import { CourseOabPage } from "@/components/pages/oab-page";
-import { CourseOab2Page } from "@/components/pages/oab2-page";
-import { CategoryNames, CategoryUrlKey } from "@/data/course-data";
+import { ContestPage } from "@/components/pages/contest-page";
+import { OabPage } from "@/components/pages/oab-page";
+import { Oab2Page } from "@/components/pages/oab2-page";
+import { PosPage } from "@/components/pages/pos-page";
+import { CategoryUrlKey, FrontendType, categories } from "@/data/products-data";
 import { getSingleProductBySlug } from "@/services/service-products";
 import type { ReactElement, ReactNode } from "react";
 
 interface IProductLayout {
-	oab: ReactElement;
-	pos: ReactElement;
-	oab2: ReactElement;
-	concursos: ReactElement;
-	atualizacao: ReactElement;
 	children: ReactNode;
+	product: ReactNode;
 	params: Promise<{ categoryName: string; urlkey: string }>;
 }
 
-export default async function ProductLayout({
-	atualizacao,
-	children,
-	concursos,
-	oab,
-	oab2,
-	pos,
-	params,
-}: IProductLayout) {
+export default async function Layout({ children, params }: IProductLayout) {
 	let content: ReactElement | null;
 	const { categoryName, urlkey } = await params;
 
-	const product = await getSingleProductBySlug(urlkey);
+	const products = await getSingleProductBySlug(urlkey);
 
 	switch (categoryName) {
-		case CategoryUrlKey.OAB:
-			content = <CourseOabPage product={product} />;
+		case categories.OAB.urlKey:
+			content = <OabPage product={products} />;
 			break;
-		case CategoryUrlKey.OAB2:
-			content = <CourseOab2Page product={product} />;
+		case categories.OAB2.urlKey:
+			content = <Oab2Page product={products} />;
 			break;
-		case CategoryUrlKey.CONT:
-			content = <CourseOabPage product={product} />;
+		case categories.CONCURSOS.urlKey:
+			content = <ContestPage product={products} />;
 			break;
-		case CategoryUrlKey.POS:
-			content = <CourseOabPage product={product} />;
+		case categories.POS.urlKey:
+			content = <PosPage product={products} />;
 			break;
-		case CategoryUrlKey.PRACT:
-			content = <AtualizacaoPage product={product} />;
+		case categories.PRATICA.urlKey:
+			content = <AtualizacaoPage product={products} />;
 			break;
 		default:
 			content = null;
 	}
 
-	return <div>{content ?? ""}</div>;
+	return <div>{content}</div>;
 }

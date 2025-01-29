@@ -25,20 +25,26 @@ const Nav = () => {
 			<SearchBar />
 			<div className="flex gap-3">
 				<CustomTooltip content={LOGIN_BUTTON.TOOL_TIP_TEXT}>
-					<User />
+					<Button variant={'secondary'}>
+						<User />
+					</Button>
 				</CustomTooltip>
 				<CustomTooltip content={HELP_CENTER.TOOL_TIP_TEXT}>
 					<Link href={HELP_CENTER.LINK}>
-						<User />
+						<Button variant={'secondary'}>
+							<User />
+						</Button>
 					</Link>
 				</CustomTooltip>
 				<CustomTooltip content={LOGIN_BUTTON.TOOL_TIP_TEXT}>
 					<CartSheet>
-						<ShoppingCart />
+						<Button variant={'secondary'}>
+							<ShoppingCart />
+						</Button>
 					</CartSheet>
 				</CustomTooltip>
 			</div>
-		</nav>
+		</nav >
 	);
 };
 
