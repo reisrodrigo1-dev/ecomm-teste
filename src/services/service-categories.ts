@@ -11,7 +11,11 @@ const getCourseInfos = async (): Promise<Course[]> => {
 		},
 	);
 
+
 	const data: Course[] = await response.json();
+
+
+	console.log(data)
 
 	// Filtra apenas as categorias principais (sem parentCategoryId)
 	const parentCategories = data.filter(
