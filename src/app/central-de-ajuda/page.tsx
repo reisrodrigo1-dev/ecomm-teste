@@ -12,7 +12,6 @@ export default function CentralDeAjudaPage() {
             Seja bem-vindo a nossa central de ajuda!
         </h3>
         <h4>
-
             Aqui você encontra nossos canais de comunicação, como telefone, e-mail e endereço. Além de acessar as principais perguntas e respostas sobre os nossos serviços!
         </h4>
     </div>
