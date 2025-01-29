@@ -13,12 +13,8 @@ const ContestPage = ({ product }: ContestPageProps) => {
 		<div>
 			<ProductHeader
 				size={{ height: 0, width: 0 }}
-				frontType={FrontendType.CONT}
-				productName={product?.Name}
+				items={{ ...product }}
 				categoryTitle={CategoryNames.CONT}
-				coordinatorImage={
-					product.ProductImageDetailsUrl || product.CourseCoordinatorUrl || ""
-				}
 				className="gradient-contests"
 			/>
 			<div className="contain pt-10">

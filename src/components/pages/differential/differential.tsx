@@ -4,7 +4,6 @@ import {
 	ArrowCircleRight,
 	Star,
 } from "@phosphor-icons/react/dist/ssr";
-import type { ReactNode, ReactSVGElement } from "react";
 
 type CircleColor =
 	| "bg-course-oab-gradient-primary"

@@ -12,13 +12,9 @@ const AtualizacaoPage = ({ product }: AtualizacaoPageProps) => {
 	return (
 		<div className="col w-full items-center">
 			<ProductHeader
+				items={{ ...product }}
 				size={{ width: 400, height: 300 }}
-				frontType={FrontendType.PRACT}
-				productName={product?.Name}
 				categoryTitle={CategoryNames.PRACT}
-				coordinatorImage={
-					product.ProductImageDetailsUrl ?? product.CourseCoordinatorUrl
-				}
 				className="gradient-practical"
 			/>
 			<div className="contain items-center justify-center pt-10">

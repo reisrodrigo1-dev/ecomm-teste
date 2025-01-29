@@ -12,13 +12,9 @@ const Oab2Page = ({ product }: Oab2PageProps) => {
 	return (
 		<div>
 			<ProductHeader
+				items={{ ...product }}
 				size={{ height: 200, width: 550 }}
-				frontType={FrontendType.OAB2}
-				productName={product?.Name}
 				categoryTitle={CategoryNames.OAB2}
-				coordinatorImage={
-					product.ProductImageDetailsUrl || product.CourseCoordinatorUrl
-				}
 				className="gradient-oab"
 			/>
 			<div className="contain pt-10">

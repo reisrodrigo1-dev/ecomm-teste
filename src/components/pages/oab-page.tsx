@@ -15,11 +15,9 @@ const OabPage = ({ product }: OabPageProps) => {
 	return (
 		<div className="col w-full items-center">
 			<ProductHeader
+				items={{ ...product }}
 				size={{ height: 400, width: 600 }}
-				frontType={FrontendType.OAB}
-				productName={product?.Name}
 				categoryTitle={CategoryNames.OAB}
-				coordinatorImage={product.ProductImageDetailsUrl}
 				className="gradient-oab"
 			/>
 			<div className="contain col items-center justify-center pt-10">
