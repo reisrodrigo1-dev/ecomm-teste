@@ -1,4 +1,5 @@
 import { CategoryNames, FrontendType } from "@/data/products-data";
+import { notFound } from "next/navigation";
 import { ProductHeader } from "../product/header/product-header";
 import { CourseAttributes } from "./attributes/course-attributes";
 
@@ -8,7 +9,7 @@ interface PosPageProps {
 
 const PosPage = ({ product }: PosPageProps) => {
 	if (product.ApiEcommerceFrontEndTypes !== FrontendType.POS)
-		throw Error("Curso não encontrado");
+		notFound()
 
 	return (
 		<div>

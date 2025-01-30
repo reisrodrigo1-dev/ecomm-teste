@@ -363,7 +363,7 @@ const CarouselDotsButtons = React.forwardRef<
 		return (
 			<div
 				ref={ref}
-				className={`flex justify-center ${className}`}
+				className={cn("flex w-full items-center justify-center", className)}
 			>
 				{Array.from({ length: numberOfSlides }, (_, i) => (
 					<Button
@@ -375,16 +375,16 @@ const CarouselDotsButtons = React.forwardRef<
 							api?.plugins().autoplay.reset();
 						}}
 						variant={"ghost"}
-						className=" "
+
 					>
 						<div
 							className={cn(
-								"relative z-0 mx-4 h-1.5 w-1.5 cursor-pointer rounded-full bg-neutral-400 p-0 transition-all",
-								i === currentSlide && "w-36",
+								"relative z-0 mx-2 h-1.5 w-1.5 cursor-pointer rounded-full bg-neutral-400 p-0 transition-all md:mx-4",
+								i === currentSlide && "w-5 sm:w-36",
 							)}
 						>
 							{i === currentSlide && (
-								<div className="relative left-0 z-10 h-1.5 w-36 animate-fill-slow rounded-full bg-foreground" />
+								<div className="relative left-0 z-10 h-1.5 w-5 animate-fill-slow rounded-full bg-foreground sm:w-36" />
 							)}
 						</div>
 					</Button>

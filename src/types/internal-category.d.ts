@@ -3,5 +3,6 @@ interface InternalCategory {
 	name: string;
 	color: string;
 	urlKey: string;
+	categoryUrlKey: string;
 	frontendType: number;
 }

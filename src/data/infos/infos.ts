@@ -99,7 +99,7 @@ const faqArray = [
 	},
 	{
 		id: "ir",
-		title: 'POsso deduzir os valores pagos no IR?',
+		title: 'Posso deduzir os valores pagos no IR?',
 		content: 'Pelo regulamento do IR apenas os cursos de Pós-Graduação podem ser objeto de dedução, na declaração anual do imposto de renda. Valores relativos aos cursos livres (Preparatórios para OAB, Concursos Públicos, Extensão e Atualização e Prática) não são dedutíveis. Para saber os valores que você pagou ao Meu Curso, em sua plataforma siga o seguinte passo a passo:',
 		list: [{ id: 1, text: 'Clique no seu nome localizado no canto superior direito da página;' }, { id: 2, text: "Clique em Meus Produtos - selecione o produto que deseja ver os valores e clique em: Detalhes do Pedido." }, { id: 3, text: "Verifique o valor que consta no campo total pago, esse é o valor que deverá informar para declarar o IR." }]
 

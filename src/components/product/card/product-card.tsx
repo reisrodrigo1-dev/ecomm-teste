@@ -26,7 +26,7 @@ const ProductCard = memo(({ product, className }: ProductCardProps) => {
 	return (
 		<Card
 			className={cn(
-				"col h-full select-none overflow-hidden rounded-3xl border-accent shadow-md md:max-w-80 ",
+				"col h-full select-none overflow-hidden rounded-3xl border-accent shadow-md md:max-w-80",
 				className,
 			)}
 		>
@@ -38,11 +38,11 @@ const ProductCard = memo(({ product, className }: ProductCardProps) => {
 					<DiscountBadge
 						price={product.Price}
 						specialPrice={product.SpecialPrice}
-						className="absolute top-3 left-2 z-20 shadow-md"
+						className="absolute top-3 left-2 z-10 shadow-md"
 					/>
 
-					<picture className="relative h-[200px] w-full scale-90 transform duration-200 group-hover:scale-100">
-						<AspectRatio ratio={3 / 2} >
+					<picture className="relative w-full ">
+						<AspectRatio ratio={3 / 2} className="relative scale-90 transform duration-200 group-hover:scale-100" >
 							<Image
 								src={product.SmallImageUrl}
 								fill
@@ -52,11 +52,11 @@ const ProductCard = memo(({ product, className }: ProductCardProps) => {
 								sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
 							/>
 						</AspectRatio>
+						<ProductLabel
+							className="absolute bottom-0 z-10 w-full p-3 text-center"
+							name={product.Name}
+						/>
 					</picture>
-					<ProductLabel
-						className="absolute bottom-0 z-10 w-full p-3 text-center"
-						name={product.Name}
-					/>
 				</CardHeader>
 			</Link>
 			<CardContent className="col flex-1 justify-center">

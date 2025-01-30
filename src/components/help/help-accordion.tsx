@@ -16,19 +16,19 @@ const HelpAccordionItem = ({
 	children,
 }: { title: string; id: string; children: ReactNode }) => {
 	return (
-		<AccordionItem value={id}>
-			<AccordionTrigger className="w-[850px] text-start font-semibold text-lg">
+		<AccordionItem value={id} className="last:border-0">
+			<AccordionTrigger className="text-start font-semibold text-lg">
 				{title}
 			</AccordionTrigger>
-			<AccordionContent className="mt-2 max-w-[800px] pb-6 pl-2 ">
-				<p className="text-justify text-base">{children}</p>
+			<AccordionContent className="text-justify text-base" >
+				{children}
 			</AccordionContent>
 		</AccordionItem>
 	);
 };
 
 const HelpAccordion = ({ children }: HelpAccordionProps) => {
-	return <Accordion type="multiple">{children}</Accordion>;
+	return <Accordion className="w-full" type="multiple"  >{children}</Accordion>;
 };
 
 export { HelpAccordion, HelpAccordionItem };

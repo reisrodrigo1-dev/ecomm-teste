@@ -1,6 +1,20 @@
 import { env } from "@/env";
 import { getToken } from "./service-token";
 
+
+
+
+const getProductsCategoriesByUrlKey = async (urlkey: string): Promise<CategoryPage[]> => {
+	const token = await getToken();
+	const response = await fetch(
+		`${env.API_ECOMM_PREFIX}/ProductCategories/List?UrlKey=${urlkey}`,
+		{ headers: { Authorization: `Bearer ${token}` } },
+	);
+
+	return await response.json()
+};
+
+
 const getCourseInfos = async (): Promise<Course[]> => {
 	const token = await getToken();
 	const response = await fetch(
@@ -44,4 +58,4 @@ const renderChildren = (parentId: number, categories: Course[]) => {
 	return categories.filter((item) => item.parentCategoryId === parentId);
 };
 
-export { getCourseInfos, renderChildren };
+export { getCourseInfos, renderChildren, getProductsCategoriesByUrlKey };

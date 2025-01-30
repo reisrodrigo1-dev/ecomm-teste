@@ -13,6 +13,7 @@ const categories = {
 		name: "OAB 1ª FASE", // Category Name
 		urlKey: "oab", // Category URL KEY
 		frontendType: 2, // Frontend Type
+		categoryUrlKey: 'oab-1-fase-destaques', // Url who is used in 'ver mais' in product carousels
 		color: "bg-course-oab-primary",
 	},
 	OAB2: {
@@ -20,6 +21,7 @@ const categories = {
 		name: "OAB 2ª FASE",
 		urlKey: "oab2",
 		frontendType: 3,
+		categoryUrlKey: 'oab-2-fase-todas-as-areas',
 		color: "bg-course-oab-primary",
 	},
 	POS: {
@@ -27,6 +29,7 @@ const categories = {
 		name: "PÓS-GRADUAÇÃO",
 		urlKey: "pos",
 		frontendType: 1,
+		categoryUrlKey: 'pos-graduacao',
 		color: "bg-course-pos-primary",
 	},
 	CONCURSOS: {
@@ -34,6 +37,7 @@ const categories = {
 		name: "CONCURSOS",
 		urlKey: "concursos",
 		frontendType: 7,
+		categoryUrlKey: 'concursos-publicos-home-procuradorias',
 		color: "bg-course-contests-primary",
 	},
 	PRATICA: {
@@ -41,6 +45,7 @@ const categories = {
 		name: "PRÁTICA NA ADVOCACIA",
 		urlKey: "atualizacao-e-pratica",
 		frontendType: 9,
+		categoryUrlKey: 'atualizacao-e-pratica',
 		color: "bg-course-practical-primary",
 	},
 };

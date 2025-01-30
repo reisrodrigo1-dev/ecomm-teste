@@ -4,16 +4,18 @@ import { ProductCarousel } from "./product-carousel";
 
 interface ProductCarouselRenderProps {
 	category: number;
+	categoryUrlKey: string
 }
 
 const ProductCarouselRender = async ({
 	category,
+	categoryUrlKey
 }: ProductCarouselRenderProps) => {
 	const data = await getProducts(category);
 	return (
 		<ProductCarousel
 			products={data}
-			categoryUrl="teste"
+			categoryUrl={categoryUrlKey}
 		/>
 	);
 };

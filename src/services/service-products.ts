@@ -16,7 +16,7 @@ const getProducts = async (id: number): Promise<Product[]> => {
 	return await response.json();
 };
 
-const getSingleProductBySlug = async (urlkey: string): Promise<Product> => {
+const getSingleProductBySlug = async (urlkey: string): Promise<Product | undefined> => {
 	const serverToken = await getToken();
 
 	const data = await fetch(
@@ -28,7 +28,7 @@ const getSingleProductBySlug = async (urlkey: string): Promise<Product> => {
 		},
 	);
 
-	if (!data.ok) throw new Error("Produto não encontrado");
+	if (!data.ok) return undefined
 	return await data.json();
 };
 

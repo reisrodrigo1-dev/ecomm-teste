@@ -10,7 +10,7 @@ const BannerCarouselRender = async ({ id }: BannerCarouselRenderProps) => {
 	const banners = await getBanners(id);
 
 	return (
-		<div>
+		<div className="max-w-[350px] sm:max-w-none">
 			<Suspense>
 				<BannerCarousel banner={banners} />
 			</Suspense>

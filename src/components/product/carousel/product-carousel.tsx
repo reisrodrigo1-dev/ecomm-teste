@@ -42,16 +42,19 @@ const ProductCarousel = memo(
 				</CarouselContent>
 				<CarouselPrevious />
 				<CarouselNext />
-				<div className="flex justify-end">
-					<Button
-						asChild
-						variant={"outline"}
-						type="button"
-					>
-						<Link href={categoryUrl}>Ver mais</Link>
-					</Button>
-				</div>
-			</Carousel>
+				{products.length > 4 &&
+
+					<div className="flex justify-end">
+						<Button
+							asChild
+							variant={"outline"}
+							type="button"
+						>
+							<Link href={`categorias/${categoryUrl}`}>Ver mais</Link>
+						</Button>
+					</div>
+				}
+			</Carousel >
 		);
 	},
 );

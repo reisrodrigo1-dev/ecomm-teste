@@ -5,6 +5,7 @@ import { Oab2Page } from "@/components/pages/oab2-page";
 import { PosPage } from "@/components/pages/pos-page";
 import { CategoryUrlKey, FrontendType, categories } from "@/data/products-data";
 import { getSingleProductBySlug } from "@/services/service-products";
+import { notFound } from "next/navigation";
 import type { ReactElement, ReactNode } from "react";
 
 interface IProductLayout {
@@ -18,6 +19,7 @@ export default async function Layout({ children, params }: IProductLayout) {
 	const { categoryName, urlkey } = await params;
 
 	const products = await getSingleProductBySlug(urlkey);
+	if (!products) notFound()
 
 	switch (categoryName) {
 		case categories.OAB.urlKey:
@@ -39,5 +41,9 @@ export default async function Layout({ children, params }: IProductLayout) {
 			content = null;
 	}
 
-	return <div>{content}</div>;
+	return <div>
+		<title>
+			{`MeuCurso | ${products.Name}`}
+		</title>
+		{content}</div>;
 }

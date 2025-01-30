@@ -1,5 +1,6 @@
 import { CategoryNames, FrontendType } from "@/data/products-data";
 import { Star } from "@phosphor-icons/react/dist/ssr";
+import { notFound } from "next/navigation";
 import { ProductHeader } from "../product/header/product-header";
 import { RaSeal } from "../special/ra-seal";
 import { CourseAttributes } from "./attributes/course-attributes";
@@ -11,7 +12,7 @@ interface OabPageProps {
 
 const OabPage = ({ product }: OabPageProps) => {
 	if (product.ApiEcommerceFrontEndTypes !== FrontendType.OAB)
-		throw Error("Curso não encontrado");
+		notFound()
 	return (
 		<div className="col w-full items-center">
 			<ProductHeader

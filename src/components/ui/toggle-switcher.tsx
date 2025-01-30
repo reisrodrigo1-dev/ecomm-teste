@@ -20,7 +20,7 @@ const ToggleSwitcher = () => {
 			type="button"
 			variant={"outline"}
 			onClick={handleOnClick}
-			className="fixed right-10 bottom-30 z-10 rounded-full p-2 transition-all"
+			className="fixed right-5 bottom-5 z-10 rounded-full p-2 transition-all sm:right-10 sm:bottom-30"
 		>
 			<Moon
 				size={24}
@@ -28,7 +28,7 @@ const ToggleSwitcher = () => {
 			/>
 			<Sun
 				size={24}
-				className=" rotate-90 scale-0 transition duration-300 dark:rotate-0 dark:scale-100"
+				className="rotate-90 scale-0 transition duration-300 dark:rotate-0 dark:scale-100"
 			/>
 		</Button>
 	);
