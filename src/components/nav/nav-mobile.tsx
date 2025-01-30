@@ -1,0 +1,31 @@
+import { Hamburger, LineSegment, List, MagnifyingGlass, ShoppingCart } from "@phosphor-icons/react/dist/ssr";
+import Image from "next/image";
+import Link from "next/link";
+import { CartSheet } from "../cart/cart-sheet";
+import { Button } from "../ui/button";
+
+
+const NavMobile = () => {
+    return (
+        <div className="flex w-full items-center justify-between p-2">
+            <div className="w-20">
+
+                <List className="opacity-45" size={24} />
+            </div>
+            <Link href='/'>
+                <picture className="flex max-h-[60px] flex-1 items-center justify-center overflow-hidden">
+                    <Image alt="meucurso logo" src={'/logos/meu_curso_logo.png'} width={175} height={0} />
+                </picture>
+            </Link>
+            <div className="flex w-20 gap-5">
+                <CartSheet>
+                    <ShoppingCart className="opacity-45" size={24} />
+                </CartSheet>
+                <MagnifyingGlass className="opacity-45" size={24} />
+            </div>
+
+        </div>
+    );
+};
+
+export { NavMobile, };

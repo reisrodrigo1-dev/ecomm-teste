@@ -13,7 +13,7 @@ const DiscountBadge = ({
 	className,
 }: DiscountBadgeProps) => {
 	const discount = (((specialPrice - price) / price) * 100).toFixed();
-
+	if (price <= 0) return null;
 	return (
 		<Badge className={cn(className, "bg-accent-primary")}>
 			{discount}% OFF

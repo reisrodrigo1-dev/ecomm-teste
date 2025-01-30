@@ -1,11 +1,13 @@
 import DATA from "@/data/nav-constants.json";
+import { Spinner } from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
-import { SubheaderNavigation } from "../menu/navigation-menu";
+import { Suspense } from "react";
+import { SubNavMenu } from "../menu/navigation-menu";
 
 const SubNav = () => {
 	return (
 		<div className="flex items-center justify-between">
-			<SubheaderNavigation />
+			<SubNavMenu />
 			<div className="flex gap-8">
 				{DATA.LINKS.map((item) => (
 					<Link

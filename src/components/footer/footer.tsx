@@ -1,4 +1,11 @@
-import { ajuda, atendimento, contato, sobre } from "@/data/infos/infos";
+import {
+	about,
+	contacstArray,
+	help,
+	onlineAttendantArray,
+	presencialAttendantArray,
+} from "@/data/infos/infos";
+import data from '@/data/nav-constants.json'
 import { SocialLinks } from "@/data/social-links/social-links";
 import {
 	FacebookLogo,
@@ -6,18 +13,15 @@ import {
 	TwitterLogo,
 	YoutubeLogo,
 } from "@phosphor-icons/react/dist/ssr";
-import { Separator } from "@radix-ui/react-separator";
-import Image from "next/image";
 import Link from "next/link";
 import { Logo } from "../../../public/logo";
-import { RaSeal } from "../special/ra-seal";
 import { InfoColumn } from "./info-column";
 
 const Footer = () => {
 	return (
-		<footer className="col flex items-center justify-center bg-footer text-white">
+		<footer className="col items-center bg-footer text-white">
 			<div className="col contain max-w- py-10">
-				<section className="flex w-full justify-between">
+				<section className="col w-full justify-between gap-20 sm:flex-row md:gap-0">
 					<div className="col items-center">
 						<Link href={"/"}>
 							<Logo
@@ -66,44 +70,46 @@ const Footer = () => {
 						</div>
 					</div>
 					<InfoColumn
-						infos={sobre}
+						infos={about}
 						title="Sobre o MeuCurso"
 						titleLink="/"
 					/>
 					<div className="col justify-between">
 						<InfoColumn
-							infos={atendimento}
+							infos={presencialAttendantArray}
 							title="Atendimento Presencial"
-							titleLink=""
 							className="gap-1 [&_h]"
 						/>
 						<InfoColumn
-							infos={contato}
-							title="Contato"
-							titleLink=""
-							className="gap-1"
+							infos={onlineAttendantArray}
+							title="Atendimento Online"
+							className="gap-1 [&_h]"
 						/>
 					</div>
-					<div>
+					<div className="col justify-between gap-4">
 						<InfoColumn
-							infos={ajuda}
+							infos={help}
 							title="Ajuda"
-							titleLink="/central-de-ajuda"
+							titleLink={data.HELP_CENTER.LINK}
+						/>
+						<InfoColumn
+							infos={contacstArray}
+							title="Contato"
+							className="gap-1"
 						/>
 						{/* <RaSeal /> */}
 					</div>
 				</section>
-				<hr className="my-10 w-full border-white border-t-2" />
-				<section className="flex items-end justify-between text-xs">
-					<span className="col items-center gap-5">
-						<div className="flex gap-5">
-							<Link href="/politica-de-privacidade">
-								Política de privacidade
-							</Link>
-							<Link href="/termos-de-uso">Termos de Uso</Link>
-						</div>
-					</span>
-					<span className=" text-end">
+				<hr className="my-5 w-full border-white border-t-2 sm:my-10" />
+				<section className="col flex-col-reverse items-center justify-between gap-10 text-xs sm:flex-row sm:items-end sm:gap-0">
+					<div className="flex gap-5 text-center">
+						<Link href="/politica-de-privacidade">
+							Política de privacidade
+						</Link>
+						<Link href="/termos-de-uso">Termos de Uso</Link>
+					</div>
+
+					<span className="text-center sm:text-end">
 						© {new Date().getFullYear()} Meucurso. Todos os direitos reservados.
 						MeuCurso Inteligência e Tecnologia Educacional Ltda - CNPJ:
 						30.976.221/0001-60 <br /> Rua Luis Coelho, 340 - Loja Terrea CONJ 31

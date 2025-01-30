@@ -1,4 +1,5 @@
 "use client";
+import { useWindowSize } from "@/hooks/window-size";
 import Autoplay from "embla-carousel-autoplay";
 import React from "react";
 import {
@@ -14,11 +15,16 @@ interface BannerCarouselProps {
 }
 
 const BannerCarousel = ({ banner }: BannerCarouselProps) => {
+	const { width } = useWindowSize()
 	const autoplay = Autoplay({
 		delay: 9000,
 		playOnInit: true,
 		stopOnInteraction: false,
 	});
+
+
+	const isMobile = width && width <= 765
+
 
 	return (
 		<Carousel
@@ -29,22 +35,26 @@ const BannerCarousel = ({ banner }: BannerCarouselProps) => {
 				align: "end",
 			}}
 			plugins={[autoplay]}
+			className=""
 		>
-			<CarouselContent className="m-0 max-w-[1840px] gap-0">
+			<CarouselContent className="m-0 max-w-[370px] gap-0 md:max-w-[1840px]">
 				{banner?.map((item) => (
 					<CarouselItem
 						key={item.BannerId}
-						className="flex border-none p-0"
+						className="flex max-w-[370px] border-none p-0 sm:max-w-none"
 					>
 						<Banner
-							src={item?.BannerLargeURL ?? ""}
+							isMobile={isMobile ? isMobile : false}
+							src={isMobile ? item.BannerSmallURL : item?.BannerLargeURL ?? ""}
 							link={item.URL ?? "/"}
 							name={item.AltBannerSmall ?? `Banner ${item.Name}`}
 						/>
 					</CarouselItem>
 				))}
 			</CarouselContent>
-			<CarouselDotsButtons />
+			<div className="flex items-center justify-center md:max-w-none">
+				<CarouselDotsButtons />
+			</div>
 		</Carousel>
 	);
 };

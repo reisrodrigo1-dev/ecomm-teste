@@ -1,7 +1,7 @@
 "use client";
 import type { ReactNode } from "react";
 import DATA from "../../data/nav-constants.json";
-import { Button } from "../ui/button";
+import { Button, buttonVariants } from "../ui/button";
 import {
 	Tooltip,
 	TooltipContent,
@@ -12,24 +12,17 @@ import {
 interface CustomTooltipProps {
 	children: ReactNode;
 	content: string;
-	alt?: string;
 }
 
-const CustomTooltip = ({ children, content, alt }: CustomTooltipProps) => {
-	const { CART, LOGIN_BUTTON } = DATA;
-
+const CustomTooltip = ({ children, content }: CustomTooltipProps) => {
 	return (
 		<TooltipProvider delayDuration={100}>
 			<Tooltip>
-				<TooltipTrigger asChild>
-					<Button
-						variant={"secondary"}
-						size={"icon"}
-						aria-description={alt}
-						className="group"
-					>
-						{children}
-					</Button>
+				<TooltipTrigger
+					asChild
+
+				>
+					{children}
 				</TooltipTrigger>
 
 				<TooltipContent className="max-w-[300px] rounded-lg border-none bg-[#2B3445]/80 shadow-none">

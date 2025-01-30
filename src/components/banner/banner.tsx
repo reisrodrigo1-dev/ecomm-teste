@@ -5,17 +5,18 @@ interface BannerProps {
 	src: string;
 	link: string;
 	name: string;
+	isMobile?: boolean
 }
 
-const Banner = ({ src, link, name }: BannerProps) => {
+const Banner = ({ src, link, name, isMobile }: BannerProps) => {
 	return (
 		<Link href={link}>
 			<picture>
 				<Image
 					priority
 					alt={name}
-					height={800}
-					width={1840}
+					height={isMobile ? 370 : 800}
+					width={isMobile ? 370 : 2500}
 					src={src}
 					sizes="(max-width: 768px) 100vw, (max-width: 1200px) 100vw, 100vw"
 				/>

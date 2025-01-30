@@ -31,7 +31,7 @@ const ProductCarousel = memo(
 							className="md:basis-1/3"
 							key={item.ProductId}
 						>
-							<div className="p-2 pl-4 md:pl-7">
+							<div className="h-full p-2 pl-4 md:pl-7">
 								<ProductCard
 									className="max-w-72"
 									product={item}
@@ -42,16 +42,19 @@ const ProductCarousel = memo(
 				</CarouselContent>
 				<CarouselPrevious />
 				<CarouselNext />
-				<div className="flex justify-end">
-					<Button
-						asChild
-						variant={"outline"}
-						type="button"
-					>
-						<Link href={categoryUrl}>Ver mais</Link>
-					</Button>
-				</div>
-			</Carousel>
+				{products.length > 4 &&
+
+					<div className="flex justify-end">
+						<Button
+							asChild
+							variant={"outline"}
+							type="button"
+						>
+							<Link href={`categorias/${categoryUrl}`}>Ver mais</Link>
+						</Button>
+					</div>
+				}
+			</Carousel >
 		);
 	},
 );
