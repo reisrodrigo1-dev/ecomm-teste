@@ -1,7 +1,5 @@
 "use client";
 import type { ReactNode } from "react";
-import DATA from "../../data/nav-constants.json";
-import { Button, buttonVariants } from "../ui/button";
 import {
 	Tooltip,
 	TooltipContent,

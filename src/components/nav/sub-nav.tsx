@@ -1,7 +1,5 @@
 import DATA from "@/data/nav-constants.json";
-import { Spinner } from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
-import { Suspense } from "react";
 import { SubNavMenu } from "../menu/navigation-menu";
 
 const SubNav = () => {

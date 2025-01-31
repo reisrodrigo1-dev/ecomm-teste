@@ -13,10 +13,11 @@ import { ProductCard } from "../card/product-card";
 interface ProductProductProps {
 	products: Product[];
 	categoryUrl: string;
+	categoryName?: string;
 }
 
 const ProductCarousel = memo(
-	({ products, categoryUrl }: ProductProductProps) => {
+	({ products, categoryUrl, categoryName }: ProductProductProps) => {
 		return (
 			<Carousel
 				opts={{
@@ -31,12 +32,12 @@ const ProductCarousel = memo(
 							className="md:basis-1/3"
 							key={item.ProductId}
 						>
-							<div className="h-full p-2 pl-4 md:pl-7">
-								<ProductCard
-									className="max-w-72"
-									product={item}
-								/>
-							</div>
+
+							<ProductCard
+								className="max-w-72"
+								product={item}
+							/>
+
 						</CarouselItem>
 					))}
 				</CarouselContent>

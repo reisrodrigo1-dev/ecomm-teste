@@ -25,7 +25,6 @@ const BannerCarousel = ({ banner }: BannerCarouselProps) => {
 
 	const isMobile = width && width <= 765
 
-
 	return (
 		<Carousel
 			opts={{

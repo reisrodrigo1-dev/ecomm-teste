@@ -48,6 +48,11 @@ const categories = {
 		categoryUrlKey: 'atualizacao-e-pratica',
 		color: "bg-course-practical-primary",
 	},
+	EBOOK: {
+		id: 220,
+		name: "Ebooks",
+		categoryUrlKey: 'Livraria-E-books'
+	}
 };
 
 enum CategoryIds {
@@ -58,6 +63,8 @@ enum CategoryIds {
 	POS = 3,
 	PRACT = 12,
 	ASS = 288,
+	EBOOK = 220,
+	LIBR = 13
 }
 
 type CategoryUrlKey =

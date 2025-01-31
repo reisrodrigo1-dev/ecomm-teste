@@ -1,3 +1,5 @@
+'use client'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { ThemeProvider } from "next-themes";
 import Script from "next/script";
 import type { ReactNode } from "react";
@@ -5,16 +7,20 @@ import { Toaster } from "sonner";
 import { ModalContext } from "./modal-context";
 
 const ContextWrapper = ({ children }: { children: ReactNode }) => {
+	const queryClient = new QueryClient()
+
 	return (
 		<ThemeProvider
 			attribute={"class"}
 			defaultTheme="light"
 			enableSystem
 		>
-			<ModalContext>
-				{children}
-				<Toaster richColors />
-			</ModalContext>
+			<QueryClientProvider client={queryClient}>
+				<ModalContext>
+					{children}
+					<Toaster richColors />
+				</ModalContext>
+			</QueryClientProvider>
 			{/* <Script
 				type="text/javascript"
 				id="ra-embed-verified-seal"
@@ -23,7 +29,7 @@ const ContextWrapper = ({ children }: { children: ReactNode }) => {
 				data-target="ra-verified-seal"
 				data-model="2"
 			/> */}
-		</ThemeProvider>
+		</ThemeProvider >
 	);
 };
 
