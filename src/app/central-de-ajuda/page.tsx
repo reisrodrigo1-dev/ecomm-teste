@@ -4,7 +4,7 @@ import {
 } from "@/components/help/help-accordion";
 import { HelpCard } from "@/components/help/help-card";
 import { Separator } from "@/components/ui/separator";
-import { address, attendants, contacts, faqArray } from "@/data/infos/infos";
+import { address, attendants, contacts, faqArray } from "@/data/help-data";
 import { Envelope, Phone, Voicemail } from "@phosphor-icons/react/dist/ssr";
 import type { Metadata } from "next";
 import Head from "next/head";

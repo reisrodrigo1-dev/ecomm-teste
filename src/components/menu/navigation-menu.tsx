@@ -17,8 +17,9 @@ const SubNavMenu = () => {
 			<HoverCard
 				openDelay={60}
 				closeDelay={100}
+
 			>
-				<HoverCardTrigger asChild>
+				<HoverCardTrigger asChild >
 					<div className="btn-outline border-foreground/25">
 						<GraduationCap size={24} />
 						<h3>Cursos</h3>
@@ -32,9 +33,7 @@ const SubNavMenu = () => {
 					align="start"
 					className="group-[navigation] flex w-full cursor-pointer flex-col whitespace-nowrap text-nowrap"
 				>
-					<Suspense fallback={<SpinnerGap className="animate-spin" />}>
-						<SubNavMenuChildRender />
-					</Suspense>
+					<SubNavMenuChildRender />
 				</HoverCardContent>
 			</HoverCard>
 		</div>

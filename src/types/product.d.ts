@@ -16,8 +16,8 @@ interface Product {
 	CampaignApplied?: any;
 	URLKey: string;
 	ProductParentSku?: string | null;
-	MetaTitle?: string | null;
-	MetaDescription?: string | null;
+	MetaTitle: string;
+	MetaDescription: string;
 	CategoryProducts?: CategoryProduct[];
 	Children: any[];
 	DescriptionFileUrl?: string | null;

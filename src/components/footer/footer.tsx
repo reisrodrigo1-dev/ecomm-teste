@@ -4,9 +4,9 @@ import {
 	help,
 	onlineAttendantArray,
 	presencialAttendantArray,
-} from "@/data/infos/infos";
+} from "@/data/help-data";
 import data from '@/data/nav-constants.json'
-import { SocialLinks } from "@/data/social-links/social-links";
+import { SocialLinks } from "@/data/social-links";
 import {
 	FacebookLogo,
 	InstagramLogo,

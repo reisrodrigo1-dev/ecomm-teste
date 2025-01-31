@@ -13,7 +13,6 @@ const Banner = ({ src, link, name, isMobile }: BannerProps) => {
 		<Link href={link}>
 			<picture>
 				<Image
-					priority
 					alt={name}
 					height={isMobile ? 370 : 800}
 					width={isMobile ? 370 : 2500}

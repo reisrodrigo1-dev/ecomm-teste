@@ -12,7 +12,6 @@ const Logo = ({
 		<Image
 			alt="MeuCurso Logo"
 			loading="eager"
-			priority
 			width={width}
 			height={height}
 			className={className ?? ""}

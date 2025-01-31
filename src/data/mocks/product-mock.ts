@@ -19,8 +19,8 @@ const productMock: Product = {
 	CampaignApplied: null,
 	URLKey: "tse-tre-unificado-assinatura",
 	ProductParentSku: null,
-	MetaTitle: null,
-	MetaDescription: null,
+	MetaTitle: 'Teste | MeuCurso',
+	MetaDescription: "Teste de metadata para desenvolvimento",
 	CategoryProducts: [[Object], [Object], [Object], [Object]],
 	Children: [],
 	DescriptionFileUrl:
