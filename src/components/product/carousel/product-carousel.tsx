@@ -32,12 +32,12 @@ const ProductCarousel = memo(
 							className="md:basis-1/3"
 							key={item.ProductId}
 						>
-
-							<ProductCard
-								className="max-w-72"
-								product={item}
-							/>
-
+							<div className="h-full p-2 pl-4 md:pl-7">
+								<ProductCard
+									className="max-w-72"
+									product={item}
+								/>
+							</div>
 						</CarouselItem>
 					))}
 				</CarouselContent>
