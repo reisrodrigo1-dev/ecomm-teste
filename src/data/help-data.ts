@@ -10,7 +10,7 @@ const attendants = {
 }
 
 const address = {
-	mapLink: "https://www.google.com/maps/place/MeuCurso/data=!4m2!3m1!1s0x0:0x33254a1a089207d3?sa=X&ved=1t:2428&ictx=111"
+	mapLink: "https://maps.app.goo.gl/2ZqyXVProp221CZGA"
 }
 
 const contacts = {
