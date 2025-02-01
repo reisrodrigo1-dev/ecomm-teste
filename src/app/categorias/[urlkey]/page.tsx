@@ -12,7 +12,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
 
     return (
         <div className="flex justify-center">
-            <div className="col contain w-full gap-10 py-10">
+            <div className="col contain gap-10 py-10">
                 <div className="card w-full border shadow-none">
                     <h1 className="font-semibold">
                         {category[0].text}
@@ -20,11 +20,13 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
                     <h2 className="opacity-50">
                         {data.length} produtos encontrados
                     </h2>
-
                 </div>
-                <div className="grid grid-cols-1 gap-y-10 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5">
+                <div className="flex flex-wrap justify-center gap-5 gap-y-10 md:justify-start">
+
                     {data.map(item => (
-                        <ProductCard product={item} key={item.ProductId} />
+                        <div className="max-h-[380px]" key={item.ProductId} >
+                            <ProductCard product={item} />
+                        </div>
                     ))}
                 </div>
             </div>

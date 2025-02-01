@@ -16,9 +16,7 @@ const CustomTooltip = ({ children, content }: CustomTooltipProps) => {
 	return (
 		<TooltipProvider delayDuration={100}>
 			<Tooltip>
-				<TooltipTrigger
-					asChild
-
+				<TooltipTrigger asChild
 				>
 					{children}
 				</TooltipTrigger>
