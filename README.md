@@ -25,14 +25,14 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 ## Milestones
 
 - [ ] Homepage
-- [ ] Header
-- [ ] Banners Component
-- [ ] Products Component
+- [x] Header
+- [x] Banners Component
+- [x] Products Component
 - [ ] Course Pages 0/5
 - [ ] Mobile Layout
-- [ ] Library
-- [ ] Ambassors
+- [x] Library
+- [x] Ambassors
 - [ ] /professor
-- [ ] footer
+- [x] footer
 - [ ] checkout page
 - [ ] implement cart logic
