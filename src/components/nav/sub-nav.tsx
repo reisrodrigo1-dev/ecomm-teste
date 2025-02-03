@@ -1,4 +1,4 @@
-import DATA from "@/data/nav-constants.json";
+import DATA from "@/constants/nav-constants.json";
 import Link from "next/link";
 import { SubNavMenu } from "../menu/navigation-menu";
 

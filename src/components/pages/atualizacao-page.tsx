@@ -1,4 +1,4 @@
-import { CategoryNames, FrontendType } from "@/data/products-data";
+import { CategoryNames, FrontendType } from "@/constants/products-data";
 import { notFound } from "next/navigation";
 import { ProductHeader } from "../product/header/product-header";
 import { CourseAttributes } from "./attributes/course-attributes";

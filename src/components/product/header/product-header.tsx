@@ -1,5 +1,5 @@
 import { BreadcrumbsProduct } from "@/components/breadcrumbs/breadcrumbs-product";
-import type { CategoryNames, FrontendType } from "@/data/products-data";
+import type { CategoryNames, FrontendType } from "@/constants/products-data";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
 import type { HTMLAttributes } from "react";

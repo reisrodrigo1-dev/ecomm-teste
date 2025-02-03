@@ -1,19 +1,19 @@
 import { cn } from "@/lib/utils";
 import Link from "next/link";
 
-interface InfoColumnProps {
+interface FooterInfoColumnProps {
 	title: string;
 	titleLink?: string;
 	infos: InfoChild[];
 	className?: string;
 }
 
-const InfoColumn = ({
+const FooterInfoColumn = ({
 	infos,
 	title,
 	titleLink,
 	className,
-}: InfoColumnProps) => {
+}: FooterInfoColumnProps) => {
 	return (
 		<div className={cn("col gap-3", className)}>
 			<h3 className={cn("font-semibold",
@@ -43,4 +43,4 @@ const InfoColumn = ({
 	);
 };
 
-export { InfoColumn, type InfoColumnProps };
+export { FooterInfoColumn, type FooterInfoColumnProps };

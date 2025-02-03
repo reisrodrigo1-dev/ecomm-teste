@@ -4,7 +4,7 @@ import { ContestPage } from "@/components/pages/contest-page";
 import { OabPage } from "@/components/pages/oab-page";
 import { Oab2Page } from "@/components/pages/oab2-page";
 import { PosPage } from "@/components/pages/pos-page";
-import { CategoryUrlKey, FrontendType, categories } from "@/data/products-data";
+import { CategoryUrlKey, FrontendType, categories } from "@/constants/products-data";
 import { getSingleProductBySlug } from "@/services/service-products";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";

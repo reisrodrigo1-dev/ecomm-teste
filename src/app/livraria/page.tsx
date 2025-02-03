@@ -1,9 +1,9 @@
 import { BannerCarouselRender } from "@/components/banner/banner-carousel-render";
 import { ProductCarousel } from "@/components/product/carousel/product-carousel";
 import { ProductCarouselRender } from "@/components/product/carousel/product-carousel-render";
-import { BannerId } from "@/data/banners-data";
-import { address } from "@/data/help-data";
-import { CategoryIds, categories } from "@/data/products-data";
+import { BannerId } from "@/constants/banners-data";
+import { address } from "@/constants/help-data";
+import { CategoryIds, categories } from "@/constants/products-data";
 import Link from "next/link";
 
 export default function LivrariaPage() {

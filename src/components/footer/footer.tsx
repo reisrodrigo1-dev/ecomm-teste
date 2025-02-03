@@ -4,9 +4,9 @@ import {
 	help,
 	onlineAttendantArray,
 	presencialAttendantArray,
-} from "@/data/help-data";
-import data from '@/data/nav-constants.json'
-import { SocialLinks } from "@/data/social-links";
+} from "@/constants/help-data";
+import data from '@/constants/nav-constants.json'
+import { SocialLinks } from "@/constants/social-links";
 import {
 	FacebookLogo,
 	InstagramLogo,
@@ -15,7 +15,7 @@ import {
 } from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
 import { Logo } from "../../../public/logo";
-import { InfoColumn } from "./info-column";
+import { FooterInfoColumn } from "./footer-info-column";
 
 const Footer = () => {
 	return (
@@ -69,30 +69,30 @@ const Footer = () => {
 							</Link>
 						</div>
 					</div>
-					<InfoColumn
+					<FooterInfoColumn
 						infos={about}
 						title="Sobre o MeuCurso"
 						titleLink="/"
 					/>
 					<div className="col justify-between">
-						<InfoColumn
+						<FooterInfoColumn
 							infos={presencialAttendantArray}
 							title="Atendimento Presencial"
 							className="gap-1 [&_h]"
 						/>
-						<InfoColumn
+						<FooterInfoColumn
 							infos={onlineAttendantArray}
 							title="Atendimento Online"
 							className="gap-1 [&_h]"
 						/>
 					</div>
 					<div className="col justify-between gap-4">
-						<InfoColumn
+						<FooterInfoColumn
 							infos={help}
 							title="Ajuda"
 							titleLink={data.HELP_CENTER.LINK}
 						/>
-						<InfoColumn
+						<FooterInfoColumn
 							infos={contacstArray}
 							title="Contato"
 							className="gap-1"

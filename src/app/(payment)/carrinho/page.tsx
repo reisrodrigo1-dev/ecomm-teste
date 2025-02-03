@@ -1,7 +1,7 @@
 import { ProductCard } from "@/components/product/card/product-card";
-import { productMock } from "@/data/mocks/product-mock";
+import { productMock } from "@/constants/mocks/product-mock";
 
-interface PageProps {}
+interface PageProps { }
 
 export default function CarrinhoPage(props: PageProps) {
 	return (

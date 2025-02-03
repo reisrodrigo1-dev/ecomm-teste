@@ -1,8 +1,9 @@
 import { BannerCarouselRender } from "@/components/banner/banner-carousel-render";
 import { ProductCarouselRender } from "@/components/product/carousel/product-carousel-render";
+import { MotivesToBuyCard } from "@/components/special/motives-to-buy-card";
 import { CategoryTabs } from "@/components/tabs/CategoryTabs";
-import { BannerId } from "@/data/banners-data";
-import { CategoryIds, categoryEnum } from "@/data/products-data";
+import { BannerId } from "@/constants/banners-data";
+import { CategoryIds, categoryEnum } from "@/constants/products-data";
 
 export default async function Home() {
 	return (
@@ -19,6 +20,10 @@ export default async function Home() {
 
 					{({ id, urlkey }) => <ProductCarouselRender categoryUrlKey={urlkey} category={id} />}
 				</CategoryTabs>
+
+				<div>
+					<MotivesToBuyCard content=" Aulas especiais de orientações de estudo, redação, edital e gestão das emoções." title="Gestão das Emoções" />
+				</div>
 			</div>
 		</div>
 	);

@@ -1,5 +1,5 @@
 "use client";
-import { CategoryIds } from "@/data/products-data";
+import { CategoryIds } from "@/constants/products-data";
 import { cn } from "@/lib/utils";
 import { useState } from "react";
 import { Button } from "../ui/button";

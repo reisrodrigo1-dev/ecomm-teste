@@ -1,4 +1,4 @@
-import { CategoryNames, FrontendType } from "@/data/products-data";
+import { CategoryNames, FrontendType } from "@/constants/products-data";
 import { Star } from "@phosphor-icons/react/dist/ssr";
 import { notFound } from "next/navigation";
 import { SEO } from "../SEO/seo";

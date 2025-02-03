@@ -3,7 +3,7 @@ import { useModal } from "@/context/modal-context";
 import { Question, ShoppingCart, User } from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
 import { memo } from "react";
-import DATA from "../../data/nav-constants.json";
+import DATA from "../../constants/nav-constants.json";
 import { CustomTooltip } from "../tooltip/custom-tooltip";
 import { Button } from "../ui/button";
 

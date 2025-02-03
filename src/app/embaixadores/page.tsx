@@ -1,5 +1,5 @@
 import { AmbassorCard } from "@/components/ambassor/ambassor-card";
-import { ambassorList, regions } from "@/data/ambassors-data";
+import { ambassorList, regions } from "@/constants/ambassors-data";
 import Image from "next/image";
 
 export default function EmbaixadoresPage() {
