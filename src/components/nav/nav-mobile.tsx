@@ -1,3 +1,5 @@
+'use client'
+import { useModal } from "@/context/modal-context";
 import { Hamburger, LineSegment, List, MagnifyingGlass, ShoppingCart } from "@phosphor-icons/react/dist/ssr";
 import Image from "next/image";
 import Link from "next/link";
@@ -6,6 +8,7 @@ import { Button } from "../ui/button";
 
 
 const NavMobile = () => {
+    const { handleOpenCartModal } = useModal()
     return (
         <div className="flex w-full items-center justify-between">
             <div className="w-20">
@@ -17,9 +20,9 @@ const NavMobile = () => {
                 </picture>
             </Link>
             <div className="flex w-20 justify-end gap-5">
-                <CartSheet>
+                <Button onClick={handleOpenCartModal}>
                     <ShoppingCart className="opacity-45" size={24} />
-                </CartSheet>
+                </Button>
                 <MagnifyingGlass className="opacity-45" size={24} />
             </div>
 

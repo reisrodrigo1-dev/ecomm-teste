@@ -33,7 +33,7 @@ export default function RootLayout({
 		>
 			<body className={`${openSans.className} antialiased transition-all`}>
 				<ContextWrapper>
-					<div className="col pointer-events-auto relative min-h-screen bg-background">
+					<div className="col pointer-events-auto relative min-h-screen bg-background transition-colors duration-300">
 						<Header />
 						<main className="col relative mb-10 flex-1 items-center">
 							{children}

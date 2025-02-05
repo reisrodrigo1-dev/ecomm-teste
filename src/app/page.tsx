@@ -1,4 +1,5 @@
 import { BannerCarouselRender } from "@/components/banner/banner-carousel-render";
+import { Modal } from "@/components/modal/modal";
 import { ProductCarouselRender } from "@/components/product/carousel/product-carousel-render";
 import { MotivesToBuyCard } from "@/components/special/motives-to-buy-card";
 import { CategoryTabs } from "@/components/tabs/CategoryTabs";
@@ -21,7 +22,10 @@ export default async function Home() {
 					{({ id, urlkey }) => <ProductCarouselRender categoryUrlKey={urlkey} category={id} />}
 				</CategoryTabs>
 
-				<div>
+				<div className="relative flex w-full justify-end">
+					<Modal trigger={<div>asdsa</div>} title="asdsa" description="dasda">
+						asdasd
+					</Modal>
 					<MotivesToBuyCard content=" Aulas especiais de orientações de estudo, redação, edital e gestão das emoções." title="Gestão das Emoções" />
 				</div>
 			</div>
