@@ -5,14 +5,16 @@ interface APISignInSchema {
 	password: string;
 }
 
-const signIn = async ({ email, password }: APISignInSchema) => {
-	return await fetch(`${env.API_ECOMM_PREFIX}/api/studentlogin`, {
+const signInService = async ({ email, password }: APISignInSchema) => {
+	const res = await fetch(`${env.API_ECOMM_PREFIX}/api/studentlogin`, {
 		method: "POST",
 		body: new URLSearchParams({
 			email,
 			password,
 		}),
 	});
+
+	return await res.json()
 };
 
-export { signIn };
+export { signInService };
