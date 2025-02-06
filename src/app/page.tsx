@@ -1,9 +1,12 @@
 import { BannerCarouselRender } from "@/components/banner/banner-carousel-render";
+import { CarouselWrapper } from "@/components/carousel/carousel-wrapper";
 import { Modal } from "@/components/modal/modal";
 import { ProductCarouselRender } from "@/components/product/carousel/product-carousel-render";
 import { MotivesToBuyCard } from "@/components/special/motives-to-buy-card";
 import { CategoryTabs } from "@/components/tabs/CategoryTabs";
+import { CarouselItem } from "@/components/ui/carousel";
 import { BannerId } from "@/constants/banners-data";
+import { motivesToBuy } from "@/constants/motives-to-buy-data";
 import { CategoryIds, categoryEnum } from "@/constants/products-data";
 
 export default async function Home() {
@@ -18,14 +21,24 @@ export default async function Home() {
 					mapItems={categoryEnum}
 					defaultValue={CategoryIds.OAB.toString()}
 				>
-					{({ id, urlkey }) => <ProductCarouselRender categoryUrlKey={urlkey} category={id} />}
+					{({ id, urlkey }) => (
+						<ProductCarouselRender
+							categoryUrlKey={urlkey}
+							category={id}
+						/>
+					)}
 				</CategoryTabs>
-
-				<div className="relative flex w-full justify-end">
-					<Modal trigger={<div>asdsa</div>} title="asdsa" description="dasda">
-						asdasd
-					</Modal>
-					<MotivesToBuyCard content=" Aulas especiais de orientações de estudo, redação, edital e gestão das emoções." title="Gestão das Emoções" />
+				<h2 className="font-bold text-4xl text-muted-foreground">
+					Motivos para aderir
+				</h2>
+				<div className="flex gap-10">
+					{motivesToBuy.map((item) => (
+						<MotivesToBuyCard
+							title={item.title}
+							key={item.title}
+							content={item.content}
+						/>
+					))}
 				</div>
 			</div>
 		</div>
