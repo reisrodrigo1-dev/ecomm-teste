@@ -1,3 +1,4 @@
+import { exclusiveInfos } from "@/constants/course-data";
 import { CategoryNames, FrontendType } from "@/constants/products-data";
 import { Star } from "@phosphor-icons/react/dist/ssr";
 import { notFound } from "next/navigation";
@@ -36,7 +37,7 @@ const OabPage = ({ product }: OabPageProps) => {
 					</div>
 					<Differential
 						title="Exclusivo"
-						infos={["teste", "teste"]}
+						infos={exclusiveInfos.oab}
 						circleColor="bg-course-oab-gradient-primary"
 					/>
 				</div>

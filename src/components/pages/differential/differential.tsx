@@ -23,7 +23,7 @@ const Differential = ({
 	circleColor = "bg-course-oab-gradient-primary",
 }: InfoPageProps) => {
 	return (
-		<div className="col relative w-full max-w-[413px] items-center gap-4 rounded-lg bg-stone-200 p-5">
+		<div className="col relative w-full max-w-[413px] items-center gap-4 rounded-lg bg-accent/90 p-5">
 			<div
 				className={cn(
 					"-top-4 absolute flex items-center justify-center rounded-full p-2 text-white",

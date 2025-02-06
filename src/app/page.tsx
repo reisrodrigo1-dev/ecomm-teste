@@ -18,7 +18,6 @@ export default async function Home() {
 					mapItems={categoryEnum}
 					defaultValue={CategoryIds.OAB.toString()}
 				>
-
 					{({ id, urlkey }) => <ProductCarouselRender categoryUrlKey={urlkey} category={id} />}
 				</CategoryTabs>
 

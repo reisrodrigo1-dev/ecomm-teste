@@ -11,7 +11,7 @@ const CourseAttributes = ({
 	const attributes = JSON.parse(ProductEcommerceAttributes as string);
 
 	return (
-		<div className="flex rounded-lg bg-accent/70 p-7">
+		<div className="flex rounded-lg bg-accent/90 p-7">
 			<div className="col divide-y-2 divide-neutral-500/35 text-center md:grid md:auto-cols-fr md:grid-flow-col md:divide-x-2 md:divide-y-0">
 				{attributes.map(
 					(item: { [s: string]: string }, key: string) =>

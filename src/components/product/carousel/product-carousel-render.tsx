@@ -15,7 +15,6 @@ const ProductCarouselRender = async ({
 }: ProductCarouselRenderProps) => {
 	const data = await getProducts(category);
 	return (
-
 		<ProductCarousel
 			categoryName={categoryName}
 			products={data}

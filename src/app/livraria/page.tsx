@@ -23,7 +23,7 @@ export default function LivrariaPage() {
                         R. Luis Coelho, 340 - Consolação, São Paulo
                     </Link>
                 </h1>
-                <ProductCarouselRender categoryName="Ebooks" category={categories.EBOOK.id} categoryUrlKey={categories.EBOOK.categoryUrlKey} />
+                <ProductCarouselRender categoryName="E-Books" category={categories.EBOOK.id} categoryUrlKey={categories.EBOOK.categoryUrlKey} />
             </div>
         </div>
     )
