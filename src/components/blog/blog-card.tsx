@@ -1,65 +1,56 @@
 import { blogUrl } from "@/constants/blog";
+import { cn } from "@/lib/utils";
 import Image from "next/image";
 import Link from "next/link";
 import purify from "sanitize-html";
-import { Button } from "../ui/button";
-import {
-	Card,
-	CardContent,
-	CardDescription,
-	CardFooter,
-	CardHeader,
-	CardTitle,
-} from "../ui/card";
 
 interface BlogCardProps {
 	image: string;
 	title: string;
 	content: string;
 	link: string;
+	type: "first" | "second";
 }
 
-const BlogCard = ({ content, image, link, title }: BlogCardProps) => {
-	const htmlPurified = purify(content, {});
+const BlogCard = ({ content, image, link, title, type }: BlogCardProps) => {
+	const htmlPurified = purify(content);
 
 	return (
-		<Card className="col w-full max-w-sm items-center overflow-hidden rounded-xl transition-all duration-200 hover:shadow-md">
-			<CardHeader className="w-full p-0">
-				<picture className="relative aspect-square h-[200px] w-full">
-					<Image
-						className="w-full"
-						alt={title}
-						src={image}
-						fill
-						loading="lazy"
-						priority={false}
-					/>
-				</picture>
-				<CardTitle className="sr-only">{title}</CardTitle>
-				<CardDescription className="sr-only">{content}</CardDescription>
-			</CardHeader>
-			<CardContent className="col max-w-2xl gap-10 pt-5">
-				<CardTitle className="text-center text-muted-foreground">
+		<Link
+			target="_blank"
+			href={blogUrl + link}
+			className={cn(
+				"col hover: gap-5 rounded-xl p-5 transition-all duration-200 hover:bg-accent-foreground/10",
+				type === "first" && "h-full flex-1 gap-10 ",
+				type === "second" && "flex-row",
+			)}
+		>
+			<picture
+				className={cn(
+					"relative aspect-square max-h-[200px] w-full overflow-hidden rounded-xl shadow-black/20 shadow-md",
+					type === "second" && "w-[300px]",
+				)}
+			>
+				<Image
+					alt={title}
+					src={image}
+					fill
+					className=""
+					loading="lazy"
+					priority={false}
+				/>
+			</picture>
+			<div className={cn("col gap-4", type === "second" && "max-w-[400px]")}>
+				<h1 className="break-keep text-justify font-bold text-2xl text-muted-foreground leading-[1]">
 					{title}
-				</CardTitle>
-				{/* biome-ignore lint/security/noDangerouslySetInnerHtml: <purified html> */}
-				<div dangerouslySetInnerHTML={{ __html: htmlPurified }} />
-			</CardContent>
-
-			<CardFooter className="flex w-full justify-end">
-				<Button
-					variant={"outline"}
-					asChild
-				>
-					<Link
-						target="_blank"
-						href={`${blogUrl}${link}`}
-					>
-						Leia mais
-					</Link>
-				</Button>
-			</CardFooter>
-		</Card>
+				</h1>
+				<p
+					className="text-justify"
+					// biome-ignore lint/security/noDangerouslySetInnerHtml: <explanation>
+					dangerouslySetInnerHTML={{ __html: htmlPurified }}
+				/>
+			</div>
+		</Link>
 	);
 };
 

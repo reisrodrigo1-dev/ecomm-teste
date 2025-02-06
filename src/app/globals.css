@@ -22,7 +22,7 @@
 	--color-secondary: oklch(96.76% 0.0013 286.38);
 	--color-secondary-foreground: oklch(21.03% 0.0059 285.88);
 	--color-muted: oklch(96.76% 0.0013 286.38);
-	--color-muted-foreground: oklch(32.5% 0.0324 262.61);
+	--color-muted-foreground: oklch(30.92% 0 0);
 	--color-accent: oklch(96.96% 0 0);
 	--color-accent-foreground: oklch(20.44% 0 0);
 	--color-destructive: oklch(63.68% 0.2078 25.33);
