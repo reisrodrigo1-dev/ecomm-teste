@@ -1,21 +1,43 @@
 "use client";
 import { cn } from "@/lib/utils";
+import { useCart } from "@/store/cart-store";
+import { useCoupon } from "@/store/coupon-store";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
-import { Timer } from "../timer/timer";
+import { useRef, useState } from "react";
+import { TimerCoupon, type TimerCouponRef } from "../timer/timer-coupon";
 import { Button, buttonVariants } from "../ui/button";
 import { Input } from "../ui/input";
 
-interface PaymentCouponProps {}
+// ... other imports
 
-const PaymentCoupon = (props: PaymentCouponProps) => {
+const PaymentCoupon = () => {
 	const path = usePathname();
-	const [coupon, setCoupon] = useState({
-		coupon: "",
-		couponText: "",
-		couponValue: "",
-	});
+	const { setCoupon, resetCoupon, checkoutDetails } = useCoupon();
+	const { products } = useCart();
+	const [startTimer, setStartTimer] = useState<boolean>(false);
+	const [couponName, setCouponName] = useState("");
+
+	// Create ref for TimerCoupon
+	const timerRef = useRef<TimerCouponRef>(null);
+
+	const urlkeys = products.map((item) => item.UrlKey);
+
+	const handleStart = () => {
+		try {
+			setCoupon({ urlkeys: urlkeys, coupon: couponName });
+
+			console.log(checkoutDetails.DiscountAmount);
+			if (checkoutDetails.DiscountAmount !== 0) {
+				if (startTimer) {
+					setStartTimer(true);
+					timerRef.current?.start();
+					return;
+				}
+				timerRef.current?.restart();
+			}
+		} catch (e) {}
+	};
 
 	if (path === "/carrinho")
 		return (
@@ -23,22 +45,24 @@ const PaymentCoupon = (props: PaymentCouponProps) => {
 				<Input
 					className="placeholder:text-gray-400 focus:outline-1 focus:ring-1"
 					placeholder="cupom"
-					value={coupon.couponValue}
-					onChange={(e) =>
-						setCoupon({ ...coupon, couponValue: e.target.value })
-					}
+					value={couponName}
+					onChange={(e) => setCouponName(e.target.value)}
 				/>
-				<Timer
-					maxTime={1}
-					message={`Seu cupom expira em: ${String(1).padStart(2, "0")}:${String(0).padStart(2, "0")}.`}
+				<TimerCoupon
+					ref={timerRef}
+					callback={resetCoupon}
+					maxTime={0.1}
 				/>
 				<Button
 					variant={"outline"}
 					type="button"
 					className="w-full border-accent-primary text-accent-primary hover:text-accent-primary"
+					onClick={handleStart}
+					disabled={!couponName}
 				>
 					Inserir cupom
 				</Button>
+
 				<Link
 					className={cn(
 						buttonVariants({
@@ -55,4 +79,4 @@ const PaymentCoupon = (props: PaymentCouponProps) => {
 	return null;
 };
 
-export { PaymentCoupon, type PaymentCouponProps };
+export { PaymentCoupon };

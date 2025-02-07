@@ -1,5 +1,9 @@
 interface Cart {
-    CustomerId?: number,
-    CHILDREN: CartProduct[]
-    increaseProduct: () => void
+	products: CartProduct[];
+	orderId: number | null;
+	fullPrice: number;
+	updateFullPrice: () => void;
+	fetchCartItems: VoidFunction;
+	deleteCartItems: (session: string, SKU: string, orderId: number) => void;
+	addCartItem: (product: CartProduct) => void;
 }

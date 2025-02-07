@@ -1,6 +1,8 @@
 interface CartProduct {
-    SKU: string
-    QTY: number
-    SELECTED: boolean
-    CHILDREN: ProductCart[]
+	SKU: string;
+	CHILDREN: ProductCart[];
+	NAME: string;
+	PRICE: number;
+	IMAGE: string;
+	UrlKey: string;
 }

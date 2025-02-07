@@ -11,7 +11,7 @@ export default function Layout({ children }: LayoutProps) {
 	return (
 		<div className="col w-full p-10">
 			<CheckoutHeader />
-			<div className="flex py-10">
+			<div className="flex gap-36 py-10">
 				<div className="flex-1">{children}</div>
 				<PaymentCard />
 			</div>

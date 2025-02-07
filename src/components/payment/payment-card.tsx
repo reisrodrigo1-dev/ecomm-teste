@@ -1,39 +1,21 @@
+"use client";
+import { useCart } from "@/store/cart-store";
+import { useCoupon } from "@/store/coupon-store";
 import { PaymentCoupon } from "./payment-coupon";
 import { PaymentDetails } from "./payment-details";
 
 const PaymentCard = () => {
-	// const {
-	// 	coupon: { couponText, couponValue, coupons },
-	// 	handleCoupon: addCoupon,
-	// } = useStore();
+	const { checkoutDetails } = useCoupon();
+	const { fullPrice, products } = useCart();
 
-	// const { data: session } = useSession();
-
-	// const handleCoupon = async () => {
-	// 	try {
-	// 		const orderId = 20325;
-	// 		const response = await fetch(
-	// 			`${env.API_ECOMM_PREFIX}/Coupons/ValidCoupon?OrderId=${orderId}&CouponName=${couponValue}`,
-	// 			{
-	// 				headers: { Authorization: `Bearer ${session?.user?.Token}` },
-	// 			},
-	// 		);
-	// 		const data: ICoupon["coupons"] = await response.json();
-
-	// 		addCoupon({ couponValue, coupons: data, couponText: "Cupom inserido!" });
-	// 	} catch (e) {
-	// 		addCoupon({ couponValue, coupons, couponText: "Cupom inválido" });
-	// 	}
-	// };
-
-	const coupon = { TotalOrder: 100, DiscountAmount: 20, Total: 80 };
+	if (!checkoutDetails && !fullPrice) return null;
 
 	return (
 		<div className="card w-full max-w-80 gap-4 rounded-xl">
 			<PaymentDetails
-				discountAmount={10}
-				total={200}
-				totalOrder={200}
+				total={checkoutDetails.Total ? checkoutDetails.Total : fullPrice}
+				totalOrder={fullPrice}
+				discountAmount={checkoutDetails.DiscountAmount}
 			/>
 			<PaymentCoupon />
 		</div>

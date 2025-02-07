@@ -10,7 +10,7 @@ const Progressbar = ({ maxTime = 1, totalSeconds }: ProgressbarProps) => {
 	return (
 		<Progress
 			value={progress}
-			className="h-1 **:bg-accent-primary"
+			className="h-1 *:bg-accent-primary"
 			max={100}
 		/>
 	);
