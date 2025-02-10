@@ -1,19 +1,21 @@
-"use client";
 import { cn } from "@/lib/utils";
+import { couponService } from "@/services/service-coupon";
 import { useCart } from "@/store/cart-store";
 import { useCoupon } from "@/store/coupon-store";
+import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useRef, useState } from "react";
+import { memo, useRef, useState } from "react";
+import { toast } from "sonner";
 import { TimerCoupon, type TimerCouponRef } from "../timer/timer-coupon";
 import { Button, buttonVariants } from "../ui/button";
 import { Input } from "../ui/input";
 
 // ... other imports
 
-const PaymentCoupon = () => {
+const PaymentCoupon = memo(() => {
 	const path = usePathname();
-	const { setCoupon, resetCoupon, checkoutDetails } = useCoupon();
+	const { setCoupon, resetCoupon } = useCoupon();
 	const { products } = useCart();
 	const [startTimer, setStartTimer] = useState<boolean>(false);
 	const [couponName, setCouponName] = useState("");
@@ -21,14 +23,18 @@ const PaymentCoupon = () => {
 	// Create ref for TimerCoupon
 	const timerRef = useRef<TimerCouponRef>(null);
 
-	const urlkeys = products.map((item) => item.UrlKey);
+	const urlkeys = products.map((item) => item.URLKey);
 
-	const handleStart = () => {
+	const handleStart = async () => {
 		try {
-			setCoupon({ urlkeys: urlkeys, coupon: couponName });
+			const { DiscountAmount } = await couponService({
+				couponName,
+				urlkeys: urlkeys,
+			});
 
-			console.log(checkoutDetails.DiscountAmount);
-			if (checkoutDetails.DiscountAmount !== 0) {
+			setCoupon({ DiscountAmount });
+
+			if (DiscountAmount) {
 				if (startTimer) {
 					setStartTimer(true);
 					timerRef.current?.start();
@@ -36,7 +42,11 @@ const PaymentCoupon = () => {
 				}
 				timerRef.current?.restart();
 			}
-		} catch (e) {}
+
+			toast.success("Cupom aplicado!");
+		} catch (e) {
+			toast.error("Cupom indisponível");
+		}
 	};
 
 	if (path === "/carrinho")
@@ -51,7 +61,7 @@ const PaymentCoupon = () => {
 				<TimerCoupon
 					ref={timerRef}
 					callback={resetCoupon}
-					maxTime={0.1}
+					maxTime={1}
 				/>
 				<Button
 					variant={"outline"}
@@ -77,6 +87,6 @@ const PaymentCoupon = () => {
 			</div>
 		);
 	return null;
-};
+});
 
 export { PaymentCoupon };

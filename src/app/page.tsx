@@ -1,15 +1,11 @@
 import { BannerCarouselRender } from "@/components/banner/banner-carousel-render";
 import { Blog } from "@/components/blog/blog";
-import { CarouselWrapper } from "@/components/carousel/carousel-wrapper";
-import { Modal } from "@/components/modal/modal";
 import { ProductCarouselRender } from "@/components/product/carousel/product-carousel-render";
 import { MotivesToBuyCard } from "@/components/special/motives-to-buy-card";
 import { CategoryTabs } from "@/components/tabs/CategoryTabs";
-import { CarouselItem } from "@/components/ui/carousel";
 import { BannerId } from "@/constants/banners-data";
 import { motivesToBuy } from "@/constants/motives-to-buy-data";
 import { CategoryIds, categoryEnum } from "@/constants/products-data";
-import { Suspense } from "react";
 
 export default async function Home() {
 	return (

@@ -1,29 +1,31 @@
 "use client";
 import { priceBr } from "@/lib/utils";
-import { Card, CardHeader, CardTitle } from "../ui/card";
+import { useCart } from "@/store/cart-store";
+import { useCoupon } from "@/store/coupon-store";
+import { useEffect } from "react";
 import { Separator } from "../ui/separator";
-import { PaymentCoupon } from "./payment-coupon";
 
-interface PaymentCardProps {
-	totalOrder: number;
-	discountAmount: number;
-	total: number;
-}
+interface PaymentCardProps {}
 
-const PaymentDetails = ({
-	discountAmount,
-	total,
-	totalOrder,
-}: PaymentCardProps) => {
+const PaymentDetails = (props: PaymentCardProps) => {
+	const { DiscountAmount, resetCoupon } = useCoupon();
+	const { subtotal, total, products } = useCart();
+
+	useEffect(() => {
+		resetCoupon();
+	}, [resetCoupon]);
+
+	if (!products) return null;
+
 	return (
 		<div className="col gap-4 [&>div]:flex [&>div]:gap-4 [&_div_p]:flex-1 [&_div_p]:text-gray-400">
 			<div>
 				<p>Subtotal:</p>
-				<h3>{priceBr(totalOrder) || 0}</h3>
+				<h3>{priceBr(subtotal) || 0}</h3>
 			</div>
 			<div>
 				<p>Cupom:</p>
-				<h3>{priceBr(discountAmount)}</h3>
+				<h3>{priceBr(DiscountAmount)}</h3>
 			</div>
 			<Separator />
 			<div>

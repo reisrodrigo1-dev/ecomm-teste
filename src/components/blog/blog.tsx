@@ -2,11 +2,8 @@
 
 import { blogUrl } from "@/constants/blog";
 import { useBlog } from "@/services/client/service-blog-client";
-import { CaretRight, CircleNotch } from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
-import { Suspense } from "react";
 import { Spinner } from "../special/spinner";
-import { Button } from "../ui/button";
 import { BlogCard } from "./blog-card";
 
 interface BlogProps {
@@ -31,14 +28,14 @@ const Blog = ({ title = "Acompanhe as últimas noticias" }: BlogProps) => {
 					Acesse o Blog do MeuCurso e fique sempre atualizado
 				</h3>
 			</div>
-			<div className="col w-full gap-10 md:flex-row ">
+			<div className="col w-full gap-10">
 				{isLoading && (
 					<div className="flex w-full justify-center">
 						<Spinner />
 					</div>
 				)}
 
-				<div className="flex w-full gap-10">
+				<div className="col flex w-full gap-10 md:flex-row">
 					<div className="h-full max-w-[600px]">
 						{firstPost && (
 							<BlogCard

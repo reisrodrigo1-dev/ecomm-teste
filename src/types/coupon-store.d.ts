@@ -1,9 +1,6 @@
 interface CouponStore {
 	coupon: string;
-	checkoutDetails: Pick<Coupon["checkoutDetails"], "Total" | "DiscountAmount">;
+	DiscountAmount: number;
 	resetCoupon: () => void;
-	setCoupon: ({
-		coupon,
-		urlkeys,
-	}: { urlkeys: string[]; coupon: string }) => void;
+	setCoupon: ({ DiscountAmount }: { DiscountAmount: number }) => void;
 }

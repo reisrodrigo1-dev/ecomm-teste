@@ -1,8 +1,13 @@
-interface CartProduct {
-	SKU: string;
-	CHILDREN: ProductCart[];
-	NAME: string;
-	PRICE: number;
-	IMAGE: string;
-	UrlKey: string;
+interface CartProduct
+	extends Pick<
+		Product,
+		| "ApiEcommerceFrontEndTypes"
+		| "SKU"
+		| "Name"
+		| "Price"
+		| "SmallImageUrl"
+		| "URLKey"
+		| "Children"
+	> {
+	// CHILDREN: ProductCart[];
 }

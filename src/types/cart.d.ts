@@ -1,9 +1,10 @@
 interface Cart {
 	products: CartProduct[];
 	orderId: number | null;
-	fullPrice: number;
-	updateFullPrice: () => void;
+	subtotal: number;
+	total: number;
+	updateSubtotal: () => void;
 	fetchCartItems: VoidFunction;
-	deleteCartItems: (session: string, SKU: string, orderId: number) => void;
+	deleteCartItems: (SKU: string) => void;
 	addCartItem: (product: CartProduct) => void;
 }

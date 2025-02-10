@@ -9,7 +9,7 @@ const couponService = async ({
 	orderId?: number;
 	urlkeys: string[];
 	couponName: string;
-}): Promise<Pick<Coupon["checkoutDetails"], "DiscountAmount" | "Total">> => {
+}): Promise<Pick<Coupon["checkoutDetails"], "DiscountAmount">> => {
 	const token = await getToken();
 	const promise = urlkeys.map((item) =>
 		fetch(
@@ -27,11 +27,8 @@ const couponService = async ({
 		0,
 	);
 
-	const price = values.reduce((total, product) => total + product.Total, 0);
-
 	return {
 		DiscountAmount: discount,
-		Total: price - discount,
 	};
 };
 

@@ -1,5 +1,11 @@
 "use client";
-import { forwardRef, useEffect, useImperativeHandle, useState } from "react";
+import {
+	forwardRef,
+	memo,
+	useEffect,
+	useImperativeHandle,
+	useState,
+} from "react";
 import { useTimer } from "react-timer-hook";
 import { Progressbar } from "../ui/progress-bar";
 
@@ -15,9 +21,10 @@ interface TimerCouponRef {
 	restart: () => void;
 }
 
-const TimerCoupon = forwardRef<TimerCouponRef, TimerCouponProps>(
+const TimerCouponComponent = forwardRef<TimerCouponRef, TimerCouponProps>(
 	({ callback, maxTime = 1 }, ref) => {
 		const expireAt = new Date(new Date().getTime() + maxTime * 60 * 1000);
+
 		const { totalSeconds, start, minutes, seconds, restart } = useTimer({
 			expiryTimestamp: expireAt,
 			autoStart: false,
@@ -27,7 +34,8 @@ const TimerCoupon = forwardRef<TimerCouponRef, TimerCouponProps>(
 		// Expose the methods via ref
 		useImperativeHandle(ref, () => ({
 			start,
-			restart: () => restart(expireAt),
+			restart: () =>
+				restart(new Date(new Date().getTime() + maxTime * 60 * 1000)),
 		}));
 
 		return (
@@ -48,6 +56,8 @@ const TimerCoupon = forwardRef<TimerCouponRef, TimerCouponProps>(
 	},
 );
 
-TimerCoupon.displayName = "TimerCoupon";
+TimerCouponComponent.displayName = "TimerCoupon";
+
+const TimerCoupon = memo(TimerCouponComponent);
 
 export { TimerCoupon, type TimerCouponRef };

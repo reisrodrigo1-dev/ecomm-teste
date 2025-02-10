@@ -8,6 +8,7 @@ import { useCart } from "@/store/cart-store";
 import Image from "next/image";
 import Link from "next/link";
 import { memo } from "react";
+import { toast } from "sonner";
 import { Button } from "../../ui/button";
 import { Card, CardContent, CardFooter, CardHeader } from "../../ui/card";
 import { ProductLabel } from "./product-label";
@@ -21,7 +22,17 @@ const ProductCard = memo(({ product, className }: ProductCardProps) => {
 	const route = () => {
 		return categoryUrlKeysMap[product.ApiEcommerceFrontEndTypes] || "default";
 	};
-	const { addCartItem } = useCart();
+	const { addCartItem, products } = useCart();
+
+	const handleAddToCart = () => {
+		if (products.find((item) => item.SKU === product.SKU)) {
+			toast.error("O produto já está no carrinho...");
+			return;
+		}
+		addCartItem({ ...product });
+
+		toast.success("Produto adicionado ao carrinho!");
+	};
 
 	return (
 		<Card
@@ -70,16 +81,7 @@ const ProductCard = memo(({ product, className }: ProductCardProps) => {
 			</CardContent>
 			<CardFooter className="flex justify-between">
 				<Button
-					onClick={() =>
-						addCartItem({
-							IMAGE: product.SmallImageUrl,
-							NAME: product.Name,
-							CHILDREN: product.Children,
-							PRICE: product.SpecialPrice,
-							SKU: product.SKU,
-							UrlKey: product.URLKey,
-						})
-					}
+					onClick={handleAddToCart}
 					className="rounded-full"
 					variant={"mc"}
 				>
