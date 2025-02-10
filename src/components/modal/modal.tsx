@@ -18,7 +18,7 @@ interface ModalProps {
 const Modal = ({ trigger, description, title, children }: ModalProps) => {
 	return (
 		<Dialog modal>
-			<DialogTrigger asChild >{trigger}</DialogTrigger>
+			<DialogTrigger asChild>{trigger}</DialogTrigger>
 			<DialogContent>
 				<DialogHeader>
 					<DialogTitle>{title}</DialogTitle>

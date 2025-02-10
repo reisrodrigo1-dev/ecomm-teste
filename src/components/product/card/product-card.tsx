@@ -1,15 +1,14 @@
+"use client";
 import { DiscountBadge } from "@/components/price/discount-badge";
 import { Price } from "@/components/price/price";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
-import {
-	CategoryUrlKey,
-	FrontendType,
-	categoryUrlKeysMap,
-} from "@/constants/products-data";
+import { categoryUrlKeysMap } from "@/constants/products-data";
 import { cn } from "@/lib/utils";
+import { useCart } from "@/store/cart-store";
 import Image from "next/image";
 import Link from "next/link";
 import { memo } from "react";
+import { toast } from "sonner";
 import { Button } from "../../ui/button";
 import { Card, CardContent, CardFooter, CardHeader } from "../../ui/card";
 import { ProductLabel } from "./product-label";
@@ -23,6 +22,18 @@ const ProductCard = memo(({ product, className }: ProductCardProps) => {
 	const route = () => {
 		return categoryUrlKeysMap[product.ApiEcommerceFrontEndTypes] || "default";
 	};
+	const { addCartItem, products } = useCart();
+
+	const handleAddToCart = () => {
+		if (products.find((item) => item.SKU === product.SKU)) {
+			toast.error("O produto já está no carrinho...");
+			return;
+		}
+		addCartItem({ ...product });
+
+		toast.success("Produto adicionado ao carrinho!");
+	};
+
 	return (
 		<Card
 			className={cn(
@@ -42,7 +53,10 @@ const ProductCard = memo(({ product, className }: ProductCardProps) => {
 					/>
 
 					<picture className="relative w-full ">
-						<AspectRatio ratio={3 / 2} className="relative scale-90 transform duration-200 group-hover:scale-100" >
+						<AspectRatio
+							ratio={3 / 2}
+							className="relative scale-90 transform duration-200 group-hover:scale-100"
+						>
 							<Image
 								src={product.SmallImageUrl}
 								fill
@@ -67,6 +81,7 @@ const ProductCard = memo(({ product, className }: ProductCardProps) => {
 			</CardContent>
 			<CardFooter className="flex justify-between">
 				<Button
+					onClick={handleAddToCart}
 					className="rounded-full"
 					variant={"mc"}
 				>
@@ -75,8 +90,9 @@ const ProductCard = memo(({ product, className }: ProductCardProps) => {
 				<Button
 					className="rounded-full"
 					variant={"ghost"}
+					asChild
 				>
-					Saiba mais
+					<Link href={`/produto/${route()}/${product.URLKey}`}>Saiba mais</Link>
 				</Button>
 			</CardFooter>
 		</Card>

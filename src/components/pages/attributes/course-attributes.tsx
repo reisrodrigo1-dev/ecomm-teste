@@ -1,8 +1,7 @@
 import { CheckCircle } from "@phosphor-icons/react/dist/ssr";
-import { CheckCircleIcon } from "lucide-react";
 
 interface CourseAttributesProps
-	extends Pick<Product, "ProductEcommerceAttributes"> { }
+	extends Pick<Product, "ProductEcommerceAttributes"> {}
 [];
 
 const CourseAttributes = ({

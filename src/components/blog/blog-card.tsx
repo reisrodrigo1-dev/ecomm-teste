@@ -20,31 +20,35 @@ const BlogCard = ({ content, image, link, title, type }: BlogCardProps) => {
 			target="_blank"
 			href={blogUrl + link}
 			className={cn(
-				"col hover: gap-5 rounded-xl p-5 transition-all duration-200 hover:bg-accent-foreground/10",
-				type === "first" && "h-full flex-1 gap-10 ",
-				type === "second" && "flex-row",
+				"col items-center gap-5 rounded-xl transition-all duration-200 hover:bg-accent-foreground/10 sm:p-5 md:items-start",
+				type === "first" && "h-full max-w-[600px] gap-10",
+				type === "second" && "md:flex-row",
 			)}
 		>
 			<picture
 				className={cn(
 					"relative aspect-square max-h-[200px] w-full overflow-hidden rounded-xl shadow-black/20 shadow-md",
-					type === "second" && "w-[300px]",
+					type === "second" && "w-full min-w-[200px]",
 				)}
 			>
 				<Image
 					alt={title}
 					src={image}
 					fill
-					className=""
 					loading="lazy"
 					priority={false}
 				/>
 			</picture>
-			<div className={cn("col gap-4", type === "second" && "max-w-[400px]")}>
+			<div
+				className={cn(
+					"col flex max-w-[250px] gap-4 md:max-w-none",
+					type === "second" && "md:max-w-[400px]",
+				)}
+			>
 				<h1 className="break-keep text-justify font-bold text-2xl text-muted-foreground leading-[1]">
 					{title}
 				</h1>
-				<p
+				<span
 					className="text-justify"
 					// biome-ignore lint/security/noDangerouslySetInnerHtml: <explanation>
 					dangerouslySetInnerHTML={{ __html: htmlPurified }}

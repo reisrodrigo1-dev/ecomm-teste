@@ -5,7 +5,7 @@ import {
 	onlineAttendantArray,
 	presencialAttendantArray,
 } from "@/constants/help-data";
-import data from '@/constants/nav-constants.json'
+import data from "@/constants/nav-constants.json";
 import { SocialLinks } from "@/constants/social-links";
 import {
 	FacebookLogo,
@@ -103,9 +103,7 @@ const Footer = () => {
 				<hr className="my-5 w-full border-white border-t-2 sm:my-10" />
 				<section className="col flex-col-reverse items-center justify-between gap-10 text-xs sm:flex-row sm:items-end sm:gap-0">
 					<div className="flex gap-5 text-center">
-						<Link href="/politica-de-privacidade">
-							Política de privacidade
-						</Link>
+						<Link href="/politica-de-privacidade">Política de privacidade</Link>
 						<Link href="/termos-de-uso">Termos de Uso</Link>
 					</div>
 

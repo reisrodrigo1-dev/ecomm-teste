@@ -16,10 +16,7 @@ const FooterInfoColumn = ({
 }: FooterInfoColumnProps) => {
 	return (
 		<div className={cn("col gap-3", className)}>
-			<h3 className={cn("font-semibold",
-				titleLink && "hover:brightness-75"
-
-			)}>
+			<h3 className={cn("font-semibold", titleLink && "hover:brightness-75")}>
 				{titleLink && <Link href={titleLink}>{title}</Link>}
 				{!titleLink && title}
 			</h3>

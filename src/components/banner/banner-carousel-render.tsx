@@ -1,5 +1,4 @@
 import { getBanners } from "@/services/service-banners";
-import { Suspense } from "react";
 import { BannerCarousel } from "./banner-carousel";
 
 interface BannerCarouselRenderProps {
@@ -11,9 +10,7 @@ const BannerCarouselRender = async ({ id }: BannerCarouselRenderProps) => {
 
 	return (
 		<div className="max-w-[350px] sm:max-w-none">
-			<Suspense>
-				<BannerCarousel banner={banners} />
-			</Suspense>
+			<BannerCarousel banner={banners} />
 		</div>
 	);
 };

@@ -16,10 +16,7 @@ const CustomTooltip = ({ children, content }: CustomTooltipProps) => {
 	return (
 		<TooltipProvider delayDuration={100}>
 			<Tooltip>
-				<TooltipTrigger asChild
-				>
-					{children}
-				</TooltipTrigger>
+				<TooltipTrigger asChild>{children}</TooltipTrigger>
 
 				<TooltipContent className="max-w-[300px] rounded-lg border-none bg-[#2B3445]/80 shadow-none">
 					<div className="group-active:animate-ping group-active:bg-slate-300/20" />
