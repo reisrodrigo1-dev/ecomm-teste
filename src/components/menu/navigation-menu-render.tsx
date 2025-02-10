@@ -1,4 +1,4 @@
-'use client'
+"use client";
 import { getCourseInfos } from "@/services/service-categories";
 import { CaretRight, SpinnerGap } from "@phosphor-icons/react/dist/ssr";
 import { useQuery } from "@tanstack/react-query";
@@ -11,18 +11,27 @@ import {
 } from "../ui/hover-card";
 
 const SubNavMenuChildRender = () => {
-	const { data: courses, isLoading, isError, error } = useQuery({
-		queryKey: ['course-info'],
+	const {
+		data: courses,
+		isLoading,
+		isError,
+		error,
+	} = useQuery({
+		queryKey: ["course-info"],
 		queryFn: async () => {
 			return await getCourseInfos();
-		}
-	}
-	)
+		},
+	});
 
 	return (
 		<div>
 			{isError && error.message}
-			{isLoading && <SpinnerGap className="animate-spin" size={20} />}
+			{isLoading && (
+				<SpinnerGap
+					className="animate-spin"
+					size={20}
+				/>
+			)}
 			{courses?.map((item) => (
 				<div
 					className="flex w-full justify-between"

@@ -7,7 +7,7 @@ import { Separator } from "../ui/separator";
 
 interface PaymentCardProps {}
 
-const PaymentDetails = (props: PaymentCardProps) => {
+const PaymentDetails = (_props: PaymentCardProps) => {
 	const { DiscountAmount, resetCoupon } = useCoupon();
 	const { subtotal, total, products } = useCart();
 

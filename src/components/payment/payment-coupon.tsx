@@ -2,7 +2,6 @@ import { cn } from "@/lib/utils";
 import { couponService } from "@/services/service-coupon";
 import { useCart } from "@/store/cart-store";
 import { useCoupon } from "@/store/coupon-store";
-import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { memo, useRef, useState } from "react";
@@ -44,7 +43,7 @@ const PaymentCoupon = memo(() => {
 			}
 
 			toast.success("Cupom aplicado!");
-		} catch (e) {
+		} catch (_e) {
 			toast.error("Cupom indisponível");
 		}
 	};

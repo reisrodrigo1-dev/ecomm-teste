@@ -5,7 +5,7 @@ interface BannerProps {
 	src: string;
 	link: string;
 	name: string;
-	isMobile?: boolean
+	isMobile?: boolean;
 }
 
 const Banner = ({ src, link, name, isMobile }: BannerProps) => {
@@ -13,6 +13,7 @@ const Banner = ({ src, link, name, isMobile }: BannerProps) => {
 		<Link href={link}>
 			<picture>
 				<Image
+					priority
 					alt={name}
 					height={isMobile ? 370 : 800}
 					width={isMobile ? 370 : 2500}

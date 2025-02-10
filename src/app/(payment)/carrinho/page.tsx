@@ -4,7 +4,7 @@ import { useCart } from "@/store/cart-store";
 
 interface PageProps {}
 
-export default function CarrinhoPage(props: PageProps) {
+export default function CarrinhoPage(_props: PageProps) {
 	const { products } = useCart();
 	return (
 		<div className="col gap-4 text-primary">

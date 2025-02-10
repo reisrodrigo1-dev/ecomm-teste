@@ -8,8 +8,7 @@ interface Oab2PageProps {
 }
 
 const Oab2Page = ({ product }: Oab2PageProps) => {
-	if (product.ApiEcommerceFrontEndTypes !== FrontendType.OAB2)
-		notFound()
+	if (product.ApiEcommerceFrontEndTypes !== FrontendType.OAB2) notFound();
 	return (
 		<div>
 			<ProductHeader

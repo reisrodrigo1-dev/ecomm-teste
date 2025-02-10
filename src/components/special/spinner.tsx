@@ -1,6 +1,6 @@
 interface SpinnerProps {}
 
-const Spinner = (props: SpinnerProps) => {
+const Spinner = (_props: SpinnerProps) => {
 	return (
 		<div aria-roledescription="status">
 			<svg

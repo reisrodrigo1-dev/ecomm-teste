@@ -1,19 +1,17 @@
 import { env } from "@/env";
 import { getToken } from "./service-token";
 
-
-
-
-const getProductsCategoriesByUrlKey = async (urlkey: string): Promise<CategoryPage[]> => {
+const getProductsCategoriesByUrlKey = async (
+	urlkey: string,
+): Promise<CategoryPage[]> => {
 	const token = await getToken();
 	const response = await fetch(
 		`${env.API_ECOMM_PREFIX}/ProductCategories/List?UrlKey=${urlkey}`,
 		{ headers: { Authorization: `Bearer ${token}` } },
 	);
 
-	return await response.json()
+	return await response.json();
 };
-
 
 const getCourseInfos = async (): Promise<Course[]> => {
 	const token = await getToken();
@@ -24,7 +22,6 @@ const getCourseInfos = async (): Promise<Course[]> => {
 			cache: "force-cache",
 		},
 	);
-
 
 	const data: Course[] = await response.json();
 

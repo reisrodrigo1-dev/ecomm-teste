@@ -1,7 +1,6 @@
 "use client";
 import { useWindowSize } from "@/hooks/window-size";
 import Autoplay from "embla-carousel-autoplay";
-import React from "react";
 import {
 	Carousel,
 	CarouselContent,
@@ -15,15 +14,14 @@ interface BannerCarouselProps {
 }
 
 const BannerCarousel = ({ banner }: BannerCarouselProps) => {
-	const { width } = useWindowSize()
+	const { width } = useWindowSize();
 	const autoplay = Autoplay({
 		delay: 9000,
 		playOnInit: true,
 		stopOnInteraction: false,
 	});
 
-
-	const isMobile = width && width <= 765
+	const isMobile = width && width <= 765;
 
 	return (
 		<Carousel
@@ -44,7 +42,9 @@ const BannerCarousel = ({ banner }: BannerCarouselProps) => {
 					>
 						<Banner
 							isMobile={isMobile ? isMobile : false}
-							src={isMobile ? item.BannerSmallURL : item?.BannerLargeURL ?? ""}
+							src={
+								isMobile ? item.BannerSmallURL : (item?.BannerLargeURL ?? "")
+							}
 							link={item.URL ?? "/"}
 							name={item.AltBannerSmall ?? `Banner ${item.Name}`}
 						/>

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { memo } from "react";
-import { Button, buttonVariants } from "../../ui/button";
+import { Button } from "../../ui/button";
 import {
 	Carousel,
 	CarouselContent,
@@ -26,9 +26,7 @@ const ProductCarousel = memo(
 				}}
 				className="flex w-full max-w-xs flex-col md:max-w-5xl"
 			>
-				<h1 className="mb-2 text-center font-bold text-3xl">
-					{categoryName}
-				</h1>
+				<h1 className="mb-2 text-center font-bold text-3xl">{categoryName}</h1>
 				<CarouselContent className="md:flex md:justify-start">
 					{products.map((item) => (
 						<CarouselItem
@@ -46,8 +44,7 @@ const ProductCarousel = memo(
 				</CarouselContent>
 				<CarouselPrevious />
 				<CarouselNext />
-				{products.length > 4 &&
-
+				{products.length > 4 && (
 					<div className="flex justify-end">
 						<Button
 							asChild
@@ -57,8 +54,8 @@ const ProductCarousel = memo(
 							<Link href={`categorias/${categoryUrl}`}>Ver mais</Link>
 						</Button>
 					</div>
-				}
-			</Carousel >
+				)}
+			</Carousel>
 		);
 	},
 );

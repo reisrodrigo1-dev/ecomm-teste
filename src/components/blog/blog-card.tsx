@@ -48,7 +48,7 @@ const BlogCard = ({ content, image, link, title, type }: BlogCardProps) => {
 				<h1 className="break-keep text-justify font-bold text-2xl text-muted-foreground leading-[1]">
 					{title}
 				</h1>
-				<p
+				<span
 					className="text-justify"
 					// biome-ignore lint/security/noDangerouslySetInnerHtml: <explanation>
 					dangerouslySetInnerHTML={{ __html: htmlPurified }}

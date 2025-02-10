@@ -115,8 +115,8 @@ const TabsTrigger = React.forwardRef<
 		ref={ref}
 		className={cn(
 			"inline-flex items-center justify-center whitespace-nowrap rounded-xs px-3 py-1.5 font-medium text-sm ring-offset-background transition-all " +
-			"focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 " +
-			"z-10 font-semibold disabled:pointer-events-none disabled:opacity-50 data-[state=active]:text-white",
+				"focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 " +
+				"z-10 font-semibold disabled:pointer-events-none disabled:opacity-50 data-[state=active]:text-white",
 			className,
 		)}
 		{...props}

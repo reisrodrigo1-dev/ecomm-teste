@@ -8,7 +8,7 @@ import Image from "next/image";
 const CartProductCard = ({ product }: { product: CartProduct }) => {
 	const { Name, Price, SmallImageUrl: img, SKU } = product;
 	const { deleteCartItems } = useCart();
-	const route = () => {
+	const _route = () => {
 		return categoryUrlKeysMap[product.ApiEcommerceFrontEndTypes] || "default";
 	};
 

@@ -8,8 +8,7 @@ interface AtualizacaoPageProps {
 }
 
 const AtualizacaoPage = ({ product }: AtualizacaoPageProps) => {
-	if (product.ApiEcommerceFrontEndTypes !== FrontendType.PRACT)
-		notFound()
+	if (product.ApiEcommerceFrontEndTypes !== FrontendType.PRACT) notFound();
 	return (
 		<div className="col w-full items-center">
 			<ProductHeader

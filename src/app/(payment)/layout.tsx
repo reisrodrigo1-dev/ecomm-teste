@@ -1,6 +1,5 @@
 "use client";
 import { CheckoutHeader } from "@/components/checkout/checkout-header";
-import { Footer } from "@/components/footer/footer";
 import { PaymentCard } from "@/components/payment/payment-card";
 import { useCart } from "@/store/cart-store";
 import { redirect } from "next/navigation";

@@ -6,12 +6,11 @@ import Link from "next/link";
 import { memo } from "react";
 import DATA from "../../constants/nav-constants.json";
 import { CustomTooltip } from "../tooltip/custom-tooltip";
-import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
 
 interface NavButtonsProps {}
 
-const NavButtons = memo((props: NavButtonsProps) => {
+const NavButtons = memo((_props: NavButtonsProps) => {
 	const { HELP_CENTER, LOGIN_BUTTON, CART } = DATA;
 	const { products } = useCart();
 	const { handleOpenCartModal, handleOpenLoginModal } = useModal();

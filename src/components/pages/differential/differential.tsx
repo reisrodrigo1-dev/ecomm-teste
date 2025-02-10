@@ -1,9 +1,5 @@
 import { cn } from "@/lib/utils";
-import {
-	ArrowArcRight,
-	ArrowCircleRight,
-	Star,
-} from "@phosphor-icons/react/dist/ssr";
+import { ArrowCircleRight, Star } from "@phosphor-icons/react/dist/ssr";
 
 type CircleColor =
 	| "bg-course-oab-gradient-primary"

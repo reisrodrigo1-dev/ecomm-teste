@@ -1,22 +1,16 @@
-"use client";
-
 import { blogUrl } from "@/constants/blog";
-import { useBlog } from "@/services/client/service-blog-client";
 import Link from "next/link";
-import { Spinner } from "../special/spinner";
 import { BlogCard } from "./blog-card";
 
 interface BlogProps {
 	title?: string;
+	posts: BlogPost[];
 }
 
-const Blog = ({ title = "Acompanhe as últimas noticias" }: BlogProps) => {
-	const { data: posts, error, isLoading } = useBlog();
-
-	if (error) {
-		return <p>{error.message}</p>;
-	}
-
+const Blog = ({
+	title = "Acompanhe as últimas noticias",
+	posts,
+}: BlogProps) => {
 	const firstPost = posts?.[0];
 	const secondPosts = posts?.slice(1, 3);
 
@@ -29,12 +23,6 @@ const Blog = ({ title = "Acompanhe as últimas noticias" }: BlogProps) => {
 				</h3>
 			</div>
 			<div className="col w-full gap-10">
-				{isLoading && (
-					<div className="flex w-full justify-center">
-						<Spinner />
-					</div>
-				)}
-
 				<div className="col flex w-full gap-10 md:flex-row">
 					<div className="h-full max-w-[600px]">
 						{firstPost && (
@@ -61,15 +49,13 @@ const Blog = ({ title = "Acompanhe as últimas noticias" }: BlogProps) => {
 					</div>
 				</div>
 			</div>
-			{!isLoading && (
-				<Link
-					className="group flex w-max items-center rounded-xl bg-accent p-4 font-bold text-xl transition-all duration-300 hover:bg-accent-foreground/10"
-					href={blogUrl}
-					target="_blank"
-				>
-					Acesse o blog
-				</Link>
-			)}
+			<Link
+				className="group flex w-max items-center rounded-xl bg-accent p-4 font-bold text-xl transition-all duration-300 hover:bg-accent-foreground/10"
+				href={blogUrl}
+				target="_blank"
+			>
+				Acesse o blog
+			</Link>
 		</div>
 	);
 };

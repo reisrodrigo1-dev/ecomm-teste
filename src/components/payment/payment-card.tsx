@@ -1,4 +1,3 @@
-import { useCart } from "@/store/cart-store";
 import { PaymentCoupon } from "./payment-coupon";
 import { PaymentDetails } from "./payment-details";
 

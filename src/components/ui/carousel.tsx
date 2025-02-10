@@ -9,8 +9,6 @@ import * as React from "react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { CaretLeft, CaretRight } from "@phosphor-icons/react/dist/ssr";
-import { useTimer } from "react-timer-hook";
-import { Progress } from "./progress";
 
 type CarouselApi = UseEmblaCarouselType[1];
 type UseCarouselParameters = Parameters<typeof useEmblaCarousel>;
@@ -285,7 +283,7 @@ CarouselNext.displayName = "CarouselNext";
 const CarouselFixedPrev = React.forwardRef<
 	HTMLButtonElement,
 	React.ComponentProps<typeof Button>
->(({ className, variant = "default", size = "icon", ...props }, ref) => {
+>(({ className, variant = "default", size = "icon", ...props }, _ref) => {
 	const { canScrollPrev, scrollPrev } = useCarousel();
 
 	return (
@@ -311,7 +309,7 @@ CarouselFixedPrev.displayName = "CarouselFixedPrev";
 const CarouselFixedNext = React.forwardRef<
 	HTMLButtonElement,
 	React.ComponentProps<typeof Button>
->(({ className, variant = "default", size = "icon", ...props }, ref) => {
+>(({ className, variant = "default", size = "icon", ...props }, _ref) => {
 	const { scrollNext, canScrollNext } = useCarousel();
 
 	return (
@@ -339,7 +337,7 @@ const CarouselDotsButtons = React.forwardRef<
 >(({ className, ...props }, ref) => {
 	const { api } = useCarousel();
 
-	const [updateState, setUpdateState] = React.useState(false);
+	const [_updateState, setUpdateState] = React.useState(false);
 	const toggleUpdateState = React.useCallback(() => {
 		setUpdateState((prevState) => !prevState);
 	}, []);
@@ -375,7 +373,6 @@ const CarouselDotsButtons = React.forwardRef<
 							api?.plugins().autoplay.reset();
 						}}
 						variant={"ghost"}
-
 					>
 						<div
 							className={cn(

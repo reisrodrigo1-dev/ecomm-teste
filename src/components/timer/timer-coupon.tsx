@@ -1,11 +1,5 @@
 "use client";
-import {
-	forwardRef,
-	memo,
-	useEffect,
-	useImperativeHandle,
-	useState,
-} from "react";
+import { forwardRef, memo, useImperativeHandle } from "react";
 import { useTimer } from "react-timer-hook";
 import { Progressbar } from "../ui/progress-bar";
 

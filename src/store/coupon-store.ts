@@ -1,7 +1,7 @@
 import { create } from "zustand";
 import { useCart } from "./cart-store";
 
-const useCoupon = create<CouponStore>()((set, get) => ({
+const useCoupon = create<CouponStore>()((set, _get) => ({
 	coupon: "",
 	DiscountAmount: 0,
 	resetCoupon: () => {
