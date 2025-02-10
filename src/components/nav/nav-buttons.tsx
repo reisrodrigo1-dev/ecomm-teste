@@ -17,7 +17,10 @@ const NavButtons = memo((_props: NavButtonsProps) => {
 	return (
 		<div className="flex gap-3">
 			<CustomTooltip content={LOGIN_BUTTON.TOOL_TIP_TEXT}>
-				<Button variant={"secondary"}>
+				<Button
+					variant={"secondary"}
+					onClick={handleOpenLoginModal}
+				>
 					<User size={20} />
 				</Button>
 			</CustomTooltip>

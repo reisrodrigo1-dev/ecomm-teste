@@ -1,5 +1,6 @@
 "use client";
 import { CartSheet } from "@/components/cart/cart-sheet";
+import { LoginModal } from "@/components/login/login-modal";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ThemeProvider } from "next-themes";
 import NextTopLoader from "nextjs-toploader";
@@ -22,6 +23,7 @@ const ContextWrapper = ({ children }: { children: ReactNode }) => {
 					{children}
 					<Toaster richColors />
 					<CartSheet />
+					<LoginModal />
 				</ModalContext>
 			</QueryClientProvider>
 			{/* <Script
