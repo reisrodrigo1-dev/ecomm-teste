@@ -22,31 +22,27 @@ const Blog = ({
 					Acesse o Blog do MeuCurso e fique sempre atualizado
 				</h3>
 			</div>
-			<div className="col w-full gap-10">
-				<div className="col flex w-full gap-10 md:flex-row">
-					<div className="h-full max-w-[600px]">
-						{firstPost && (
-							<BlogCard
-								type="first"
-								content={firstPost.excerpt.rendered}
-								link={firstPost.slug}
-								title={firstPost.title.rendered}
-								image={firstPost.image}
-							/>
-						)}
-					</div>
-					<div className="col w-max gap-10">
-						{secondPosts?.map((post) => (
-							<BlogCard
-								type="second"
-								key={post.id}
-								content={post.excerpt.rendered}
-								link={post.slug}
-								title={post.title.rendered}
-								image={post.image}
-							/>
-						))}
-					</div>
+			<div className="col flex w-full items-center gap-10 md:flex-row md:items-start">
+				{firstPost && (
+					<BlogCard
+						type="first"
+						content={firstPost.excerpt.rendered}
+						link={firstPost.slug}
+						title={firstPost.title.rendered}
+						image={firstPost.image}
+					/>
+				)}
+				<div className="col w-max gap-10">
+					{secondPosts?.map((post) => (
+						<BlogCard
+							type="second"
+							key={post.id}
+							content={post.excerpt.rendered}
+							link={post.slug}
+							title={post.title.rendered}
+							image={post.image}
+						/>
+					))}
 				</div>
 			</div>
 			<Link
