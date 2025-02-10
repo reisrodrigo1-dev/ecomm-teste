@@ -1,14 +1,14 @@
-'use client'
-import { CartSheet } from '@/components/cart/cart-sheet';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+"use client";
+import { CartSheet } from "@/components/cart/cart-sheet";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ThemeProvider } from "next-themes";
-import NextTopLoader from 'nextjs-toploader'
+import NextTopLoader from "nextjs-toploader";
 import type { ReactNode } from "react";
 import { Toaster } from "sonner";
 import { ModalContext } from "./modal-context";
 
 const ContextWrapper = ({ children }: { children: ReactNode }) => {
-	const queryClient = new QueryClient()
+	const queryClient = new QueryClient();
 
 	return (
 		<ThemeProvider
@@ -18,7 +18,7 @@ const ContextWrapper = ({ children }: { children: ReactNode }) => {
 		>
 			<QueryClientProvider client={queryClient}>
 				<ModalContext>
-					<NextTopLoader color='#D24159' />
+					<NextTopLoader color="#D24159" />
 					{children}
 					<Toaster richColors />
 					<CartSheet />
@@ -32,7 +32,7 @@ const ContextWrapper = ({ children }: { children: ReactNode }) => {
 				data-target="ra-verified-seal"
 				data-model="2"
 			/> */}
-		</ThemeProvider >
+		</ThemeProvider>
 	);
 };
 

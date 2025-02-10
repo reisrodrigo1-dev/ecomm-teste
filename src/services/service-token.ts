@@ -1,6 +1,7 @@
 import { env } from "@/env";
+import { cache } from "react";
 
-const getToken = async () => {
+const getToken = cache(async () => {
 	const res = await fetch(`${env.API_ECOMM_PREFIX}/api/login`, {
 		method: "POST",
 		body: JSON.stringify({
@@ -15,6 +16,6 @@ const getToken = async () => {
 
 	const data = await res.json();
 	return data.Token as string;
-};
+});
 
 export { getToken };

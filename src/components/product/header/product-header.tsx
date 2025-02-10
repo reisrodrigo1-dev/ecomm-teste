@@ -1,5 +1,5 @@
 import { BreadcrumbsProduct } from "@/components/breadcrumbs/breadcrumbs-product";
-import type { CategoryNames, FrontendType } from "@/constants/products-data";
+import type { CategoryNames } from "@/constants/products-data";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
 import type { HTMLAttributes } from "react";
@@ -41,7 +41,9 @@ const ProductHeader = ({
 			{...props}
 		>
 			<div
-				className={cn("contain h-max flex-col justify-between 2xl:justify-around")}
+				className={cn(
+					"contain h-max flex-col justify-between 2xl:justify-around",
+				)}
 			>
 				<BreadcrumbsProduct
 					productName={items?.Name}

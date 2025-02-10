@@ -1,4 +1,3 @@
-"use server";
 import { blogFetchUrl } from "@/constants/blog";
 
 const fetchBlog = async (): Promise<BlogPost[]> => {

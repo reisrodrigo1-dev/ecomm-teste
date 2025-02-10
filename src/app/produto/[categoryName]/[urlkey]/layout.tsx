@@ -4,9 +4,8 @@ import { ContestPage } from "@/components/pages/contest-page";
 import { OabPage } from "@/components/pages/oab-page";
 import { Oab2Page } from "@/components/pages/oab2-page";
 import { PosPage } from "@/components/pages/pos-page";
-import { CategoryUrlKey, FrontendType, categories } from "@/constants/products-data";
+import { categories } from "@/constants/products-data";
 import { getSingleProductBySlug } from "@/services/service-products";
-import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import type { ReactElement, ReactNode } from "react";
 
@@ -21,7 +20,7 @@ export default async function Layout({ children, params }: IProductLayout) {
 	const { categoryName, urlkey } = await params;
 
 	const products = await getSingleProductBySlug(urlkey);
-	if (!products) return notFound()
+	if (!products) return notFound();
 
 	switch (categoryName) {
 		case categories.OAB.urlKey:
@@ -43,9 +42,14 @@ export default async function Layout({ children, params }: IProductLayout) {
 			content = null;
 	}
 
-	return <div className="w-full">
-		<SEO description={products.MetaDescription} title={products.MetaTitle} />
+	return (
+		<div className="w-full">
+			<SEO
+				description={products.MetaDescription}
+				title={products.MetaTitle}
+			/>
 
-		{content}
-	</div>;
+			{content}
+		</div>
+	);
 }

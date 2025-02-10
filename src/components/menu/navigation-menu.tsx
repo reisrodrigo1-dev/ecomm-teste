@@ -3,12 +3,7 @@ import {
 	HoverCardContent,
 	HoverCardTrigger,
 } from "@/components/ui/hover-card";
-import {
-	CaretRight,
-	GraduationCap,
-	SpinnerGap,
-} from "@phosphor-icons/react/dist/ssr";
-import { Suspense } from "react";
+import { CaretRight, GraduationCap } from "@phosphor-icons/react/dist/ssr";
 import { SubNavMenuChildRender } from "./navigation-menu-render";
 
 const SubNavMenu = () => {
@@ -17,9 +12,8 @@ const SubNavMenu = () => {
 			<HoverCard
 				openDelay={60}
 				closeDelay={100}
-
 			>
-				<HoverCardTrigger asChild >
+				<HoverCardTrigger asChild>
 					<div className="btn-outline border-foreground/25">
 						<GraduationCap size={24} />
 						<h3>Cursos</h3>

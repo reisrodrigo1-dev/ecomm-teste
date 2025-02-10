@@ -8,8 +8,7 @@ interface PosPageProps {
 }
 
 const PosPage = ({ product }: PosPageProps) => {
-	if (product.ApiEcommerceFrontEndTypes !== FrontendType.POS)
-		notFound()
+	if (product.ApiEcommerceFrontEndTypes !== FrontendType.POS) notFound();
 
 	return (
 		<div>

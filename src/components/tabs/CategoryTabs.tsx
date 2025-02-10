@@ -10,15 +10,17 @@ import type { ReactNode } from "react";
 interface ICategoryTabs {
 	mapItems: InternalCategory[];
 	defaultValue: string;
-	children: ({ id, urlkey }: { id: number, urlkey: string }) => ReactNode;
+	children: ({ id, urlkey }: { id: number; urlkey: string }) => ReactNode;
 }
 
 const CategoryTabs = ({ mapItems, defaultValue, children }: ICategoryTabs) => {
 	return (
-		<Tabs defaultValue={defaultValue} className="px-3 sm:p-0">
+		<Tabs
+			defaultValue={defaultValue}
+			className="px-3 sm:p-0"
+		>
 			<TabsList className="flex h-auto flex-wrap items-center justify-center overflow-x-auto rounded-xl bg-white shadow-[0_15px_49px_-15px_rgba(0,0,0,0.89)] data-[state=active]:text-background sm:w-max sm:rounded-full md:mx-auto md:max-w-none md:flex-nowrap">
 				{mapItems.map((item) => (
-
 					<TabsTrigger
 						className="cursor-pointer font-bold sm:px-4 sm:py-3"
 						key={item.id}

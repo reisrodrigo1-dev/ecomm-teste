@@ -7,7 +7,12 @@
 	},
 	"files": {
 		"ignoreUnknown": false,
-		"ignore": ["./.next", "./node_modules", "./public"]
+		"ignore": [
+			"./.next",
+			"./node_modules",
+			"./public",
+			"./src/lib/tailwindcss-animate.css"
+		]
 	},
 	"formatter": {
 		"enabled": true,
@@ -19,6 +24,7 @@
 	},
 	"linter": {
 		"enabled": true,
+
 		"rules": {
 			"recommended": true,
 			"suspicious": {
@@ -26,6 +32,11 @@
 			},
 			"nursery": {
 				"useSortedClasses": "info"
+			},
+			"correctness": {
+				"noUnusedImports": "error",
+				"noUnusedFunctionParameters": "error",
+				"noUnusedVariables": "error"
 			}
 		}
 	},
