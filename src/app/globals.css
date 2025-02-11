@@ -5,9 +5,6 @@
 @config '../../tailwind.config.ts';
 
 @theme {
-	--spacing-normal: 1440px;
-	--spacing-large: 1820px;
-
 	/* COLORS  */
 
 	--color-background: oklch(100% 0 0);
@@ -127,7 +124,7 @@
 }
 
 @utility contain {
-	@apply flex w-full px-10 2xl:max-w-large;
+	@apply flex w-full px-10 2xl:max-w-[1820px];
 }
 
 @utility btn {
