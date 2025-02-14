@@ -7,4 +7,5 @@ interface Cart {
 	fetchCartItems: VoidFunction;
 	deleteCartItems: (SKU: string) => void;
 	addCartItem: (product: CartProduct) => void;
+	resetCart: () => void;
 }

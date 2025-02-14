@@ -9,7 +9,7 @@ const Price = ({ fullPrice, price }: PriceProps) => {
 	return (
 		<div className="col select-none items-center p-2 text-muted-foreground text-xs leading-normal">
 			{fullPrice > 0 && (
-				<>
+				<div className="col items-center">
 					<h3>
 						<s>{priceBr(fullPrice)}</s>
 					</h3>
@@ -20,10 +20,11 @@ const Price = ({ fullPrice, price }: PriceProps) => {
 							<strong className="text-sm">R$</strong>
 						</div>
 						<p className="font-bold text-[40px]">
-							{priceBr(price).replace("R$", "")}
+							{priceBr(price / 12).replace("R$", "")}
 						</p>
 					</h3>
-				</>
+					<span>{priceBr(price)} à vista</span>
+				</div>
 			)}
 			{fullPrice <= 0 && (
 				<h2 className="h-full flex-1 font-bold text-3xl">GRATUITO</h2>

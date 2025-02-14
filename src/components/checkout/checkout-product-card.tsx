@@ -10,7 +10,7 @@ interface CheckoutProductCardProps {
 }
 
 const CheckoutProductCard = ({ product }: CheckoutProductCardProps) => {
-	const { Children, SmallImageUrl: img, Name, Price, SKU } = product;
+	const { SmallImageUrl: img, Name, Price, SKU } = product;
 	const { deleteCartItems } = useCart();
 
 	const handleDeleteItem = () => {

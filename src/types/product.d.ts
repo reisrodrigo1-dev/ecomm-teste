@@ -1,5 +1,8 @@
 interface Product {
 	ProductId: FrontendType;
+	OrderItemProductLevelId: number;
+	ParentOrderItemId: number;
+	OrderItemId: number;
 	Name: string;
 	SKU: string;
 	Price: number;
@@ -19,7 +22,7 @@ interface Product {
 	MetaTitle: string;
 	MetaDescription: string;
 	CategoryProducts?: CategoryProduct[];
-	Children: any[];
+	Children: Product[];
 	DescriptionFileUrl?: string | null;
 	InStock: boolean;
 	StartDate?: any | null;
@@ -42,4 +45,6 @@ interface Product {
 	ProductLeadCapture?: any;
 	CommingSoon: boolean;
 	ProductModules: any[];
+	Selected: boolean;
+	ProductName: string;
 }

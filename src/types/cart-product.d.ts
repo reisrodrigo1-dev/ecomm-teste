@@ -1,13 +1,1 @@
-interface CartProduct
-	extends Pick<
-		Product,
-		| "ApiEcommerceFrontEndTypes"
-		| "SKU"
-		| "Name"
-		| "Price"
-		| "SmallImageUrl"
-		| "URLKey"
-		| "Children"
-	> {
-	// CHILDREN: ProductCart[];
-}
+interface CartProduct extends Product {}

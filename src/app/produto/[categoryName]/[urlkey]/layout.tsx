@@ -4,6 +4,8 @@ import { ContestPage } from "@/components/pages/contest-page";
 import { OabPage } from "@/components/pages/oab-page";
 import { Oab2Page } from "@/components/pages/oab2-page";
 import { PosPage } from "@/components/pages/pos-page";
+import { ProductTree } from "@/components/product/tree/product-tree";
+import { Button } from "@/components/ui/button";
 import { categories } from "@/constants/products-data";
 import { getSingleProductBySlug } from "@/services/service-products";
 import { notFound } from "next/navigation";
@@ -15,28 +17,28 @@ interface IProductLayout {
 	params: Promise<{ categoryName: string; urlkey: string }>;
 }
 
-export default async function Layout({ children, params }: IProductLayout) {
+export default async function Layout({ params }: IProductLayout) {
 	let content: ReactElement | null;
 	const { categoryName, urlkey } = await params;
 
-	const products = await getSingleProductBySlug(urlkey);
-	if (!products) return notFound();
+	const product = await getSingleProductBySlug(urlkey);
+	if (!product) return notFound();
 
 	switch (categoryName) {
 		case categories.OAB.urlKey:
-			content = <OabPage product={products} />;
+			content = <OabPage product={product} />;
 			break;
 		case categories.OAB2.urlKey:
-			content = <Oab2Page product={products} />;
+			content = <Oab2Page product={product} />;
 			break;
 		case categories.CONCURSOS.urlKey:
-			content = <ContestPage product={products} />;
+			content = <ContestPage product={product} />;
 			break;
 		case categories.POS.urlKey:
-			content = <PosPage product={products} />;
+			content = <PosPage product={product} />;
 			break;
 		case categories.PRATICA.urlKey:
-			content = <AtualizacaoPage product={products} />;
+			content = <AtualizacaoPage product={product} />;
 			break;
 		default:
 			content = null;
@@ -45,8 +47,8 @@ export default async function Layout({ children, params }: IProductLayout) {
 	return (
 		<div className="w-full">
 			<SEO
-				description={products.MetaDescription}
-				title={products.MetaTitle}
+				description={product.MetaDescription}
+				title={product.MetaTitle}
 			/>
 
 			{content}

@@ -1,3 +1,5 @@
+import { ProductTree } from "@/components/product/tree/product-tree";
+import { Button } from "@/components/ui/button";
 import { CategoryNames, FrontendType } from "@/constants/products-data";
 import { notFound } from "next/navigation";
 import { ProductHeader } from "../product/header/product-header";
@@ -9,6 +11,7 @@ interface ContestPageProps {
 
 const ContestPage = ({ product }: ContestPageProps) => {
 	if (product.ApiEcommerceFrontEndTypes !== FrontendType.CONT) notFound();
+
 	return (
 		<div>
 			<ProductHeader

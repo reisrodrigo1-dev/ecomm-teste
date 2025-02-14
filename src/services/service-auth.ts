@@ -1,4 +1,6 @@
+"use server";
 import { env } from "@/env";
+import { signIn, signOut } from "../auth";
 
 interface APISignInSchema {
 	email: string;
@@ -8,13 +10,24 @@ interface APISignInSchema {
 const signInService = async ({ email, password }: APISignInSchema) => {
 	const res = await fetch(`${env.API_ECOMM_PREFIX}/api/studentlogin`, {
 		method: "POST",
-		body: new URLSearchParams({
-			email,
-			password,
-		}),
+		headers: {
+			"Content-Type": "application/json",
+		},
+		body: JSON.stringify({ email, password }),
 	});
 
-	return await res.json()
+	if (!res.ok) throw new Error("Email e/ou senha invalidos!");
+
+	return await res.json();
 };
 
-export { signInService };
+const login = async (value: APISignInSchema) =>
+	await signIn("credentials", {
+		email: value.email,
+		password: value.password,
+		redirect: false,
+	});
+
+const logout = async () => await signOut();
+
+export { signInService, login, logout };

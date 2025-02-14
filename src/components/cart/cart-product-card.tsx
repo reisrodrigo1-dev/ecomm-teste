@@ -6,7 +6,7 @@ import { X } from "lucide-react";
 import Image from "next/image";
 
 const CartProductCard = ({ product }: { product: CartProduct }) => {
-	const { Name, Price, SmallImageUrl: img, SKU } = product;
+	const { Name, SpecialPrice, SmallImageUrl: img, SKU } = product;
 	const { deleteCartItems } = useCart();
 	const _route = () => {
 		return categoryUrlKeysMap[product.ApiEcommerceFrontEndTypes] || "default";
@@ -35,7 +35,7 @@ const CartProductCard = ({ product }: { product: CartProduct }) => {
 				>
 					{Name}
 				</h2>
-				<h3 className="text-accent-primary text-sm">{priceBr(Price)}</h3>
+				<h3 className="text-accent-primary text-sm">{priceBr(SpecialPrice)}</h3>
 			</div>
 			<button
 				type="button"

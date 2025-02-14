@@ -1,0 +1,31 @@
+interface UserAddress {
+	StudentAddressId: number;
+	StudentId: number;
+	AddressTypeId: number;
+	FirstName: string;
+	LastName: string;
+	AddressLine1: string;
+	AddressLine2: string | null;
+	Number: string;
+	Complement: string;
+	References: string | null;
+	CityId: number;
+	PostalCode: string;
+	District: string;
+	Phone: string;
+	MainAddress: boolean;
+	Active: boolean;
+	AddressType: string;
+	CityName: string;
+	City: UserAddressCity;
+	StateId: number;
+	StateName: string;
+	State: UserAddressState;
+	Imported: boolean;
+	CryptId: any;
+	CompanyId: any;
+	InsertedBy: any;
+	NumberOfRecords: any;
+	RecordNumber: any;
+	DateInserted: string;
+}

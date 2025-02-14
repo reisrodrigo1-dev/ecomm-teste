@@ -5,6 +5,7 @@ import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { categoryUrlKeysMap } from "@/constants/products-data";
 import { cn } from "@/lib/utils";
 import { useCart } from "@/store/cart-store";
+import { useProductTree } from "@/store/product-tree-store";
 import Image from "next/image";
 import Link from "next/link";
 import { memo } from "react";
@@ -22,16 +23,17 @@ const ProductCard = memo(({ product, className }: ProductCardProps) => {
 	const route = () => {
 		return categoryUrlKeysMap[product.ApiEcommerceFrontEndTypes] || "default";
 	};
-	const { addCartItem, products } = useCart();
+
+	const { products } = useCart();
+	const { addProduct } = useProductTree();
 
 	const handleAddToCart = () => {
 		if (products.find((item) => item.SKU === product.SKU)) {
 			toast.error("O produto já está no carrinho...");
 			return;
 		}
-		addCartItem({ ...product });
 
-		toast.success("Produto adicionado ao carrinho!");
+		addProduct(product.URLKey);
 	};
 
 	return (

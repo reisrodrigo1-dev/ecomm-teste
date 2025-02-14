@@ -1,10 +1,9 @@
 "use client";
-import { useModal } from "@/context/modal-context";
 import { priceBr } from "@/lib/utils";
 import { useCart } from "@/store/cart-store";
 import { ShoppingCart } from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { type ReactNode, useEffect } from "react";
 import { Button } from "../ui/button";
 import {
 	Sheet,
@@ -15,6 +14,7 @@ import {
 	SheetHeader,
 	SheetPortal,
 	SheetTitle,
+	SheetTrigger,
 } from "../ui/sheet";
 import { CartProductCard } from "./cart-product-card";
 
@@ -22,15 +22,14 @@ interface CartSheetProps {
 	children: ReactNode;
 }
 
-const CartSheet = () => {
-	const { handleOpenCartModal, isCartModalOpen } = useModal();
-	const { products, subtotal } = useCart();
+const CartSheet = ({ children }: CartSheetProps) => {
+	const { products, subtotal, fetchCartItems } = useCart();
+
+	useEffect(() => {});
 
 	return (
-		<Sheet
-			open={isCartModalOpen}
-			onOpenChange={handleOpenCartModal}
-		>
+		<Sheet>
+			<SheetTrigger asChild>{children}</SheetTrigger>
 			<SheetPortal>
 				<SheetContent className="col gap-0 p-0">
 					<SheetHeader className="border-b border-b-gray-400/20 p-6">

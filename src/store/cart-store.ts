@@ -1,17 +1,11 @@
+import {
+	addCartItems,
+	deleteCartItem,
+	fetchCartItems,
+} from "@/services/service-cart";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import { useCoupon } from "./coupon-store";
-
-interface Cart {
-	products: CartProduct[];
-	subtotal: number;
-	total: number;
-	updateSubtotal: () => void;
-	deleteCartItems: (sku: string) => void;
-	fetchCartItems: () => void;
-	orderId: number | null;
-	addCartItem: (product: CartProduct) => void;
-}
 
 const useCart = create<Cart>()(
 	persist(
@@ -34,26 +28,61 @@ const useCart = create<Cart>()(
 				});
 			},
 
-			deleteCartItems: (sku: string) => {
+			deleteCartItems: async (sku: string) => {
 				set((state) => ({
 					products: state.products.filter((item) => item.SKU !== sku),
 				}));
+
+				const orderId = get().orderId;
+
+				if (orderId) {
+					await deleteCartItem({ orderId: orderId, sku: sku });
+				}
 				get().updateSubtotal();
 			},
 
-			fetchCartItems: () => {
-				// Implement fetch logic here
+			fetchCartItems: async () => {
+				const fetchedProducts = await fetchCartItems();
+
+				if (fetchedProducts.Items.length > 0) {
+					const filtered = fetchedProducts.Items.filter(
+						(item) => item.OrderItemProductLevelId === 1,
+					);
+
+					set((state) => {
+						return {
+							orderId: fetchedProducts.OrderId,
+							products: [...state.products, ...filtered],
+						};
+					});
+				}
+
+				get().updateSubtotal();
 			},
 
 			orderId: null,
 
-			addCartItem: (product: CartProduct) => {
+			resetCart: () => {
+				set({ products: [], subtotal: 0, total: 0 });
+				return;
+			},
+
+			addCartItem: async (product: CartProduct) => {
 				set((state) => {
 					const productExist = state.products.find(
 						(tmpProduct) => tmpProduct.SKU === product.SKU,
 					);
 
 					if (!productExist) {
+						addCartItems([
+							{
+								...product,
+								price: product.SpecialPrice,
+								qty: 1,
+								name: product.Name,
+								imgUrl: product.SmallImageUrl,
+							},
+						]);
 						return { products: [...state.products, { ...product }] };
 					}
 
