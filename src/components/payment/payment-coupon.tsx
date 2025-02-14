@@ -1,3 +1,4 @@
+"use client";
 import { cn } from "@/lib/utils";
 import { couponService } from "@/services/service-coupon";
 import { useCart } from "@/store/cart-store";

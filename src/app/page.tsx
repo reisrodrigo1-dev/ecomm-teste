@@ -3,7 +3,7 @@ import { BlogRender } from "@/components/blog/blog-render";
 import { ProductCarouselRender } from "@/components/product/carousel/product-carousel-render";
 import { MotivesToBuyCard } from "@/components/special/motives-to-buy-card";
 import { Spinner } from "@/components/special/spinner";
-import { CategoryTabs } from "@/components/tabs/CategoryTabs";
+import { CategoryTabs } from "@/components/tabs/category-tabs";
 import { BannerId } from "@/constants/banners-data";
 import { motivesToBuy } from "@/constants/motives-to-buy-data";
 import { CategoryIds, categoryEnum } from "@/constants/products-data";

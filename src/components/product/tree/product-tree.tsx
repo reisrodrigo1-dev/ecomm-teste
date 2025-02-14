@@ -22,27 +22,21 @@ import { type FormEvent, useState } from "react";
 import { useForm } from "react-hook-form";
 
 const ProductTree = () => {
-	const { handleisOpen, isOpen, product } = useProductTree();
-	const { addCartItem } = useCart();
+	const { handleisOpen, isOpen, product, addProduct } = useProductTree();
 
 	const { register, watch } = useForm({});
 
-	const value = watch("sku");
-
-	const handleAddToCart = (e: FormEvent) => {
+	const handleAddToCart = async (e: FormEvent) => {
 		e.preventDefault();
+		const value = watch("sku");
 		const newProduct = product?.Children.find((item) => item.SKU === value);
 
-		console.log(newProduct?.SmallImageUrl, product?.SmallImageUrl);
-
-		if (newProduct && product)
-			addCartItem({
-				...newProduct,
-				SmallImageUrl: product.SmallImageUrl,
-				qty: 1,
-				name: newProduct?.Name,
-				imgUrl: product?.SmallImageUrl,
+		if (newProduct && product) {
+			console.log(product.SmallImageUrl);
+			addProduct({
+				product: { ...newProduct, SmallImageUrl: product.SmallImageUrl },
 			});
+		}
 	};
 
 	return (

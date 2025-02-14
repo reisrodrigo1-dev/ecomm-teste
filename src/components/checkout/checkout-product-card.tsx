@@ -18,7 +18,7 @@ const CheckoutProductCard = ({ product }: CheckoutProductCardProps) => {
 	};
 
 	return (
-		<div className="flex w-full gap-5 overflow-hidden rounded-2xl border-2 border-accent-foreground/10 shadow-lg">
+		<div className="flex w-full gap-5 overflow-hidden rounded-2xl border border-accent-foreground/10 shadow-lg">
 			<Image
 				width={210}
 				height={140}

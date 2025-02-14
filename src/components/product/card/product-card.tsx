@@ -24,16 +24,10 @@ const ProductCard = memo(({ product, className }: ProductCardProps) => {
 		return categoryUrlKeysMap[product.ApiEcommerceFrontEndTypes] || "default";
 	};
 
-	const { products } = useCart();
 	const { addProduct } = useProductTree();
 
 	const handleAddToCart = () => {
-		if (products.find((item) => item.SKU === product.SKU)) {
-			toast.error("O produto já está no carrinho...");
-			return;
-		}
-
-		addProduct(product.URLKey);
+		addProduct({ product });
 	};
 
 	return (

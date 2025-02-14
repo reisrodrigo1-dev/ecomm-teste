@@ -19,7 +19,7 @@ const deleteCartItem = async ({
 	);
 };
 
-const addCartItems = async (items: CartProductRequest[]) => {
+const addCartItems = async (items: CartProductRequest[]): Promise<Order | undefined> => {
 	const session = await serviceSession();
 
 	if (!session) return;
@@ -36,7 +36,9 @@ const addCartItems = async (items: CartProductRequest[]) => {
 		}),
 	});
 
-	console.log(res);
+	const data = await res.json()
+
+	return data
 };
 
 const fetchCartItems = async (): Promise<Order> => {
@@ -48,6 +50,7 @@ const fetchCartItems = async (): Promise<Order> => {
 			headers: { Authorization: `Bearer ${session?.user?.Token}` },
 		},
 	);
+
 
 	const data: Order = await res.json();
 

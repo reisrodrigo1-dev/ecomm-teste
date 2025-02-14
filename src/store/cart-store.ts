@@ -13,11 +13,12 @@ const useCart = create<Cart>()(
 			products: [],
 			subtotal: 0,
 			total: 0, // Initialize as 0, will be calculated in updateSubtotal
+			orderId: null,
 
 			updateSubtotal: () => {
 				set((state) => {
 					const newSubtotal = state.products.reduce(
-						(total, product) => total + product.Price,
+						(total, product) => total + product.SpecialPrice,
 						0,
 					);
 
@@ -60,8 +61,6 @@ const useCart = create<Cart>()(
 				get().updateSubtotal();
 			},
 
-			orderId: null,
-
 			resetCart: () => {
 				set({ products: [], subtotal: 0, total: 0 });
 				return;
@@ -69,33 +68,17 @@ const useCart = create<Cart>()(
 
 			addCartItem: async (product: CartProduct) => {
 				set((state) => {
-					const productExist = state.products.find(
-						(tmpProduct) => tmpProduct.SKU === product.SKU,
-					);
-
-					if (!productExist) {
-						addCartItems([
-							{
-								...product,
-								price: product.SpecialPrice,
-								qty: 1,
-								name: product.Name,
-								imgUrl: product.SmallImageUrl,
-							},
-						]);
-						return { products: [...state.products, { ...product }] };
-					}
-
 					return {
-						products: state.products.map((tmpProduct) =>
-							tmpProduct.SKU === product.SKU ? { ...tmpProduct } : tmpProduct,
-						),
+						products: [...state.products, { ...product }]
 					};
 				});
 
 				get().updateSubtotal();
 			},
-		}),
+		}
+
+
+		),
 		{
 			name: "cart-storage",
 			storage: createJSONStorage(() => sessionStorage),

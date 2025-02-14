@@ -1,5 +1,7 @@
 import { blogFetchUrl } from "@/constants/blog";
 
+const FALLBACK_IMAGE = "/logos/meu_curso_logo.png";
+
 const fetchBlog = async (): Promise<BlogPost[]> => {
 	// Do the fetch in blog endpoint
 	const data = await fetch(blogFetchUrl);
@@ -18,6 +20,10 @@ const fetchBlog = async (): Promise<BlogPost[]> => {
 		res
 			.slice(0, 3)
 			.map(async (post) => {
+				if (!post._links["wp:featuredmedia"]) {
+					return { ...post, image: FALLBACK_IMAGE };
+				}
+
 				const image = await fetchImages(
 					post._links["wp:featuredmedia"][0].href,
 				);
