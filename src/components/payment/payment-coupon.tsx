@@ -1,10 +1,12 @@
 "use client";
 import { cn } from "@/lib/utils";
 import { couponService } from "@/services/service-coupon";
+import serviceSession from "@/services/service-session";
 import { useCart } from "@/store/cart-store";
 import { useCoupon } from "@/store/coupon-store";
+import { useSession } from "next-auth/react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { redirect, usePathname } from "next/navigation";
 import { memo, useRef, useState } from "react";
 import { toast } from "sonner";
 import { TimerCoupon, type TimerCouponRef } from "../timer/timer-coupon";
@@ -15,8 +17,9 @@ import { Input } from "../ui/input";
 
 const PaymentCoupon = memo(() => {
 	const path = usePathname();
-	const { setCoupon, resetCoupon } = useCoupon();
 	const { products } = useCart();
+	const session = useSession();
+	const { setCoupon, resetCoupon } = useCoupon();
 	const [startTimer, setStartTimer] = useState<boolean>(false);
 	const [couponName, setCouponName] = useState("");
 
@@ -26,27 +29,41 @@ const PaymentCoupon = memo(() => {
 	const urlkeys = products.map((item) => item.URLKey);
 
 	const handleStart = async () => {
-		try {
-			const { DiscountAmount } = await couponService({
-				couponName,
-				urlkeys: urlkeys,
-			});
+		if (products.length > 0)
+			try {
+				const { DiscountAmount } = await couponService({
+					couponName,
+					urlkeys: urlkeys,
+				});
 
-			setCoupon({ DiscountAmount });
+				setCoupon({ DiscountAmount });
 
-			if (DiscountAmount) {
-				if (startTimer) {
-					setStartTimer(true);
-					timerRef.current?.start();
-					return;
+				if (DiscountAmount) {
+					if (startTimer) {
+						setStartTimer(true);
+						timerRef.current?.start();
+						return;
+					}
+					timerRef.current?.restart();
 				}
-				timerRef.current?.restart();
-			}
 
-			toast.success("Cupom aplicado!");
-		} catch (_e) {
-			toast.error("Cupom indisponível");
+				toast.success("Cupom aplicado!");
+			} catch (_e) {
+				toast.error("Cupom indisponível");
+			}
+		return toast.error("Não há produtos no carrinho.");
+	};
+
+	const handlePurchase = () => {
+		if (products.length > 0) {
+			return toast.error("Não há produtos no carrinho.");
 		}
+
+		if (session.status === "unauthenticated") {
+			return toast.error("Faça login para continuar a compra!");
+		}
+
+		return redirect("/checkout");
 	};
 
 	if (path === "/carrinho")
@@ -73,17 +90,12 @@ const PaymentCoupon = memo(() => {
 					Inserir cupom
 				</Button>
 
-				<Link
-					className={cn(
-						buttonVariants({
-							variant: "default",
-						}),
-						"w-full bg-accent-primary",
-					)}
-					href="/checkout"
+				<Button
+					className="w-full bg-accent-primary"
+					onClick={handlePurchase}
 				>
 					Prosseguir com a compra
-				</Link>
+				</Button>
 			</div>
 		);
 	return null;

@@ -98,6 +98,23 @@ const categoryUrlKeysMap: Record<number, string> = {
 	7: "concursos",
 	9: "atualizacao-e-pratica",
 };
+
+const productGroup = {
+	UNIQUE: 1,
+	COMBO: 2,
+	PMG: 3
+}
+
+const productType = {
+	COURSE: 1,
+	BOOK: 2,
+	EBOOK: 3,
+	PHYSICAL_PRODUCT: 4,
+	COMBO: 5,
+	EVENT: 6,
+	BIPE_COIN: 7
+}
+
 export {
 	type CategoryUrlKey,
 	CategoryIds,
@@ -106,4 +123,6 @@ export {
 	categoryEnum,
 	categoryUrlKeysMap,
 	categories,
+	productGroup,
+	productType
 };

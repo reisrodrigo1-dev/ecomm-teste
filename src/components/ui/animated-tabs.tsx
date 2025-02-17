@@ -16,10 +16,10 @@ const TabsList = React.forwardRef<
 >(({ className, ...props }, ref) => {
 	// Estado para posição/dimensão do indicador
 	const [indicatorStyle, setIndicatorStyle] = useState({
-		left: 0,
-		top: 0,
-		width: 0,
-		height: 0,
+		left: 151,
+		top: 4,
+		width: 116,
+		height: 44,
 	});
 	// Estado para cor do indicador
 	const [indicatorBgColor, setIndicatorBgColor] = useState("bg-background");
@@ -40,16 +40,18 @@ const TabsList = React.forwardRef<
 					const tabsRect = tabsListRef.current.getBoundingClientRect();
 
 					// Atualiza posição e tamanho do indicador
+
 					setIndicatorStyle({
 						left: activeRect.left - tabsRect.left,
-						top: activeRect.top - tabsRect.top,
+						top: 4,
 						width: activeRect.width,
-						height: activeRect.height,
+						height: 44,
 					});
 
 					// Pega a classe de cor (data-color) do trigger ativo
 					const colorClass =
-						activeTab.getAttribute("data-color") ?? "bg-background";
+						activeTab.getAttribute("data-color") ??
+						"bg-background-accent-primary";
 					setIndicatorBgColor(colorClass);
 				}
 			}
@@ -76,6 +78,10 @@ const TabsList = React.forwardRef<
 			observer.disconnect();
 		};
 	}, []);
+
+	useEffect(() => {
+		console.log(indicatorStyle);
+	}, [indicatorStyle]);
 
 	return (
 		<div

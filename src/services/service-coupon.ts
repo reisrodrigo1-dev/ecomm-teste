@@ -1,3 +1,4 @@
+'use server'
 import { env } from "@/env";
 import { getToken } from "./service-token";
 
@@ -18,8 +19,9 @@ const couponService = async ({
 		),
 	);
 
+
 	const res = await Promise.all(promise);
-	const jsonPromises = res.map((r) => r.json());
+	const jsonPromises = res.map(async (r) => await r.json());
 	const values: Coupon["checkoutDetails"][] = await Promise.all(jsonPromises);
 
 	const discount = values.reduce(

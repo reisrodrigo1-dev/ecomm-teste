@@ -59,7 +59,7 @@ const ProductCard = memo(({ product, className }: ProductCardProps) => {
 								loading="lazy"
 								alt={product.Name}
 								className="rounded-3xl"
-								sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+								sizes="(max-width: 768px) 100vw, (max-width: 1200px) 70vw, 33vw"
 							/>
 						</AspectRatio>
 						<ProductLabel
