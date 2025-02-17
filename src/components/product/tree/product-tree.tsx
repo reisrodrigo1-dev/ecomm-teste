@@ -44,7 +44,7 @@ const ProductTree = () => {
 			onOpenChange={handleisOpen}
 			open={isOpen}
 		>
-			<DialogContent className="w-max max-w-4xl bg-background/50 backdrop-blur-2xl">
+			<DialogContent className="w-max max-w-4xl bg-background">
 				<DialogHeader>
 					<DialogTitle>Selecione o produto filho</DialogTitle>
 					<DialogDescription>Escolha um dos produtos!</DialogDescription>
@@ -81,7 +81,7 @@ const ProductTree = () => {
 										{...register("sku")}
 									/>
 									<Label
-										className="btn-outline transition-colors peer-checked:bg-accent-primary peer-data-[state=checked]:text-destructive-foreground"
+										className="btn-outline max-w-[300px] text-center leading-5 transition-colors peer-checked:bg-accent-primary peer-checked:text-muted peer-data-[state=checked]:text-destructive-foreground"
 										htmlFor={item.SKU}
 									>
 										{item.Name}
