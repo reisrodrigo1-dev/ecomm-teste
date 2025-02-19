@@ -12,7 +12,7 @@ const BannerStripe = ({ name, url }: BannerStripeProps) => {
 		<Link
 			href={"https://conteudo.meucurso.com.br/oab-2-fase-meucurso"}
 			target="_blank"
-			className="relative flex h-max w-full max-w-[450px] md:max-w-[1820px] "
+			className="relative flex h-max w-full max-w-[450px] md:max-w-[1840px]"
 		>
 			{/* to be defined */}
 			<AspectRatio ratio={10}>

@@ -25,6 +25,10 @@ interface CartSheetProps {
 const CartSheet = ({ children }: CartSheetProps) => {
 	const { products, subtotal } = useCart();
 
+	console.log(products);
+
+	console.log(subtotal);
+
 	return (
 		<Sheet>
 			<SheetTrigger asChild>{children}</SheetTrigger>

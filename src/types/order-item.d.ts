@@ -34,7 +34,7 @@ interface OrderItem extends Product {
 	// Processed: boolean;
 	// Product: any;
 	// ProductId: number;
-	// ProductName: string;
+	ProductName: string;
 	// ProductStock: any;
 	// ProductStockId: number;
 	// ProductTypeId: number;
@@ -47,7 +47,7 @@ interface OrderItem extends Product {
 	// SmallImageUrl: string;
 	// StoreId: number;
 	// StudentId: number;
-	// TotalPrice: number;
+	TotalPrice: number;
 	// TotalPriceMoney: string;
 	// TotalProportionalDiscount: number;
 	// TransferAmount: any;
