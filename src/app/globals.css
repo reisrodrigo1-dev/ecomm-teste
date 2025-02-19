@@ -5,9 +5,6 @@
 @config '../../tailwind.config.ts';
 
 @theme {
-	--spacing-normal: 1440px;
-	--spacing-large: 1820px;
-
 	/* COLORS  */
 
 	--color-background: oklch(100% 0 0);
@@ -73,6 +70,9 @@
 
 	--animate-fill-slow: fill-slow 9s linear;
 
+	--animate-appear: appear .3s ease-out forwards;
+	--animate-disappear: disappear .3s ease-out forwards;
+
 	/* KEYFRAMES  */
 
 	@keyframes fill-slow {
@@ -82,6 +82,31 @@
 
 		100% {
 			width: 100%;
+		}
+	}
+	@keyframes appear {
+		from {
+			opacity: 0;
+			height: 0;
+			transform: translateY(-10px);
+		}
+		to {
+			opacity: 1;
+			height: var(--radix-accordion-content-height);
+			transform: translateY(0);
+		}
+	}
+
+	@keyframes disappear {
+		from {
+			opacity: 1;
+			height: var(--radix-accordion-content-height);
+			transform: translateY(0);
+		}
+		to {
+			opacity: 0;
+			height: 0;
+			transform: translateY(-10px);
 		}
 	}
 }
@@ -127,11 +152,11 @@
 }
 
 @utility contain {
-	@apply flex w-full px-10 2xl:max-w-large;
+	@apply flex w-full px-10 2xl:max-w-[1820px];
 }
 
 @utility btn {
-	@apply h-10 px-4 py-2 w-full inline-flex items-center cursor-pointer justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50;
+	@apply min-h-10 px-4 py-2 w-full inline-flex items-center cursor-pointer justify-center gap-2 rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50;
 }
 
 @utility btn-outline {

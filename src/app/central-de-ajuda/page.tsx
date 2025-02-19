@@ -100,7 +100,7 @@ export default function CentralDeAjudaPage() {
 					<Separator />
 				</h2>
 				<div>
-					<div className="w-[300px] rounded-lg bg-neutral-500/10 px-4 md:w-[850px] dark:bg-neutral-700/20">
+					<div className="w-[300px] rounded-lg bg-neutral-500/5 px-4 shadow-lg md:w-[850px] dark:bg-neutral-700/20">
 						<HelpAccordion>
 							{faqArray.map((item) => (
 								<HelpAccordionItem

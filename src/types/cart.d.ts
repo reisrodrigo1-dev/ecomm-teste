@@ -6,5 +6,6 @@ interface Cart {
 	updateSubtotal: () => void;
 	fetchCartItems: VoidFunction;
 	deleteCartItems: (SKU: string) => void;
-	addCartItem: (product: CartProduct) => void;
+	addCartItem: (product: Product, orderId?: number) => void;
+	resetCart: () => void;
 }

@@ -19,7 +19,7 @@ const SearchBar = () => {
 			id="search"
 			className="flex w-full max-w-[670px] items-center justify-center"
 		>
-			<label className="flex h-11 flex-1 cursor-text items-center gap-3 rounded-full border-[1px] border-gray-400/45 p-1 px-[14px] text-sm focus-within:border-red-700 hover:border-2 hover:border-red-700">
+			<label className="flex h-11 flex-1 cursor-text items-center gap-3 rounded-full border border-gray-400/45 p-1 px-[14px] text-sm focus-within:ring-2 focus-within:ring-red-700 hover:border-red-700/40 ">
 				<Button
 					type="submit"
 					variant={"ghost"}
@@ -35,7 +35,7 @@ const SearchBar = () => {
 					</h2>
 				</Button>
 				<input
-					className="flex bg-transparent outline-hidden"
+					className="flex bg-transparent outline-hidden w-full"
 					placeholder="Pesquisar..."
 					name="search"
 					id="search"

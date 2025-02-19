@@ -1,4 +1,6 @@
+import { productGroup, productType } from "@/constants/products-data";
 import { type ClassValue, clsx } from "clsx";
+import type { Session } from "next-auth";
 import { twMerge } from "tailwind-merge";
 
 function cn(...inputs: ClassValue[]) {
@@ -9,4 +11,53 @@ function priceBr(price: string | number) {
 	return price.toLocaleString("pt-br", { style: "currency", currency: "BRL" });
 }
 
-export { cn, priceBr };
+const updateChildrenSelected = (item: Product): Product => {
+	const updatedItem = { ...item };
+	const stack = [updatedItem];
+	const processed = new Set();
+
+	while (stack.length > 0) {
+		const currentItem = stack.pop();
+
+		if (processed.has(currentItem?.ProductId)) continue;
+		processed.add(currentItem?.ProductId);
+
+		if (currentItem && currentItem.Children.length > 0) {
+			for (let i = currentItem.Children.length - 1; i >= 0; i--) {
+				const child = currentItem.Children[i];
+
+				switch (true) {
+					// Caso 1: Produto filho UNICO e pai tipo PMG
+					case child.ProductGroupId === productGroup.UNIQUE &&
+						currentItem.ProductGroupId === productGroup.PMG:
+						child.Selected = false;
+						currentItem.Selected = false;
+						break;
+
+					// Caso 2: Produto filho tipo 1, não tipo 3 e pai tipo 2
+					case child.ProductGroupId === productGroup.UNIQUE &&
+						child.ProductTypeId !== productType.EBOOK &&
+						currentItem.ProductGroupId === productGroup.COMBO:
+						child.Selected = true;
+						break;
+
+					// Caso 3: Produto filho tipo 2 e pai tipo 3
+					case child.ProductGroupId === productGroup.COMBO &&
+						currentItem.ProductGroupId === productGroup.PMG:
+						child.Selected = false;
+						break;
+
+					// Caso padrão: Todos os outros casos
+					default:
+						child.Selected = true;
+						break;
+				}
+
+				stack.push(child);
+			}
+		}
+	}
+	return updatedItem;
+};
+
+export { cn, priceBr, updateChildrenSelected };

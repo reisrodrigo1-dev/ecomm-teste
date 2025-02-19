@@ -1,6 +1,10 @@
 "use client";
+import type { BannerId } from "@/constants/banners-data";
 import { useWindowSize } from "@/hooks/window-size";
+import { useBanner } from "@/services/client/service-banner-client";
 import Autoplay from "embla-carousel-autoplay";
+import useEmblaCarousel from "embla-carousel-react";
+import { useState } from "react";
 import {
 	Carousel,
 	CarouselContent,
@@ -10,11 +14,12 @@ import {
 import { Banner } from "./banner";
 
 interface BannerCarouselProps {
-	banner?: Banner[];
+	banners?: Banner[];
 }
 
-const BannerCarousel = ({ banner }: BannerCarouselProps) => {
+const BannerCarousel = ({ banners }: BannerCarouselProps) => {
 	const { width } = useWindowSize();
+
 	const autoplay = Autoplay({
 		delay: 9000,
 		playOnInit: true,
@@ -32,13 +37,13 @@ const BannerCarousel = ({ banner }: BannerCarouselProps) => {
 				align: "end",
 			}}
 			plugins={[autoplay]}
-			className=""
+			className="max-w-[445px] md:max-w-[1840px]"
 		>
-			<CarouselContent className="m-0 max-w-[370px] gap-0 md:max-w-[1840px]">
-				{banner?.map((item) => (
+			<CarouselContent className="m-0 gap-0">
+				{banners?.map((item, index) => (
 					<CarouselItem
 						key={item.BannerId}
-						className="flex max-w-[370px] border-none p-0 sm:max-w-none"
+						className="flex max-w-[445px] border-none p-0 sm:max-w-none"
 					>
 						<Banner
 							isMobile={isMobile ? isMobile : false}

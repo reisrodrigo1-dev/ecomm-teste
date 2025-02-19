@@ -4,11 +4,12 @@ import { priceBr } from "@/lib/utils";
 import { useCart } from "@/store/cart-store";
 import { X } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 
 const CartProductCard = ({ product }: { product: CartProduct }) => {
-	const { Name, Price, SmallImageUrl: img, SKU } = product;
+	const { Name, SpecialPrice, SmallImageUrl: img, SKU, URLKey } = product;
 	const { deleteCartItems } = useCart();
-	const _route = () => {
+	const route = () => {
 		return categoryUrlKeysMap[product.ApiEcommerceFrontEndTypes] || "default";
 	};
 
@@ -17,26 +18,32 @@ const CartProductCard = ({ product }: { product: CartProduct }) => {
 	};
 
 	return (
-		<div className="flex w-full items-start gap-5 py-3 first:pt-0 last:pb-0">
-			<Image
-				priority
-				className=" rounded-lg"
-				alt={Name}
-				src={img}
-				height={100}
-				width={100}
-				title={Name}
-				loading="eager"
-			/>
-			<div className="col gap-2">
-				<h2
+		<div className="flex items-start rounded-xl bg-accent p-2">
+			<Link
+				href={`/produto/${route()}/${URLKey}`}
+				className="flex w-full items-start gap-5 first:pt-0 last:pb-0"
+			>
+				<Image
+					className=" rounded-lg"
+					alt={Name}
+					src={img}
+					height={66}
+					width={100}
 					title={Name}
-					className="line-clamp-1 font-semibold text-muted-foreground"
-				>
-					{Name}
-				</h2>
-				<h3 className="text-accent-primary text-sm">{priceBr(Price)}</h3>
-			</div>
+					loading="lazy"
+				/>
+				<div className="col gap-2">
+					<h2
+						title={Name}
+						className="line-clamp-1 font-semibold text-muted-foreground"
+					>
+						{Name}
+					</h2>
+					<h3 className="text-accent-primary text-sm">
+						{priceBr(SpecialPrice)}
+					</h3>
+				</div>
+			</Link>
 			<button
 				type="button"
 				className="cursor-pointer rounded-2xl p-2 hover:bg-accent"

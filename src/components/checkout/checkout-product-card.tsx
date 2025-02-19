@@ -10,7 +10,7 @@ interface CheckoutProductCardProps {
 }
 
 const CheckoutProductCard = ({ product }: CheckoutProductCardProps) => {
-	const { Children, SmallImageUrl: img, Name, Price, SKU } = product;
+	const { SmallImageUrl: img, Name, SpecialPrice, SKU } = product;
 	const { deleteCartItems } = useCart();
 
 	const handleDeleteItem = () => {
@@ -18,7 +18,7 @@ const CheckoutProductCard = ({ product }: CheckoutProductCardProps) => {
 	};
 
 	return (
-		<div className="flex w-full gap-5 overflow-hidden rounded-2xl border-2 border-accent-foreground/10 shadow-lg">
+		<div className="flex w-full gap-5 overflow-hidden rounded-2xl border border-accent-foreground/10 shadow-lg">
 			<Image
 				width={210}
 				height={140}
@@ -27,7 +27,7 @@ const CheckoutProductCard = ({ product }: CheckoutProductCardProps) => {
 			/>
 			<div className="col justify-center ">
 				<h2>{Name}</h2>
-				<span>{priceBr(Price)}</span>
+				<span>{priceBr(SpecialPrice)}</span>
 			</div>
 			<div className="flex flex-1 justify-end p-2">
 				<Button

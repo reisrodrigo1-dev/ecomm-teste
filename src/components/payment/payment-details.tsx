@@ -21,7 +21,7 @@ const PaymentDetails = (_props: PaymentCardProps) => {
 		<div className="col gap-4 [&>div]:flex [&>div]:gap-4 [&_div_p]:flex-1 [&_div_p]:text-gray-400">
 			<div>
 				<p>Subtotal:</p>
-				<h3>{priceBr(subtotal) || 0}</h3>
+				<h3>{priceBr(subtotal)}</h3>
 			</div>
 			<div>
 				<p>Cupom:</p>
@@ -30,7 +30,7 @@ const PaymentDetails = (_props: PaymentCardProps) => {
 			<Separator />
 			<div>
 				<p>Total:</p>
-				<h3>{priceBr(total) || 0}</h3>
+				<h3>{priceBr(total)}</h3>
 			</div>
 		</div>
 	);

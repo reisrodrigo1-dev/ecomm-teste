@@ -6,14 +6,10 @@ import { NavButtons } from "./nav-buttons";
 const Nav = () => {
 	return (
 		<nav className="sticky top-0 flex w-full items-center justify-between">
-			<Link
-				href="/"
-				className="grayscale dark:invert"
-			>
-				<Logo
-					height={10}
-					width={140}
-				/>
+			<Link href="/">
+				<div className="relative w-[150px] dark:invert">
+					<Logo />
+				</div>
 			</Link>
 			<SearchBar />
 			<NavButtons />

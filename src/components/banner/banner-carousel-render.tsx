@@ -8,11 +8,7 @@ interface BannerCarouselRenderProps {
 const BannerCarouselRender = async ({ id }: BannerCarouselRenderProps) => {
 	const banners = await getBanners(id);
 
-	return (
-		<div className="max-w-[350px] sm:max-w-none">
-			<BannerCarousel banner={banners} />
-		</div>
-	);
+	return <BannerCarousel banners={banners} />;
 };
 
 export { BannerCarouselRender, type BannerCarouselRenderProps };

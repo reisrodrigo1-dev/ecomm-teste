@@ -1,13 +1,15 @@
 "use client";
 import { DiscountBadge } from "@/components/price/discount-badge";
 import { Price } from "@/components/price/price";
+import { Spinner } from "@/components/special/spinner";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { categoryUrlKeysMap } from "@/constants/products-data";
 import { cn } from "@/lib/utils";
 import { useCart } from "@/store/cart-store";
+import { useProductTree } from "@/store/product-tree-store";
 import Image from "next/image";
 import Link from "next/link";
-import { memo } from "react";
+import { memo, useState } from "react";
 import { toast } from "sonner";
 import { Button } from "../../ui/button";
 import { Card, CardContent, CardFooter, CardHeader } from "../../ui/card";
@@ -19,19 +21,20 @@ interface ProductCardProps {
 }
 
 const ProductCard = memo(({ product, className }: ProductCardProps) => {
+	const [loading, setLoading] = useState(false);
+
 	const route = () => {
 		return categoryUrlKeysMap[product.ApiEcommerceFrontEndTypes] || "default";
 	};
-	const { addCartItem, products } = useCart();
 
-	const handleAddToCart = () => {
-		if (products.find((item) => item.SKU === product.SKU)) {
-			toast.error("O produto já está no carrinho...");
-			return;
-		}
-		addCartItem({ ...product });
+	const { addProduct } = useProductTree();
 
-		toast.success("Produto adicionado ao carrinho!");
+	const handleAddToCart = async () => {
+		setLoading(true);
+		try {
+			await addProduct({ product });
+			setLoading(false);
+		} catch {}
 	};
 
 	return (
@@ -63,7 +66,7 @@ const ProductCard = memo(({ product, className }: ProductCardProps) => {
 								loading="lazy"
 								alt={product.Name}
 								className="rounded-3xl"
-								sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+								sizes="(max-width: 768px) 100vw, (max-width: 1200px) 70vw, 33vw"
 							/>
 						</AspectRatio>
 						<ProductLabel
@@ -84,7 +87,9 @@ const ProductCard = memo(({ product, className }: ProductCardProps) => {
 					onClick={handleAddToCart}
 					className="rounded-full"
 					variant={"mc"}
+					disabled={loading}
 				>
+					{loading && <Spinner />}
 					Matricule-se
 				</Button>
 				<Button

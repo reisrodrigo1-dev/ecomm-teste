@@ -1,9 +1,10 @@
 "use client";
-import { CartSheet } from "@/components/cart/cart-sheet";
+import { ProductTree } from "@/components/product/tree/product-tree";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { SessionProvider } from "next-auth/react";
 import { ThemeProvider } from "next-themes";
 import NextTopLoader from "nextjs-toploader";
-import type { ReactNode } from "react";
+import { type ReactNode, useEffect } from "react";
 import { Toaster } from "sonner";
 import { ModalContext } from "./modal-context";
 
@@ -16,14 +17,16 @@ const ContextWrapper = ({ children }: { children: ReactNode }) => {
 			defaultTheme="light"
 			enableSystem
 		>
-			<QueryClientProvider client={queryClient}>
+			<SessionProvider>
 				<ModalContext>
-					<NextTopLoader color="#D24159" />
-					{children}
-					<Toaster richColors />
-					<CartSheet />
+					<QueryClientProvider client={queryClient}>
+						<NextTopLoader color="#D24159" />
+						{children}
+						<ProductTree />
+						<Toaster richColors />
+					</QueryClientProvider>
 				</ModalContext>
-			</QueryClientProvider>
+			</SessionProvider>
 			{/* <Script
 				type="text/javascript"
 				id="ra-embed-verified-seal"

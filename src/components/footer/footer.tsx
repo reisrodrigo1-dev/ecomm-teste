@@ -23,12 +23,11 @@ const Footer = () => {
 			<div className="col contain max-w- py-10">
 				<section className="col w-full justify-between gap-20 sm:flex-row md:gap-0">
 					<div className="col items-center">
-						<Link href={"/"}>
-							<Logo
-								height={0}
-								width={200}
-								className="grayscale invert"
-							/>
+						<Link
+							href={"/"}
+							className="relative w-[200px]"
+						>
+							<Logo className="grayscale invert" />
 						</Link>
 						<div className="flex w-full items-center justify-evenly">
 							<Link

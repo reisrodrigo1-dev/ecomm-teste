@@ -1,0 +1,32 @@
+import { LoginForm } from "@/components/auth/login/login-form";
+import type { ReactNode } from "react";
+import {
+	Dialog,
+	DialogContent,
+	DialogDescription,
+	DialogHeader,
+	DialogPortal,
+	DialogTitle,
+	DialogTrigger,
+} from "../../ui/dialog";
+
+const LoginModal = ({ children }: { children: ReactNode }) => {
+	return (
+		<Dialog>
+			<DialogTrigger asChild>{children}</DialogTrigger>
+			<DialogPortal>
+				<DialogContent>
+					<DialogHeader>
+						<DialogTitle>Bem vindo ao MeuCurso</DialogTitle>
+						<DialogDescription>Entre com sua conta!</DialogDescription>
+					</DialogHeader>
+					<div className="p-2">
+						<LoginForm />
+					</div>
+				</DialogContent>
+			</DialogPortal>
+		</Dialog>
+	);
+};
+
+export { LoginModal };

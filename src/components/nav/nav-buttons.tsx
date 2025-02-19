@@ -1,50 +1,22 @@
-"use client";
-import { useModal } from "@/context/modal-context";
-import { useCart } from "@/store/cart-store";
-import { Question, ShoppingCart, User } from "@phosphor-icons/react/dist/ssr";
-import Link from "next/link";
+import { ButtonCart } from "@/components/buttons/button-cart";
+import { ButtonHelpCenter } from "@/components/buttons/button-help-center";
+import { ButtonLogin } from "@/components/buttons/button-login";
+import { ButtonStudentArea } from "@/components/buttons/button-student-area";
+import { ButtonUser } from "@/components/buttons/button-user";
+import serviceSession from "@/services/service-session";
 import { memo } from "react";
-import DATA from "../../constants/nav-constants.json";
-import { CustomTooltip } from "../tooltip/custom-tooltip";
-import { Button } from "../ui/button";
 
 interface NavButtonsProps {}
 
-const NavButtons = memo((_props: NavButtonsProps) => {
-	const { HELP_CENTER, LOGIN_BUTTON, CART } = DATA;
-	const { products } = useCart();
-	const { handleOpenCartModal, handleOpenLoginModal } = useModal();
+const NavButtons = memo(async (_props: NavButtonsProps) => {
+	const session = await serviceSession();
 	return (
 		<div className="flex gap-3">
-			<CustomTooltip content={LOGIN_BUTTON.TOOL_TIP_TEXT}>
-				<Button variant={"secondary"}>
-					<User size={20} />
-				</Button>
-			</CustomTooltip>
-			<CustomTooltip content={HELP_CENTER.TOOL_TIP_TEXT}>
-				<Link href={HELP_CENTER.LINK}>
-					<Button variant={"secondary"}>
-						<Question
-							weight="fill"
-							size={20}
-						/>
-					</Button>
-				</Link>
-			</CustomTooltip>
-			<CustomTooltip content={CART.TOOL_TIP_TEXT}>
-				<Button
-					onClick={handleOpenCartModal}
-					variant={"secondary"}
-					className="relative"
-				>
-					{products.length > 0 && (
-						<span className="-top-2 -right-2 absolute flex size-5 items-center justify-center rounded-full bg-accent-primary text-accent text-xs">
-							{products.length}
-						</span>
-					)}
-					<ShoppingCart size={20} />
-				</Button>
-			</CustomTooltip>
+			{!session?.user && <ButtonLogin />}
+			{session?.user && <ButtonUser />}
+			<ButtonStudentArea />
+			<ButtonHelpCenter />
+			<ButtonCart />
 		</div>
 	);
 });

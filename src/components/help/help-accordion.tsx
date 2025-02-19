@@ -23,7 +23,7 @@ const HelpAccordionItem = ({
 			<AccordionTrigger className="text-start font-semibold text-lg">
 				{title}
 			</AccordionTrigger>
-			<AccordionContent className="text-justify text-base">
+			<AccordionContent className="rounded-lg rounded-t-none bg-accent-foreground/5 p-4 text-justify text-base last:mb-6">
 				{children}
 			</AccordionContent>
 		</AccordionItem>
