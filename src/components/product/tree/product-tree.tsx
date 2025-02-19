@@ -8,23 +8,29 @@ import {
 	DialogDescription,
 	DialogFooter,
 	DialogHeader,
-	DialogOverlay,
 	DialogTitle,
 } from "@/components/ui/dialog";
-import { Form } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { useCart } from "@/store/cart-store";
 import { useProductTree } from "@/store/product-tree-store";
+import { useSession } from "next-auth/react";
 import Image from "next/image";
-import { type FormEvent, useState } from "react";
+import { type FormEvent, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 
 const ProductTree = () => {
 	const { handleisOpen, isOpen, product, addProduct } = useProductTree();
-
+	const [loading, setLoading] = useState(false);
+	const session = useSession();
 	const { register, watch } = useForm({});
+	const { fetchCartItems } = useCart();
+
+	useEffect(() => {
+		if (session.status === "authenticated") {
+			fetchCartItems();
+		}
+	}, [session.status, fetchCartItems]);
 
 	const handleAddToCart = async (e: FormEvent) => {
 		e.preventDefault();
@@ -32,10 +38,15 @@ const ProductTree = () => {
 		const newProduct = product?.Children.find((item) => item.SKU === value);
 
 		if (newProduct && product) {
-			console.log(product.SmallImageUrl);
-			addProduct({
-				product: { ...newProduct, SmallImageUrl: product.SmallImageUrl },
-			});
+			setLoading(true);
+			try {
+				await addProduct({
+					product: { ...newProduct, SmallImageUrl: product.SmallImageUrl },
+				});
+
+				setLoading(false);
+				handleisOpen();
+			} catch {}
 		}
 	};
 
@@ -97,8 +108,10 @@ const ProductTree = () => {
 						form="tree-form"
 						variant={"outline"}
 						type="submit"
+						disabled={loading}
 					>
-						Selecionar item
+						{loading && <Spinner />}
+						{!loading && "Selecionar item"}
 					</Button>
 					<DialogClose asChild>
 						<Button variant={"mc"}>Fechar</Button>

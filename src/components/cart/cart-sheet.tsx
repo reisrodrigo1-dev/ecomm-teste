@@ -23,9 +23,7 @@ interface CartSheetProps {
 }
 
 const CartSheet = ({ children }: CartSheetProps) => {
-	const { products, subtotal, fetchCartItems } = useCart();
-
-	useEffect(() => {});
+	const { products, subtotal } = useCart();
 
 	return (
 		<Sheet>
@@ -49,7 +47,7 @@ const CartSheet = ({ children }: CartSheetProps) => {
 							Barra lateral de carrinho
 						</SheetDescription>
 					</SheetHeader>
-					<div className="col flex-1 items-center divide-y-2 overflow-auto p-6">
+					<div className="col flex-1 items-center gap-3 overflow-auto p-3">
 						{products.map((items) => (
 							<CartProductCard
 								product={items}

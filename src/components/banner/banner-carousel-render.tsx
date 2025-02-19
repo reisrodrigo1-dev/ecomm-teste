@@ -8,7 +8,7 @@ interface BannerCarouselRenderProps {
 const BannerCarouselRender = async ({ id }: BannerCarouselRenderProps) => {
 	const banners = await getBanners(id);
 
-	return <BannerCarousel banner={banners} />;
+	return <BannerCarousel banners={banners} />;
 };
 
 export { BannerCarouselRender, type BannerCarouselRenderProps };

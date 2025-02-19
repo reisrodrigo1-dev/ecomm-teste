@@ -8,16 +8,22 @@ interface ProductTree {
 	isOpen: boolean;
 	product: Product | null;
 	handleisOpen: () => void;
-	addProduct: ({ product }: { product: Product }) => void;
+	addProduct: ({ product }: { product: Product }) => Promise<void>;
 }
 
-const useProductTree = create<ProductTree>()((set, get) => ({
+const useProductTree = create<ProductTree>()((set) => ({
 	isOpen: false,
 	product: null,
 
 	addProduct: async ({ product }) => {
+		const productExist = useCart
+			.getState()
+			.products.find((tmpProduct) => tmpProduct.SKU === product.SKU);
 
-		console.log(product)
+		if (productExist) {
+			toast.error("O produto já está no carrinho...");
+			return;
+		}
 
 		if (product.ProductParentSku) {
 			const data = await addCartItems([
@@ -26,45 +32,34 @@ const useProductTree = create<ProductTree>()((set, get) => ({
 					price: product.SpecialPrice,
 					qty: 1,
 					name: product.Name,
-					imgUrl: product.SmallImageUrl
-				}])
-
+					imgUrl: product.SmallImageUrl,
+				},
+			]);
 
 			if (data) {
-				useCart.getState().addCartItem(
-					{ ...product }, data.OrderId
-				)
-				return toast.success("Produto adicionado no carrinho");
+				useCart.getState().addCartItem({ ...product }, data.OrderId);
+				toast.success("Produto adicionado no carrinho");
+				return;
 			}
-			return toast.error("Algo deu errado...")
+			toast.error("Algo deu errado...");
+			return;
 		}
 
 		const singleProduct = await getSingleProductBySlug(product.URLKey);
-		const orderId = useCart.getState().orderId
-
-
+		const orderId = useCart.getState().orderId;
 
 		const needsToSelect = singleProduct?.Children.some(
 			(item) => [1, 2].includes(item.ProductGroupId) && !item.Selected,
 		);
 
 		if (!needsToSelect) {
-			const productExist = useCart.getState().products.find(
-				(tmpProduct) => tmpProduct.SKU === singleProduct.SKU,
-			);
-
-			if (productExist) {
-				toast.error("O produto já está no carrinho...")
-				return
-			}
-
 			const data = await addCartItems([
 				{
 					...singleProduct,
 					price: singleProduct.SpecialPrice,
 					qty: 1,
 					name: singleProduct.Name,
-					imgUrl: singleProduct.SmallImageUrl
+					imgUrl: singleProduct.SmallImageUrl,
 				},
 			]);
 
@@ -74,14 +69,17 @@ const useProductTree = create<ProductTree>()((set, get) => ({
 
 			useCart.getState().addCartItem({ ...singleProduct });
 
-			return toast.success("Produto adicionado no carrinho");
+			toast.success("Produto adicionado no carrinho");
+			return;
 		}
 
 		if (needsToSelect) {
-			return set((state) => ({
+			set((state) => ({
 				isOpen: !state.isOpen,
 				product: singleProduct,
 			}));
+
+			return;
 		}
 	},
 

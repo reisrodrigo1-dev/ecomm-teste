@@ -1,40 +1,59 @@
-'use server'
+"use server";
 import { env } from "@/env";
+import serviceSession from "@/services/service-session";
 import { getToken } from "./service-token";
 
-const couponService = async ({
+const couponServiceLogged = async ({
+	coupon,
 	orderId,
-	urlkeys,
-	couponName,
 }: {
-	orderId?: number;
+	orderId: number;
+	coupon: string;
+}): Promise<Coupon["checkoutDetails"]["DiscountAmount"]> => {
+	const session = await serviceSession();
+	const response = await fetch(
+		`${env.API_ECOMM_PREFIX}/Coupons/ValidCoupon?OrderId=${orderId}&CouponName=${coupon}`,
+		{ headers: { Authorization: `Bearer ${session?.user.Token}` } },
+	);
+
+	const { DiscountAmount }: Coupon["checkoutDetails"] = await response.json();
+
+	return DiscountAmount;
+};
+
+const couponServiceNotLogged = async ({
+	urlkeys,
+	coupon,
+}: {
 	urlkeys: string[];
-	couponName: string;
-}): Promise<Pick<Coupon["checkoutDetails"], "DiscountAmount">> => {
+	coupon: string;
+}): Promise<Coupon["checkoutDetails"]["DiscountAmount"]> => {
 	const token = await getToken();
 	const promise = urlkeys.map((item) =>
 		fetch(
-			`${env.API_ECOMM_PREFIX}/Coupons/CheckCoupon?urlKey=${item}&couponName=${couponName}`,
+			`${env.API_ECOMM_PREFIX}/Coupons/CheckCoupon?urlKey=${item}&couponName=${coupon}`,
 			{ headers: { Authorization: `Bearer ${token}` } },
 		),
 	);
 
-
 	const res = await Promise.all(promise);
-	const jsonPromises = res.map(async (r) => await r.json());
+
+	const jsonPromises = res.map(async (r) => r.ok && (await r.json()));
 	const values: Coupon["checkoutDetails"][] = await Promise.all(jsonPromises);
 
-	const discount = values.reduce(
+	const filteredValues = values.filter((i) => i.DiscountAmount > 0);
+
+	const discount = filteredValues.reduce(
 		(total, discount) => total + discount.DiscountAmount,
 		0,
 	);
 
-	return {
-		DiscountAmount: discount,
-	};
+	console.log(filteredValues, discount);
+
+	return discount;
 };
 
-export { couponService };
+export { couponServiceNotLogged, couponServiceLogged };
 
 // Promise<
 // 	Coupon["checkoutDetails"]

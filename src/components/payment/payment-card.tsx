@@ -1,3 +1,4 @@
+import { PaymentButton } from "@/components/payment/payment-button";
 import { PaymentCoupon } from "./payment-coupon";
 import { PaymentDetails } from "./payment-details";
 
@@ -6,6 +7,7 @@ const PaymentCard = () => {
 		<div className="card h-max w-full max-w-80 gap-4 rounded-xl">
 			<PaymentDetails />
 			<PaymentCoupon />
+			<PaymentButton />
 		</div>
 	);
 };

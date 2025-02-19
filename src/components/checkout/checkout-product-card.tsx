@@ -10,7 +10,7 @@ interface CheckoutProductCardProps {
 }
 
 const CheckoutProductCard = ({ product }: CheckoutProductCardProps) => {
-	const { SmallImageUrl: img, Name, Price, SKU } = product;
+	const { SmallImageUrl: img, Name, SpecialPrice, SKU } = product;
 	const { deleteCartItems } = useCart();
 
 	const handleDeleteItem = () => {
@@ -27,7 +27,7 @@ const CheckoutProductCard = ({ product }: CheckoutProductCardProps) => {
 			/>
 			<div className="col justify-center ">
 				<h2>{Name}</h2>
-				<span>{priceBr(Price)}</span>
+				<span>{priceBr(SpecialPrice)}</span>
 			</div>
 			<div className="flex flex-1 justify-end p-2">
 				<Button

@@ -1,12 +1,12 @@
 interface UserAddressState {
 	StateId: number;
 	ShortCode: number;
-	Name: any;
+	Name: string;
 	ShortName: any;
 	RegionId: any;
 	CountryId: number;
 	Country: UserAddressCountry;
-	CryptId: any;
+	CryptId: string;
 	CompanyId: any;
 	InsertedBy: any;
 	NumberOfRecords: any;

@@ -1,5 +1,6 @@
 import { productGroup, productType } from "@/constants/products-data";
 import { type ClassValue, clsx } from "clsx";
+import type { Session } from "next-auth";
 import { twMerge } from "tailwind-merge";
 
 function cn(...inputs: ClassValue[]) {
@@ -41,7 +42,8 @@ const updateChildrenSelected = (item: Product): Product => {
 						break;
 
 					// Caso 3: Produto filho tipo 2 e pai tipo 3
-					case child.ProductGroupId === productGroup.COMBO && currentItem.ProductGroupId === productGroup.PMG:
+					case child.ProductGroupId === productGroup.COMBO &&
+						currentItem.ProductGroupId === productGroup.PMG:
 						child.Selected = false;
 						break;
 

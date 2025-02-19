@@ -46,16 +46,18 @@ const useCart = create<Cart>()(
 				const fetchedProducts = await fetchCartItems();
 
 				if (fetchedProducts.Items.length > 0) {
-					const filtered = fetchedProducts.Items.filter(
-						(item) => item.OrderItemProductLevelId === 1,
+					const filteredByProductLevel = fetchedProducts.Items.filter(
+						(item) =>
+							item.OrderItemProductLevelId === 1 &&
+							!get().products.some(
+								(insertedItem) => item.SKU === insertedItem.SKU,
+							),
 					);
 
-					set((state) => {
-						return {
-							orderId: fetchedProducts.OrderId,
-							products: [...state.products, ...filtered],
-						};
-					});
+					set((state) => ({
+						orderId: fetchedProducts.OrderId,
+						products: [...state.products, ...filteredByProductLevel],
+					}));
 				}
 
 				get().updateSubtotal();
@@ -69,16 +71,13 @@ const useCart = create<Cart>()(
 			addCartItem: async (product: CartProduct) => {
 				set((state) => {
 					return {
-						products: [...state.products, { ...product }]
+						products: [...state.products, { ...product }],
 					};
 				});
 
 				get().updateSubtotal();
 			},
-		}
-
-
-		),
+		}),
 		{
 			name: "cart-storage",
 			storage: createJSONStorage(() => sessionStorage),

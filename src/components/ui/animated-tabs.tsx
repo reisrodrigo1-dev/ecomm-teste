@@ -79,10 +79,6 @@ const TabsList = React.forwardRef<
 		};
 	}, []);
 
-	useEffect(() => {
-		console.log(indicatorStyle);
-	}, [indicatorStyle]);
-
 	return (
 		<div
 			className="relative"

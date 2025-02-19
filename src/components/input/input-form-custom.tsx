@@ -1,0 +1,54 @@
+import {
+	FormControl,
+	FormField,
+	FormItem,
+	FormLabel,
+	FormMessage,
+} from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
+import { cn } from "@/lib/utils";
+import type { HTMLInputTypeAttribute, InputHTMLAttributes } from "react";
+import type { Control, FieldValues, Path } from "react-hook-form";
+
+interface InputFormCustomProps<T extends FieldValues>
+	extends InputHTMLAttributes<HTMLInputElement> {
+	control: Control<T>;
+	name: Path<T>;
+	label?: string;
+	placeholder?: string;
+	type?: HTMLInputTypeAttribute;
+	className?: string;
+}
+
+const InputFormCustom = <T extends FieldValues>({
+	control,
+	name,
+	label,
+	placeholder,
+	className,
+	type = "text",
+	...rest
+}: InputFormCustomProps<T>) => {
+	return (
+		<FormField
+			control={control}
+			name={name}
+			render={({ field }) => (
+				<FormItem className={cn(className)}>
+					<FormLabel>{label}</FormLabel>
+					<FormControl>
+						<Input
+							type={type}
+							placeholder={placeholder}
+							{...field}
+							{...rest}
+						/>
+					</FormControl>
+					<FormMessage />
+				</FormItem>
+			)}
+		/>
+	);
+};
+
+export { InputFormCustom, type InputFormCustomProps };

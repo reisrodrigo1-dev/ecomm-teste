@@ -1,6 +1,7 @@
 "use server";
 import { env } from "@/env";
 import serviceSession from "@/services/service-session";
+import { cache } from "react";
 
 const deleteCartItem = async ({
 	orderId,
@@ -19,7 +20,9 @@ const deleteCartItem = async ({
 	);
 };
 
-const addCartItems = async (items: CartProductRequest[]): Promise<Order | undefined> => {
+const addCartItems = async (
+	items: CartProductRequest[],
+): Promise<Order | undefined> => {
 	const session = await serviceSession();
 
 	if (!session) return;
@@ -36,12 +39,12 @@ const addCartItems = async (items: CartProductRequest[]): Promise<Order | undefi
 		}),
 	});
 
-	const data = await res.json()
+	const data = await res.json();
 
-	return data
+	return data;
 };
 
-const fetchCartItems = async (): Promise<Order> => {
+const fetchCartItems = cache(async (): Promise<Order> => {
 	const session = await serviceSession();
 
 	const res = await fetch(
@@ -51,36 +54,7 @@ const fetchCartItems = async (): Promise<Order> => {
 		},
 	);
 
-
-	const data: Order = await res.json();
-
-	const processedData = data.Items.map((item) => {
-		item.Name = item.ProductName;
-		item.SpecialPrice = item.Price;
-
-		if (item.OrderItemProductLevelId === 1) {
-			const matchingItem = data.Items.find(
-				(otherItem) => otherItem.ParentOrderItemId === item.OrderItemId,
-			);
-
-			if (matchingItem) {
-				switch (matchingItem.ProductGroupId) {
-					case 2:
-						item.Price += matchingItem.Price;
-						break;
-					case 3:
-						item.Price = matchingItem.Price;
-						break;
-				}
-			}
-		}
-
-		return item;
-	});
-
-	const processedOrder = { ...data, Items: [...processedData] };
-
-	return processedOrder;
-};
+	return await res.json();
+});
 
 export { deleteCartItem, fetchCartItems, addCartItems };
