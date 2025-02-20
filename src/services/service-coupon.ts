@@ -48,13 +48,7 @@ const couponServiceNotLogged = async ({
 		0,
 	);
 
-	console.log(filteredValues, discount);
-
 	return discount;
 };
 
 export { couponServiceNotLogged, couponServiceLogged };
-
-// Promise<
-// 	Coupon["checkoutDetails"]
-// >

@@ -12,7 +12,6 @@ const CheckoutHeader = () => {
 				<ShoppingCart />
 				<p>Continuar comprando</p>
 			</Link>
-			<CheckoutSteps />
 		</div>
 	);
 };

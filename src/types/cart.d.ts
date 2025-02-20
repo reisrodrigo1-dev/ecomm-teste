@@ -1,11 +1,12 @@
 interface Cart {
 	products: CartProduct[];
-	orderId: number | null;
 	subtotal: number;
 	total: number;
+	orderId: number | null;
+
 	updateSubtotal: () => void;
-	fetchCartItems: VoidFunction;
-	deleteCartItems: (SKU: string) => void;
-	addCartItem: (product: Product, orderId?: number) => void;
+	deleteCartItems: (sku: string) => Promise<void>;
+	fetchCartItems: () => Promise<void>;
 	resetCart: () => void;
+	addCartItem: (product: CartProduct) => Promise<void>;
 }

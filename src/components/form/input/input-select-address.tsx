@@ -1,9 +1,14 @@
+import { FormField, FormItem } from "@/components/ui/form";
+import {
+	Select,
+	SelectContent,
+	SelectItem,
+	SelectTrigger,
+} from "@/components/ui/select";
 import type { TCheckoutSchema } from "@/lib/checkout-validation";
 import { SelectValue } from "@radix-ui/react-select";
 import { useSession } from "next-auth/react";
 import { type Control, FieldValues, type Path } from "react-hook-form";
-import { FormField, FormItem } from "../ui/form";
-import { Select, SelectContent, SelectItem, SelectTrigger } from "../ui/select";
 
 interface InputSelectAddressProps {
 	control: Control<TCheckoutSchema>;
@@ -41,8 +46,10 @@ const InputSelectAddress = ({
 											value={item.AddressLine1}
 											key={item.CryptId}
 										>
-											{item.AddressLine1}, {item.Number} - {item.CityName},{" "}
-											{item.State.ShortName}
+											<p className="max-w-[170px] truncate text-ellipsis">
+												{item.AddressLine1}, {item.Number} - {item.CityName},{" "}
+												{item.State.ShortName}
+											</p>
 										</SelectItem>
 									),
 							)}

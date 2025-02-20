@@ -54,14 +54,15 @@ const fetchCartItems = cache(async (): Promise<Order> => {
 		},
 	);
 
+	const data: Order = await res.json();
 
-	const data: Order = await res.json()
+	const formatedItems = data.Items?.map((item) => ({
+		...item,
+		SpecialPrice: item.TotalPrice,
+		Name: item.ProductName,
+	}));
 
-	const formatedItems = data.Items.map(item => ({ ...item, SpecialPrice: item.TotalPrice, Name: item.ProductName }))
-
-
-
-	return { ...data, Items: [...formatedItems] };
+	return { ...data, Items: formatedItems ? [...formatedItems] : [] };
 });
 
 export { deleteCartItem, fetchCartItems, addCartItems };

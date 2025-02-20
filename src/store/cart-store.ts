@@ -45,6 +45,10 @@ const useCart = create<Cart>()(
 			fetchCartItems: async () => {
 				const fetchedProducts = await fetchCartItems();
 
+				if (fetchedProducts.Items.length === 0) {
+					get().resetCart();
+				}
+
 				if (fetchedProducts.Items.length > 0) {
 					const filteredByProductLevel = fetchedProducts.Items.filter(
 						(item) =>
