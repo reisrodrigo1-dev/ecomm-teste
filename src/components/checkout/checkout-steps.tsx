@@ -10,7 +10,7 @@ const CheckoutSteps = () => {
 
 	return (
 		<div className="flex items-center *:select-none md:*:text-base">
-			<Badge className=" bg-accent-primary px-4 py-2">1. Carrinho</Badge>
+			<Badge className="z-10 bg-accent-primary px-4 py-2">1. Carrinho</Badge>
 			<Separator
 				className={cn(
 					"-m-2 h-[4px] w-16 bg-secondary",
@@ -20,7 +20,7 @@ const CheckoutSteps = () => {
 			<Badge
 				className={cn(
 					!isActive && badgeVariants({ variant: "secondary" }),
-					" bg-secondary px-4 py-2",
+					"z-10 bg-secondary px-4 py-2",
 					isActive && "bg-accent-primary",
 				)}
 			>

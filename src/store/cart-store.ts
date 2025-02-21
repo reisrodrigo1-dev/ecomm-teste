@@ -84,7 +84,7 @@ const useCart = create<Cart>()(
 		}),
 		{
 			name: "cart-storage",
-			storage: createJSONStorage(() => sessionStorage),
+			storage: createJSONStorage(() => localStorage),
 		},
 	),
 );

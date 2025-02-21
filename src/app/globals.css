@@ -144,7 +144,7 @@
 }
 
 @utility card {
-	@apply flex flex-col p-4 rounded-md shadow-lg shadow-black/25 w-max dark:shadow-none dark:border-[1px] dark:border-gray-300/15;
+	@apply flex flex-col p-4 rounded-md shadow-lg shadow-black/25 w-max dark:shadow-none dark:border-[1px] dark:border-gray-300/15 transition-all duration-300;
 }
 
 @utility col {

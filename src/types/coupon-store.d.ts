@@ -1,6 +1,9 @@
 interface CouponStore {
-	coupon: string;
+	Coupon: string;
 	DiscountAmount: number;
 	resetCoupon: () => void;
-	setCoupon: ({ DiscountAmount }: { DiscountAmount: number }) => void;
+	setCoupon: ({
+		DiscountAmount,
+		Coupon,
+	}: { DiscountAmount: number; Coupon: string }) => void;
 }

@@ -1,3 +1,4 @@
+import { CheckoutTypeSelector } from "@/components/checkout/checkout-type-selector";
 import { InputFormCustom } from "@/components/form/input/input-form-custom";
 import { InputSelectAddress } from "@/components/form/input/input-select-address";
 import { Button } from "@/components/ui/button";
@@ -34,7 +35,7 @@ const CreditCardFieldsWrapper = ({ form }: CreditCardFieldsWrapperProps) => {
 
 	return (
 		<AnimatePresence mode="sync">
-			{isCreditCard === "credit-card" && (
+			{isCreditCard === "card" && (
 				<motion.div
 					initial={{ opacity: 0, height: 0 }}
 					animate={{ opacity: 1, height: "fit-content" }}
@@ -47,7 +48,23 @@ const CreditCardFieldsWrapper = ({ form }: CreditCardFieldsWrapperProps) => {
 					key="credit-card"
 					className="overflow-hidden"
 				>
-					<div className="col gap-2 gap-y-3 p-1 py-4 md:grid-cols-5 lg:grid ">
+					<div className="gap-2 gap-y-3 p-1 py-4 md:grid-cols-5 lg:grid">
+						<CheckoutTypeSelector
+							register={form.register}
+							value="debit"
+							defaultChecked
+							label="débito"
+							name="type"
+							className="col-span-3 w-full"
+						/>
+						<CheckoutTypeSelector
+							register={form.register}
+							value="card"
+							label="crédito"
+							name="type"
+							className="col-span-2 w-full"
+						/>
+
 						<InputFormCustom<TCheckoutSchema>
 							name={"cardNumber"}
 							control={form.control}
@@ -88,17 +105,20 @@ const CreditCardFieldsWrapper = ({ form }: CreditCardFieldsWrapperProps) => {
 							name={"installment"}
 							control={form.control}
 							placeholder="Parcelas"
+							className="col-span-5"
 						/>
 
 						<InputSelectAddress
 							name="address"
 							control={form.control}
+							className="col-span-3"
 						/>
+
 						<Button
 							type="button"
-							className="bg-accent-primary"
+							className="col-span-2 bg-accent-primary"
 						>
-							Adicionar endereço
+							Adicionar outro endereço
 						</Button>
 					</div>
 				</motion.div>

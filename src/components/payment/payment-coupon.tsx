@@ -61,12 +61,12 @@ const PaymentCoupon = memo(() => {
 			switch (session.status) {
 				case "authenticated": {
 					const discount = await loggedCoupon();
-					setCoupon({ DiscountAmount: discount });
+					setCoupon({ DiscountAmount: discount, Coupon: couponName });
 					break;
 				}
 				case "unauthenticated": {
 					const discount = await notLoggedCoupon();
-					setCoupon({ DiscountAmount: discount });
+					setCoupon({ DiscountAmount: discount, Coupon: couponName });
 					break;
 				}
 				default:

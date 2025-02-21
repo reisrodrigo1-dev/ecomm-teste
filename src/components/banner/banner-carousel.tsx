@@ -37,13 +37,13 @@ const BannerCarousel = ({ banners }: BannerCarouselProps) => {
 				align: "end",
 			}}
 			plugins={[autoplay]}
-			className="max-w-[445px] md:max-w-[1840px]"
+			className="max-w-[450px] md:max-w-[1840px]"
 		>
 			<CarouselContent className="m-0 gap-0">
 				{banners?.map((item, index) => (
 					<CarouselItem
 						key={item.BannerId}
-						className="flex max-w-[445px] border-none p-0 sm:max-w-none"
+						className="flex border-none p-0 sm:max-w-none"
 					>
 						<Banner
 							isMobile={isMobile ? isMobile : false}
@@ -56,7 +56,7 @@ const BannerCarousel = ({ banners }: BannerCarouselProps) => {
 					</CarouselItem>
 				))}
 			</CarouselContent>
-			<div className="flex items-center justify-center md:max-w-none">
+			<div className="flex items-center justify-between md:justify-center ">
 				<CarouselDotsButtons />
 			</div>
 		</Carousel>

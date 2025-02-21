@@ -17,8 +17,8 @@ const Banner = ({ src, link, name, isMobile }: BannerProps) => {
 	};
 
 	const WIDTH_HEIGHT_BANNER_MOBILE = {
-		height: 445,
-		width: 445,
+		height: 450,
+		width: 450,
 	};
 
 	return (

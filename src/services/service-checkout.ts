@@ -1,7 +1,7 @@
 import { env } from "@/env";
 import serviceSession from "@/services/service-session";
 
-const checkoutPix = async (paymentRequest: PaymentReq) => {
+const checkoutPix = async (paymentRequest: PaymentPixRequest) => {
 	const session = await serviceSession();
 
 	const res = await fetch(

@@ -1,11 +1,15 @@
 import { z } from "zod";
 
 const baseSchema = z.object({
-	paymentMethod: z.enum(["credit-card", "pix"]),
+	paymentMethod: z.enum(["credit", "pix", "billet"]),
 });
 
 const pixSchema = baseSchema.extend({
 	paymentMethod: z.literal("pix"),
+});
+
+const billetSchema = baseSchema.extend({
+	paymentMethod: z.literal("billet"),
 });
 
 const creditCardSchema = baseSchema.extend({
@@ -24,12 +28,14 @@ const creditCardSchema = baseSchema.extend({
 	expireDate: z.string().length(5).nonempty(),
 	installment: z.coerce.string(),
 	name: z.string(),
-	paymentMethod: z.literal("credit-card"),
+	type: z.enum(["credit", "debit"]),
+	paymentMethod: z.literal("card"),
 });
 
 const checkoutSchema = z.discriminatedUnion("paymentMethod", [
 	pixSchema,
 	creditCardSchema,
+	billetSchema,
 ]);
 
 type TCheckoutSchema = z.infer<typeof checkoutSchema>;

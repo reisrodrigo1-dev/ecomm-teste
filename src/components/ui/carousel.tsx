@@ -372,6 +372,7 @@ const CarouselDotsButtons = React.forwardRef<
 							api?.scrollTo(i);
 							api?.plugins().autoplay.reset();
 						}}
+						className="px-2 md:px-4"
 						variant={"ghost"}
 					>
 						<div

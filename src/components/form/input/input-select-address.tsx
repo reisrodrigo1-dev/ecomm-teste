@@ -46,7 +46,7 @@ const InputSelectAddress = ({
 											value={item.AddressLine1}
 											key={item.CryptId}
 										>
-											<p className="max-w-[170px] truncate text-ellipsis">
+											<p className="max-w-[160px] truncate text-ellipsis md:w-max">
 												{item.AddressLine1}, {item.Number} - {item.CityName},{" "}
 												{item.State.ShortName}
 											</p>

@@ -1,7 +1,7 @@
-interface PaymentReq {
-	BillingAddressId: number;
-	ShippingAddressId: number;
+interface PaymentPixRequest {
+	BillingAddressId?: number;
+	ShippingAddressId?: number;
 	OrderId: number;
 	Coupon: string;
-	OrderShippingPackage: any[];
+	OrderShippingPackage?: any[];
 }
