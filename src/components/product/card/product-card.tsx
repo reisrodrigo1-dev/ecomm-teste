@@ -3,7 +3,11 @@ import { DiscountBadge } from "@/components/price/discount-badge";
 import { Price } from "@/components/price/price";
 import { Spinner } from "@/components/special/spinner";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
-import { categoryUrlKeysMap } from "@/constants/products-data";
+import {
+	categories,
+	categoryUrlKeysMap,
+	colorMap,
+} from "@/constants/products-data";
 import { cn } from "@/lib/utils";
 import { useCart } from "@/store/cart-store";
 import { useProductTree } from "@/store/product-tree-store";
@@ -26,6 +30,8 @@ const ProductCard = memo(({ product, className }: ProductCardProps) => {
 	const route = () => {
 		return categoryUrlKeysMap[product.ApiEcommerceFrontEndTypes] || "default";
 	};
+
+	const buttonColor = colorMap[product.ApiEcommerceFrontEndTypes] || null;
 
 	const { addProduct } = useProductTree();
 
@@ -85,7 +91,7 @@ const ProductCard = memo(({ product, className }: ProductCardProps) => {
 			<CardFooter className="flex justify-between">
 				<Button
 					onClick={handleAddToCart}
-					className="rounded-full"
+					className={`rounded-full ${buttonColor}`}
 					variant={"mc"}
 					disabled={loading}
 				>

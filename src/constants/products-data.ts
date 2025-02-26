@@ -55,6 +55,14 @@ const categories = {
 	},
 };
 
+const colorMap = {
+	[categories.CONCURSOS.frontendType]: categories.CONCURSOS.color,
+	[categories.OAB.frontendType]: categories.OAB.color,
+	[categories.POS.frontendType]: categories.POS.color,
+	[categories.PRATICA.frontendType]: categories.PRATICA.color,
+	[categories.OAB2.frontendType]: categories.OAB2.color,
+};
+
 enum CategoryIds {
 	OAB = 203,
 	OAB2 = 161,
@@ -102,8 +110,8 @@ const categoryUrlKeysMap: Record<number, string> = {
 const productGroup = {
 	UNIQUE: 1,
 	COMBO: 2,
-	PMG: 3
-}
+	PMG: 3,
+};
 
 const productType = {
 	COURSE: 1,
@@ -112,8 +120,8 @@ const productType = {
 	PHYSICAL_PRODUCT: 4,
 	COMBO: 5,
 	EVENT: 6,
-	BIPE_COIN: 7
-}
+	BIPE_COIN: 7,
+};
 
 export {
 	type CategoryUrlKey,
@@ -124,5 +132,6 @@ export {
 	categoryUrlKeysMap,
 	categories,
 	productGroup,
-	productType
+	productType,
+	colorMap,
 };

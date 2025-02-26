@@ -8,7 +8,10 @@ function cn(...inputs: ClassValue[]) {
 }
 
 function priceBr(price: string | number) {
-	return price.toLocaleString("pt-br", { style: "currency", currency: "BRL" });
+	return Number(price).toLocaleString("pt-br", {
+		style: "currency",
+		currency: "BRL",
+	});
 }
 
 const updateChildrenSelected = (item: Product): Product => {

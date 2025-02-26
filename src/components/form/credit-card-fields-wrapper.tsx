@@ -1,5 +1,6 @@
 import { CheckoutTypeSelector } from "@/components/checkout/checkout-type-selector";
 import { InputFormCustom } from "@/components/form/input/input-form-custom";
+import { InputInstallments } from "@/components/form/input/input-installments";
 import { InputSelectAddress } from "@/components/form/input/input-select-address";
 import { Button } from "@/components/ui/button";
 import type { TCheckoutSchema } from "@/lib/checkout-validation";
@@ -9,6 +10,7 @@ import {
 	formatDocument,
 } from "@/lib/utils-checkout";
 import { AnimatePresence, motion } from "motion/react";
+import { Suspense } from "react";
 import type { UseFormReturn } from "react-hook-form";
 
 interface CreditCardFieldsWrapperProps {
@@ -101,7 +103,7 @@ const CreditCardFieldsWrapper = ({ form }: CreditCardFieldsWrapperProps) => {
 							maxLength={14}
 							className="col-span-2"
 						/>
-						<InputFormCustom<TCheckoutSchema>
+						<InputInstallments
 							name={"installment"}
 							control={form.control}
 							placeholder="Parcelas"

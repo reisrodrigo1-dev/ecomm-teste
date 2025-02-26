@@ -26,7 +26,7 @@ const creditCardSchema = baseSchema.extend({
 		.regex(/\D\/g/),
 	document: z.string().length(14).regex(/\D\/g/),
 	expireDate: z.string().length(5).nonempty(),
-	installment: z.coerce.string(),
+	installment: z.number().min(1).max(12),
 	name: z.string(),
 	type: z.enum(["credit", "debit"]),
 	paymentMethod: z.literal("card"),

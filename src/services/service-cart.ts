@@ -65,4 +65,22 @@ const fetchCartItems = cache(async (): Promise<Order> => {
 	return { ...data, Items: formatedItems ? [...formatedItems] : [] };
 });
 
-export { deleteCartItem, fetchCartItems, addCartItems };
+const getInstallments = async ({
+	orderId,
+	coupon,
+}: { orderId: number; coupon: string }) => {
+	const session = await serviceSession();
+
+	const addressId = session?.user.StudentAddress.find(
+		(item) => item.MainAddress,
+	)?.StudentAddressId;
+
+	const res = await fetch(
+		`${env.API_ECOMM_PREFIX}/BIPEStore/ListInstallments?OrderId=${orderId}&Coupon=${coupon}&PaymentOperatorId=9&PaymentMethodId=2&StudentAddressId=${addressId}`,
+		{ headers: { Authorization: `Bearer ${session?.user?.Token}` } },
+	);
+
+	return await res.json();
+};
+
+export { getInstallments, deleteCartItem, fetchCartItems, addCartItems };

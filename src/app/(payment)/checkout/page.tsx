@@ -2,28 +2,27 @@
 import { CheckoutTypeSelector } from "@/components/checkout/checkout-type-selector";
 import { BilletAddressWrapper } from "@/components/form/billet-address-wrapper";
 import { CreditCardFieldsWrapper } from "@/components/form/credit-card-fields-wrapper";
-import { Button } from "@/components/ui/button";
+import { PixModal } from "@/components/pix/pix-modal";
 import { Form } from "@/components/ui/form";
-import { RadioGroup } from "@/components/ui/radio-group";
 import {
 	type TCheckoutSchema,
 	checkoutSchema,
 } from "@/lib/checkout-validation";
+import { checkoutPix } from "@/services/service-checkout";
 import { useCart } from "@/store/cart-store";
 import { useCoupon } from "@/store/coupon-store";
+import { usePix } from "@/store/pix-store";
 import { zodResolver } from "@hookform/resolvers/zod";
-import type { Icon } from "@phosphor-icons/react/dist/lib/types";
-import {
-	Barcode,
-	Cardholder,
-	CreditCard,
-} from "@phosphor-icons/react/dist/ssr";
-import Image from "next/image";
+import { Barcode, CreditCard } from "@phosphor-icons/react/dist/ssr";
+import { useState } from "react";
+
 import { useForm } from "react-hook-form";
+import { toast } from "sonner";
 
 export default function CheckoutPage() {
-	const { orderId } = useCart();
+	const { orderId, resetCart } = useCart();
 	const { Coupon } = useCoupon();
+	const { info, setPixInfo, handleModalOpen, isModalOpen } = usePix();
 	const form = useForm<TCheckoutSchema>({
 		resolver: zodResolver(checkoutSchema),
 		defaultValues: {
@@ -50,9 +49,12 @@ export default function CheckoutPage() {
 							Coupon,
 							OrderId: orderId,
 						};
-
-						console.log(data);
-					} catch {}
+						const res = await checkoutPix(data);
+						setPixInfo(res);
+						resetCart();
+					} catch {
+						toast.error("Erro ao concluir compra...");
+					}
 				}
 				break;
 			}
@@ -95,6 +97,11 @@ export default function CheckoutPage() {
 						img={{ name: "Icone pix", src: "/icons/pix.svg" }}
 					/>
 				</div>
+				<PixModal
+					handleOpen={handleModalOpen}
+					open={isModalOpen}
+					info={info}
+				/>
 				<CreditCardFieldsWrapper form={form} />
 				<BilletAddressWrapper form={form} />
 			</form>
