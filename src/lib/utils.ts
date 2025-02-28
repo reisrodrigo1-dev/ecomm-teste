@@ -1,6 +1,5 @@
 import { productGroup, productType } from "@/constants/products-data";
 import { type ClassValue, clsx } from "clsx";
-import type { Session } from "next-auth";
 import { twMerge } from "tailwind-merge";
 
 function cn(...inputs: ClassValue[]) {

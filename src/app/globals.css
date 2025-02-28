@@ -4,10 +4,10 @@
 
 @custom-variant dark (&:is(.dark *));
 
-@theme {
+/* @theme {
 	--font-sans: var(--font-geist-sans);
 	--font-mono: var(--font-geist-mono);
-}
+} */
 
 :root {
 	--background: oklch(1 0 0);
@@ -252,4 +252,15 @@
 
 @utility gradient-instagram {
 	@apply bg-gradient-to-tr to-[#833ab4] via-[#fd1d1d] from-[#fcb045];
+}
+
+/* ---break---  */
+
+@layer base {
+	* {
+		@apply border-border outline-ring/50;
+	}
+	body {
+		@apply bg-background text-foreground;
+	}
 }
