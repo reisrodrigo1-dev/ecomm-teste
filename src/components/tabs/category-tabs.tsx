@@ -19,10 +19,10 @@ const CategoryTabs = ({ mapItems, defaultValue, children }: ICategoryTabs) => {
 			defaultValue={defaultValue}
 			className="px-3 sm:p-0"
 		>
-			<TabsList className="flex h-auto flex-wrap items-center justify-center overflow-x-auto rounded-xl bg-white shadow-[0_15px_49px_-15px_rgba(0,0,0,0.89)] data-[state=active]:text-background sm:w-max sm:rounded-full md:mx-auto md:max-w-none md:flex-nowrap">
+			<TabsList className="flex h-auto flex-wrap items-center justify-center overflow-x-auto rounded-xl bg-white shadow-[0_15px_49px_-15px_rgba(0,0,0,0.89)] sm:w-max sm:rounded-full md:mx-auto md:max-w-none md:flex-nowrap">
 				{mapItems.map((item) => (
 					<TabsTrigger
-						className="cursor-pointer font-bold sm:px-4 sm:py-3"
+						className="cursor-pointer font-bold data-[state=active]:text-background sm:px-4 sm:py-3"
 						key={item.id}
 						value={item.id.toString()}
 						data-color={item.color}
