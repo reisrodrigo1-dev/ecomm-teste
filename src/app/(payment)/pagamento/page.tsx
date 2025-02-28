@@ -33,7 +33,7 @@ export default function CheckoutPage() {
 			installment: "",
 			name: "",
 			paymentMethod: "card",
-			type: "debit",
+			cardType: "recurrent",
 		},
 	});
 

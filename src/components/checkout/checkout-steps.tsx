@@ -6,7 +6,7 @@ import { Separator } from "../ui/separator";
 
 const CheckoutSteps = () => {
 	const path = usePathname();
-	const isActive = path === "/checkout";
+	const isActive = path === "/pagamento";
 
 	return (
 		<div className="flex items-center *:select-none md:*:text-base">
@@ -24,7 +24,7 @@ const CheckoutSteps = () => {
 					isActive && "bg-accent-primary",
 				)}
 			>
-				2. Checkout
+				2. Pagamento
 			</Badge>
 		</div>
 	);

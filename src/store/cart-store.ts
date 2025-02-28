@@ -12,7 +12,7 @@ const useCart = create<Cart>()(
 		(set, get) => ({
 			products: [],
 			subtotal: 0,
-			total: 0, // Initialize as 0, will be calculated in updateSubtotal
+			total: 0,
 			orderId: null,
 
 			updateSubtotal: () => {
@@ -45,24 +45,20 @@ const useCart = create<Cart>()(
 			fetchCartItems: async () => {
 				const fetchedProducts = await fetchCartItems();
 
-				if (fetchedProducts.Items.length === 0) {
-					get().resetCart();
-				}
+				if (!fetchedProducts) return;
 
-				if (fetchedProducts.Items.length > 0) {
-					const filteredByProductLevel = fetchedProducts.Items.filter(
-						(item) =>
-							item.OrderItemProductLevelId === 1 &&
-							!get().products.some(
-								(insertedItem) => item.SKU === insertedItem.SKU,
-							),
-					);
+				const filteredByProductLevel = fetchedProducts.Items.filter(
+					(item) =>
+						item.OrderItemProductLevelId === 1 &&
+						!get().products.some(
+							(insertedItem) => item.SKU === insertedItem.SKU,
+						),
+				);
 
-					set((state) => ({
-						orderId: fetchedProducts.OrderId,
-						products: [...state.products, ...filteredByProductLevel],
-					}));
-				}
+				set({
+					orderId: fetchedProducts.OrderId,
+					products: filteredByProductLevel,
+				});
 
 				get().updateSubtotal();
 			},

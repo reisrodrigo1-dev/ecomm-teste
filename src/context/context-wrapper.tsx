@@ -6,7 +6,6 @@ import { ThemeProvider } from "next-themes";
 import NextTopLoader from "nextjs-toploader";
 import { type ReactNode, useEffect } from "react";
 import { Toaster } from "sonner";
-import { ModalContext } from "./modal-context";
 
 const ContextWrapper = ({ children }: { children: ReactNode }) => {
 	const queryClient = new QueryClient();
@@ -18,14 +17,12 @@ const ContextWrapper = ({ children }: { children: ReactNode }) => {
 			enableSystem
 		>
 			<SessionProvider>
-				<ModalContext>
-					<QueryClientProvider client={queryClient}>
-						<NextTopLoader color="#D24159" />
-						{children}
-						<ProductTree />
-						<Toaster richColors />
-					</QueryClientProvider>
-				</ModalContext>
+				<QueryClientProvider client={queryClient}>
+					<NextTopLoader color="#D24159" />
+					{children}
+					<ProductTree />
+					<Toaster richColors />
+				</QueryClientProvider>
 			</SessionProvider>
 			{/* <Script
 				type="text/javascript"

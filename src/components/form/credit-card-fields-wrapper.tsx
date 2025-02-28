@@ -51,19 +51,19 @@ const CreditCardFieldsWrapper = ({ form }: CreditCardFieldsWrapperProps) => {
 					className="overflow-hidden"
 				>
 					<div className="gap-2 gap-y-3 p-1 py-4 md:grid-cols-5 lg:grid">
-						<CheckoutTypeSelector
+						<CheckoutTypeSelector<TCheckoutSchema>
 							register={form.register}
-							value="debit"
+							value="recurrent"
 							defaultChecked
-							label="débito"
-							name="type"
+							label="Recorrente"
+							name="cardType"
 							className="col-span-3 w-full"
 						/>
-						<CheckoutTypeSelector
+						<CheckoutTypeSelector<TCheckoutSchema>
 							register={form.register}
-							value="card"
-							label="crédito"
-							name="type"
+							value="credit"
+							label="Crédito"
+							name="cardType"
 							className="col-span-2 w-full"
 						/>
 

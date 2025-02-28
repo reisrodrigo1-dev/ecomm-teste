@@ -35,7 +35,7 @@ const SearchBar = () => {
 					</h2>
 				</Button>
 				<input
-					className="flex bg-transparent outline-hidden w-full"
+					className="flex w-full bg-transparent outline-hidden"
 					placeholder="Pesquisar..."
 					name="search"
 					id="search"

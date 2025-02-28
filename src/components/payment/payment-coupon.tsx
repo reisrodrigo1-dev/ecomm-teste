@@ -93,7 +93,7 @@ const PaymentCoupon = memo(() => {
 
 	const handleNextStep = () => {
 		if (products.length > 0) {
-			return redirect("/checkout");
+			return redirect("/pagamento");
 		}
 
 		if (session.status === "unauthenticated") {

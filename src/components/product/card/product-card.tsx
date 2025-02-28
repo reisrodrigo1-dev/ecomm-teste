@@ -3,14 +3,12 @@ import { DiscountBadge } from "@/components/price/discount-badge";
 import { Price } from "@/components/price/price";
 import { Spinner } from "@/components/special/spinner";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
-import {
-	categories,
-	categoryUrlKeysMap,
-	colorMap,
-} from "@/constants/products-data";
+import { categoryUrlKeysMap, colorMap } from "@/constants/products-data";
 import { cn } from "@/lib/utils";
-import { useCart } from "@/store/cart-store";
+import serviceSession from "@/services/service-session";
+import { useModal } from "@/store/modal-store";
 import { useProductTree } from "@/store/product-tree-store";
+import { useSession } from "next-auth/react";
 import Image from "next/image";
 import Link from "next/link";
 import { memo, useState } from "react";
@@ -25,7 +23,9 @@ interface ProductCardProps {
 }
 
 const ProductCard = memo(({ product, className }: ProductCardProps) => {
-	const [loading, setLoading] = useState(false);
+	const { handleLoginModalOpen } = useModal();
+	const { addProduct } = useProductTree();
+	const [isLoading, setIsLoading] = useState(false);
 
 	const route = () => {
 		return categoryUrlKeysMap[product.ApiEcommerceFrontEndTypes] || "default";
@@ -33,14 +33,21 @@ const ProductCard = memo(({ product, className }: ProductCardProps) => {
 
 	const buttonColor = colorMap[product.ApiEcommerceFrontEndTypes] || null;
 
-	const { addProduct } = useProductTree();
-
 	const handleAddToCart = async () => {
-		setLoading(true);
-		try {
-			await addProduct({ product });
-			setLoading(false);
-		} catch {}
+		const session = await serviceSession();
+		if (session) {
+			setIsLoading(true);
+
+			try {
+				await addProduct({ product });
+				setIsLoading(false);
+			} catch {}
+			setIsLoading(false);
+			return;
+		}
+
+		handleLoginModalOpen();
+		return toast.error("Faça login primeiro");
 	};
 
 	return (
@@ -93,9 +100,9 @@ const ProductCard = memo(({ product, className }: ProductCardProps) => {
 					onClick={handleAddToCart}
 					className={`rounded-full ${buttonColor}`}
 					variant={"mc"}
-					disabled={loading}
+					disabled={isLoading}
 				>
-					{loading && <Spinner />}
+					{isLoading && <Spinner />}
 					Matricule-se
 				</Button>
 				<Button

@@ -28,6 +28,7 @@ export default {
 			},
 			async authorize(credentials) {
 				const { email, password } = credentials;
+
 				if (typeof email === "string" && typeof password === "string") {
 					const response = await signInService({ email, password });
 

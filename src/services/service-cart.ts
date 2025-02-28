@@ -25,8 +25,6 @@ const addCartItems = async (
 ): Promise<Order | undefined> => {
 	const session = await serviceSession();
 
-	if (!session) return;
-
 	const res = await fetch(`${env.API_ECOMM_PREFIX}/BIPEStore/AddToCart`, {
 		method: "POST",
 		headers: {
@@ -39,9 +37,7 @@ const addCartItems = async (
 		}),
 	});
 
-	const data = await res.json();
-
-	return data;
+	return await res.json();
 };
 
 const fetchCartItems = cache(async (): Promise<Order> => {

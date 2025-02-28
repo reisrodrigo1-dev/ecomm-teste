@@ -1,5 +1,6 @@
 import { addCartItems } from "@/services/service-cart";
 import { getSingleProductBySlug } from "@/services/service-products";
+import serviceSession from "@/services/service-session";
 import { useCart } from "@/store/cart-store";
 import { toast } from "sonner";
 import { create } from "zustand";
@@ -22,7 +23,7 @@ const useProductTree = create<ProductTree>()((set) => ({
 
 		if (productExist) {
 			toast.error("O produto já está no carrinho...");
-			return;
+			throw new Error();
 		}
 
 		if (product.ProductParentSku) {
@@ -35,12 +36,12 @@ const useProductTree = create<ProductTree>()((set) => ({
 					imgUrl: product.SmallImageUrl,
 				},
 			]);
-
 			if (data) {
-				useCart.getState().addCartItem({ ...product }, data.OrderId);
+				useCart.getState().addCartItem({ ...product });
 				toast.success("Produto adicionado no carrinho");
 				return;
 			}
+
 			toast.error("Algo deu errado...");
 			return;
 		}
@@ -52,27 +53,6 @@ const useProductTree = create<ProductTree>()((set) => ({
 			(item) => [1, 2].includes(item.ProductGroupId) && !item.Selected,
 		);
 
-		if (!needsToSelect) {
-			const data = await addCartItems([
-				{
-					...singleProduct,
-					price: singleProduct.SpecialPrice,
-					qty: 1,
-					name: singleProduct.Name,
-					imgUrl: singleProduct.SmallImageUrl,
-				},
-			]);
-
-			if (!orderId && data) {
-				useCart.getState().addCartItem({ ...singleProduct }, data.OrderId);
-			}
-
-			useCart.getState().addCartItem({ ...singleProduct });
-
-			toast.success("Produto adicionado no carrinho");
-			return;
-		}
-
 		if (needsToSelect) {
 			set((state) => ({
 				isOpen: !state.isOpen,
@@ -81,6 +61,24 @@ const useProductTree = create<ProductTree>()((set) => ({
 
 			return;
 		}
+		const data = await addCartItems([
+			{
+				...singleProduct,
+				price: singleProduct.SpecialPrice,
+				qty: 1,
+				name: singleProduct.Name,
+				imgUrl: singleProduct.SmallImageUrl,
+			},
+		]);
+
+		if (!orderId && data) {
+			useCart.getState().addCartItem({ ...singleProduct });
+		}
+
+		useCart.getState().addCartItem({ ...singleProduct });
+
+		toast.success("Produto adicionado no carrinho");
+		return;
 	},
 
 	handleisOpen: () => {

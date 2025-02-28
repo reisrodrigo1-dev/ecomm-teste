@@ -20,11 +20,13 @@ import { type FormEvent, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 
 const ProductTree = () => {
-	const { handleisOpen, isOpen, product, addProduct } = useProductTree();
 	const [loading, setLoading] = useState(false);
-	const session = useSession();
-	const { register, watch } = useForm({});
 	const { fetchCartItems } = useCart();
+	const { register, watch } = useForm({});
+
+	const session = useSession();
+
+	const { handleisOpen, isOpen, product, addProduct } = useProductTree();
 
 	useEffect(() => {
 		if (session.status === "authenticated") {
@@ -43,10 +45,9 @@ const ProductTree = () => {
 				await addProduct({
 					product: { ...newProduct, SmallImageUrl: product.SmallImageUrl },
 				});
-
-				setLoading(false);
 				handleisOpen();
 			} catch {}
+			setLoading(false);
 		}
 	};
 

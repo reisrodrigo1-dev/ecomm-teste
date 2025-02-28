@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 const baseSchema = z.object({
-	paymentMethod: z.enum(["credit", "pix", "billet"]),
+	paymentMethod: z.enum(["card", "pix", "billet"]),
 });
 
 const pixSchema = baseSchema.extend({
@@ -26,9 +26,9 @@ const creditCardSchema = baseSchema.extend({
 		.regex(/\D\/g/),
 	document: z.string().length(14).regex(/\D\/g/),
 	expireDate: z.string().length(5).nonempty(),
-	installment: z.number().min(1).max(12),
+	installment: z.coerce.string().min(1).max(12),
 	name: z.string(),
-	type: z.enum(["credit", "debit"]),
+	cardType: z.enum(["recurrent", "credit"]),
 	paymentMethod: z.literal("card"),
 });
 

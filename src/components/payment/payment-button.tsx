@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 const PaymentButton = () => {
 	const path = usePathname();
 
-	if (path === "/checkout")
+	if (path === "/pagamento")
 		return (
 			<Button
 				className="bg-accent-primary"
