@@ -2,69 +2,142 @@
 
 @plugin 'tailwindcss-animate';
 
-@config '../../tailwind.config.ts';
+@custom-variant dark (&:is(.dark *));
 
 @theme {
-	/* COLORS  */
+	--font-sans: var(--font-geist-sans);
+	--font-mono: var(--font-geist-mono);
+}
 
-	--color-background: oklch(100% 0 0);
-	--color-foreground: oklch(14.05% 0.0044 285.82);
-	--color-card: oklch(100% 0 0);
-	--color-card-foreground: oklch(14.05% 0.0044 285.82);
-	--color-popover: oklch(100% 0 0);
-	--color-popover-foreground: oklch(14.05% 0.0044 285.82);
-	--color-primary: oklch(21.03% 0.0059 285.88);
-	--color-primary-foreground: oklch(98.48% 0 0);
-	--color-secondary: oklch(96.76% 0.0013 286.38);
-	--color-secondary-foreground: oklch(21.03% 0.0059 285.88);
-	--color-muted: oklch(96.76% 0.0013 286.38);
-	--color-muted-foreground: oklch(30.92% 0 0);
-	--color-accent: oklch(96.96% 0 0);
-	--color-accent-foreground: oklch(20.44% 0 0);
-	--color-destructive: oklch(63.68% 0.2078 25.33);
-	--color-destructive-foreground: oklch(98.48% 0 0);
-	--color-border: oklch(92.19% 0 0);
-	--color-input: oklch(92.19% 0 0);
-	--color-ring: oklch(14.45% 0 0);
+:root {
+	--background: oklch(1 0 0);
+	--foreground: oklch(14.05% 0.0044 285.82);
+	--card: oklch(1 0 0);
+	--card-foreground: oklch(14.05% 0.0044 285.82);
+	--popover: oklch(1 0 0);
+	--popover-foreground: oklch(14.05% 0.0044 285.82);
+	--primary: oklch(21.03% 0.0059 285.88);
+	--primary-foreground: oklch(98.48% 0 0);
+	--secondary: oklch(96.76% 0.0013 286.38);
+	--secondary-foreground: oklch(21.03% 0.0059 285.88);
+	--muted: oklch(96.76% 0.0013 286.38);
+	--muted-foreground: oklch(30.92% 0 0);
+	--accent: oklch(96.96% 0 0);
+	--accent-foreground: oklch(20.44% 0 0);
+	--destructive: oklch(63.68% 0.2078 25.33);
+	--destructive-foreground: oklch(98.48% 0 0);
+	--border: oklch(92.19% 0 0);
+	--input: oklch(92.19% 0 0);
+	--ring: oklch(14.45% 0 0);
+	--chart-1: oklch(67.72% 0.1571 35.19);
+	--chart-2: oklch(63.09% 0.1013 183.49);
+	--chart-3: oklch(37.87% 0.044 225.54);
+	--chart-4: oklch(83.36% 0.1186 88.15);
+	--chart-5: oklch(78.34% 0.1261 58.75);
 
-	--color-chart-1: oklch(67.72% 0.1571 35.19);
-	--color-chart-2: oklch(63.09% 0.1013 183.49);
-	--color-chart-3: oklch(37.87% 0.044 225.54);
-	--color-chart-4: oklch(83.36% 0.1186 88.15);
-	--color-chart-5: oklch(78.34% 0.1261 58.75);
+	--accent-primary: oklch(59.02% 0.1812 15.15);
+	--footer: oklch(27.97% 0.0242 259.83);
+	--attribute: oklch(40.02% 0.0031 345.35);
 
-	/* VISUAL IDENTITY COLORS  */
+	--course-oab-primary: oklch(59.02% 0.1812 15.15);
+	--course-oab-gradient-primary: oklch(47.5% 0.1786 27);
+	--course-oab-gradient-secondary: oklch(23.38% 0.082 304.89);
 
-	--color-accent-primary: oklch(59.02% 0.1812 15.15);
-	--color-footer: oklch(27.97% 0.0242 259.83);
-	--color-attribute: oklch(40.02% 0.0031 345.35);
+	--course-pos-primary: oklch(34.61% 0.0639 259.55);
+	--course-pos-gradient-primary: oklch(31.98% 0.0619 257.99);
+	--course-pos-gradient-secondary: oklch(64.5% 0.1364 64.05);
 
-	/* COURSE COLORS  */
+	--course-contests-primary: oklch(34.14% 0.1867 288.58);
+	--course-contests-gradient-primary: oklch(46.15% 0.0656 192.29);
+	--course-contests-gradient-secondary: oklch(31.03% 0.0883 251.64);
 
-	--color-course-oab-primary: oklch(59.02% 0.1812 15.15);
-	--color-course-oab-gradient-primary: oklch(47.5% 0.1786 27);
-	--color-course-oab-gradient-secondary: oklch(23.38% 0.082 304.89);
-
-	--color-course-pos-primary: oklch(34.61% 0.0639 259.55);
-	--color-course-pos-gradient-primary: oklch(31.98% 0.0619 257.99);
-	--color-course-pos-gradient-secondary: oklch(64.5% 0.1364 64.05);
-
-	--color-course-contests-primary: oklch(34.14% 0.1867 288.58);
-	--color-course-contests-gradient-primary: oklch(46.15% 0.0656 192.29);
-	--color-course-contests-gradient-secondary: oklch(31.03% 0.0883 251.64);
-
-	--color-course-practical-primary: oklch(68.6% 0.1147 63.77);
-	--color-course-practical-gradient-primary: oklch(
+	--course-practical-primary: oklch(68.6% 0.1147 63.77);
+	--course-practical-gradient-primary: oklch(
 		9.62% 0.05617953968784156 285.05227336320166
 	);
-	--color-course-practical-gradient-secondary: oklch(48.44% 0.1374 44.31);
-
-	/* RADIUS  */
+	--course-practical-gradient-secondary: oklch(48.44% 0.1374 44.31);
 
 	--radius: 0.5rem;
+}
+.dark {
+	--background: oklch(18.15% 0 0);
+	--foreground: oklch(98.48% 0 0);
+	--card: oklch(14.05% 0.0044 285.82);
+	--card-foreground: oklch(98.48% 0 0);
+	--popover: oklch(14.05% 0.0044 285.82);
+	--popover-foreground: oklch(98.48% 0 0);
+	--primary: oklch(98.48% 0 0);
+	--primary-foreground: oklch(21.03% 0.0059 285.88);
+	--secondary: oklch(27.41% 0.0055 286.03);
+	--secondary-foreground: oklch(98.48% 0 0);
+	--muted: oklch(27.41% 0.0055 286.03);
+	--muted-foreground: oklch(71.53% 0 0);
+	--accent: oklch(26.86% 0 0);
+	--accent-foreground: oklch(98.48% 0 0);
+	--destructive: oklch(39.59% 0.1331 25.72);
+	--destructive-foreground: oklch(98.48% 0 0);
+	--border: oklch(26.86% 0 0);
+	--input: oklch(26.86% 0 0);
+	--ring: oklch(86.97% 0 0);
+}
+
+@theme inline {
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--color-card: var(--card);
+	--color-card-foreground: var(----carforeground);
+	--color-popover: var(--popover);
+	--color-popover-foreground: var(----popoveforeground);
+	--color-primary: var(--primary);
+	--color-primary-foreground: var(----primarforeground);
+	--color-secondary: var(--secondary);
+	--color-secondary-foreground: var(----secondarforeground);
+	--color-muted: var(--muted);
+	--color-muted-foreground: var(----muteforeground);
+	--color-accent: var(--accent);
+	--color-accent-foreground: var(----accenforeground);
+	--color-destructive: var(--destructive);
+	--color-destructive-foreground: var(----destructivforeground);
+	--color-border: var(--border);
+	--color-input: var(--input);
+	--color-ring: var(--ring);
+
+	--color-chart-1: var(--char1);
+	--color-chart-2: var(--char2);
+	--color-chart-3: var(--char3);
+	--color-chart-4: var(--char4);
+	--color-chart-5: var(--char5);
+
+	--color-accent-primary: var(--accent-primary);
+	--color-footer: var(--footer);
+	--color-attribute: var(--attribute);
+	--color-course-oab-primary: var(--course-oab-primary);
+	--color-course-oab-gradient-primary: var(--course-oab-gradient-primary);
+	--color-course-oab-gradient-secondary: var(--course-oab-gradient-secondary);
+	--color-course-pos-primary: var(--course-pos-primary);
+	--color-course-pos-gradient-primary: var(--course-pos-gradient-primary);
+	--color-course-pos-gradient-secondary: var(--course-pos-gradient-secondary);
+	--color-course-contests-primary: var(--course-contests-primary);
+	--color-course-contests-gradient-primary: var(
+		--course-contests-gradient-primary
+	);
+	--color-course-contests-gradient-secondary: var(
+		--course-contests-gradient-secondary
+	);
+	--color-course-practical-primary: var(--course-practical-primary);
+	--color-course-practical-gradient-primary: var(
+		--course-practical-gradient-primary
+	);
+	--color-course-practical-gradient-secondary: var(
+		--course-practical-gradient-secondary
+	);
+
 	--radius-lg: var(--radius);
 	--radius-md: calc(var(--radius) - 2px);
 	--radius-sm: calc(var(--radius) - 4px);
+
+	--animate-accordion-down: accordion-down 0.2s ease-out;
+	--animate-accordion-up: accordion-up 0.2s ease-out;
 
 	/* ANIMATIONS  */
 
@@ -84,6 +157,7 @@
 			width: 100%;
 		}
 	}
+
 	@keyframes appear {
 		from {
 			opacity: 0;
@@ -109,34 +183,29 @@
 			transform: translateY(-10px);
 		}
 	}
-}
-@layer theme {
-	.dark {
-		--color-background: oklch(18.15% 0 0);
-		--color-foreground: oklch(98.48% 0 0);
-		--color-card: oklch(14.05% 0.0044 285.82);
-		--color-card-foreground: oklch(98.48% 0 0);
-		--color-popover: oklch(14.05% 0.0044 285.82);
-		--color-popover-foreground: oklch(98.48% 0 0);
-		--color-primary: oklch(98.48% 0 0);
-		--color-primary-foreground: oklch(21.03% 0.0059 285.88);
-		--color-secondary: oklch(27.41% 0.0055 286.03);
-		--color-secondary-foreground: oklch(98.48% 0 0);
-		--color-muted: oklch(27.41% 0.0055 286.03);
-		--color-muted-foreground: oklch(71.53% 0 0);
-		--color-accent: oklch(26.86% 0 0);
-		--color-accent-foreground: oklch(98.48% 0 0);
-		--color-destructive: oklch(39.59% 0.1331 25.72);
-		--color-destructive-foreground: oklch(98.48% 0 0);
-		--color-border: oklch(26.86% 0 0);
-		--color-input: oklch(26.86% 0 0);
-		--color-ring: oklch(86.97% 0 0);
+
+	@keyframes accordion-down {
+		from {
+			height: 0;
+		}
+		to {
+			height: var(--radix-accordion-content-height);
+		}
+	}
+
+	@keyframes accordion-up {
+		from {
+			height: var(--radix-accordion-content-height);
+		}
+		to {
+			height: 0;
+		}
 	}
 }
 
 @layer base {
 	* {
-		@apply border-border box-border m-0 p-0;
+		@apply border-border box-border m-0 p-0 outline-ring/50;
 	}
 	body {
 		@apply bg-background text-foreground;
@@ -184,206 +253,3 @@
 @utility gradient-instagram {
 	@apply bg-gradient-to-tr to-[#833ab4] via-[#fd1d1d] from-[#fcb045];
 }
-
-/* 
-@import "tailwindcss";
-
-@theme {
-	--spacing-normal: 1440px;
-	--spacing-large: 1820px;
-
-
-	--color-background: var(--background);
-	--color-foreground: var(--foreground);
-	--color-card: var(--card);
-	--color-card-foreground: var(--card-foreground);
-	--color-popover: var(--popover);
-	--color-popover-foreground: var(--popover-foreground);
-	--color-primary: var(--primary);
-	--color-primary-foreground: var(--primary-foreground);
-	--color-secondary: var(--secondary);
-	--color-secondary-foreground: var(--secondary-foreground);
-	--color-muted: var(--muted);
-	--color-muted-foreground: var(--muted-foreground);
-	--color-accent: var(--accent);
-	--color-accent-foreground: var(--accent-foreground);
-	--color-destructive: var(--destructive);
-	--color-destructive-foreground: var(--destructive-foreground);
-	--color-border: var(--border);
-	--color-input: var(--input);
-	--color-ring: var(--ring);
-
-	--color-chart-1: oklch(67.72% 0.1571 35.19);
-	--color-chart-2: oklch(63.09% 0.1013 183.49);
-	--color-chart-3: oklch(37.87% 0.044 225.54);
-	--color-chart-4: oklch(83.36% 0.1186 88.15);
-	--color-chart-5: oklch(78.34% 0.1261 58.75);
-
-
-	--color-accent-primary: oklch(59.02% 0.1812 15.15);
-	--color-footer: oklch(27.97% 0.0242 259.83);
-	--color-attribute: oklch(40.02% 0.0031 345.35);
-
-
-	--color-course-oab-primary: var(--course-oab-primary);
-	--color-course-oab-gradient-primary: var(--course-oab-gradient);
-	--color-course-oab-gradient-secondary: var(--course-oab-gradient);
-
-	--color-course-pos-primary: var(--course-pos-primary);
-	--color-course-pos-gradient-primary: var(--course-pos-gradient);
-	--color-course-pos-gradient-secondary: var(--course-pos-gradient);
-
-	--color-course-contests-primary: var(--course-contests-primary);
-	--color-course-contests-gradient-primary: var(--course-contests-gradient);
-	--color-course-contests-gradient-secondary: var(--course-contests-gradient);
-
-	--color-course-practical-primary: var(--course-practical-primary);
-	--color-course-practical-gradient-primary: var(
-		--course-practival-gradient-primary
-	);
-	--color-course-practical-gradient-secondary: var(
-		--course-practical-gradient-secondary
-	);
-
-
-	--radius: 0.5rem;
-	--radius-lg: var(--radius);
-	--radius-md: calc(var(--radius) - 2px);
-	--radius-sm: calc(var(--radius) - 4px);
-
-
-	--animate-fill-slow: fill-slow 9s linear;
-
-	@keyframes fill-slow {
-		0% {
-			width: 0%;
-		}
-
-		100% {
-			width: 100%;
-		}
-	}
-}
-
-:root {
-	--background: oklch(100% 0 0);
-	--foreground: oklch(14.05% 0.0044 285.82);
-	--card: oklch(100% 0 0);
-	--card-foreground: oklch(14.05% 0.0044 285.82);
-	--popover: oklch(100% 0 0);
-	--popover-foreground: oklch(14.05% 0.0044 285.82);
-	--primary: oklch(21.03% 0.0059 285.88);
-	--primary-foreground: oklch(98.48% 0 0);
-	--secondary: oklch(96.76% 0.0013 286.38);
-	--secondary-foreground: oklch(21.03% 0.0059 285.88);
-	--muted: oklch(96.76% 0.0013 286.38);
-	--muted-foreground: oklch(32.5% 0.0324 262.61);
-	--accent: oklch(96.96% 0 0);
-	--accent-foreground: oklch(20.44% 0 0);
-	--destructive: oklch(63.68% 0.2078 25.33);
-	--destructive-foreground: oklch(98.48% 0 0);
-	--border: oklch(92.19% 0 0);
-	--input: oklch(92.19% 0 0);
-	--ring: oklch(14.45% 0 0);
-	--chart-1: oklch(67.72% 0.1571 35.19);
-	--chart-2: oklch(63.09% 0.1013 183.49);
-	--chart-3: oklch(37.87% 0.044 225.54);
-	--chart-4: oklch(83.36% 0.1186 88.15);
-	--chart-5: oklch(78.34% 0.1261 58.75);
-
-
-	--accent-primary: oklch(59.02% 0.1812 15.15);
-	--footer: oklch(27.97% 0.0242 259.83);
-	--attribute: oklch(40.02% 0.0031 345.35);
-
-
-	--course-oab-primary: oklch(59.02% 0.1812 15.15);
-	--course-oab-gradient-primary: oklch(47.5% 0.1786 27);
-	--course-oab-gradient-secondary: oklch(23.38% 0.082 304.89);
-
-	--course-pos-primary: oklch(34.61% 0.0639 259.55);
-	--course-pos-gradient-primary: oklch(31.98% 0.0619 257.99);
-	--course-pos-gradient-secondary: oklch(64.5% 0.1364 64.05);
-
-	--course-contests-primary: oklch(34.14% 0.1867 288.58);
-	--course-contests-gradient-primary: oklch(46.15% 0.0656 192.29);
-	--course-contests-gradient-secondary: oklch(31.03% 0.0883 251.64);
-
-	--course-practical-primary: oklch(68.6% 0.1147 63.77);
-	--course-practical-gradient-primary: oklch(
-		9.62% 0.05617953968784156 285.05227336320166
-	);
-	--course-practical-gradient-secondary: oklch(48.44% 0.1374 44.31);
-
-}
-
-.dark {
-	--color-background: oklch(18.15% 0 0);
-	--color-foreground: oklch(98.48% 0 0);
-	--color-card: oklch(14.05% 0.0044 285.82);
-	--color-card-foreground: oklch(98.48% 0 0);
-	--color-popover: oklch(14.05% 0.0044 285.82);
-	--color-popover-foreground: oklch(98.48% 0 0);
-	--color-primary: oklch(98.48% 0 0);
-	--color-primary-foreground: oklch(21.03% 0.0059 285.88);
-	--color-secondary: oklch(27.41% 0.0055 286.03);
-	--color-secondary-foreground: oklch(98.48% 0 0);
-	--color-muted: oklch(27.41% 0.0055 286.03);
-	--color-muted-foreground: oklch(71.53% 0 0);
-	--color-accent: oklch(26.86% 0 0);
-	--color-accent-foreground: oklch(98.48% 0 0);
-	--color-destructive: oklch(39.59% 0.1331 25.72);
-	--color-destructive-foreground: oklch(98.48% 0 0);
-	--color-border: oklch(26.86% 0 0);
-	--color-input: oklch(26.86% 0 0);
-	--color-ring: oklch(86.97% 0 0);
-}
-@layer base {
-	* {
-		@apply border-border box-border m-0 p-0;
-	}
-	body {
-		@apply bg-background text-foreground;
-	}
-}
-
-@utility card {
-	@apply flex flex-col p-4 rounded-md shadow-lg shadow-black/25 w-max dark:shadow-none dark:border-[1px] dark:border-gray-300/15;
-}
-
-@utility col {
-	@apply flex flex-col;
-}
-
-@utility contain {
-	@apply flex w-full px-10 2xl:max-w-large;
-}
-
-@utility btn {
-	@apply h-10 px-4 py-2 w-full inline-flex items-center cursor-pointer justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50;
-}
-
-@utility btn-outline {
-	@apply btn border border-input bg-background hover:bg-accent hover:text-accent-foreground text-accent-foreground;
-}
-
-
-@utility gradient-oab {
-	@apply bg-linear-to-r/srgb from-course-oab-gradient-primary from-5% to-course-oab-gradient-secondary to-95%;
-}
-
-@utility gradient-pos {
-	@apply bg-linear-to-r/srgb from-course-pos-gradient-primary from-5% to-course-pos-gradient-secondary to-95%;
-}
-
-@utility gradient-contests {
-	@apply bg-linear-to-r/srgb from-course-contests-gradient-primary from-5% to-course-contests-gradient-secondary to-95%;
-}
-
-@utility gradient-practical {
-	@apply bg-linear-to-r/srgb from-course-practical-gradient-primary from-5% to-course-practical-gradient-secondary to-95%;
-}
-
-@utility gradient-instagram {
-	@apply bg-gradient-to-tr to-[#833ab4] via-[#fd1d1d] from-[#fcb045];
-} */
