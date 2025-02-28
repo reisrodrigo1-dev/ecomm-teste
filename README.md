@@ -24,15 +24,16 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 ## Milestones
 
-- [ ] Homepage
+- [x] Homepage
 - [x] Header
 - [x] Banners Component
 - [x] Products Component
 - [ ] Course Pages 0/5
-- [ ] Mobile Layout
+- [x] Mobile Layout
 - [x] Library
 - [x] Ambassors
 - [ ] /professor
 - [x] footer
-- [ ] checkout page
-- [ ] implement cart logic
+- [ ] checkout page -- falta fazer o pagamento por cartão
+- [x] implement cart logic
+- [ ] Update tailwind
