@@ -45,7 +45,7 @@ const SubNavMenuChildRender = () => {
 							<Button
 								asChild
 								variant={"ghost"}
-								className="flex w-full items-center justify-between"
+								className="flex w-full items-center justify-between transition-all duration-200"
 							>
 								<Link href={item.UrlKey}>
 									<h4 className="text-start">{item.text}</h4>
@@ -63,6 +63,7 @@ const SubNavMenuChildRender = () => {
 								<Button
 									variant={"ghost"}
 									key={product.id}
+									className="rounded-none transition-all duration-200"
 									asChild
 								>
 									<Link href={product.UrlKey}>{product.text}</Link>

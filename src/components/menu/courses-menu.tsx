@@ -3,10 +3,10 @@ import {
 	HoverCardContent,
 	HoverCardTrigger,
 } from "@/components/ui/hover-card";
-import { CaretRight, GraduationCap } from "@phosphor-icons/react/dist/ssr";
+import { CaretRight } from "@phosphor-icons/react/dist/ssr";
 import { SubNavMenuChildRender } from "./navigation-menu-render";
 
-const SubNavMenu = () => {
+const CoursesMenu = () => {
 	return (
 		<div className="group">
 			<HoverCard
@@ -14,14 +14,13 @@ const SubNavMenu = () => {
 				closeDelay={100}
 			>
 				<HoverCardTrigger asChild>
-					<div className="btn-outline border-foreground/25">
-						<GraduationCap size={24} />
-						<h3>Cursos</h3>
+					<h2 className="group flex items-center gap-1 font-semibold">
+						Cursos{" "}
 						<CaretRight
-							size={18}
+							weight="bold"
 							className="transition-transform duration-200 group-hover:rotate-90"
 						/>
-					</div>
+					</h2>
 				</HoverCardTrigger>
 				<HoverCardContent
 					align="start"
@@ -34,4 +33,4 @@ const SubNavMenu = () => {
 	);
 };
 
-export { SubNavMenu };
+export { CoursesMenu };

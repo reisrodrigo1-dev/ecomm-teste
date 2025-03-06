@@ -14,7 +14,7 @@ const ButtonCart = () => {
 			<CartSheet>
 				<Button
 					variant={"secondary"}
-					className="relative"
+					className="relative rounded-full p-3"
 				>
 					{products.length > 0 && (
 						<span className="-top-2 -right-2 absolute flex size-5 items-center justify-center rounded-full bg-accent-primary text-accent text-xs">

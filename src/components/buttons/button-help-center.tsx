@@ -9,7 +9,10 @@ const ButtonHelpCenter = () => {
 	return (
 		<CustomTooltip content={HELP_CENTER.TOOL_TIP_TEXT}>
 			<Link href={HELP_CENTER.LINK}>
-				<Button variant={"secondary"}>
+				<Button
+					variant={"secondary"}
+					className="relative rounded-full p-3"
+				>
 					<Question
 						weight="fill"
 						size={20}

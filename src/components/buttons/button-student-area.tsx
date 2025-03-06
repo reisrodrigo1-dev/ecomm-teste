@@ -12,6 +12,7 @@ const ButtonStudentArea = () => {
 			<Button
 				variant={"secondary"}
 				asChild
+				className="relative rounded-full p-3"
 			>
 				<Link
 					href={STUDENT_AREA.LINK}

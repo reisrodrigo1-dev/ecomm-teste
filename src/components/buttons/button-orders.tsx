@@ -27,7 +27,7 @@ const ButtonOrders = () => {
 					</div>
 				</Button>
 			</DialogTrigger>
-			<DialogContent className="max-h-[800px] max-w-[900px] overflow-hidden">
+			<DialogContent className="max-h-[800px] w-full overflow-hidden sm:max-w-[900px]">
 				<DialogHeader>
 					<DialogTitle>Pedidos</DialogTitle>
 					<DialogDescription>
