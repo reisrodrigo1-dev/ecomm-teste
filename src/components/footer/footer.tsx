@@ -1,3 +1,4 @@
+import { RaSeal } from "@/components/special/ra-seal";
 import {
 	about,
 	contacstArray,
@@ -22,10 +23,10 @@ const Footer = () => {
 		<footer className="col items-center bg-footer text-white">
 			<div className="col contain max-w- py-10">
 				<section className="col w-full justify-between gap-20 sm:flex-row md:gap-0">
-					<div className="col items-center">
+					<div className="col items-center justify-center gap-2">
 						<Link
 							href={"/"}
-							className="relative w-[200px]"
+							className=""
 						>
 							<Logo className="grayscale invert" />
 						</Link>
@@ -67,6 +68,7 @@ const Footer = () => {
 								/>
 							</Link>
 						</div>
+						<RaSeal />
 					</div>
 					<FooterInfoColumn
 						infos={about}

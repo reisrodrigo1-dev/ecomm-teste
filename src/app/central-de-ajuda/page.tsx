@@ -16,8 +16,8 @@ export const metadata: Metadata = {
 
 export default function CentralDeAjudaPage() {
 	return (
-		<div className="col">
-			<div className="col items-center justify-center gap-10 px-4 py-20 transition-all duration-300">
+		<div className="col wrapper">
+			<div className="col items-center justify-center gap-10 px-4 transition-all duration-300">
 				<div className="col gap-3 text-center md:w-max">
 					<h1 className="font-bold text-3xl text-accent-primary">
 						Central de Ajuda

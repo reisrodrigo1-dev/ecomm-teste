@@ -1,4 +1,3 @@
-import { AspectRatio } from "@/components/ui/aspect-ratio";
 import Image from "next/image";
 
 const MEU_CURSO_LOGO = "/logos/meu_curso.webp";

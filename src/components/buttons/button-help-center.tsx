@@ -10,7 +10,8 @@ const ButtonHelpCenter = () => {
 		<CustomTooltip content={HELP_CENTER.TOOL_TIP_TEXT}>
 			<Button
 				variant={"secondary"}
-				className="relative aspect-square rounded-full p-3"
+				className="relative aspect-square rounded-full p-0"
+				asChild
 			>
 				<Link href={HELP_CENTER.LINK}>
 					<Question

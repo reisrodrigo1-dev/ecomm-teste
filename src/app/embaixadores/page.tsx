@@ -4,7 +4,7 @@ import Image from "next/image";
 
 export default function EmbaixadoresPage() {
 	return (
-		<div className="col contain w-full even:bg-neutral-800 [&>div]:pt-10 md:[&>div]:pt-20">
+		<div className="wrapper w-full even:bg-neutral-800">
 			<div className="flex">
 				<div className="col gap-5">
 					<h1 className="text-center font-bold text-4xl text-accent-primary sm:text-5xl md:text-start md:text-6xl">
@@ -36,7 +36,7 @@ export default function EmbaixadoresPage() {
 			{ambassorList.map((region) => (
 				<div
 					key={region.regionId}
-					className="col gap-20 divide-y-2 divide-accent-primary"
+					className="col mt-10 gap-20 divide-y-2 divide-accent-primary md:mt-20"
 				>
 					<div className="flex items-center gap-6 pb-3">
 						<Image

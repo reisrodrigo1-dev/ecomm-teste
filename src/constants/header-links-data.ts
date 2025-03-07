@@ -5,7 +5,7 @@ interface HeaderLink {
 	link: string;
 	text: string;
 	bold: boolean;
-	target: "self" | "_blank";
+	target: "_self" | "_blank";
 }
 
 const headerLinks: HeaderLink[] = [
@@ -14,21 +14,21 @@ const headerLinks: HeaderLink[] = [
 		link: "/adv-do-futuro",
 		text: "Advocacia do Futuro",
 		bold: true,
-		target: "self",
+		target: "_self",
 	},
 	{
 		id: 2,
 		link: "/embaixadores",
 		text: "Embaixadores",
 		bold: false,
-		target: "self",
+		target: "_self",
 	},
 	{
 		id: 3,
 		link: "/eventos",
 		text: "Eventos Gratuitos",
 		bold: false,
-		target: "self",
+		target: "_self",
 	},
 	{
 		id: 4,
