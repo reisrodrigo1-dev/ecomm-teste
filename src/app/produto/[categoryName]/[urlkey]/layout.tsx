@@ -4,6 +4,7 @@ import { ContestPage } from "@/components/pages/contest-page";
 import { OabPage } from "@/components/pages/oab-page";
 import { Oab2Page } from "@/components/pages/oab2-page";
 import { PosPage } from "@/components/pages/pos-page";
+import { ProductPage } from "@/components/product/page/product-page";
 import { ProductTree } from "@/components/product/tree/product-tree";
 import { Button } from "@/components/ui/button";
 import { categories } from "@/constants/products-data";
@@ -26,19 +27,19 @@ export default async function Layout({ params }: IProductLayout) {
 
 	switch (categoryName) {
 		case categories.OAB.urlKey:
-			content = <OabPage product={product} />;
+			content = <ProductPage product={product} />;
 			break;
 		case categories.OAB2.urlKey:
-			content = <Oab2Page product={product} />;
+			content = <ProductPage product={product} />;
 			break;
 		case categories.CONCURSOS.urlKey:
-			content = <ContestPage product={product} />;
+			content = <ProductPage product={product} />;
 			break;
 		case categories.POS.urlKey:
-			content = <PosPage product={product} />;
+			content = <ProductPage product={product} />;
 			break;
 		case categories.PRATICA.urlKey:
-			content = <AtualizacaoPage product={product} />;
+			content = <ProductPage product={product} />;
 			break;
 		default:
 			content = null;
