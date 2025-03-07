@@ -11,6 +11,7 @@ import {
 	DialogTrigger,
 } from "@/components/ui/dialog";
 import { UserConfig } from "@/components/user/user-config";
+import { meuCursoLinks } from "@/constants/links";
 import { Gear } from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -48,7 +49,7 @@ const ButtonConfig = async () => {
 						>
 							<Link
 								target="_blank"
-								href={"https://aluno.meucurso.com.br/Account/MyAccount"}
+								href={meuCursoLinks.account}
 							>
 								Editar
 							</Link>

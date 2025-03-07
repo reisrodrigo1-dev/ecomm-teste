@@ -1,4 +1,4 @@
-import { blogUrl } from "@/constants/blog";
+import { meuCursoLinks } from "@/constants/links";
 import Link from "next/link";
 import { BlogCard } from "./blog-card";
 
@@ -47,7 +47,7 @@ const Blog = ({
 			</div>
 			<Link
 				className="group flex w-max items-center rounded-xl bg-accent p-4 font-bold text-xl transition-all duration-300 hover:bg-accent-foreground/10"
-				href={blogUrl}
+				href={meuCursoLinks.blog}
 				target="_blank"
 			>
 				Acesse o blog

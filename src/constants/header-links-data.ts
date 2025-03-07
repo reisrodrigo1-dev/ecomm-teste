@@ -1,3 +1,5 @@
+import { meuCursoLinks } from "@/constants/links";
+
 interface HeaderLink {
 	id: number;
 	link: string;
@@ -30,7 +32,7 @@ const headerLinks: HeaderLink[] = [
 	},
 	{
 		id: 4,
-		link: "https://blog.meucurso.com.br",
+		link: meuCursoLinks.blog,
 		text: "Blog",
 		bold: false,
 		target: "_blank",

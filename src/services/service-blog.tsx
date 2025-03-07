@@ -1,4 +1,4 @@
-import { blogFetchUrl } from "@/constants/blog";
+import { blogFetchUrl } from "@/constants/links";
 
 const FALLBACK_IMAGE = "/logos/meu_curso_logo.png";
 

@@ -5,8 +5,8 @@ import {
 	onlineAttendantArray,
 	presencialAttendantArray,
 } from "@/constants/help-data";
+import { socialLinks } from "@/constants/links";
 import data from "@/constants/nav-constants.json";
-import { SocialLinks } from "@/constants/social-links";
 import {
 	FacebookLogo,
 	InstagramLogo,
@@ -32,7 +32,7 @@ const Footer = () => {
 						<div className="flex w-full items-center justify-evenly">
 							<Link
 								target="_blank"
-								href={SocialLinks.INSTAGRAM}
+								href={socialLinks.instagram}
 							>
 								<InstagramLogo
 									size={24}
@@ -41,7 +41,7 @@ const Footer = () => {
 							</Link>
 							<Link
 								target="_blank"
-								href={SocialLinks.FACEBOOK}
+								href={socialLinks.facebook}
 							>
 								<FacebookLogo
 									size={24}
@@ -50,7 +50,7 @@ const Footer = () => {
 							</Link>
 							<Link
 								target="_blank"
-								href={SocialLinks.TWITTER}
+								href={socialLinks.twitter}
 							>
 								<TwitterLogo
 									size={24}
@@ -59,7 +59,7 @@ const Footer = () => {
 							</Link>
 							<Link
 								target="_blank"
-								href={SocialLinks.YOUTUBE}
+								href={socialLinks.youtube}
 							>
 								<YoutubeLogo
 									size={24}
