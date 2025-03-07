@@ -4,7 +4,6 @@ import {
 	TabsList,
 	TabsTrigger,
 } from "@/components/ui/animated-tabs";
-import { cn } from "@/lib/utils";
 
 import type { ReactNode } from "react";
 
