@@ -81,7 +81,7 @@ const TabsList = React.forwardRef<
 
 	return (
 		<div
-			className="relative"
+			className="relative w-max"
 			ref={tabsListRef}
 		>
 			{/* Lista de Tabs */}

@@ -18,7 +18,7 @@ const CategoryTabs = ({ mapItems, defaultValue, children }: ICategoryTabs) => {
 	return (
 		<Tabs
 			defaultValue={defaultValue}
-			className="px-3 sm:p-0"
+			className="col items-center px-3 sm:p-0"
 		>
 			<TabsList className="flex h-auto flex-wrap items-center justify-center overflow-x-auto rounded-xl bg-white shadow-[0_15px_49px_-15px_rgba(0,0,0,0.89)] sm:w-max sm:rounded-full md:mx-auto md:max-w-none md:flex-nowrap">
 				{mapItems.map((item) => (
