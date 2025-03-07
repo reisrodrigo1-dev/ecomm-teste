@@ -12,8 +12,7 @@ interface NavButtonsProps {}
 const NavButtons = memo(async (_props: NavButtonsProps) => {
 	const session = await serviceSession();
 	return (
-		<div className="flex gap-3">
-			<SearchBar />
+		<div className="flex flex-1 items-center gap-3">
 			{!session?.user && <ButtonLogin />}
 			{session?.user && <ButtonUser />}
 			<ButtonStudentArea />

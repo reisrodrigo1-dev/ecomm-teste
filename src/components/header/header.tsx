@@ -11,14 +11,14 @@ const Header = async () => {
 
 	if (isMobile) {
 		return (
-			<header className="sticky top-0 z-20 flex bg-background px-6 py-2 shadow-md transition-colors duration-300">
+			<header className="sticky top-0 z-30 flex bg-background px-6 py-2 shadow-md transition-colors duration-300">
 				<NavMobile />
 			</header>
 		);
 	}
 
 	return (
-		<header className="fixed top-2 z-20 my-2 flex w-max justify-center self-center rounded-full border-white/5 bg-zinc-900/70 py-4 backdrop-blur-lg dark:border">
+		<header className="fixed top-2 z-30 flex w-max justify-center self-center rounded-full border-white/5 bg-zinc-900/70 py-4 backdrop-blur-lg dark:border">
 			<Nav />
 		</header>
 	);

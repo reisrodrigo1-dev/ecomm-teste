@@ -8,17 +8,17 @@ const ButtonHelpCenter = () => {
 	const { HELP_CENTER } = DATA;
 	return (
 		<CustomTooltip content={HELP_CENTER.TOOL_TIP_TEXT}>
-			<Link href={HELP_CENTER.LINK}>
-				<Button
-					variant={"secondary"}
-					className="relative rounded-full p-3"
-				>
+			<Button
+				variant={"secondary"}
+				className="relative aspect-square rounded-full p-3"
+			>
+				<Link href={HELP_CENTER.LINK}>
 					<Question
 						weight="fill"
 						size={20}
 					/>
-				</Button>
-			</Link>
+				</Link>
+			</Button>
 		</CustomTooltip>
 	);
 };

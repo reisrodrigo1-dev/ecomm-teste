@@ -1,27 +1,40 @@
 interface HeaderLink {
-    id: number
-    link: string
-    text: string
-    bold: boolean
+	id: number;
+	link: string;
+	text: string;
+	bold: boolean;
+	target: "self" | "_blank";
 }
 
 const headerLinks: HeaderLink[] = [
-    {
-        id: 1, link: '', text: 'Advocacia do Futuro',
-        bold: true
-    },
-    {
-        id: 2, link: '', text: 'Embaixadores',
-        bold: false
-    },
-    {
-        id: 3, link: '', text: 'Eventos Gratuitos',
-        bold: false
-    },
-    {
-        id: 4, link: '', text: 'Blog',
-        bold: false
-    },
-]
+	{
+		id: 1,
+		link: "/adv-do-futuro",
+		text: "Advocacia do Futuro",
+		bold: true,
+		target: "self",
+	},
+	{
+		id: 2,
+		link: "/embaixadores",
+		text: "Embaixadores",
+		bold: false,
+		target: "self",
+	},
+	{
+		id: 3,
+		link: "/eventos",
+		text: "Eventos Gratuitos",
+		bold: false,
+		target: "self",
+	},
+	{
+		id: 4,
+		link: "https://blog.meucurso.com.br",
+		text: "Blog",
+		bold: false,
+		target: "_blank",
+	},
+];
 
-export { headerLinks }
+export { headerLinks };

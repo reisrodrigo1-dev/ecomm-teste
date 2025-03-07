@@ -11,8 +11,7 @@ const ButtonStudentArea = () => {
 		<CustomTooltip content={STUDENT_AREA.TOOL_TIP_TEXT}>
 			<Button
 				variant={"secondary"}
-				asChild
-				className="relative rounded-full p-3"
+				className="relative aspect-square rounded-full"
 			>
 				<Link
 					href={STUDENT_AREA.LINK}

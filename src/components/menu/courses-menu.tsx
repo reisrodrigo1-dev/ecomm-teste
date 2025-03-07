@@ -4,9 +4,10 @@ import {
 	HoverCardTrigger,
 } from "@/components/ui/hover-card";
 import { CaretRight } from "@phosphor-icons/react/dist/ssr";
+import { memo } from "react";
 import { SubNavMenuChildRender } from "./navigation-menu-render";
 
-const CoursesMenu = () => {
+const CoursesMenu = memo(() => {
 	return (
 		<div className="group">
 			<HoverCard
@@ -31,6 +32,6 @@ const CoursesMenu = () => {
 			</HoverCard>
 		</div>
 	);
-};
+});
 
 export { CoursesMenu };

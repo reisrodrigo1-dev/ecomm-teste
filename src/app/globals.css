@@ -221,7 +221,7 @@
 }
 
 @utility contain {
-	@apply flex w-full px-10 2xl:max-w-[1820px];
+	@apply flex w-full px-10 mt-5 2xl:max-w-[1820px];
 }
 
 @utility btn {

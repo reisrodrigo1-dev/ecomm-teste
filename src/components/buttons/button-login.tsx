@@ -10,7 +10,10 @@ const ButtonLogin = () => {
 	return (
 		<CustomTooltip content={DATA.LOGIN_BUTTON.TOOL_TIP_TEXT}>
 			<LoginModal>
-				<Button variant={"secondary"}>
+				<Button
+					variant={"secondary"}
+					className="aspect-square rounded-full"
+				>
 					<User size={20} />
 				</Button>
 			</LoginModal>
