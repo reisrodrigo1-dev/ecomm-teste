@@ -47,7 +47,7 @@ const SubNavMenuChildRender = () => {
 								variant={"ghost"}
 								className="flex w-full items-center justify-between transition-all duration-200"
 							>
-								<Link href={item.UrlKey}>
+								<Link href={`/cursos/${item.UrlKey}`}>
 									<h4 className="text-start">{item.text}</h4>
 									{item.ChildCategory.length > 0 && <CaretRight />}
 								</Link>
@@ -66,7 +66,9 @@ const SubNavMenuChildRender = () => {
 									className="rounded-none transition-all duration-200"
 									asChild
 								>
-									<Link href={product.UrlKey}>{product.text}</Link>
+									<Link href={`/categorias/${product.UrlKey}`}>
+										{product.text}
+									</Link>
 								</Button>
 							))}
 						</HoverCardContent>

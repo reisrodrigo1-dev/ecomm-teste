@@ -10,14 +10,14 @@ const CourseAttributes = ({
 	const attributes = JSON.parse(ProductEcommerceAttributes as string);
 
 	return (
-		<div className="grid max-w-[300px] grid-cols-2 gap-x-5">
+		<div className="flex max-w-[300px] flex-wrap gap-5">
 			{attributes.map(
 				(item: { [s: string]: string }, key: string) =>
 					Object.values(item)[0] && (
 						<div
 							// biome-ignore lint/suspicious/noArrayIndexKey: <explanation>
 							key={key}
-							className="flex max-w-[300px] flex-1 gap-2 font-semibold"
+							className="flex flex-1 gap-2 text-nowrap font-semibold"
 						>
 							<p className="text-amber-600">
 								{(Object.values(item)[0] as string) || ""}

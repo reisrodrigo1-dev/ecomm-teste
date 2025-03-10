@@ -1,17 +1,18 @@
 import { ProductAbout } from "@/components/product/about/product-about";
 import { ProductCardFloating } from "@/components/product/card/product-card-floating";
 import { ProductHeader } from "@/components/product/header/product-header";
-import { CategoryNames } from "@/constants/products-data";
+import type { CategoryNames } from "@/constants/products-data";
 
 interface ProductPageProps {
 	product: Product;
+	categoryTitle: CategoryNames;
 }
 
-const ProductPage = ({ product }: ProductPageProps) => {
+const ProductPage = ({ product, categoryTitle }: ProductPageProps) => {
 	return (
 		<div className="col items-center">
 			<ProductHeader
-				categoryTitle={CategoryNames.OAB}
+				categoryTitle={categoryTitle}
 				items={product}
 			/>
 			<div className="contain relative items-center justify-center p-10">

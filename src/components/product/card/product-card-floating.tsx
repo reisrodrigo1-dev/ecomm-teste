@@ -17,9 +17,7 @@ const ProductCardFloating = ({ item }: ProductCardFloatingProps) => {
 				por {priceBr(item.SpecialPrice)}
 			</span>
 			<h4 className="text-4xl ">12x de {priceBr(item.SpecialPrice / 12)}</h4>
-			<Button className={cn("w-max text-xl", buttonColor)}>
-				Inscreva-se agora
-			</Button>
+			<Button className={cn("text-xl", buttonColor)}>Inscreva-se agora</Button>
 			<CourseAttributes
 				ProductEcommerceAttributes={item.ProductEcommerceAttributes}
 			/>

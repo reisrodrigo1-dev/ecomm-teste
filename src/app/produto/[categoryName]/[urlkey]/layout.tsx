@@ -7,7 +7,7 @@ import { PosPage } from "@/components/pages/pos-page";
 import { ProductPage } from "@/components/product/page/product-page";
 import { ProductTree } from "@/components/product/tree/product-tree";
 import { Button } from "@/components/ui/button";
-import { categories } from "@/constants/products-data";
+import { CategoryNames, categories } from "@/constants/products-data";
 import { getSingleProductBySlug } from "@/services/service-products";
 import { notFound } from "next/navigation";
 import type { ReactElement, ReactNode } from "react";
@@ -27,19 +27,44 @@ export default async function Layout({ params }: IProductLayout) {
 
 	switch (categoryName) {
 		case categories.OAB.urlKey:
-			content = <ProductPage product={product} />;
+			content = (
+				<ProductPage
+					categoryTitle={CategoryNames.OAB}
+					product={product}
+				/>
+			);
 			break;
 		case categories.OAB2.urlKey:
-			content = <ProductPage product={product} />;
+			content = (
+				<ProductPage
+					categoryTitle={CategoryNames.OAB2}
+					product={product}
+				/>
+			);
 			break;
 		case categories.CONCURSOS.urlKey:
-			content = <ProductPage product={product} />;
+			content = (
+				<ProductPage
+					categoryTitle={CategoryNames.CONT}
+					product={product}
+				/>
+			);
 			break;
 		case categories.POS.urlKey:
-			content = <ProductPage product={product} />;
+			content = (
+				<ProductPage
+					categoryTitle={CategoryNames.POS}
+					product={product}
+				/>
+			);
 			break;
 		case categories.PRATICA.urlKey:
-			content = <ProductPage product={product} />;
+			content = (
+				<ProductPage
+					categoryTitle={CategoryNames.PRACT}
+					product={product}
+				/>
+			);
 			break;
 		default:
 			content = null;
