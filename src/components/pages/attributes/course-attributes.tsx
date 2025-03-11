@@ -1,5 +1,3 @@
-import { CheckCircle } from "@phosphor-icons/react/dist/ssr";
-
 interface CourseAttributesProps
 	extends Pick<Product, "ProductEcommerceAttributes"> {}
 [];
