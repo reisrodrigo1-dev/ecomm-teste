@@ -1,5 +1,9 @@
 import { BreadcrumbsProduct } from "@/components/breadcrumbs/breadcrumbs-product";
-import { type CategoryNames, colorMap } from "@/constants/products-data";
+import {
+	type CategoryNames,
+	categoryTitle,
+	colorMap,
+} from "@/constants/products-data";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
 import type { HTMLAttributes } from "react";
@@ -14,18 +18,16 @@ interface ProductHeaderProps extends HTMLAttributes<HTMLDivElement> {
 		| "ProductImageDetailsUrl"
 	>;
 	borderColor?: string;
-	categoryTitle: CategoryNames;
 }
 
 const ProductHeader = ({
 	items,
 	borderColor,
-	categoryTitle,
 	className,
 	...props
 }: ProductHeaderProps) => {
 	const headerColor = colorMap[items.ApiEcommerceFrontEndTypes] || null;
-
+	const category = categoryTitle[items.ApiEcommerceFrontEndTypes];
 	return (
 		<section
 			className={cn(
@@ -38,7 +40,7 @@ const ProductHeader = ({
 			<div className="contain col">
 				<BreadcrumbsProduct
 					productName={items?.Name}
-					cateogoryTitle={categoryTitle}
+					cateogoryTitle={category}
 				/>
 
 				<h1 className={cn("max-w-4xl font-bold text-6xl leading-18")}>

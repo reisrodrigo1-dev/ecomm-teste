@@ -19,56 +19,10 @@ interface IProductLayout {
 }
 
 export default async function Layout({ params }: IProductLayout) {
-	let content: ReactElement | null;
-	const { categoryName, urlkey } = await params;
+	const { urlkey } = await params;
 
 	const product = await getSingleProductBySlug(urlkey);
 	if (!product) return notFound();
-
-	switch (categoryName) {
-		case categories.OAB.urlKey:
-			content = (
-				<ProductPage
-					categoryTitle={CategoryNames.OAB}
-					product={product}
-				/>
-			);
-			break;
-		case categories.OAB2.urlKey:
-			content = (
-				<ProductPage
-					categoryTitle={CategoryNames.OAB2}
-					product={product}
-				/>
-			);
-			break;
-		case categories.CONCURSOS.urlKey:
-			content = (
-				<ProductPage
-					categoryTitle={CategoryNames.CONT}
-					product={product}
-				/>
-			);
-			break;
-		case categories.POS.urlKey:
-			content = (
-				<ProductPage
-					categoryTitle={CategoryNames.POS}
-					product={product}
-				/>
-			);
-			break;
-		case categories.PRATICA.urlKey:
-			content = (
-				<ProductPage
-					categoryTitle={CategoryNames.PRACT}
-					product={product}
-				/>
-			);
-			break;
-		default:
-			content = null;
-	}
 
 	return (
 		<div className="w-full">
@@ -76,8 +30,7 @@ export default async function Layout({ params }: IProductLayout) {
 				description={product.MetaDescription}
 				title={product.MetaTitle}
 			/>
-
-			{content}
+			<ProductPage product={product} />
 		</div>
 	);
 }

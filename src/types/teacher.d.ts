@@ -7,13 +7,11 @@ interface Teacher {
 	Email?: string;
 	InsertedBy?: string | number;
 	Instagram?: string;
-	Name?: string;
+	Name: string;
 	NumberOfRecords?: number;
 	ProductId?: number;
 	RecordNumber?: number;
 	ResumeOverview?: string;
-	// biome-ignore lint/suspicious/noExplicitAny: <explanation>
-	Teacher?: any;
-	TeacherFormalPhotoFileUrl?: string;
+	TeacherFormalPhotoFileUrl: string;
 	TeacherId: number;
 }

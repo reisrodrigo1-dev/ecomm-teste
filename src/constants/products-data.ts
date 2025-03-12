@@ -63,6 +63,14 @@ const colorMap = {
 	[categories.OAB2.frontendType]: categories.OAB2.color,
 };
 
+const categoryTitle = {
+	[categories.CONCURSOS.frontendType]: categories.CONCURSOS.name,
+	[categories.OAB.frontendType]: categories.OAB.name,
+	[categories.POS.frontendType]: categories.POS.name,
+	[categories.PRATICA.frontendType]: categories.PRATICA.name,
+	[categories.OAB2.frontendType]: categories.OAB2.name,
+};
+
 enum CategoryIds {
 	OAB = 203,
 	OAB2 = 161,
@@ -134,4 +142,5 @@ export {
 	productGroup,
 	productType,
 	colorMap,
+	categoryTitle,
 };

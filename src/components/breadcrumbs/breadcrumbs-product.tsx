@@ -10,7 +10,7 @@ import {
 
 interface BreadcrumbsProps {
 	productName: string;
-	cateogoryTitle: CategoryNames;
+	cateogoryTitle: string;
 }
 
 const BreadcrumbsProduct = ({
