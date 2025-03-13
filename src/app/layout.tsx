@@ -14,7 +14,7 @@ const openSans = Inter({
 });
 
 export const metadata: Metadata = {
-	title: "Início | MeuCurso",
+	title: { default: "MeuCurso", template: "%s | MeuCurso" },
 	description:
 		"Cursos para o Exame da OAB, Carreiras Jurídicas, Carreiras Públicas, Pós Graduação Jurídica certificada pelo MEC, Cursos de Extensão Profissional. Cursos Online e Presenciais em São Paulo",
 };

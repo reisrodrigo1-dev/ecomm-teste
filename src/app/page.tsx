@@ -7,7 +7,12 @@ import { CategoryTabs } from "@/components/tabs/category-tabs";
 import { BannerId } from "@/constants/banners-data";
 import { motivesToBuy } from "@/constants/motives-to-buy-data";
 import { CategoryIds, categoryEnumHome } from "@/constants/products-data";
+import type { Metadata } from "next";
 import { Suspense } from "react";
+
+export const metadata: Metadata = {
+	title: "Início | MeuCurso",
+};
 
 export default async function Home() {
 	const BANNER_STRIPE_URL = "/banners/stripe.webp";

@@ -1,4 +1,5 @@
 import { BlogRender } from "@/components/blog/blog-render";
+import { TestimonyCarousel } from "@/components/testimony/testimony-carousel";
 import type { ReactNode } from "react";
 
 export default function CourseLayout({ children }: { children: ReactNode }) {
@@ -7,6 +8,7 @@ export default function CourseLayout({ children }: { children: ReactNode }) {
 			{children}
 			<section className="wrapper">
 				<BlogRender />
+				<TestimonyCarousel />
 			</section>
 		</div>
 	);

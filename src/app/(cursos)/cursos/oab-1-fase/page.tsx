@@ -9,16 +9,19 @@ import {
 	categoryEnumOAB,
 	oabVideos,
 } from "@/constants/oab/oab-data";
+import type { Metadata } from "next";
 
 import { Suspense } from "react";
 
-// export const metadata: Metadata = {
-//     title:
-// }
+export const metadata: Metadata = {
+	title: "Preparação Completa para a Prova da OAB 1ª Fase",
+	description:
+		"Prepare-se de forma intensiva e eficaz para a 1ª Fase da Prova da OAB com o Meu Curso. Sucesso garantido na sua jornada jurídica. Inscreva-se!",
+};
 
 export default function CourseOab1Page() {
 	return (
-		<div className="">
+		<div>
 			<BannerCarouselRender id={BannerId.OAB1} />
 			<div className="col wrapper gap-20 ">
 				<section>

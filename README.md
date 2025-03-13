@@ -28,7 +28,7 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 - [x] Header
 - [x] Banners Component
 - [x] Products Component
-- [ ] Course Pages 0/5
+- [X] Product Pages
 - [x] Mobile Layout
 - [x] Library
 - [x] Ambassors
@@ -36,4 +36,4 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 - [x] footer
 - [ ] checkout page -- falta fazer o pagamento por cartão
 - [x] implement cart logic
-- [ ] Update tailwind
+- [X] Update tailwind
