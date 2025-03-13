@@ -15,9 +15,10 @@ const ProductInfo = (props: ProductInfoProps) => {
 				<AccordionItem
 					value={item.title}
 					key={item.title}
+					className="w-[650px]"
 				>
 					<AccordionTrigger>{item.title}</AccordionTrigger>
-					<AccordionContent>
+					<AccordionContent className="">
 						{typeof item.content === "string" && item.content}
 
 						{typeof item.content !== "string" && (

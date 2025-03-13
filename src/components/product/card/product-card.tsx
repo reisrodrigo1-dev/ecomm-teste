@@ -23,9 +23,9 @@ interface ProductCardProps {
 }
 
 const ProductCard = memo(({ product, className }: ProductCardProps) => {
+	const [isLoading, setIsLoading] = useState(false);
 	const { handleLoginModalOpen } = useModal();
 	const { addProduct } = useProductTree();
-	const [isLoading, setIsLoading] = useState(false);
 
 	const route = () => {
 		return categoryUrlKeysMap[product.ApiEcommerceFrontEndTypes] || "default";

@@ -257,6 +257,11 @@
 	@apply bg-gradient-to-tr to-[#833ab4] via-[#fd1d1d] from-[#fcb045];
 }
 
+.calc-height-auto {
+	height: auto;
+	height: calc-size(auto);
+}
+
 /* ---break---  */
 
 @layer base {

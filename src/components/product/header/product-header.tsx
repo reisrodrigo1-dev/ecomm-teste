@@ -31,7 +31,7 @@ const ProductHeader = ({
 	return (
 		<section
 			className={cn(
-				"wrapper w-full max-w-full items-center gap-10 border-b pb-7 text-white shadow-lg",
+				"wrapper w-full items-center gap-10 border-b pb-7 text-white shadow-lg",
 				headerColor,
 				className,
 			)}

@@ -1,35 +1,55 @@
+"use client";
 import { TeacherCard } from "@/components/teacher/teacher-card";
 import {
 	Carousel,
 	CarouselContent,
 	CarouselItem,
+	CarouselNext,
+	CarouselPrevious,
 } from "@/components/ui/carousel";
 import { cn } from "@/lib/utils";
+import { useState } from "react";
 
 interface TeacherCarouselProps {
 	teachers: Teacher[];
 }
 
 const TeacherCarousel = ({ teachers }: TeacherCarouselProps) => {
+	const [openOverView, setOpenOverView] = useState<number | null>(null);
+
+	const handleOpen = (teacherId: number) => {
+		if (teacherId === openOverView) {
+			return setOpenOverView(null);
+		}
+
+		return setOpenOverView(teacherId);
+	};
+
 	return (
 		<Carousel
-			opts={{ align: "center", active: true, skipSnaps: true }}
-			className="w-full max-w-6xl overflow-hidden "
+			orientation="vertical"
+			opts={{ align: "start", active: true, skipSnaps: true }}
+			className="h-max"
 		>
-			<div className="peer pointer-events-none absolute inset-y-0 right-0 z-20 w-32 bg-gradient-to-l from-background to-transparent" />
-			<CarouselContent className="relative flex select-none">
+			<CarouselContent
+				data-open={!!openOverView}
+				className="-mt-1 h-[600px] select-none"
+			>
 				{teachers.map((item) => (
 					<CarouselItem
-						className={cn(
-							"col relative w-max max-w-max items-center justify-center",
-							teachers.length >= 3 && "basis-1/2",
-						)}
+						className={cn("", teachers.length >= 3 && "basis-1/3")}
 						key={item.TeacherId}
+						onClick={() => handleOpen(item.TeacherId)}
 					>
-						<TeacherCard teacher={item} />
+						<TeacherCard
+							openOverView={openOverView === item.TeacherId}
+							teacher={item}
+						/>
 					</CarouselItem>
 				))}
 			</CarouselContent>
+			<CarouselNext className="top-1/1 left-1/3" />
+			<CarouselPrevious className="top-1/1 left-2/3" />
 		</Carousel>
 	);
 };

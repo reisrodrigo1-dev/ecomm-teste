@@ -8,7 +8,7 @@ const ProductAbout = async ({ description }: ProductAboutProps) => {
 	const sanitized = sanitize(description);
 
 	return (
-		<article className="col gap-10">
+		<article className="col max-w-[650px] gap-10">
 			<h2 className="font-extrabold text-3xl text-muted-foreground">
 				Sobre o curso
 			</h2>
