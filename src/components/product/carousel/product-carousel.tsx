@@ -1,3 +1,4 @@
+import { cn } from "@/lib/utils";
 import Link from "next/link";
 import { memo } from "react";
 import { Button } from "../../ui/button";
@@ -30,7 +31,11 @@ const ProductCarousel = memo(
 				<CarouselContent className="md:flex md:justify-start">
 					{products.map((item) => (
 						<CarouselItem
-							className="md:basis-1/3"
+							className={cn(
+								"md:basis-1/1",
+								products.length >= 3 && "md:basis-1/3",
+								products.length === 2 && "md:basis-1/2",
+							)}
 							key={item.ProductId}
 						>
 							<div className="h-full p-2 pl-4 md:pl-7">

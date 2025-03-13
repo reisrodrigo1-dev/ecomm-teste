@@ -1,17 +1,17 @@
 enum BannerId {
+	CONGRESS = 18,
+	CONT = 7,
+	EVENT = 13,
+	FIRST_STEPS = 10,
 	HOME = 1,
+	LIBRARY = 12,
+	OAB = 14,
 	OAB1 = 5,
 	OAB2 = 6,
-	CONT = 7,
-	PRACT = 8,
-	POS = 9,
-	FIRST_STEPS = 10,
-	TEACHERS = 11,
-	LIBRARY = 12,
-	EVENT = 13,
-	OAB = 14,
 	PASSEI = 15,
-	CONGRESS = 18,
+	POS = 9,
+	PRACT = 8,
+	TEACHERS = 11,
 }
 
 export { BannerId };

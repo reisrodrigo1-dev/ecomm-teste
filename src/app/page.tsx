@@ -6,7 +6,7 @@ import { MotivesToBuyCard } from "@/components/special/motives-to-buy-card";
 import { CategoryTabs } from "@/components/tabs/category-tabs";
 import { BannerId } from "@/constants/banners-data";
 import { motivesToBuy } from "@/constants/motives-to-buy-data";
-import { CategoryIds, categoryEnum } from "@/constants/products-data";
+import { CategoryIds, categoryEnumHome } from "@/constants/products-data";
 import { Suspense } from "react";
 
 export default async function Home() {
@@ -22,7 +22,7 @@ export default async function Home() {
 
 			<div className="contain col items-center justify-center gap-10 pt-10">
 				<CategoryTabs
-					mapItems={categoryEnum}
+					mapItems={categoryEnumHome}
 					defaultValue={CategoryIds.OAB.toString()}
 				>
 					{({ id, urlkey }) => (
