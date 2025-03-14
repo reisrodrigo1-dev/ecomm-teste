@@ -8,5 +8,5 @@ interface Cart {
 	deleteCartItems: (sku: string) => Promise<void>;
 	fetchCartItems: () => Promise<void>;
 	resetCart: () => void;
-	addCartItem: (product: CartProduct) => Promise<void>;
+	addCartItem: (product: CartProduct) => Promise<undefined | string | number>;
 }

@@ -175,7 +175,7 @@ const productGroup = {
 	UNIQUE: 1,
 	COMBO: 2,
 	PMG: 3,
-};
+} as const;
 
 const productType = {
 	COURSE: 1,
@@ -185,7 +185,7 @@ const productType = {
 	COMBO: 5,
 	EVENT: 6,
 	BIPE_COIN: 7,
-};
+} as const;
 
 const categoryTitle = {
 	[categories.CONCURSOS.frontendType]: categories.CONCURSOS.name,

@@ -13,6 +13,20 @@ function priceBr(price: string | number) {
 	});
 }
 
+const hasPmg = (item: Product) => {
+	switch (true) {
+		case item.ProductGroupId === productGroup.PMG:
+			return true;
+		case item.ProductGroupId === productGroup.COMBO &&
+			!!item.Children.find(
+				(child) => child.ProductGroupId === productGroup.PMG,
+			):
+			return true;
+		default:
+			return false;
+	}
+};
+
 const updateChildrenSelected = (item: Product): Product => {
 	const updatedItem = { ...item };
 	const stack = [updatedItem];
@@ -30,8 +44,8 @@ const updateChildrenSelected = (item: Product): Product => {
 
 				switch (true) {
 					// Caso 1: Produto filho UNICO e pai tipo PMG
-					case child.ProductGroupId === productGroup.UNIQUE &&
-						currentItem.ProductGroupId === productGroup.PMG:
+					case currentItem.ProductGroupId === productGroup.PMG &&
+						child.ProductGroupId === productGroup.UNIQUE:
 						child.Selected = false;
 						currentItem.Selected = false;
 						break;
@@ -62,4 +76,4 @@ const updateChildrenSelected = (item: Product): Product => {
 	return updatedItem;
 };
 
-export { cn, priceBr, updateChildrenSelected };
+export { cn, priceBr, updateChildrenSelected, hasPmg };

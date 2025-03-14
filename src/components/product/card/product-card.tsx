@@ -9,8 +9,9 @@ import {
 	categoryUrlKeysMap,
 	colorMap,
 } from "@/constants/products-data";
-import { cn } from "@/lib/utils";
+import { cn, hasPmg } from "@/lib/utils";
 import serviceSession from "@/services/service-session";
+import { useCart } from "@/store/cart-store";
 import { useModal } from "@/store/modal-store";
 import { useProductTree } from "@/store/product-tree-store";
 import Image from "next/image";
@@ -28,8 +29,8 @@ interface ProductCardProps {
 
 const ProductCard = memo(({ product, className }: ProductCardProps) => {
 	const [isLoading, setIsLoading] = useState(false);
-	const { handleLoginModalOpen } = useModal();
 	const { addProduct } = useProductTree();
+	const { addCartItem } = useCart();
 
 	const route = () => {
 		return categoryUrlKeysMap[product.ApiEcommerceFrontEndTypes] || "default";
@@ -37,18 +38,18 @@ const ProductCard = memo(({ product, className }: ProductCardProps) => {
 
 	const handleAddToCart = async () => {
 		const session = await serviceSession();
+
 		if (session) {
 			setIsLoading(true);
 
 			try {
-				await addProduct({ product });
+				await addCartItem(product);
 				setIsLoading(false);
 			} catch {}
 			setIsLoading(false);
 			return;
 		}
 
-		handleLoginModalOpen();
 		return toast.error("Faça login primeiro");
 	};
 

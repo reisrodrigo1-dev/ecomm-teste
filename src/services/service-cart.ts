@@ -20,8 +20,8 @@ const deleteCartItem = async ({
 	);
 };
 
-const addCartItems = async (
-	items: CartProductRequest[],
+const addCartItemService = async (
+	item: CartProductRequest,
 ): Promise<Order | undefined> => {
 	const session = await serviceSession();
 
@@ -33,9 +33,11 @@ const addCartItems = async (
 		},
 		body: JSON.stringify({
 			CustomerId: session?.user.CustomerId,
-			Children: items,
+			Children: item,
 		}),
 	});
+
+	console.log(item);
 
 	return await res.json();
 };
@@ -79,4 +81,4 @@ const getInstallments = async ({
 	return await res.json();
 };
 
-export { getInstallments, deleteCartItem, fetchCartItems, addCartItems };
+export { getInstallments, deleteCartItem, fetchCartItems, addCartItemService };

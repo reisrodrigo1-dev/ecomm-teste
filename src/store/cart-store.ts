@@ -1,8 +1,14 @@
+import { toastData } from "@/constants/toast-data";
+import { hasPmg } from "@/lib/utils";
 import {
-	addCartItems,
+	addCartItemService,
 	deleteCartItem,
 	fetchCartItems,
 } from "@/services/service-cart";
+import { getProductsCategoriesByUrlKey } from "@/services/service-categories";
+import { getSingleProductBySlug } from "@/services/service-products";
+import { useProductTree } from "@/store/product-tree-store";
+import { toast } from "sonner";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import { useCoupon } from "./coupon-store";
@@ -68,14 +74,38 @@ const useCart = create<Cart>()(
 				return;
 			},
 
-			addCartItem: async (product: CartProduct) => {
-				set((state) => {
-					return {
-						products: [...state.products, { ...product }],
-					};
-				});
+			addCartItem: async (product: Product) => {
+				const alreadyInCart = !!get().products.find(
+					(item) => item.SKU === product.SKU,
+				);
 
-				get().updateSubtotal();
+				if (alreadyInCart)
+					return toast.error(toastData.cart.error.duplicateItem);
+
+				const isPmg = hasPmg(product);
+
+				if (isPmg) {
+					const singleProduct = await getSingleProductBySlug(product.URLKey);
+
+					useProductTree.getState().addProduct({ product: singleProduct });
+					return;
+				}
+
+				try {
+					await addCartItemService({
+						Children: product.Children,
+						qty: 1,
+						Selected: true,
+						SKU: product.SKU,
+					});
+
+					get().updateSubtotal();
+
+					set({ products: [...get().products, product] });
+					return toast.success(toastData.cart.success);
+				} catch {
+					return toast.error(toastData.generic.error);
+				}
 			},
 		}),
 		{

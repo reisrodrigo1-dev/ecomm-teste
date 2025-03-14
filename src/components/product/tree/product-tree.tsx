@@ -12,21 +12,23 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { toastData } from "@/constants/toast-data";
 import { useCart } from "@/store/cart-store";
 import { useProductTree } from "@/store/product-tree-store";
 import { useSession } from "next-auth/react";
 import Image from "next/image";
 import { type FormEvent, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
+import { toast } from "sonner";
 
 const ProductTree = () => {
 	const [loading, setLoading] = useState(false);
-	const { fetchCartItems } = useCart();
+	const { fetchCartItems, addCartItem } = useCart();
 	const { register, watch } = useForm({});
 
 	const session = useSession();
 
-	const { handleisOpen, isOpen, product, addProduct } = useProductTree();
+	const { isOpen, product, handleTreeOpen } = useProductTree();
 
 	useEffect(() => {
 		if (session.status === "authenticated") {
@@ -36,24 +38,28 @@ const ProductTree = () => {
 
 	const handleAddToCart = async (e: FormEvent) => {
 		e.preventDefault();
-		const value = watch("sku");
-		const newProduct = product?.Children.find((item) => item.SKU === value);
+		const selectedSku = watch("sku");
 
-		if (newProduct && product) {
+		const selectedProduct = product?.Children.find(
+			(item) => item.SKU === selectedSku,
+		);
+
+		if (selectedProduct) {
 			setLoading(true);
 			try {
-				await addProduct({
-					product: { ...newProduct, SmallImageUrl: product.SmallImageUrl },
-				});
-				handleisOpen();
-			} catch {}
-			setLoading(false);
+				await addCartItem(selectedProduct);
+				return setLoading(false);
+			} catch {
+				return setLoading(false);
+			}
 		}
+
+		return toast.error(toastData.generic.error);
 	};
 
 	return (
 		<Dialog
-			onOpenChange={handleisOpen}
+			onOpenChange={handleTreeOpen}
 			open={isOpen}
 		>
 			<DialogContent className="w-max max-w-4xl bg-background">
