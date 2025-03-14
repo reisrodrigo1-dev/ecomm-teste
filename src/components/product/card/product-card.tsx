@@ -3,12 +3,15 @@ import { DiscountBadge } from "@/components/price/discount-badge";
 import { Price } from "@/components/price/price";
 import { Spinner } from "@/components/special/spinner";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
-import { categoryUrlKeysMap, colorMap } from "@/constants/products-data";
+import {
+	categories,
+	categoryUrlKeysMap,
+	colorMap,
+} from "@/constants/products-data";
 import { cn } from "@/lib/utils";
 import serviceSession from "@/services/service-session";
 import { useModal } from "@/store/modal-store";
 import { useProductTree } from "@/store/product-tree-store";
-import { useSession } from "next-auth/react";
 import Image from "next/image";
 import Link from "next/link";
 import { memo, useState } from "react";
@@ -31,8 +34,6 @@ const ProductCard = memo(({ product, className }: ProductCardProps) => {
 		return categoryUrlKeysMap[product.ApiEcommerceFrontEndTypes] || "default";
 	};
 
-	const buttonColor = colorMap[product.ApiEcommerceFrontEndTypes] || null;
-
 	const handleAddToCart = async () => {
 		const session = await serviceSession();
 		if (session) {
@@ -49,6 +50,9 @@ const ProductCard = memo(({ product, className }: ProductCardProps) => {
 		handleLoginModalOpen();
 		return toast.error("Faça login primeiro");
 	};
+
+	const buttonColor =
+		colorMap[product.ApiEcommerceFrontEndTypes]?.color ?? "bg-green-500";
 
 	return (
 		<Card

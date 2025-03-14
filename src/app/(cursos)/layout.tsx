@@ -6,7 +6,7 @@ export default function CourseLayout({ children }: { children: ReactNode }) {
 	return (
 		<div>
 			{children}
-			<section className="wrapper">
+			<section className="wrapper items-center gap-10">
 				<BlogRender />
 				<TestimonyCarousel />
 			</section>

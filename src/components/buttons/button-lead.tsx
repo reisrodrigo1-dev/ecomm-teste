@@ -4,8 +4,6 @@ import { type FrontendType, colorMap } from "@/constants/products-data";
 import { env } from "@/env";
 import { cn } from "@/lib/utils";
 import { captureLeadService } from "@/services/service-lead";
-import { getSession, useSession } from "next-auth/react";
-import { useRouter } from "next/navigation";
 import { Button } from "../ui/button";
 
 interface ButtonLeadProps {
@@ -17,8 +15,7 @@ interface ButtonLeadProps {
 }
 
 const ButtonLead = ({ captureLead, item }: ButtonLeadProps) => {
-	const buttonColor = colorMap[item.ApiEcommerceFrontEndTypes];
-	const route = useRouter();
+	const buttonColor = colorMap[item.ApiEcommerceFrontEndTypes].color;
 
 	const handleLead = async () => {
 		if (captureLead) {
@@ -38,7 +35,7 @@ const ButtonLead = ({ captureLead, item }: ButtonLeadProps) => {
 			onClick={handleLead}
 			className={cn(
 				"w-max hover:opacity-90",
-				`${buttonColor} hover:${buttonColor}`,
+				`hover:${buttonColor} ${buttonColor}`,
 			)}
 		>
 			Baixe aqui o descritivo!

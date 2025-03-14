@@ -7,7 +7,7 @@ enum CategoryNames {
 	PRACT = "PRÁTICA NA ADVOCACIA",
 }
 
-const categories = {
+const categories: Categories = {
 	OAB: {
 		id: 203, // Category Id
 		name: "OAB 1ª FASE", // Category Name
@@ -15,6 +15,7 @@ const categories = {
 		frontendType: 2, // Frontend Type
 		categoryUrlKey: "oab-1-fase-destaques", // Url who is used in 'ver mais' in product carousels
 		color: "bg-course-oab-primary",
+		gradient: "gradient-oab",
 	},
 
 	OAB2: {
@@ -24,6 +25,7 @@ const categories = {
 		frontendType: 3,
 		categoryUrlKey: "oab-2-fase-todas-as-areas",
 		color: "bg-course-oab-primary",
+		gradient: "gradient-oab",
 	},
 	POS: {
 		id: 3,
@@ -32,6 +34,18 @@ const categories = {
 		frontendType: 1,
 		categoryUrlKey: "pos-graduacao",
 		color: "bg-course-pos-primary",
+		gradient: "gradient-pos",
+		title: "Pós-Graduação FADEG",
+	},
+	POS_EXCLUSIVA: {
+		id: 0,
+		name: "PÓS-GRADUAÇÃO",
+		urlKey: "pos",
+		frontendType: 8,
+		categoryUrlKey: "pos-graduacao",
+		title: "Pós-Graduação FADEG",
+		color: "bg-course-pos-exclusive-primary",
+		gradient: "gradient-pos-exclusive",
 	},
 	CONCURSOS: {
 		id: 275,
@@ -40,6 +54,8 @@ const categories = {
 		frontendType: 7,
 		categoryUrlKey: "concursos-publicos-home-procuradorias",
 		color: "bg-course-contests-primary",
+		gradient: "gradient-contests",
+		title: "Concursos Públicos",
 	},
 	PRATICA: {
 		id: 12,
@@ -48,20 +64,48 @@ const categories = {
 		frontendType: 9,
 		categoryUrlKey: "atualizacao-e-pratica",
 		color: "bg-course-practical-primary",
+		gradient: "gradient-practical",
+		title: "Atualizações e Práticas",
 	},
 	EBOOK: {
 		id: 220,
 		name: "Ebooks",
 		categoryUrlKey: "Livraria-E-books",
+		frontendType: 0,
+		urlKey: "",
+		color: "teste",
 	},
 };
 
 const colorMap = {
-	[categories.CONCURSOS.frontendType]: categories.CONCURSOS.color,
-	[categories.OAB.frontendType]: categories.OAB.color,
-	[categories.POS.frontendType]: categories.POS.color,
-	[categories.PRATICA.frontendType]: categories.PRATICA.color,
-	[categories.OAB2.frontendType]: categories.OAB2.color,
+	[categories.CONCURSOS.frontendType]: {
+		color: categories.CONCURSOS.color,
+		gradient: categories.CONCURSOS.color,
+	},
+	[categories.OAB.frontendType]: {
+		color: categories.OAB.color,
+		gradient: categories.OAB.gradient,
+	},
+	[categories.POS.frontendType]: {
+		color: categories.POS.color,
+		gradient: categories.POS.gradient,
+	},
+	[categories.PRATICA.frontendType]: {
+		color: categories.PRATICA.color,
+		gradient: categories.PRATICA.gradient,
+	},
+	[categories.OAB2.frontendType]: {
+		color: categories.OAB2.color,
+		gradient: categories.OAB2.gradient,
+	},
+	[categories.POS_EXCLUSIVA.frontendType]: {
+		color: categories.POS_EXCLUSIVA.color,
+		gradient: categories.POS_EXCLUSIVA.gradient,
+	},
+	0: {
+		color: categories.OAB.color,
+		gradient: categories.OAB.gradient,
+	},
 };
 
 const categoryTitle = {
@@ -98,6 +142,7 @@ enum FrontendType {
 	CONT = 7,
 	NEW_POS = 8,
 	PRACT = 9,
+	BOOK = 0,
 }
 
 const categoryEnumHome = [

@@ -1,12 +1,13 @@
 import { FrontendType } from "@/constants/products-data";
 
-const categoriesOab2 = {
+const categoriesOab2: Categories = {
 	CURSOS: {
 		id: 161,
 		name: "CURSOS",
 		categoryUrlKey: "oab-2-fase",
 		frontendType: FrontendType.OAB2,
 		urlKey: "OAB2",
+		title: "COMECE SEUS ESTUDOS AGORA!",
 		color: "bg-course-oab-primary",
 	},
 
@@ -17,6 +18,7 @@ const categoriesOab2 = {
 		frontendType: FrontendType.OAB2,
 		urlKey: "OAB2",
 		color: "bg-course-oab-primary",
+		title: "COMECE SEUS ESTUDOS AGORA!",
 	},
 	SIMULADOS: {
 		id: 159,
@@ -25,6 +27,7 @@ const categoriesOab2 = {
 		frontendType: FrontendType.OAB2,
 		urlKey: "OAB2",
 		color: "bg-course-oab-primary",
+		title: "COMECE SEUS ESTUDOS AGORA!",
 	},
 };
 

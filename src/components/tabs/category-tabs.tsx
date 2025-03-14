@@ -40,7 +40,7 @@ const CategoryTabs = ({ mapItems, defaultValue, children }: ICategoryTabs) => {
 				>
 					<section className="col my-8 items-center justify-center gap-4">
 						<h2 className="my-6 font-bold text-3xl text-muted-foreground">
-							{item.name}
+							{item.title ?? item.name}
 						</h2>
 						{children({ id: item.id, urlkey: item.categoryUrlKey })}
 					</section>

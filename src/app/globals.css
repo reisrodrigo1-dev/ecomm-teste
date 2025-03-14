@@ -47,6 +47,10 @@
 	--course-pos-gradient-primary: oklch(31.98% 0.0619 257.99);
 	--course-pos-gradient-secondary: oklch(64.5% 0.1364 64.05);
 
+	--course-pos-exclusive-primary: oklch(50.12% 0.1805 313.57);
+	--course-pos-exclusive-gradient-primary: oklch(49.93% 0.1791 313.44);
+	--course-pos-exclusive-gradient-secondary: oklch(27.09% 0.0706 329.61);
+
 	--course-contests-primary: oklch(34.14% 0.1867 288.58);
 	--course-contests-gradient-primary: oklch(46.15% 0.0656 192.29);
 	--course-contests-gradient-secondary: oklch(31.03% 0.0883 251.64);
@@ -111,12 +115,20 @@
 	--color-accent-primary: var(--accent-primary);
 	--color-footer: var(--footer);
 	--color-attribute: var(--attribute);
+
+
 	--color-course-oab-primary: var(--course-oab-primary);
 	--color-course-oab-gradient-primary: var(--course-oab-gradient-primary);
 	--color-course-oab-gradient-secondary: var(--course-oab-gradient-secondary);
+
 	--color-course-pos-primary: var(--course-pos-primary);
 	--color-course-pos-gradient-primary: var(--course-pos-gradient-primary);
 	--color-course-pos-gradient-secondary: var(--course-pos-gradient-secondary);
+
+	--color-course-pos-exclusive-primary: var(--course-pos-exclusive-primary);
+	--color-course-pos-exclusive-gradient-primary: var(--course-pos-exclusive-gradient-primary);
+	--color-course-pos-exclusive-gradient-secondary: var(--course-pos-exclusive-gradient-secondary);
+
 	--color-course-contests-primary: var(--course-contests-primary);
 	--color-course-contests-gradient-primary: var(
 		--course-contests-gradient-primary
@@ -243,6 +255,10 @@
 
 @utility gradient-pos {
 	@apply bg-linear-to-r/srgb from-course-pos-gradient-primary from-5% to-course-pos-gradient-secondary to-95%;
+}
+
+@utility gradient-pos-exclusive {
+	@apply bg-linear-to-r/srgb from-course-pos-exclusive-gradient-primary from-5% to-course-pos-exclusive-gradient-secondary to-95%;
 }
 
 @utility gradient-contests {

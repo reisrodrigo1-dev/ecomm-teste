@@ -1,7 +1,9 @@
 interface InternalCategory {
 	id: number;
 	name: string;
-	color: string;
+	title?: string;
+	gradient?: string;
+	color?: string;
 	urlKey: string;
 	categoryUrlKey: string;
 	frontendType: number;

@@ -1,36 +1,40 @@
-const categoriesOab = {
+const categoriesOab: Categories = {
 	EXAME43: {
 		id: 279,
-		name: "Exame - 43",
+		name: "EXAME43 - 43",
 		categoryUrlKey: "OAB-1-fase-43-Exame",
 		frontendType: 2,
 		urlKey: "OAB",
 		color: "bg-course-oab-primary",
+		title: "COMECE SEUS ESTUDOS AGORA!",
 	},
 
 	EXAME44: {
 		id: 295,
-		name: "Exame - 44",
+		name: "EXAME - 44",
 		categoryUrlKey: "OAB-1-fase-Destaques-44",
 		frontendType: 2,
 		urlKey: "OAB",
 		color: "bg-course-oab-primary",
+		title: "COMECE SEUS ESTUDOS AGORA!",
 	},
 	EVENTOS: {
 		id: 134,
-		name: "Eventos",
+		name: "EVENTOS",
 		categoryUrlKey: "oab-1-fase-eventos",
 		frontendType: 2,
 		urlKey: "OAB",
 		color: "bg-course-oab-primary",
+		title: "COMECE SEUS ESTUDOS AGORA!",
 	},
 	ASSINATURAS: {
 		id: 133,
-		name: "Planos de assinatura",
+		name: "PLANOS DE ASSINATURA",
 		categoryUrlKey: "oab-1-fase-planos-de-assinatura",
 		frontendType: 2,
 		urlKey: "OAB",
 		color: "bg-course-oab-primary",
+		title: "COMECE SEUS ESTUDOS AGORA!",
 	},
 };
 

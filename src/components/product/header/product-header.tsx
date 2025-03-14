@@ -26,18 +26,20 @@ const ProductHeader = ({
 	className,
 	...props
 }: ProductHeaderProps) => {
-	const headerColor = colorMap[items.ApiEcommerceFrontEndTypes] || null;
+	const headerColor =
+		colorMap[items.ApiEcommerceFrontEndTypes]?.gradient || null;
+
 	const category = categoryTitle[items.ApiEcommerceFrontEndTypes];
 	return (
 		<section
 			className={cn(
-				"wrapper w-full items-center gap-10 border-b pb-7 text-white shadow-lg",
+				"flex w-full justify-center text-white shadow-lg",
 				headerColor,
 				className,
 			)}
 			{...props}
 		>
-			<div className="contain col">
+			<div className="contain col wrapper gap-10 px-20 pb-7">
 				<BreadcrumbsProduct
 					productName={items?.Name}
 					cateogoryTitle={category}

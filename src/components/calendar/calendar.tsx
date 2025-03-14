@@ -11,9 +11,9 @@ const Calendar = ({ calendar }: CalendarProps) => {
 			{calendar.map((item) => (
 				<div
 					key={item.id}
-					className="grid grid-cols-3 items-center py-5 text-xl font-semibold"
+					className="grid grid-cols-3 items-center py-5 font-semibold text-xl"
 				>
-					<div className="col-span-1 text-center text-red-900 text-2xl">
+					<div className="col-span-1 text-center text-2xl text-red-900">
 						<h3>{item.day}</h3>
 						<span>{item.month}</span>
 					</div>
