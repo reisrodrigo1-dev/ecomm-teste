@@ -42,8 +42,20 @@ const ProductCardFloating = ({ product }: ProductCardFloatingProps) => {
 
 	return (
 		<div className="sticky top-40 h-max rounded-2xl bg-muted p-5 px-10 shadow-black/25 shadow-md">
-			{/* {product.Price <= 0 && <div>Matricular-se</div>} */}
-			{product.Price === 0 && (
+			{product.Price <= 0 && (
+				<div className="col items-center gap-5">
+					<span className="font-medium text-2xl">GRÁTIS!</span>
+					<Button
+						onClick={handleAddToCart}
+						disabled={isLoading}
+						className={`text-xl hover:${buttonColor} transition-all duration-200 hover:brightness-75 ${buttonColor}`}
+					>
+						{!isLoading && "Matricule-se!"}
+						{isLoading && <SpinnerGap className="animate-spin" />}
+					</Button>
+				</div>
+			)}
+			{product.Price > 0 && (
 				<div className="col gap-5">
 					<span>
 						de <s>{priceBr(product.Price)}</s> por{" "}
@@ -55,7 +67,7 @@ const ProductCardFloating = ({ product }: ProductCardFloatingProps) => {
 					<Button
 						onClick={handleAddToCart}
 						disabled={isLoading}
-						className={`text-xl hover:${buttonColor} transition-all duration-200 hover:brightness-75 $buttonColor`}
+						className={`text-xl hover:${buttonColor} transition-all duration-200 hover:brightness-75 ${buttonColor}`}
 					>
 						{!isLoading && "Matricule-se!"}
 						{isLoading && <SpinnerGap className="animate-spin" />}

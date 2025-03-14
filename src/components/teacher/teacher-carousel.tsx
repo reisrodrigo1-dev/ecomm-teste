@@ -33,7 +33,7 @@ const TeacherCarousel = ({ teachers }: TeacherCarouselProps) => {
 		>
 			<CarouselContent
 				data-open={!!openOverView}
-				className="-mt-1 h-[600px] select-none"
+				className="-mt-1 max-h-[570px] select-none"
 			>
 				{teachers.map((item) => (
 					<CarouselItem
@@ -48,6 +48,7 @@ const TeacherCarousel = ({ teachers }: TeacherCarouselProps) => {
 					</CarouselItem>
 				))}
 			</CarouselContent>
+
 			<CarouselNext className="top-1/1 left-1/3" />
 			<CarouselPrevious className="top-1/1 left-2/3" />
 		</Carousel>

@@ -35,10 +35,12 @@ const ProductPage = ({ product }: ProductPageProps) => {
 							/>
 						)}
 					</section>
-					<section className="col w-auto py-10">
-						<p className="font-medium text-2xl">Conheça os professores</p>
-						<TeacherCarousel teachers={product.Teachers} />
-					</section>
+					{product.Teachers.length > 0 && (
+						<section className="col w-auto py-10">
+							<p className="font-medium text-2xl">Conheça os professores</p>
+							<TeacherCarousel teachers={product.Teachers} />
+						</section>
+					)}
 					<section className="mt-10 w-auto">
 						<ProductInfo />
 					</section>

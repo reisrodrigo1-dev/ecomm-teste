@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 
 export default function CourseLayout({ children }: { children: ReactNode }) {
 	return (
-		<div>
+		<div className="col w-full items-center justify-center">
 			{children}
 			<section className="wrapper items-center gap-10">
 				<BlogRender />

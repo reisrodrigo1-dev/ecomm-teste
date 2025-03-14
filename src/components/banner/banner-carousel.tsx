@@ -40,7 +40,7 @@ const BannerCarousel = ({ banners }: BannerCarouselProps) => {
 			className="max-w-[450px] md:max-w-[1840px]"
 		>
 			<CarouselContent className="m-0 gap-0">
-				{banners?.map((item, index) => (
+				{banners?.map((item) => (
 					<CarouselItem
 						key={item.BannerId}
 						className="flex border-none p-0 sm:max-w-none"

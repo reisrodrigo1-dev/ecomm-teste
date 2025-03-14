@@ -21,7 +21,7 @@ const TestimonyCarousel = () => {
 							className={cn(
 								"flex justify-center md:basis-1/1",
 								testimonys.length === 2 && "md:basis-1/2",
-								testimonys.length >= 3 && "md:basis-1/4",
+								testimonys.length >= 3 && "md:basis-1/3",
 							)}
 						>
 							<TestimonyCard
