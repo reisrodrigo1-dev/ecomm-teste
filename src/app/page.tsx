@@ -25,7 +25,7 @@ export default async function Home() {
 				url={BANNER_STRIPE_URL}
 			/>
 
-			<div className="contain col items-center justify-center gap-10 pt-10">
+			<div className="contain col items-center justify-center gap-10 py-10">
 				<CategoryTabs
 					mapItems={categoryEnumHome}
 					defaultValue={CategoryIds.OAB.toString()}

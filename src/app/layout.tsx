@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Sora } from "next/font/google";
 import "./globals.css";
 import { Footer } from "@/components/footer/footer";
 import { MobileFooter } from "@/components/mobile/mobile-footer";
@@ -11,6 +11,14 @@ const openSans = Inter({
 	weight: ["300", "400", "500", "600", "700", "800"],
 	subsets: ["latin"],
 	style: ["italic", "normal"],
+	variable: "--font-open-sans",
+});
+
+const sora = Sora({
+	weight: ["300", "400", "500", "600", "700", "800"],
+	subsets: ["latin"],
+	style: "normal",
+	variable: "--font-sora",
 });
 
 export const metadata: Metadata = {
@@ -29,11 +37,13 @@ export default function RootLayout({
 			lang="en"
 			suppressHydrationWarning
 		>
-			<body className={`${openSans.className} antialiased transition-all`}>
+			<body
+				className={`${openSans.variable} ${sora.variable} font-open-sans antialiased transition-all`}
+			>
 				<ContextWrapper>
 					<div className="col pointer-events-auto relative min-h-screen bg-background transition-colors duration-300">
 						<Header />
-						<main className="col relative mb-10 flex-1 items-center">
+						<main className="col relative flex-1 items-center ">
 							{children}
 							<ToggleSwitcher />
 						</main>

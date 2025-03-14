@@ -1,35 +1,35 @@
-import { FrontendType } from "@/constants/products-data";
+import { CategoryIds, FrontendType } from "@/constants/products-data";
 
 const categoriesOab2: Categories = {
 	CURSOS: {
-		id: 161,
+		id: CategoryIds.OAB_2,
 		name: "CURSOS",
 		categoryUrlKey: "oab-2-fase",
-		frontendType: FrontendType.OAB2,
+		frontendType: FrontendType.OAB_2,
 		urlKey: "OAB2",
 		title: "COMECE SEUS ESTUDOS AGORA!",
 		color: "bg-course-oab-primary",
 	},
 
 	MENTORIAS: {
-		id: 157,
+		id: CategoryIds.OAB_2_MENTOR,
 		name: "Mentorias",
 		categoryUrlKey: "oab-2-fase-mentorias",
-		frontendType: FrontendType.OAB2,
+		frontendType: FrontendType.OAB_2,
 		urlKey: "OAB2",
 		color: "bg-course-oab-primary",
 		title: "COMECE SEUS ESTUDOS AGORA!",
 	},
 	SIMULADOS: {
-		id: 159,
+		id: CategoryIds.OAB_2_SIM,
 		name: "Pacote de Simulados",
 		categoryUrlKey: "oab-2-fase-pacotes-de-simulados",
-		frontendType: FrontendType.OAB2,
+		frontendType: FrontendType.OAB_2,
 		urlKey: "OAB2",
 		color: "bg-course-oab-primary",
 		title: "COMECE SEUS ESTUDOS AGORA!",
 	},
-};
+} as const;
 
 const oab2Slides = [
 	{

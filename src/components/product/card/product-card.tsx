@@ -4,6 +4,7 @@ import { Price } from "@/components/price/price";
 import { Spinner } from "@/components/special/spinner";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import {
+	buyButtonText,
 	categories,
 	categoryUrlKeysMap,
 	colorMap,
@@ -102,12 +103,12 @@ const ProductCard = memo(({ product, className }: ProductCardProps) => {
 			<CardFooter className="flex justify-between">
 				<Button
 					onClick={handleAddToCart}
-					className={`rounded-full ${buttonColor}`}
+					className={`rounded-full dark:text-foreground ${buttonColor}`}
 					variant={"mc"}
 					disabled={isLoading}
 				>
 					{isLoading && <Spinner />}
-					Matricule-se
+					{!isLoading && buyButtonText}
 				</Button>
 				<Button
 					className="rounded-full"

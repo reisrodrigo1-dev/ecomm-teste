@@ -1,44 +1,46 @@
+import { CategoryIds, FrontendType } from "@/constants/products-data";
+
 const categoriesOab: Categories = {
 	EXAME43: {
-		id: 279,
+		id: CategoryIds.OAB_EXAME_43,
 		name: "EXAME43 - 43",
 		categoryUrlKey: "OAB-1-fase-43-Exame",
-		frontendType: 2,
+		frontendType: FrontendType.OAB,
 		urlKey: "OAB",
 		color: "bg-course-oab-primary",
 		title: "COMECE SEUS ESTUDOS AGORA!",
 	},
 
 	EXAME44: {
-		id: 295,
+		id: CategoryIds.OAB_EXAME_44,
 		name: "EXAME - 44",
 		categoryUrlKey: "OAB-1-fase-Destaques-44",
-		frontendType: 2,
+		frontendType: FrontendType.OAB,
 		urlKey: "OAB",
 		color: "bg-course-oab-primary",
 		title: "COMECE SEUS ESTUDOS AGORA!",
 	},
 	EVENTOS: {
-		id: 134,
+		id: CategoryIds.OAB_EVENT,
 		name: "EVENTOS",
 		categoryUrlKey: "oab-1-fase-eventos",
-		frontendType: 2,
+		frontendType: FrontendType.OAB,
 		urlKey: "OAB",
 		color: "bg-course-oab-primary",
 		title: "COMECE SEUS ESTUDOS AGORA!",
 	},
 	ASSINATURAS: {
-		id: 133,
+		id: CategoryIds.OAB_ASS,
 		name: "PLANOS DE ASSINATURA",
 		categoryUrlKey: "oab-1-fase-planos-de-assinatura",
-		frontendType: 2,
+		frontendType: FrontendType.OAB,
 		urlKey: "OAB",
 		color: "bg-course-oab-primary",
 		title: "COMECE SEUS ESTUDOS AGORA!",
 	},
-};
+} as const;
 
-export const oabVideos = [
+const oabVideos = [
 	{
 		id: 1,
 		img: "https://campanhas.meucurso.com.br/thumb_oa1-01.jpg",
@@ -63,4 +65,4 @@ const categoryEnumOAB = [
 	categoriesOab.ASSINATURAS,
 ];
 
-export { categoryEnumOAB, categoriesOab };
+export { categoryEnumOAB, categoriesOab, oabVideos };

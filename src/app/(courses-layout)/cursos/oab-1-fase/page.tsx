@@ -23,7 +23,7 @@ export default function CourseOab1Page() {
 	return (
 		<div>
 			<BannerCarouselRender id={BannerId.OAB1} />
-			<div className="col wrapper gap-20 ">
+			<div className="col wrapper items-center gap-20 ">
 				<section>
 					<CourseCta
 						title="Prova OAB: 1ª fase é no MeuCurso!"
@@ -38,7 +38,7 @@ export default function CourseOab1Page() {
 				<section>
 					<CategoryTabs
 						mapItems={categoryEnumOAB}
-						defaultValue={categoriesOab.EXAME43.id.toString()}
+						defaultValue={categoryEnumOAB[0].id}
 					>
 						{({ id, urlkey }) => (
 							<Suspense fallback={"Carregando..."}>
@@ -50,10 +50,7 @@ export default function CourseOab1Page() {
 						)}
 					</CategoryTabs>
 				</section>
-				<section className="col items-center gap-20">
-					<h3 className="font-bold text-4xl">
-						Por onde começar a preparação...
-					</h3>
+				<section>
 					<CourseCarouselVideo videos={oabVideos} />
 				</section>
 			</div>

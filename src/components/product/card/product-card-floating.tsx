@@ -1,7 +1,7 @@
 "use client";
 import { CourseAttributes } from "@/components/pages/attributes/course-attributes";
 import { Button } from "@/components/ui/button";
-import { colorMap } from "@/constants/products-data";
+import { buyButtonText, colorMap } from "@/constants/products-data";
 import { priceBr } from "@/lib/utils";
 import serviceSession from "@/services/service-session";
 import { useModal } from "@/store/modal-store";
@@ -50,7 +50,7 @@ const ProductCardFloating = ({ product }: ProductCardFloatingProps) => {
 						disabled={isLoading}
 						className={`text-xl hover:${buttonColor} transition-all duration-200 hover:brightness-75 ${buttonColor}`}
 					>
-						{!isLoading && "Matricule-se!"}
+						{!isLoading && buyButtonText}
 						{isLoading && <SpinnerGap className="animate-spin" />}
 					</Button>
 				</div>
@@ -69,7 +69,7 @@ const ProductCardFloating = ({ product }: ProductCardFloatingProps) => {
 						disabled={isLoading}
 						className={`text-xl hover:${buttonColor} transition-all duration-200 hover:brightness-75 ${buttonColor}`}
 					>
-						{!isLoading && "Matricule-se!"}
+						{!isLoading && buyButtonText}
 						{isLoading && <SpinnerGap className="animate-spin" />}
 					</Button>
 					<CourseAttributes

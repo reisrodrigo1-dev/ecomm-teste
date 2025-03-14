@@ -6,9 +6,9 @@ export default function CourseLayout({ children }: { children: ReactNode }) {
 	return (
 		<div className="col w-full items-center justify-center">
 			{children}
-			<section className="wrapper items-center gap-10">
-				<BlogRender />
+			<section className="contain col mt-20 items-center gap-20">
 				<TestimonyCarousel />
+				<BlogRender />
 			</section>
 		</div>
 	);

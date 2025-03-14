@@ -14,7 +14,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 
 export const metadata: Metadata = {
-	title: "Curso  2ª Fase da OAB | Online e Presencial",
+	title: "Curso 2ª Fase da OAB | Online e Presencial",
 	description:
 		"Prepare-se para a 2ª Fase da OAB com nosso curso. Escolha entre aulas online ou presenciais para o seu aprendizado. Inscreva-se no Meu Curso.",
 };
@@ -46,7 +46,7 @@ export default function CourseOab2Page() {
 				<section>
 					<CategoryTabs
 						mapItems={categoryEnumOAB2}
-						defaultValue={categoriesOab2.CURSOS.id.toString()}
+						defaultValue={categoryEnumOAB2[0].id}
 					>
 						{({ id, urlkey }) => (
 							<Suspense fallback={"Carregando..."}>

@@ -49,8 +49,8 @@ const TeacherCarousel = ({ teachers }: TeacherCarouselProps) => {
 				))}
 			</CarouselContent>
 
-			<CarouselNext className="top-1/1 left-1/3" />
-			<CarouselPrevious className="top-1/1 left-2/3" />
+			<CarouselNext className="top-1/1 left-2/3" />
+			<CarouselPrevious className="top-1/1 left-1/3" />
 		</Carousel>
 	);
 };

@@ -31,7 +31,7 @@ const CategoryPicker = () => {
 			</Button>
 			<Button
 				className={cn()}
-				onClick={() => handleSetCategory(CategoryIds.OAB2)}
+				onClick={() => handleSetCategory(CategoryIds.OAB_2)}
 			>
 				Oab2
 			</Button>

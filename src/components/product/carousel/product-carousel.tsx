@@ -50,7 +50,7 @@ const ProductCarousel = memo(
 				<CarouselPrevious />
 				<CarouselNext />
 				{products.length > 4 && (
-					<div className="flex justify-end">
+					<div className="flex justify-end px-2">
 						<Button
 							asChild
 							variant={"outline"}
