@@ -40,16 +40,28 @@ const ProductTree = () => {
 		e.preventDefault();
 		const selectedSku = watch("sku");
 
-		const selectedProduct = product?.Children.find(
+		const productChildExist = product?.Children.find(
 			(item) => item.SKU === selectedSku,
 		);
 
-		if (selectedProduct) {
+		if (productChildExist && product) {
+			product.Children.map((item) => {
+				if (item.SKU === selectedSku) {
+					item.Selected = true;
+				}
+			});
+
 			setLoading(true);
 			try {
-				await addCartItem(selectedProduct);
-				return setLoading(false);
+				await addCartItem({
+					...product,
+					qty: 1,
+				});
+
+				setLoading(false);
+				return handleTreeOpen();
 			} catch {
+				toast.success(toastData.generic.error);
 				return setLoading(false);
 			}
 		}

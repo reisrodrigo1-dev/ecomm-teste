@@ -48,9 +48,3 @@ interface Product {
 	URLKey: string;
 	VideoTag?: string | null;
 }
-
-{
-	sku: number;
-	hasChildren;
-	price;
-}

@@ -5,7 +5,6 @@ import {
 	deleteCartItem,
 	fetchCartItems,
 } from "@/services/service-cart";
-import { getProductsCategoriesByUrlKey } from "@/services/service-categories";
 import { getSingleProductBySlug } from "@/services/service-products";
 import { useProductTree } from "@/store/product-tree-store";
 import { toast } from "sonner";
@@ -24,7 +23,7 @@ const useCart = create<Cart>()(
 			updateSubtotal: () => {
 				set((state) => {
 					const newSubtotal = state.products.reduce(
-						(total, product) => total + product.SpecialPrice,
+						(total, product) => total + product.Price,
 						0,
 					);
 
@@ -63,7 +62,7 @@ const useCart = create<Cart>()(
 
 				set({
 					orderId: fetchedProducts.OrderId,
-					products: filteredByProductLevel,
+					products: [...get().products, ...filteredByProductLevel],
 				});
 
 				get().updateSubtotal();
@@ -74,7 +73,7 @@ const useCart = create<Cart>()(
 				return;
 			},
 
-			addCartItem: async (product: Product) => {
+			addCartItem: async (product: CartProduct) => {
 				const alreadyInCart = !!get().products.find(
 					(item) => item.SKU === product.SKU,
 				);
@@ -84,24 +83,32 @@ const useCart = create<Cart>()(
 
 				const isPmg = hasPmg(product);
 
-				if (isPmg) {
-					const singleProduct = await getSingleProductBySlug(product.URLKey);
+				const isChildSelected = product.Children.find(
+					(item) => item.Selected === true,
+				);
 
+				if (isPmg && !isChildSelected) {
+					const singleProduct = await getSingleProductBySlug(product.URLKey);
 					useProductTree.getState().addProduct({ product: singleProduct });
 					return;
 				}
 
 				try {
 					await addCartItemService({
-						Children: product.Children,
-						qty: 1,
-						Selected: true,
-						SKU: product.SKU,
+						...product,
+					});
+
+					set({
+						products: [
+							...get().products,
+							{
+								...product,
+							},
+						],
 					});
 
 					get().updateSubtotal();
 
-					set({ products: [...get().products, product] });
 					return toast.success(toastData.cart.success);
 				} catch {
 					return toast.error(toastData.generic.error);

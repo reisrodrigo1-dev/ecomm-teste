@@ -12,5 +12,5 @@ interface Order {
 	Price: number;
 	DiscountAmount: number;
 	Status: string;
-	Items: OrderItem[];
+	Items: CartProduct[];
 }

@@ -43,7 +43,10 @@ const ProductCard = memo(({ product, className }: ProductCardProps) => {
 			setIsLoading(true);
 
 			try {
-				await addCartItem(product);
+				await addCartItem({
+					...product,
+					qty: 1,
+				});
 				setIsLoading(false);
 			} catch {}
 			setIsLoading(false);

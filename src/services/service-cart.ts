@@ -33,11 +33,9 @@ const addCartItemService = async (
 		},
 		body: JSON.stringify({
 			CustomerId: session?.user.CustomerId,
-			Children: item,
+			Children: [item],
 		}),
 	});
-
-	console.log(item);
 
 	return await res.json();
 };
@@ -56,8 +54,6 @@ const fetchCartItems = cache(async (): Promise<Order> => {
 
 	const formatedItems = data.Items?.map((item) => ({
 		...item,
-		SpecialPrice: item.TotalPrice,
-		Name: item.ProductName,
 	}));
 
 	return { ...data, Items: formatedItems ? [...formatedItems] : [] };

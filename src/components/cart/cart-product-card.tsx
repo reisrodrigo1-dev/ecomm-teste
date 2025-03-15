@@ -7,7 +7,10 @@ import Image from "next/image";
 import Link from "next/link";
 
 const CartProductCard = ({ product }: { product: CartProduct }) => {
-	const { Name, SpecialPrice, SmallImageUrl: img, SKU, URLKey } = product;
+	const { Name, Price, SmallImageUrl: img, SKU, URLKey } = product;
+
+	console.log(product);
+
 	const { deleteCartItems } = useCart();
 	const route = () => {
 		return categoryUrlKeysMap[product.ApiEcommerceFrontEndTypes] || "default";
@@ -39,9 +42,7 @@ const CartProductCard = ({ product }: { product: CartProduct }) => {
 					>
 						{Name}
 					</h2>
-					<h3 className="text-accent-primary text-sm">
-						{priceBr(SpecialPrice)}
-					</h3>
+					<h3 className="text-accent-primary text-sm">{priceBr(Price)}</h3>
 				</div>
 			</Link>
 			<button

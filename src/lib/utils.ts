@@ -13,7 +13,7 @@ function priceBr(price: string | number) {
 	});
 }
 
-const hasPmg = (item: Product) => {
+const hasPmg = (item: CartProduct) => {
 	switch (true) {
 		case item.ProductGroupId === productGroup.PMG:
 			return true;
