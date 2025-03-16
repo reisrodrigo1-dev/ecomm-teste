@@ -22,7 +22,9 @@ const PaymentDetails = (_props: PaymentCardProps) => {
 			<div>
 				<p>Subtotal:</p>
 				{DiscountAmount <= 0 && <h3>{priceBr(subtotal)}</h3>}
-				{DiscountAmount > 0 && <s>{priceBr(subtotal)}</s>}
+				{DiscountAmount > 0 && (
+					<s className="text-red-800">{priceBr(subtotal)}</s>
+				)}
 			</div>
 			<div>
 				<p>Cupom:</p>

@@ -16,7 +16,7 @@ export default async function Layout({ children }: LayoutProps) {
 	);
 
 	return (
-		<div className="wrapper col w-full items-center justify-center gap-10 divide-y divide-accent md:flex-row md:items-start md:justify-between md:gap-0 md:divide-y-0 [&>div]:gap-10">
+		<div className="wrapper col w-full items-center justify-center gap-10 divide-y divide-accent pb-10 md:flex-row md:items-start md:justify-between md:gap-0 md:divide-y-0 [&>div]:gap-10">
 			<div className="col flex-1 pb-10 md:pb-0">
 				<CheckoutHeader />
 				<div>{children}</div>

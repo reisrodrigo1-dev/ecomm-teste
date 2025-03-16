@@ -1,15 +1,16 @@
 "use client";
 import { categoryUrlKeysMap } from "@/constants/products-data";
-import { priceBr } from "@/lib/utils";
+import { hasPmg, priceBr } from "@/lib/utils";
 import { useCart } from "@/store/cart-store";
 import { X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
 const CartProductCard = ({ product }: { product: CartProduct }) => {
-	const { Name, Price, SmallImageUrl: img, SKU, URLKey } = product;
+	const { Name, SpecialPrice, SmallImageUrl: img, SKU, URLKey } = product;
 
-	console.log(product);
+	const productPmg =
+		hasPmg(product) && product.Children.find((item) => item.Selected);
 
 	const { deleteCartItems } = useCart();
 	const route = () => {
@@ -19,6 +20,8 @@ const CartProductCard = ({ product }: { product: CartProduct }) => {
 	const handleDeleteItem = () => {
 		deleteCartItems(SKU);
 	};
+
+	const price = productPmg ? productPmg.SpecialPrice : SpecialPrice;
 
 	return (
 		<div className="flex items-start rounded-xl bg-accent p-2">
@@ -42,7 +45,7 @@ const CartProductCard = ({ product }: { product: CartProduct }) => {
 					>
 						{Name}
 					</h2>
-					<h3 className="text-accent-primary text-sm">{priceBr(Price)}</h3>
+					<h3 className="text-accent-primary text-sm">{priceBr(price)}</h3>
 				</div>
 			</Link>
 			<button

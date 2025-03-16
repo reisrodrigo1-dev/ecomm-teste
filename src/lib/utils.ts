@@ -13,7 +13,7 @@ function priceBr(price: string | number) {
 	});
 }
 
-const hasPmg = (item: CartProduct) => {
+const hasPmg = (item: Product) => {
 	switch (true) {
 		case item.ProductGroupId === productGroup.PMG:
 			return true;
@@ -25,6 +25,18 @@ const hasPmg = (item: CartProduct) => {
 		default:
 			return false;
 	}
+};
+
+const updateSelected = (product: Product): Product => {
+	const selectedChildren: Product | undefined = product.Children.find(
+		(item) => item.Selected,
+	);
+
+	if (hasPmg(product) && selectedChildren) {
+		return selectedChildren;
+	}
+
+	return product;
 };
 
 const updateChildrenSelected = (item: Product): Product => {
@@ -76,4 +88,4 @@ const updateChildrenSelected = (item: Product): Product => {
 	return updatedItem;
 };
 
-export { cn, priceBr, updateChildrenSelected, hasPmg };
+export { cn, priceBr, updateChildrenSelected, hasPmg, updateSelected };

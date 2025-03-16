@@ -57,7 +57,7 @@ const InputInstallments = ({
 									value={item.Number.toString()}
 									key={item.Number}
 								>
-									{item.Number} x de {priceBr(item.Tatal)}
+									{item.Number} x de {priceBr(item.Total)}
 								</SelectItem>
 							))}
 						</SelectContent>

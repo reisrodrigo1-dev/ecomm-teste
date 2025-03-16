@@ -1,5 +1,5 @@
 import { toastData } from "@/constants/toast-data";
-import { hasPmg } from "@/lib/utils";
+import { hasPmg, updateSelected } from "@/lib/utils";
 import {
 	addCartItemService,
 	deleteCartItem,
@@ -22,10 +22,11 @@ const useCart = create<Cart>()(
 
 			updateSubtotal: () => {
 				set((state) => {
-					const newSubtotal = state.products.reduce(
-						(total, product) => total + product.Price,
-						0,
-					);
+					const newSubtotal = state.products.reduce((total, product) => {
+						const updatedProduct = updateSelected(product);
+
+						return total + updatedProduct.SpecialPrice;
+					}, 0);
 
 					return {
 						subtotal: newSubtotal,

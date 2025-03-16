@@ -1,7 +1,7 @@
 "use client";
 import { productGroup } from "@/constants/products-data";
 import { useWindowSize } from "@/hooks/window-size";
-import { priceBr } from "@/lib/utils";
+import { priceBr, updateSelected } from "@/lib/utils";
 import { useCart } from "@/store/cart-store";
 import { X } from "lucide-react";
 import Image from "next/image";
@@ -12,7 +12,12 @@ interface CheckoutProductCardProps {
 }
 
 const CheckoutProductCard = ({ product }: CheckoutProductCardProps) => {
-	const { SmallImageUrl: img, Name, Price, SKU } = product;
+	const {
+		SmallImageUrl: img,
+		Name,
+		SpecialPrice,
+		SKU,
+	} = updateSelected(product);
 
 	const { deleteCartItems } = useCart();
 
@@ -33,7 +38,7 @@ const CheckoutProductCard = ({ product }: CheckoutProductCardProps) => {
 			<div className="flex w-full py-3">
 				<div className="col justify-center gap-4 p-4 md:justify-around md:gap-0 md:p-0">
 					<h2 className="text-wrap">{Name}</h2>
-					<span className="text-accent-primary">{priceBr(Price)}</span>
+					<span className="text-accent-primary">{priceBr(SpecialPrice)}</span>
 				</div>
 				<div className="absolute top-0 right-0 flex flex-1 justify-end p-2 md:static">
 					<Button

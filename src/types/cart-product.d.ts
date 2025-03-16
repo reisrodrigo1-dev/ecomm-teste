@@ -1,20 +1,4 @@
-interface CartProduct
-	extends Pick<
-		Product,
-		| "ApiEcommerceFrontEndTypes"
-		| "Price"
-		| "SpecialPrice"
-		| "Children"
-		| "SKU"
-		| "URLKey"
-		| "ProductId"
-		| "Name"
-		| "SmallImageUrl"
-		| "OrderItemProductLevelId"
-		| "ProductGroupId"
-		| "ProductName"
-		| "Price"
-	> {
+interface CartProduct extends Product {
 	qty: number;
 	Selected: boolean;
 }
