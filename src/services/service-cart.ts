@@ -40,8 +40,10 @@ const addCartItemService = async (
 	return await res.json();
 };
 
-const fetchCartItems = cache(async (): Promise<Order> => {
+const fetchCartItems = cache(async (): Promise<Order | undefined> => {
 	const session = await serviceSession();
+
+	if (!session) return
 
 	const res = await fetch(
 		`${env.API_ECOMM_PREFIX}/BIPEStore/GetLatestOrder?CustomerId=${session?.user?.CustomerId}`,

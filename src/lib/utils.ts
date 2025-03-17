@@ -28,7 +28,7 @@ const hasPmg = (item: Product) => {
 };
 
 const updateSelected = (product: Product): Product => {
-	const selectedChildren: Product | undefined = product.Children.find(
+	const selectedChildren = product.Children.find(
 		(item) => item.Selected,
 	);
 

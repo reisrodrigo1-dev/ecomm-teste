@@ -28,7 +28,7 @@ export default function CourseOab2Page() {
 				name="banner-stripe"
 			/>
 			<div className="col wrapper gap-20 ">
-				<section>
+				<section className="px-40">
 					<CourseCta
 						title="A metodologia que vai te levar à aprovação na 2ª fase OAB"
 						description={
@@ -40,7 +40,7 @@ export default function CourseOab2Page() {
 						}}
 					/>
 				</section>
-				<section className="self-center">
+				<section className="px-40">
 					<Calendar calendar={calendarOab2} />
 				</section>
 				<section>

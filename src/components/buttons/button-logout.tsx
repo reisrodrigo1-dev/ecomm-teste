@@ -9,6 +9,7 @@ const ButtonLogout = () => {
 
 	const logoutHandle = async () => {
 		logout();
+		resetCart();
 	};
 
 	return (

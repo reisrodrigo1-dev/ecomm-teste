@@ -6,7 +6,9 @@ import {
 	fetchCartItems,
 } from "@/services/service-cart";
 import { getSingleProductBySlug } from "@/services/service-products";
+import serviceSession from "@/services/service-session";
 import { useProductTree } from "@/store/product-tree-store";
+import { useSession } from "next-auth/react";
 import { toast } from "sonner";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
@@ -48,9 +50,16 @@ const useCart = create<Cart>()(
 				get().updateSubtotal();
 			},
 
-			fetchCartItems: async () => {
-				const fetchedProducts = await fetchCartItems();
 
+			resetCart: () => {
+				return set({ products: [], subtotal: 0, total: 0 });
+			},
+
+			fetchCartItems: async () => {
+				const session = serviceSession()
+				if (!session) return get().resetCart()
+
+				const fetchedProducts = await fetchCartItems();
 				if (!fetchedProducts) return;
 
 				const filteredByProductLevel = fetchedProducts.Items.filter(
@@ -63,17 +72,11 @@ const useCart = create<Cart>()(
 
 				set({
 					orderId: fetchedProducts.OrderId,
-					products: [...get().products, ...filteredByProductLevel],
+					products: filteredByProductLevel,
 				});
 
 				get().updateSubtotal();
 			},
-
-			resetCart: () => {
-				set({ products: [], subtotal: 0, total: 0 });
-				return;
-			},
-
 			addCartItem: async (product: CartProduct) => {
 				const alreadyInCart = !!get().products.find(
 					(item) => item.SKU === product.SKU,

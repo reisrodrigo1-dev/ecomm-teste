@@ -13,7 +13,7 @@ interface CourseCtaProps {
 
 const CourseCta = ({ description, title, button, video }: CourseCtaProps) => {
 	return (
-		<div className="flex justify-evenly">
+		<div className="flex justify-between">
 			<div className="col max-w-[600px] flex-1 justify-evenly">
 				<div className="col gap-2">
 					<h1 className="font-bold text-3xl">{title}</h1>
