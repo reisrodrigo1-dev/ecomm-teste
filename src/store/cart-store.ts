@@ -50,24 +50,21 @@ const useCart = create<Cart>()(
 				get().updateSubtotal();
 			},
 
-
 			resetCart: () => {
 				return set({ products: [], subtotal: 0, total: 0 });
 			},
 
 			fetchCartItems: async () => {
-				const session = serviceSession()
-				if (!session) return get().resetCart()
+				const session = serviceSession();
+				if (!session) return get().resetCart();
 
 				const fetchedProducts = await fetchCartItems();
 				if (!fetchedProducts) return;
 
+				console.log(fetchedProducts);
+
 				const filteredByProductLevel = fetchedProducts.Items.filter(
-					(item) =>
-						item.OrderItemProductLevelId === 1 &&
-						!get().products.some(
-							(insertedItem) => item.SKU === insertedItem.SKU,
-						),
+					(item) => item.OrderItemProductLevelId === 1,
 				);
 
 				set({

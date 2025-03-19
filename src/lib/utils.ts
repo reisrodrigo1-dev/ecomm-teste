@@ -28,9 +28,7 @@ const hasPmg = (item: Product) => {
 };
 
 const updateSelected = (product: Product): Product => {
-	const selectedChildren = product.Children.find(
-		(item) => item.Selected,
-	);
+	const selectedChildren = product.Children?.find((item) => item.Selected);
 
 	if (hasPmg(product) && selectedChildren) {
 		return selectedChildren;
