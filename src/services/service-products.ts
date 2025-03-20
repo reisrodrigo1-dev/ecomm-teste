@@ -1,6 +1,5 @@
 "use server";
 import { env } from "@/env";
-import { updateChildrenSelected } from "@/lib/utils";
 import { getToken } from "./service-token";
 
 const getProducts = async (id: number): Promise<Product[]> => {
@@ -18,7 +17,7 @@ const getProducts = async (id: number): Promise<Product[]> => {
 	return await response.json();
 };
 
-const getSingleProductBySlug = async (urlkey: string): Promise<Product> => {
+const getSingleProductBySlug = async (urlkey: string): Promise<NewProduct> => {
 	const serverToken = await getToken();
 
 	const data = await fetch(
@@ -30,11 +29,7 @@ const getSingleProductBySlug = async (urlkey: string): Promise<Product> => {
 		},
 	);
 
-	const product = await data.json();
-
-	const updatedProduct = updateChildrenSelected(product);
-
-	return updatedProduct;
+	return await data.json();
 };
 
 export { getProducts, getSingleProductBySlug };

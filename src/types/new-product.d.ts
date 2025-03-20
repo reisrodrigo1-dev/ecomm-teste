@@ -2,11 +2,12 @@ interface NewProduct {
 	Active: boolean;
 	ApiEcommerceFrontEndTypes: number;
 	Categories: Category[];
-	Children: Product[];
+	Children: NewChildren[];
 	CommingSoon: boolean;
 	CoordinatorName?: string | null;
 	CourseCoordinatorUrl?: string | null;
 	DateInserted: string;
+	URLKey: string;
 	DateUpdated: string;
 	Description?: string | null;
 	DescriptionFileUrl?: string | null;

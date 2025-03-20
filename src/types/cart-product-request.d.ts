@@ -1,6 +1,6 @@
 interface CartProductRequest {
 	qty: number;
-	Children: Product[];
+	Children: Children[];
 	SKU: string;
 	Selected: boolean;
 }
