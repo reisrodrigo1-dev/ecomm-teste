@@ -2,7 +2,7 @@ import { AmbassorCard } from "@/components/ambassor/ambassor-card";
 import { ambassorList, regions } from "@/constants/ambassors-data";
 import Image from "next/image";
 
-export default function EmbaixadoresPage() {
+export default async function EmbaixadoresPage() {
 	return (
 		<div className="wrapper w-full even:bg-neutral-800">
 			<div className="flex">

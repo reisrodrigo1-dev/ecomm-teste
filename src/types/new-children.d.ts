@@ -8,4 +8,6 @@ interface NewChildren {
 	Name: string;
 	ProductGroupId: number;
 	Selected: boolean;
+	SKU: string;
+	ProductId: string;
 }

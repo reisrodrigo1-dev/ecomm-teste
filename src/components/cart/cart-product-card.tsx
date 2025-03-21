@@ -6,7 +6,7 @@ import { X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
-const CartProductCard = ({ product }: { product: CartProduct }) => {
+const CartProductCard = ({ product }: { product: NewProduct }) => {
 	const { Name, SpecialPrice, SmallImageUrl: img, SKU, URLKey } = product;
 
 	const productPmg =

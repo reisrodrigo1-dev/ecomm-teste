@@ -1,5 +1,6 @@
 interface NewProduct {
 	Active: boolean;
+	ProductLeadCapture: { Active: boolean };
 	ApiEcommerceFrontEndTypes: number;
 	Categories: Category[];
 	Children: NewChildren[];
@@ -12,6 +13,7 @@ interface NewProduct {
 	Description?: string | null;
 	DescriptionFileUrl?: string | null;
 	LargeImageUrl: string;
+	SmallImageUrl: string;
 	MetaDescription: string;
 	MetaTitle: string;
 	Name: string;

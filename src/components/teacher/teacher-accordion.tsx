@@ -5,7 +5,6 @@ import {
 	AccordionItem,
 	AccordionTrigger,
 } from "@/components/ui/accordion";
-import Image from "next/image";
 
 interface TeacherAccordionProps {
 	teachers: Teacher[];
@@ -25,7 +24,10 @@ const TeacherAccordion = ({ teachers }: TeacherAccordionProps) => {
 					className="p-4"
 				>
 					<AccordionTrigger className="w-[600px]">
-						<TeacherCard teacher={teacher} />
+						<TeacherCard
+							openOverView
+							teacher={teacher}
+						/>
 					</AccordionTrigger>
 					<AccordionContent className="w-[600px]">
 						{teacher.About}

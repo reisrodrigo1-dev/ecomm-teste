@@ -17,7 +17,7 @@ import Link from "next/link";
 import { ProductInfo } from "../info/product-info";
 
 interface ProductPageProps {
-	product: Product;
+	product: NewProduct;
 }
 
 const ProductPage = ({ product }: ProductPageProps) => {

@@ -29,7 +29,6 @@ interface ProductCardProps {
 
 const ProductCard = memo(({ product, className }: ProductCardProps) => {
 	const [isLoading, setIsLoading] = useState(false);
-	const { addProduct } = useProductTree();
 	const { addCartItem } = useCart();
 
 	const route = () => {
@@ -74,7 +73,7 @@ const ProductCard = memo(({ product, className }: ProductCardProps) => {
 						className="absolute top-3 left-2 z-10 shadow-md"
 					/>
 
-					<picture className="relative w-full ">
+					<picture className="relative w-full overflow-hidden ">
 						<AspectRatio
 							ratio={3 / 2}
 							className="relative scale-90 transform duration-200 group-hover:scale-100"

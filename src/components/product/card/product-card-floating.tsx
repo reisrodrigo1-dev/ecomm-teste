@@ -12,7 +12,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 
 interface ProductCardFloatingProps {
-	product: Product;
+	product: NewProduct;
 }
 
 const ProductCardFloating = ({ product }: ProductCardFloatingProps) => {

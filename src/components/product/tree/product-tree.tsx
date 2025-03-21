@@ -53,10 +53,7 @@ const ProductTree = () => {
 
 			setLoading(true);
 			try {
-				await addCartItem({
-					...product,
-					qty: 1,
-				});
+				await addCartItem({ ...product });
 
 				setLoading(false);
 				return handleTreeOpen();

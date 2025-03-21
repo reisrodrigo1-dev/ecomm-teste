@@ -1,7 +1,9 @@
 import { z } from "zod";
 
 const envSchema = z.object({
-	API_ECOMM_PREFIX: z.string().default("https://apiecommercehml.meucurso.com.br"),
+	API_ECOMM_PREFIX: z
+		.string()
+		.default("https://apiecommercehml.meucurso.com.br"),
 	AUTH_SECRET: z.string().default("secret"),
 	MY_TOKEN: z
 		.string()

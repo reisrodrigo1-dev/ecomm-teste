@@ -75,21 +75,21 @@ const calendarOab2: Calendar[] = [
 		content: "Divulgação do gabarito definitivo e resultado preliminar.",
 		day: "12",
 		month: "Mar",
-		link: 'teste'
+		link: "teste",
 	},
 	{
 		id: 2,
 		content: "Prazo recursal acerca do resultado preliminar da prova.",
 		day: "13 - 16",
 		month: "Mar",
-		link: 'teste'
+		link: "teste",
 	},
 	{
 		id: 3,
 		content: "Decisão dos recursos e divulgação do resultado final.",
 		day: "27",
 		month: "Mar",
-		link: 'teste'
+		link: "teste",
 	},
 ];
 

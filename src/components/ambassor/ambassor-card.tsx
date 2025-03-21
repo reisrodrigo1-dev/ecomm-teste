@@ -7,7 +7,7 @@ interface AmbassorCardProps {
 	size?: { width: number; height: number };
 }
 
-const AmbassorCard = ({
+const AmbassorCard = async ({
 	infos,
 	size = { height: 150, width: 150 },
 }: AmbassorCardProps) => {
@@ -80,4 +80,4 @@ const AmbassorCard = ({
 	);
 };
 
-export { AmbassorCard, type AmbassorCardProps };
+export { AmbassorCard };

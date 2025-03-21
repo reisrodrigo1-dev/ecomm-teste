@@ -1,23 +1,18 @@
 "use client";
 import { productGroup } from "@/constants/products-data";
 import { useWindowSize } from "@/hooks/window-size";
-import { priceBr, updateSelected } from "@/lib/utils";
+import { priceBr } from "@/lib/utils";
 import { useCart } from "@/store/cart-store";
 import { X } from "lucide-react";
 import Image from "next/image";
 import { Button } from "../ui/button";
 
 interface CheckoutProductCardProps {
-	product: CartProduct;
+	product: NewProduct;
 }
 
 const CheckoutProductCard = ({ product }: CheckoutProductCardProps) => {
-	const {
-		SmallImageUrl: img,
-		Name,
-		SpecialPrice,
-		SKU,
-	} = updateSelected(product);
+	const { SmallImageUrl, Name, SpecialPrice, SKU } = product;
 
 	const { deleteCartItems } = useCart();
 
@@ -32,7 +27,7 @@ const CheckoutProductCard = ({ product }: CheckoutProductCardProps) => {
 					fill
 					className="object-fill md:object-fill"
 					alt={Name}
-					src={img}
+					src={SmallImageUrl}
 				/>
 			</picture>
 			<div className="flex w-full py-3">
