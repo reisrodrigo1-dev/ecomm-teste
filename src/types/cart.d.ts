@@ -1,5 +1,5 @@
 interface Cart {
-	products: NewProduct[];
+	products: Product[];
 	subtotal: number;
 	total: number;
 	orderId: number | null;
@@ -11,7 +11,7 @@ interface Cart {
 	addCartItem: ({
 		URLKey,
 		childProduct,
-	}: { URLKey: string; childProduct?: NewProduct }) => Promise<
+	}: { URLKey: string; childProduct?: Product }) => Promise<
 		undefined | string | number
 	>;
 }

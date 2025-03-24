@@ -12,7 +12,7 @@ import {
 import { ProductCard } from "../card/product-card";
 
 interface ProductProductProps {
-	products: Product[];
+	products: ProductList[];
 	categoryUrl: string;
 	categoryName?: string;
 }

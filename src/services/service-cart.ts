@@ -40,7 +40,7 @@ const addCartItemService = async (
 	return await res.json();
 };
 
-const fetchCartItems = cache(async (): Promise<NewOrder | undefined> => {
+const fetchCartItems = cache(async (): Promise<Order | undefined> => {
 	const session = await serviceSession();
 
 	if (!session) return;

@@ -7,12 +7,11 @@ import serviceSession from "@/services/service-session";
 import { useModal } from "@/store/modal-store";
 import { useProductTree } from "@/store/product-tree-store";
 import { SpinnerGap } from "@phosphor-icons/react/dist/ssr";
-import { Divide } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 
 interface ProductCardFloatingProps {
-	product: NewProduct;
+	product: Product;
 }
 
 const ProductCardFloating = ({ product }: ProductCardFloatingProps) => {

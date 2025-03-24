@@ -6,7 +6,7 @@ import Image from "next/image";
 import { Button } from "../ui/button";
 
 interface CheckoutProductCardProps {
-	product: NewProduct;
+	product: Product;
 }
 
 const CheckoutProductCard = ({ product }: CheckoutProductCardProps) => {

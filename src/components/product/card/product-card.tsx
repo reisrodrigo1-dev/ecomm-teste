@@ -5,15 +5,12 @@ import { Spinner } from "@/components/special/spinner";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import {
 	buyButtonText,
-	categories,
 	categoryUrlKeysMap,
 	colorMap,
 } from "@/constants/products-data";
-import { cn, hasPmg } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 import serviceSession from "@/services/service-session";
 import { useCart } from "@/store/cart-store";
-import { useModal } from "@/store/modal-store";
-import { useProductTree } from "@/store/product-tree-store";
 import Image from "next/image";
 import Link from "next/link";
 import { memo, useState } from "react";
@@ -23,7 +20,7 @@ import { Card, CardContent, CardFooter, CardHeader } from "../../ui/card";
 import { ProductLabel } from "./product-label";
 
 interface ProductCardProps {
-	product: Product;
+	product: ProductList;
 	className?: string;
 }
 

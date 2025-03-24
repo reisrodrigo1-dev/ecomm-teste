@@ -4,9 +4,9 @@ import { create } from "zustand";
 
 interface ProductTree {
 	isOpen: boolean;
-	product: NewProduct | null;
+	product: Product | null;
 	handleTreeOpen: () => void;
-	addProduct: ({ product }: { product: NewProduct }) => Promise<void>;
+	addProduct: ({ product }: { product: Product }) => Promise<void>;
 }
 
 const useProductTree = create<ProductTree>()((set) => ({
