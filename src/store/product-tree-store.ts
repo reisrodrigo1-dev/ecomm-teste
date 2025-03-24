@@ -20,7 +20,7 @@ const useProductTree = create<ProductTree>()((set) => ({
 
 		if (productExist) {
 			toast.error("O produto já está no carrinho...");
-			throw new Error();
+			return;
 		}
 
 		set({ product, isOpen: true });

@@ -1,6 +1,12 @@
+interface ChildrenRequest {
+	Qty: number;
+	SKU: string;
+	Selected: boolean;
+}
+
 interface CartProductRequest {
-	qty: number;
-	Children: Product[];
+	Qty: number;
+	Children: ChildrenRequest[];
 	SKU: string;
 	Selected: boolean;
 }

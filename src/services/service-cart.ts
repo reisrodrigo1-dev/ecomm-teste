@@ -43,22 +43,16 @@ const addCartItemService = async (
 const fetchCartItems = cache(async (): Promise<Order | undefined> => {
 	const session = await serviceSession();
 
-	if (!session) return
+	if (!session) return;
 
 	const res = await fetch(
-		`${env.API_ECOMM_PREFIX}/BIPEStore/GetLatestOrder?CustomerId=${session?.user?.CustomerId}`,
+		`${env.API_ECOMM_PREFIX}/BIPEStore/GetLatestOrderEcommerce?CustomerId=${session?.user?.CustomerId}`,
 		{
 			headers: { Authorization: `Bearer ${session?.user?.Token}` },
 		},
 	);
 
-	const data: Order = await res.json();
-
-	const formatedItems = data.Items?.map((item) => ({
-		...item,
-	}));
-
-	return { ...data, Items: formatedItems ? [...formatedItems] : [] };
+	return await res.json();
 });
 
 const getInstallments = async ({

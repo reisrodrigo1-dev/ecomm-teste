@@ -5,15 +5,12 @@ import { Spinner } from "@/components/special/spinner";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import {
 	buyButtonText,
-	categories,
 	categoryUrlKeysMap,
 	colorMap,
 } from "@/constants/products-data";
-import { cn, hasPmg } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 import serviceSession from "@/services/service-session";
 import { useCart } from "@/store/cart-store";
-import { useModal } from "@/store/modal-store";
-import { useProductTree } from "@/store/product-tree-store";
 import Image from "next/image";
 import Link from "next/link";
 import { memo, useState } from "react";
@@ -23,13 +20,12 @@ import { Card, CardContent, CardFooter, CardHeader } from "../../ui/card";
 import { ProductLabel } from "./product-label";
 
 interface ProductCardProps {
-	product: Product;
+	product: ProductList;
 	className?: string;
 }
 
 const ProductCard = memo(({ product, className }: ProductCardProps) => {
 	const [isLoading, setIsLoading] = useState(false);
-	const { addProduct } = useProductTree();
 	const { addCartItem } = useCart();
 
 	const route = () => {
@@ -43,10 +39,7 @@ const ProductCard = memo(({ product, className }: ProductCardProps) => {
 			setIsLoading(true);
 
 			try {
-				await addCartItem({
-					...product,
-					qty: 1,
-				});
+				await addCartItem({ URLKey: product.URLKey });
 				setIsLoading(false);
 			} catch {}
 			setIsLoading(false);
@@ -77,7 +70,7 @@ const ProductCard = memo(({ product, className }: ProductCardProps) => {
 						className="absolute top-3 left-2 z-10 shadow-md"
 					/>
 
-					<picture className="relative w-full ">
+					<picture className="relative w-full overflow-hidden ">
 						<AspectRatio
 							ratio={3 / 2}
 							className="relative scale-90 transform duration-200 group-hover:scale-100"

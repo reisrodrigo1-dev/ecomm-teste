@@ -1,5 +1,5 @@
 import { toastData } from "@/constants/toast-data";
-import { hasPmg, updateSelected } from "@/lib/utils";
+import { hasPmg } from "@/lib/utils";
 import {
 	addCartItemService,
 	deleteCartItem,
@@ -25,7 +25,8 @@ const useCart = create<Cart>()(
 			updateSubtotal: () => {
 				set((state) => {
 					const newSubtotal = state.products.reduce((total, product) => {
-						const updatedProduct = updateSelected(product);
+						const updatedProduct =
+							product.Children.find((item) => item.Selected) ?? product;
 
 						return total + updatedProduct.SpecialPrice;
 					}, 0);
@@ -50,24 +51,19 @@ const useCart = create<Cart>()(
 				get().updateSubtotal();
 			},
 
-
 			resetCart: () => {
 				return set({ products: [], subtotal: 0, total: 0 });
 			},
 
 			fetchCartItems: async () => {
-				const session = serviceSession()
-				if (!session) return get().resetCart()
+				const session = serviceSession();
+				if (!session) return get().resetCart();
 
 				const fetchedProducts = await fetchCartItems();
 				if (!fetchedProducts) return;
 
-				const filteredByProductLevel = fetchedProducts.Items.filter(
-					(item) =>
-						item.OrderItemProductLevelId === 1 &&
-						!get().products.some(
-							(insertedItem) => item.SKU === insertedItem.SKU,
-						),
+				const filteredByProductLevel = fetchedProducts.Products.filter(
+					(item) => item.OrderItemProductLevelId === 1,
 				);
 
 				set({
@@ -77,42 +73,59 @@ const useCart = create<Cart>()(
 
 				get().updateSubtotal();
 			},
-			addCartItem: async (product: CartProduct) => {
+
+			addCartItem: async ({ URLKey, childProduct }) => {
+				if (childProduct) {
+					try {
+						await addCartItemService({
+							Qty: 1,
+							SKU: childProduct.SKU,
+							Children: childProduct.Children,
+							Selected: true,
+						});
+
+						set({
+							products: [...get().products, { ...childProduct }],
+						});
+
+						get().updateSubtotal();
+						return toast.success(toastData.cart.success);
+					} catch {
+						return toast.error(toastData.generic.error);
+					}
+				}
+
 				const alreadyInCart = !!get().products.find(
-					(item) => item.SKU === product.SKU,
+					(item) => item.URLKey === URLKey,
 				);
 
 				if (alreadyInCart)
 					return toast.error(toastData.cart.error.duplicateItem);
 
-				const isPmg = hasPmg(product);
+				const singleProduct = await getSingleProductBySlug(URLKey);
 
-				const isChildSelected = product.Children.find(
-					(item) => item.Selected === true,
-				);
+				const isPmg = hasPmg(singleProduct);
 
-				if (isPmg && !isChildSelected) {
-					const singleProduct = await getSingleProductBySlug(product.URLKey);
-					useProductTree.getState().addProduct({ product: singleProduct });
+				if (isPmg) {
+					useProductTree
+						.getState()
+						.addProduct({ product: { ...singleProduct } });
 					return;
 				}
 
 				try {
 					await addCartItemService({
-						...product,
+						Children: singleProduct.Children,
+						Qty: 1,
+						Selected: true,
+						SKU: singleProduct.SKU,
 					});
 
 					set({
-						products: [
-							...get().products,
-							{
-								...product,
-							},
-						],
+						products: [...get().products, { ...singleProduct }],
 					});
 
 					get().updateSubtotal();
-
 					return toast.success(toastData.cart.success);
 				} catch {
 					return toast.error(toastData.generic.error);

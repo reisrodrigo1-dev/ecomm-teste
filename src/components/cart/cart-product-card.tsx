@@ -6,7 +6,7 @@ import { X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
-const CartProductCard = ({ product }: { product: CartProduct }) => {
+const CartProductCard = ({ product }: { product: Product }) => {
 	const { Name, SpecialPrice, SmallImageUrl: img, SKU, URLKey } = product;
 
 	const productPmg =
@@ -45,7 +45,10 @@ const CartProductCard = ({ product }: { product: CartProduct }) => {
 					>
 						{Name}
 					</h2>
-					<h3 className="text-accent-primary text-sm">{priceBr(price)}</h3>
+					<h3 className="text-accent-primary text-sm">
+						{price > 0 && priceBr(price)}
+						{!price && "GRÁTIS!"}
+					</h3>
 				</div>
 			</Link>
 			<button

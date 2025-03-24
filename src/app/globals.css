@@ -4,7 +4,7 @@
 
 @custom-variant dark (&:is(.dark *));
 
- @theme {
+@theme {
 	--font-open-sans: var(--font-open-sans);
 	--font-sora: var(--font-sora);
 }
@@ -116,7 +116,6 @@
 	--color-footer: var(--footer);
 	--color-attribute: var(--attribute);
 
-
 	--color-course-oab-primary: var(--course-oab-primary);
 	--color-course-oab-gradient-primary: var(--course-oab-gradient-primary);
 	--color-course-oab-gradient-secondary: var(--course-oab-gradient-secondary);
@@ -126,8 +125,12 @@
 	--color-course-pos-gradient-secondary: var(--course-pos-gradient-secondary);
 
 	--color-course-pos-exclusive-primary: var(--course-pos-exclusive-primary);
-	--color-course-pos-exclusive-gradient-primary: var(--course-pos-exclusive-gradient-primary);
-	--color-course-pos-exclusive-gradient-secondary: var(--course-pos-exclusive-gradient-secondary);
+	--color-course-pos-exclusive-gradient-primary: var(
+		--course-pos-exclusive-gradient-primary
+	);
+	--color-course-pos-exclusive-gradient-secondary: var(
+		--course-pos-exclusive-gradient-secondary
+	);
 
 	--color-course-contests-primary: var(--course-contests-primary);
 	--color-course-contests-gradient-primary: var(

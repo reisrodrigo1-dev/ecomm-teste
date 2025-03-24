@@ -1,8 +1,9 @@
+import type { BannerId } from "@/constants/banners-data";
 import { getBanners } from "@/services/service-banners";
 import { BannerCarousel } from "./banner-carousel";
 
 interface BannerCarouselRenderProps {
-	id: number;
+	id: BannerId;
 }
 
 const BannerCarouselRender = async ({ id }: BannerCarouselRenderProps) => {

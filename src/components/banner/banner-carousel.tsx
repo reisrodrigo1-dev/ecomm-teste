@@ -1,10 +1,6 @@
 "use client";
-import type { BannerId } from "@/constants/banners-data";
 import { useWindowSize } from "@/hooks/window-size";
-import { useBanner } from "@/services/client/service-banner-client";
 import Autoplay from "embla-carousel-autoplay";
-import useEmblaCarousel from "embla-carousel-react";
-import { useState } from "react";
 import {
 	Carousel,
 	CarouselContent,
