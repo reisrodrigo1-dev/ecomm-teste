@@ -1,4 +1,4 @@
-interface NewChildren {
+interface ProductChildren {
 	ProductGroupChildId: number;
 	ProductParentSku: string;
 	ProductChildSku: string;

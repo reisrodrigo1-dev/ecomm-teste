@@ -8,6 +8,6 @@ interface ProductList {
 	Name: string;
 	URLKey: string;
 	SmallImageUrl: string;
-	CommingSoon: string;
+	CommingSoon: boolean;
 	Active: boolean;
 }
