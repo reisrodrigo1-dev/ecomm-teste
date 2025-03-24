@@ -4,9 +4,10 @@ interface ProductList {
 	SpecialPrice: number;
 	Price: number;
 	SKU: string;
-	ProductGroupId: 1 | 2 | 3;
+	ProductGroupId: number;
 	Name: string;
 	URLKey: string;
 	SmallImageUrl: string;
 	CommingSoon: string;
+	Active: boolean;
 }

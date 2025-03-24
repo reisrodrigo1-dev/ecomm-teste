@@ -41,19 +41,20 @@ const ProductTree = () => {
 		const selectedSku = watch("sku");
 
 		const productChildExist = product?.Children.find(
-			(item) => item.SKU === selectedSku,
+			(item) => item.ProductChildSku === selectedSku,
 		);
 
 		if (productChildExist && product) {
 			product.Children.map((item) => {
-				if (item.SKU === selectedSku) {
+				if (item.ProductChildSku === selectedSku) {
 					item.Selected = true;
+					item.SKU = item.ProductChildSku;
 				}
 			});
 
 			setLoading(true);
 			try {
-				await addCartItem({ ...product });
+				await addCartItem({ URLKey: product.URLKey, childProduct: product });
 
 				setLoading(false);
 				return handleTreeOpen();
@@ -96,20 +97,20 @@ const ProductTree = () => {
 						<div className="col justify-around gap-5">
 							{product?.Children.map((item, i) => (
 								<div
-									key={item.ProductId}
+									key={item.ProductGroupChildId}
 									className="h-max"
 								>
 									<Input
 										defaultChecked={i === 0}
 										type="radio"
 										className="peer sr-only"
-										value={item.SKU}
-										id={item.SKU}
+										value={item.ProductChildSku}
+										id={item.ProductChildSku}
 										{...register("sku")}
 									/>
 									<Label
 										className="btn-outline max-w-[300px] text-center leading-5 transition-colors peer-checked:bg-accent-primary peer-checked:text-muted peer-data-[state=checked]:text-destructive-foreground"
-										htmlFor={item.SKU}
+										htmlFor={item.ProductChildSku}
 									>
 										{item.Name}
 									</Label>

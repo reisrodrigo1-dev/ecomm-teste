@@ -5,7 +5,7 @@ import { SessionProvider } from "next-auth/react";
 import { ThemeProvider } from "next-themes";
 import Script from "next/script";
 import NextTopLoader from "nextjs-toploader";
-import { type ReactNode, useEffect } from "react";
+import type { ReactNode } from "react";
 import { Toaster } from "sonner";
 
 const ContextWrapper = ({ children }: { children: ReactNode }) => {
@@ -19,7 +19,10 @@ const ContextWrapper = ({ children }: { children: ReactNode }) => {
 		>
 			<SessionProvider>
 				<QueryClientProvider client={queryClient}>
-					<NextTopLoader color="#D24159" />
+					<NextTopLoader
+						showSpinner={false}
+						color="#D24159"
+					/>
 					{children}
 					<ProductTree />
 					<Toaster richColors />

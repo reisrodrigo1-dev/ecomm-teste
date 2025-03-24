@@ -45,7 +45,10 @@ const CartProductCard = ({ product }: { product: NewProduct }) => {
 					>
 						{Name}
 					</h2>
-					<h3 className="text-accent-primary text-sm">{priceBr(price)}</h3>
+					<h3 className="text-accent-primary text-sm">
+						{price > 0 && priceBr(price)}
+						{!price && "GRÁTIS!"}
+					</h3>
 				</div>
 			</Link>
 			<button

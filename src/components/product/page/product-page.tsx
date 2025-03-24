@@ -21,6 +21,8 @@ interface ProductPageProps {
 }
 
 const ProductPage = ({ product }: ProductPageProps) => {
+	console.log(product);
+
 	return (
 		<div className="col items-center">
 			<ProductHeader items={product} />
@@ -28,12 +30,12 @@ const ProductPage = ({ product }: ProductPageProps) => {
 				<div className="col w-max">
 					<section className="col justify-start gap-10">
 						<ProductAbout description={product.ShortDescription} />
-						{product.DescriptionFileUrl && (
+						{/* {product.DescriptionFileUrl && (
 							<ButtonLead
 								item={product}
-								captureLead={product.ProductLeadCapture.Active}
+								captureLead={product.}
 							/>
-						)}
+						)} */}
 					</section>
 					{product.Teachers.length > 0 && (
 						<section className="col w-auto py-10">
@@ -45,7 +47,7 @@ const ProductPage = ({ product }: ProductPageProps) => {
 						<ProductInfo />
 					</section>
 				</div>
-				<div className="flex flex-1 justify-center">
+				<div className="flex flex-1 justify-center pl-3">
 					<ProductCardFloating product={product} />
 				</div>
 			</div>

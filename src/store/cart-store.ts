@@ -78,7 +78,7 @@ const useCart = create<Cart>()(
 				if (childProduct) {
 					try {
 						await addCartItemService({
-							qty: 1,
+							Qty: 1,
 							SKU: childProduct.SKU,
 							Children: childProduct.Children,
 							Selected: true,
@@ -116,7 +116,7 @@ const useCart = create<Cart>()(
 				try {
 					await addCartItemService({
 						Children: singleProduct.Children,
-						qty: 1,
+						Qty: 1,
 						Selected: true,
 						SKU: singleProduct.SKU,
 					});
@@ -126,7 +126,6 @@ const useCart = create<Cart>()(
 					});
 
 					get().updateSubtotal();
-
 					return toast.success(toastData.cart.success);
 				} catch {
 					return toast.error(toastData.generic.error);

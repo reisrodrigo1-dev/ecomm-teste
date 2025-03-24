@@ -52,14 +52,7 @@ const fetchCartItems = cache(async (): Promise<NewOrder | undefined> => {
 		},
 	);
 
-	const data: Order = await res.json();
-
-	// const formatedItems: NewProduct[] = data.Items?.map((item) => ({
-	// 	...item,
-	// 	SpecialPrice: item.Price,
-	// }));
-
-	// return { ...data, Items: formatedItems ? [...formatedItems] : [] };
+	return await res.json();
 });
 
 const getInstallments = async ({
