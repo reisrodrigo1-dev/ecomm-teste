@@ -4,7 +4,7 @@ import { BlogCard } from "./blog-card";
 
 interface BlogProps {
 	title?: string;
-	posts: BlogPost[];
+	posts?: BlogPost[];
 }
 
 const Blog = ({
@@ -14,6 +14,7 @@ const Blog = ({
 	const firstPost = posts?.[0];
 	const secondPosts = posts?.slice(1, 3);
 
+	if (!posts) return;
 	return (
 		<div className="col contain w-full gap-10 p-0">
 			<div className="col">

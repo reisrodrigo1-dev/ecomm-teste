@@ -6,11 +6,11 @@ const socialLinks = {
 };
 
 const meuCursoLinks = {
-	blog: "https://blog.meucurso.com.br/",
+	blog: "https://blog.meucurso.com.br",
 	account: "https://aluno.meucurso.com.br/Account/MyAccount",
 	content: "https://conteudo.meucurso.com.br",
 };
 
-const blogFetchUrl = `${meuCursoLinks.blog}wp-json/wp/v2/posts`;
+const blogFetchUrl = `${meuCursoLinks.blog}/wp-json/wp/v2/posts`;
 
 export { socialLinks, meuCursoLinks, blogFetchUrl };

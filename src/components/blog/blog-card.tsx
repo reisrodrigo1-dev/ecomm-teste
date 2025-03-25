@@ -12,6 +12,8 @@ interface BlogCardProps {
 	type: "first" | "second";
 }
 
+const FALLBACK_IMAGE = "/logos/meu_curso_logo.png";
+
 const BlogCard = ({ content, image, link, title, type }: BlogCardProps) => {
 	const htmlPurified = purify(content);
 
@@ -34,7 +36,7 @@ const BlogCard = ({ content, image, link, title, type }: BlogCardProps) => {
 			>
 				<Image
 					alt={title}
-					src={image}
+					src={image && FALLBACK_IMAGE}
 					fill
 					loading="lazy"
 					priority={false}
