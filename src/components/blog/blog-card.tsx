@@ -30,8 +30,8 @@ const BlogCard = ({ content, image, link, title, type }: BlogCardProps) => {
 			<picture
 				className={cn(
 					"relative aspect-square h-[200px] w-full overflow-hidden rounded-xl shadow-black/20 shadow-md",
-					type === "first" && "max-[300px] md:w-[550px]",
-					type === "second" && "max-[300px] md:w-[250px]",
+					type === "first" && "md:w-[550px]",
+					type === "second" && " w-[250px]",
 				)}
 			>
 				<Image

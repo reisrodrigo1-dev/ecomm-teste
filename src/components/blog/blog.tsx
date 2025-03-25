@@ -23,7 +23,7 @@ const Blog = ({
 					Acesse o Blog do MeuCurso e fique sempre atualizado
 				</h3>
 			</div>
-			<div className="col flex w-full items-center gap-10 md:flex-row md:items-start">
+			<div className="col w-full items-center gap-10 xl:flex-row xl:items-start">
 				{firstPost && (
 					<BlogCard
 						type="first"
