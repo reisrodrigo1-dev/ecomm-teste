@@ -36,7 +36,7 @@ const BlogCard = ({ content, image, link, title, type }: BlogCardProps) => {
 			>
 				<Image
 					alt={title}
-					src={image && FALLBACK_IMAGE}
+					src={image ?? FALLBACK_IMAGE}
 					fill
 					loading="lazy"
 					priority={false}

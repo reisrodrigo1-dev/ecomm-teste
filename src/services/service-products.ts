@@ -7,7 +7,7 @@ import { getToken } from "./service-token";
 const getProducts = async (id: number): Promise<ProductList[]> => {
 	const serverToken = await getToken();
 	const response = await fetch(
-		`${env.API_ECOMM_PREFIX}/Products/List?CategoryId=${id}`,
+		`${env.API_ECOMM_PREFIX}/Products/ListEcommerce?CategoryId=${id}`,
 		{
 			headers: {
 				Authorization: `Bearer ${serverToken}`,
@@ -23,7 +23,7 @@ const getSingleProductBySlug = async (urlkey: string): Promise<Product> => {
 	const serverToken = await getToken();
 
 	const data = await fetch(
-		`${env.API_ECOMM_PREFIX}/Products/Id?UrlKey=${urlkey}`, // TODO: Change URL
+		`${env.API_ECOMM_PREFIX}/Products/IdEcommerce?UrlKey=${urlkey}`,
 		{
 			headers: {
 				Authorization: `Bearer ${serverToken}`,
