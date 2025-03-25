@@ -12,7 +12,7 @@ const ButtonLogin = () => {
 			<LoginModal>
 				<Button
 					variant={"secondary"}
-					className="aspect-square rounded-full"
+					className="aspect-square w-max rounded-full"
 				>
 					<User size={20} />
 				</Button>

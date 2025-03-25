@@ -218,15 +218,6 @@
 	}
 }
 
-@layer base {
-	* {
-		@apply border-border box-border m-0 p-0 outline-ring/50;
-	}
-	body {
-		@apply bg-background text-foreground;
-	}
-}
-
 @utility card {
 	@apply flex flex-col p-4 rounded-md shadow-lg shadow-black/25 w-max dark:shadow-none dark:border-[1px] dark:border-gray-300/15 transition-all duration-300;
 }
@@ -276,11 +267,6 @@
 	@apply bg-gradient-to-tr to-[#833ab4] via-[#fd1d1d] from-[#fcb045];
 }
 
-.calc-height-auto {
-	height: auto;
-	height: calc-size(auto);
-}
-
 /* ---break---  */
 
 @layer base {
@@ -295,4 +281,9 @@
 	[role="button"]:not(:disabled) {
 		cursor: pointer;
 	}
+
+	html body[data-scroll-locked] {
+		overflow: visible !important;
+		margin-right: 0 !important;
+	  } 
 }
