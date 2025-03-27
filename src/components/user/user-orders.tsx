@@ -1,4 +1,5 @@
 "use client";
+import { Spinner } from "@/components/special/spinner";
 import {
   Accordion,
   AccordionContent,
@@ -12,7 +13,7 @@ import { getOrderDetail } from "@/services/service-orders";
 import { useQuery } from "@tanstack/react-query";
 
 const UserOrders = () => {
-  const { data } = useQuery({
+  const { data, isLoading } = useQuery({
     queryKey: ["order-history"],
     queryFn: async () => await getOrderDetail(),
   });
@@ -31,9 +32,16 @@ const UserOrders = () => {
         <span className="mr-40 flex-1 text-center">Status</span>
       </div>
 
-      <div className="max-h-[600px] overflow-y-auto">
+      <div className="col max-h-[600px] items-center overflow-y-auto">
+        {isLoading && (
+          <div className="py-5">
+            <Spinner />
+            <h2 className="sr-only">Carregando...</h2>
+          </div>
+        )}
         {data?.map((items, i) => (
           <AccordionItem
+            className="w-full"
             key={items.OrderId}
             value={items.OrderId.toString() + i}
           >

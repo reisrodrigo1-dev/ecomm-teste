@@ -11,6 +11,7 @@ const getOrderDetail = cache(async (): Promise<OrderDetails[]> => {
 		{
 			cache: "force-cache",
 			headers: { Authorization: `Bearer ${session?.user.Token}` },
+			next: { revalidate: 3600 }, // 1 hour
 		},
 	);
 
