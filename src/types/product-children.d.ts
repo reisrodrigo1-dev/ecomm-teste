@@ -10,4 +10,5 @@ interface ProductChildren {
 	Selected: boolean;
 	SKU: string;
 	ProductId: string;
+	Children: ProductChildren[]
 }

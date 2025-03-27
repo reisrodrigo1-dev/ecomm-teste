@@ -1,6 +1,7 @@
 "use server";
 import { env } from "@/env";
 import serviceSession from "@/services/service-session";
+import { cookies } from "next/headers";
 import { cache } from "react";
 
 const deleteCartItem = async ({
@@ -37,7 +38,12 @@ const addCartItemService = async (
 		}),
 	});
 
-	return await res.json();
+	const data: Order = await res.json();
+
+	// Set cookies for middleware
+	(await cookies()).set("order-id", data.OrderId.toString());
+
+	return data;
 };
 
 const fetchCartItems = cache(async (): Promise<Order | undefined> => {
@@ -52,7 +58,14 @@ const fetchCartItems = cache(async (): Promise<Order | undefined> => {
 		},
 	);
 
-	return await res.json();
+	if (!res.ok) return;
+
+	const data: Order = await res.json();
+
+	// Set cookies for middleware
+	(await cookies()).set("order-id", data.OrderId.toString());
+
+	return data;
 });
 
 const getInstallments = async ({

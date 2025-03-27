@@ -31,7 +31,8 @@ const productMock: Product = {
 	ProductModules: [],
 	OrderItemProductLevelId: 0,
 	Selected: false,
-	Active: false
+	Active: false,
+	OrderItemId: 0
 };
 
 export { productMock };

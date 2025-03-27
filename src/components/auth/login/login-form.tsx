@@ -36,7 +36,7 @@ const LoginForm = () => {
 					email: credentials.email,
 					password: credentials.password,
 				});
-				fetchCartItems();
+				await fetchCartItems();
 			} catch {}
 		}
 	};

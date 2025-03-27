@@ -8,6 +8,7 @@ const getDetails = cache(async (): Promise<UserConfig> => {
 	const res = await fetch(
 		`${env.API_ECOMM_PREFIX}/Student/customerId?customerId=${session?.user.CustomerId}`,
 		{
+			cache: "force-cache",
 			headers: {
 				Authorization: `Bearer ${session?.user?.Token}`,
 			},
