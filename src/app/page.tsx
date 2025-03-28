@@ -1,5 +1,6 @@
 import { BannerCarouselRender } from "@/components/banner/banner-carousel-render";
 import { BannerStripe } from "@/components/banner/banner-stripe";
+import { Blog } from "@/components/blog/blog";
 import { BlogRender } from "@/components/blog/blog-render";
 import { ProductCarouselRender } from "@/components/product/carousel/product-carousel-render";
 import { MotivesToBuyCard } from "@/components/special/motives-to-buy-card";
@@ -51,7 +52,7 @@ export default async function Home() {
 						/>
 					))}
 				</div>
-				<BlogRender />
+				<Blog />
 			</div>
 		</div>
 	);

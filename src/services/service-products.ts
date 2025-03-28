@@ -22,7 +22,7 @@ const getProducts = async (id: number): Promise<ProductList[]> => {
 const getSingleProductBySlug = async (urlkey: string): Promise<Product> => {
 	const serverToken = await getToken();
 
-	const data = await fetch(
+	const res = await fetch(
 		`${env.API_ECOMM_PREFIX}/Products/IdEcommerce?UrlKey=${urlkey}`,
 		{
 			headers: {
@@ -31,7 +31,7 @@ const getSingleProductBySlug = async (urlkey: string): Promise<Product> => {
 		},
 	);
 
-	return await data.json();
+	return await res.json();
 };
 
 const getFavouriteProduct = async () => {

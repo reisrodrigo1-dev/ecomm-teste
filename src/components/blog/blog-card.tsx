@@ -22,16 +22,17 @@ const BlogCard = ({ content, image, link, title, type }: BlogCardProps) => {
 			target="_blank"
 			href={`${meuCursoLinks.blog}/${link}`}
 			className={cn(
-				"col items-center gap-5 rounded-xl transition-all duration-200 hover:bg-accent-foreground/10 sm:p-5 md:items-start",
-				type === "first" && "h-full max-w-[600px] gap-10",
-				type === "second" && "md:flex-row",
+				"col h-full max-w-[600px] items-center gap-5 rounded-xl p-5 transition-all duration-200 hover:bg-accent-foreground/10 xl:items-start",
+				type === "first" && "w-full gap-10 p-0 pb-5 sm:p-5",
+				type === "second" &&
+					"w-full p-0 pb-5 sm:p-5 xl:max-w-[700px] xl:flex-row xl:p-0",
 			)}
 		>
 			<picture
 				className={cn(
-					"relative aspect-square h-[200px] w-full overflow-hidden rounded-xl shadow-black/20 shadow-md",
+					"relative h-[200px] w-full overflow-hidden rounded-xl shadow-black/20 shadow-md",
 					type === "first" && "md:w-[550px]",
-					type === "second" && " w-[250px]",
+					type === "second" && "lg:w-[550px] xl:h-full xl:w-[270px] ",
 				)}
 			>
 				<Image
@@ -44,11 +45,11 @@ const BlogCard = ({ content, image, link, title, type }: BlogCardProps) => {
 			</picture>
 			<div
 				className={cn(
-					"col flex max-w-[250px] gap-4 md:max-w-none",
-					type === "second" && "md:max-w-[400px]",
+					"col flex gap-4 md:max-w-none",
+					type === "second" && "sm:p-5 xl:max-w-[400px]",
 				)}
 			>
-				<h1 className="break-keep text-justify font-bold text-2xl text-muted-foreground leading-[1]">
+				<h1 className="break-keep font-bold text-lg text-muted-foreground leading-[1] lg:text-justify lg:text-2xl">
 					{title}
 				</h1>
 				<span
