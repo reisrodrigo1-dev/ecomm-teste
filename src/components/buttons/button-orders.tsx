@@ -1,4 +1,3 @@
-"use client";
 import { Spinner } from "@/components/special/spinner";
 import { Button } from "@/components/ui/button";
 import {
@@ -12,9 +11,9 @@ import {
 import { UserOrders } from "@/components/user/user-orders";
 
 import { ListBullets } from "@phosphor-icons/react/dist/ssr";
-import { Suspense } from "react";
+import { memo, Suspense } from "react";
 
-const ButtonOrders = () => {
+const ButtonOrders = memo(() => {
   return (
     <Dialog>
       <DialogTrigger asChild>
@@ -38,6 +37,6 @@ const ButtonOrders = () => {
       </DialogContent>
     </Dialog>
   );
-};
+});
 
 export { ButtonOrders };

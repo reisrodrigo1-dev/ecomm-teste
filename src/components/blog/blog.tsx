@@ -1,20 +1,29 @@
+"use client";
 import { meuCursoLinks } from "@/constants/links";
 import Link from "next/link";
 import { BlogCard } from "./blog-card";
+import { useQuery } from "@tanstack/react-query";
+import { fetchBlog } from "@/services/service-blog";
+import { Skeleton } from "../ui/skeleton";
 
 interface BlogProps {
 	title?: string;
-	posts?: BlogPost[];
+	// posts?: BlogPost[];
 }
 
 const Blog = ({
 	title = "Acompanhe as últimas noticias",
-	posts,
+	// posts,
 }: BlogProps) => {
+	const { data: posts, isLoading } = useQuery({
+		queryKey: ["query-blog"],
+		queryFn: () => fetchBlog(),
+	});
+
 	const firstPost = posts?.[0];
 	const secondPosts = posts?.slice(1, 3);
 
-	if (!posts) return;
+	if (!posts && !isLoading) return;
 	return (
 		<div className="col contain w-full gap-10 p-0">
 			<div className="col">
@@ -24,6 +33,8 @@ const Blog = ({
 				</h3>
 			</div>
 			<div className="col w-full items-center gap-10 xl:flex-row xl:items-start">
+				{isLoading && <Skeleton className="size-40" />}
+
 				{firstPost && (
 					<BlogCard
 						type="first"

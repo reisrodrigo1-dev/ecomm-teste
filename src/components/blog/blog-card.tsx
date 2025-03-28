@@ -20,7 +20,7 @@ const BlogCard = ({ content, image, link, title, type }: BlogCardProps) => {
 	return (
 		<Link
 			target="_blank"
-			href={meuCursoLinks.blog + link}
+			href={`${meuCursoLinks.blog}/${link}`}
 			className={cn(
 				"col items-center gap-5 rounded-xl transition-all duration-200 hover:bg-accent-foreground/10 sm:p-5 md:items-start",
 				type === "first" && "h-full max-w-[600px] gap-10",
