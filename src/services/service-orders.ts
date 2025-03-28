@@ -9,9 +9,9 @@ const getOrderDetail = cache(async (): Promise<OrderDetails[]> => {
 	const res = await fetch(
 		`${env.API_ECOMM_PREFIX}/BIPEStore/OrdersHistory?studentId=${session?.user.StudentId}`,
 		{
-			cache: "force-cache",
+			// cache: "force-cache",
 			headers: { Authorization: `Bearer ${session?.user.Token}` },
-			next: { revalidate: 3600 }, // 1 hour
+			// next: { revalidate: 3600 }, // 1 hour
 		},
 	);
 

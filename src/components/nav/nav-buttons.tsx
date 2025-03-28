@@ -7,22 +7,18 @@ import serviceSession from "@/services/service-session";
 import { Suspense, memo } from "react";
 import { SearchBar } from "../header/search-bar";
 
-interface NavButtonsProps {}
-
-const NavButtons = memo(async (_props: NavButtonsProps) => {
+const NavButtons = async () => {
 	// const session = await serviceSession();
 	return (
 		<div className="flex items-center gap-3">
 			{/* {!session?.user && <ButtonLogin />} */}
 
-			<Suspense fallback={"carregando..."}>
-				<ButtonUser />
-			</Suspense>
+			<ButtonUser />
 			<ButtonStudentArea />
 			<ButtonHelpCenter />
 			<ButtonCart />
 		</div>
 	);
-});
+};
 
-export { NavButtons, type NavButtonsProps };
+export { NavButtons };

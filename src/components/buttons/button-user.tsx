@@ -28,9 +28,7 @@ const ButtonUser = async () => {
 					<PopoverArrow className="fill-border" />
 					<ul>
 						<li>
-							<Suspense fallback={"carregando..."}>
-								<ButtonOrders />
-							</Suspense>
+							<ButtonOrders />
 						</li>
 						<li>
 							<ButtonConfig />

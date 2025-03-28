@@ -11,9 +11,9 @@ import {
 import { UserOrders } from "@/components/user/user-orders";
 
 import { ListBullets } from "@phosphor-icons/react/dist/ssr";
-import { Suspense, memo } from "react";
+import { Suspense } from "react";
 
-const ButtonOrders = memo(() => {
+const ButtonOrders = () => {
 	return (
 		<Dialog>
 			<DialogTrigger asChild>
@@ -40,6 +40,6 @@ const ButtonOrders = memo(() => {
 			</DialogContent>
 		</Dialog>
 	);
-});
+};
 
 export { ButtonOrders };
