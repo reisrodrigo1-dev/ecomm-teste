@@ -11,6 +11,8 @@ const getBanners = async (id: BannerId): Promise<Banner[]> => {
 			headers: {
 				Authorization: `Bearer ${token}`,
 			},
+			cache: "force-cache",
+			next: { revalidate: 60 * 15 }, // 15 min
 		},
 	);
 

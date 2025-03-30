@@ -5,11 +5,7 @@ import { CourseCta } from "@/components/courses/course-cta";
 import { ProductCarouselRender } from "@/components/product/carousel/product-carousel-render";
 import { CategoryTabs } from "@/components/tabs/category-tabs";
 import { BannerId } from "@/constants/banners-data";
-import {
-	calendarOab2,
-	categoriesOab2,
-	categoryEnumOAB2,
-} from "@/constants/oab2/oab2-data";
+import { calendarOab2, categoryEnumOAB2 } from "@/constants/oab2/oab2-data";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 
@@ -27,7 +23,7 @@ export default function CourseOab2Page() {
 				url="/banners/stripe.webp"
 				name="banner-stripe"
 			/>
-			<div className="col wrapper gap-20 ">
+			<div className="col wrapper gap-20">
 				<section className="px-40">
 					<CourseCta
 						title="A metodologia que vai te levar à aprovação na 2ª fase OAB"

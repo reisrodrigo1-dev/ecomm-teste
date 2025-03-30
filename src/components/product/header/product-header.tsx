@@ -1,11 +1,7 @@
 import { BreadcrumbsProduct } from "@/components/breadcrumbs/breadcrumbs-product";
-import {
-	type CategoryNames,
-	categoryTitle,
-	colorMap,
-} from "@/constants/products-data";
+import { categoryTitle } from "@/constants/categories-data";
+import { colorMap } from "@/constants/products-data";
 import { cn } from "@/lib/utils";
-import Image from "next/image";
 import type { HTMLAttributes } from "react";
 
 interface ProductHeaderProps extends HTMLAttributes<HTMLDivElement> {

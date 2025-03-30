@@ -9,6 +9,7 @@ import * as React from "react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { CaretLeft, CaretRight } from "@phosphor-icons/react/dist/ssr";
+import { Skeleton } from "./skeleton";
 
 type CarouselApi = UseEmblaCarouselType[1];
 type UseCarouselParameters = Parameters<typeof useEmblaCarousel>;
@@ -331,10 +332,15 @@ const CarouselFixedNext = React.forwardRef<
 
 CarouselFixedNext.displayName = "CarouselFixedNext";
 
+interface CarouselDotsButtonsProps
+	extends React.HTMLAttributes<HTMLDivElement> {
+	multiple?: boolean; // Optional prop for multiple selection mode
+}
+
 const CarouselDotsButtons = React.forwardRef<
 	HTMLDivElement,
-	React.HTMLAttributes<HTMLDivElement>
->(({ className, ...props }, ref) => {
+	CarouselDotsButtonsProps
+>(({ className, multiple, ...props }, ref) => {
 	const { api } = useCarousel();
 
 	const [_updateState, setUpdateState] = React.useState(false);
@@ -356,6 +362,10 @@ const CarouselDotsButtons = React.forwardRef<
 
 	const numberOfSlides = api?.scrollSnapList().length || 0;
 	const currentSlide = api?.selectedScrollSnap() || 0;
+
+	if (!numberOfSlides && multiple) {
+		return <Skeleton className="h-9 w-full" />;
+	}
 
 	if (numberOfSlides > 1) {
 		return (

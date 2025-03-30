@@ -1,4 +1,4 @@
-import { CategoryIds, FrontendType } from "@/constants/products-data";
+import { CategoryIds, FrontendType } from "@/constants/categories-data";
 
 const categoriesOab2: Categories = {
 	CURSOS: {
@@ -10,7 +10,6 @@ const categoriesOab2: Categories = {
 		title: "COMECE SEUS ESTUDOS AGORA!",
 		color: "bg-course-oab-primary",
 	},
-
 	MENTORIAS: {
 		id: CategoryIds.OAB_2_MENTOR,
 		name: "Mentorias",
@@ -93,10 +92,6 @@ const calendarOab2: Calendar[] = [
 	},
 ];
 
-const categoryEnumOAB2 = [
-	categoriesOab2.CURSOS,
-	categoriesOab2.MENTORIAS,
-	categoriesOab2.SIMULADOS,
-];
+const categoryEnumOAB2 = [categoriesOab2.CURSOS, categoriesOab2.SIMULADOS];
 
 export { categoryEnumOAB2, oab2Slides, categoriesOab2, calendarOab2 };

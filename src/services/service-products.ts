@@ -6,17 +6,26 @@ import { getToken } from "./service-token";
 
 const getProducts = async (id: number): Promise<ProductList[]> => {
 	const serverToken = await getToken();
+
 	const response = await fetch(
 		`${env.API_ECOMM_PREFIX}/Products/ListEcommerce?CategoryId=${id}`,
 		{
 			headers: {
 				Authorization: `Bearer ${serverToken}`,
+				"Content-Type": "application/json",
 			},
 			cache: "force-cache",
+			next: { revalidate: 3600 }, // 1 hour
 		},
 	);
+	const data: ProductList[] = await response.json();
 
-	return await response.json();
+	if (!response.ok || data.length <= 0) {
+		console.log(data, id, response);
+		throw new Error(`Categorias de produtos ${id} não foram encontrados.`);
+	}
+
+	return data;
 };
 
 const getSingleProductBySlug = async (urlkey: string): Promise<Product> => {

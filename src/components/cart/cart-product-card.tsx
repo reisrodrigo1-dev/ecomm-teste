@@ -1,5 +1,6 @@
 "use client";
-import { categoryUrlKeysMap } from "@/constants/products-data";
+
+import { categoryUrlKeysMap } from "@/constants/categories-data";
 import { hasPmg, priceBr } from "@/lib/utils";
 import { useCart } from "@/store/cart-store";
 import { X } from "lucide-react";

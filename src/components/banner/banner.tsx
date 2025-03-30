@@ -38,6 +38,7 @@ const Banner = ({ src, link, name, isMobile }: BannerProps) => {
 							: WIDTH_HEIGHT_BANNER_DESKTOP.width
 					}
 					src={src}
+					blurDataURL="/blur.jpg"
 					sizes="(max-width: 768px) 100vw, (max-width: 1200px) 100vw, 100vw"
 				/>
 			</picture>

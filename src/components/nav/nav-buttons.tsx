@@ -8,12 +8,11 @@ import { Suspense, memo } from "react";
 import { SearchBar } from "../header/search-bar";
 
 const NavButtons = async () => {
-	// const session = await serviceSession();
+	const session = await serviceSession();
 	return (
 		<div className="flex items-center gap-3">
-			{/* {!session?.user && <ButtonLogin />} */}
-
-			<ButtonUser />
+			{!session && <ButtonLogin />}
+			{session && <ButtonUser />}
 			<ButtonStudentArea />
 			<ButtonHelpCenter />
 			<ButtonCart />

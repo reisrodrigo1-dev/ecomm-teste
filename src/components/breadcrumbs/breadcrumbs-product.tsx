@@ -1,4 +1,3 @@
-import type { CategoryNames } from "@/constants/products-data";
 import {
 	Breadcrumb,
 	BreadcrumbItem,

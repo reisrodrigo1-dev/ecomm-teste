@@ -1,3 +1,4 @@
+'use client'
 import { Spinner } from "@/components/special/spinner";
 import {
 	Accordion,
@@ -11,13 +12,11 @@ import { cn } from "@/lib/utils";
 import { getOrderDetail } from "@/services/service-orders";
 import { useQuery } from "@tanstack/react-query";
 
-const UserOrders = async () => {
-	// const { data, isLoading } = useQuery({
-	//   queryKey: ["order-history"],
-	//   queryFn: async () => await getOrderDetail(),
-	// });
-
-	const data = await getOrderDetail();
+const UserOrders = () => {
+	const { data, isLoading } = useQuery({
+		queryKey: ["order-history"],
+		queryFn: async () => await getOrderDetail(),
+	});
 
 	const statusColor = {
 		1: "before:text-blue-600",
@@ -37,12 +36,12 @@ const UserOrders = async () => {
 			</div>
 
 			<div className="col max-h-[600px] items-center overflow-y-auto">
-				{/* {isLoading && (
+				{isLoading && (
 					<div className="py-5">
 						<Spinner />
 						<h2 className="sr-only">Carregando...</h2>
 					</div>
-				)} */}
+				)}
 				{data?.map((items, i) => (
 					<AccordionItem
 						className="w-full"
