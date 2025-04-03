@@ -21,7 +21,7 @@ export default async function Layout({ children }: LayoutProps) {
 				<CheckoutHeader />
 				<div>{children}</div>
 			</div>
-			<div className="col w-full flex-1 items-center md:w-auto md:items-end">
+			<div className="col sticky top-25 w-full flex-1 items-center md:w-auto md:items-end ">
 				{!isMobile && <CheckoutSteps />}
 				<PaymentCard />
 			</div>

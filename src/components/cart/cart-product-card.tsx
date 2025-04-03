@@ -1,7 +1,8 @@
 "use client";
 
 import { categoryUrlKeysMap } from "@/constants/categories-data";
-import { hasPmg, priceBr } from "@/lib/utils";
+import { productGroup } from "@/constants/products-data";
+import { isPmg, priceBr } from "@/lib/utils";
 import { useCart } from "@/store/cart-store";
 import { X } from "lucide-react";
 import Image from "next/image";
@@ -9,25 +10,24 @@ import Link from "next/link";
 
 const CartProductCard = ({ product }: { product: Product }) => {
 	const { Name, SpecialPrice, SmallImageUrl: img, SKU, URLKey } = product;
+	const { deleteCartItems } = useCart();
+	const handleDeleteItem = () => deleteCartItems(SKU);
 
 	const productPmg =
-		hasPmg(product) && product.Children.find((item) => item.Selected);
+		isPmg(product) &&
+		product.Children.find(
+			(item) => item.Selected && item.ProductGroupId !== productGroup.PMG,
+		);
 
-	const { deleteCartItems } = useCart();
-	const route = () => {
-		return categoryUrlKeysMap[product.ApiEcommerceFrontEndTypes] || "default";
-	};
-
-	const handleDeleteItem = () => {
-		deleteCartItems(SKU);
-	};
+	const route =
+		categoryUrlKeysMap[product.ApiEcommerceFrontEndTypes] || "default";
 
 	const price = productPmg ? productPmg.SpecialPrice : SpecialPrice;
 
 	return (
 		<div className="flex items-start rounded-xl bg-accent p-2">
 			<Link
-				href={`/produto/${route()}/${URLKey}`}
+				href={`/produto/${route}/${URLKey}`}
 				className="flex w-full items-start gap-5 first:pt-0 last:pb-0"
 			>
 				<Image

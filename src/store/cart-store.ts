@@ -1,5 +1,5 @@
 import { toastData } from "@/constants/toast-data";
-import { hasPmg } from "@/lib/utils";
+import { isPmg } from "@/lib/utils";
 import {
 	addCartItemService,
 	deleteCartItem,
@@ -118,9 +118,9 @@ const useCart = create<Cart>()(
 
 				const singleProduct = await getSingleProductBySlug(URLKey);
 
-				const isPmg = hasPmg(singleProduct);
+				const isProductPmg = isPmg(singleProduct);
 
-				if (isPmg) {
+				if (isProductPmg) {
 					useProductTree
 						.getState()
 						.addProduct({ product: { ...singleProduct } });

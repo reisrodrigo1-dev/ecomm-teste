@@ -25,9 +25,8 @@ const ProductCard = memo(({ product, className }: ProductCardProps) => {
 	const [isLoading, setIsLoading] = useState(false);
 	const { addCartItem } = useCart();
 
-	const route = () => {
-		return categoryUrlKeysMap[product.ApiEcommerceFrontEndTypes] || "default";
-	};
+	const route =
+		categoryUrlKeysMap[product.ApiEcommerceFrontEndTypes] || "default";
 
 	const handleAddToCart = async () => {
 		const session = await serviceSession();
@@ -57,7 +56,7 @@ const ProductCard = memo(({ product, className }: ProductCardProps) => {
 			)}
 		>
 			<Link
-				href={`/produto/${route()}/${product.URLKey}`}
+				href={`/produto/${route}/${product.URLKey}`}
 				className="group col relative "
 			>
 				<CardHeader className="group relative p-0">
@@ -109,7 +108,7 @@ const ProductCard = memo(({ product, className }: ProductCardProps) => {
 					variant={"ghost"}
 					asChild
 				>
-					<Link href={`/produto/${route()}/${product.URLKey}`}>Saiba mais</Link>
+					<Link href={`/produto/${route}/${product.URLKey}`}>Saiba mais</Link>
 				</Button>
 			</CardFooter>
 		</Card>

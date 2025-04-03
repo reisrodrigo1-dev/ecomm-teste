@@ -47,7 +47,6 @@ const productType = {
 	BIPE_COIN: 7,
 } as const;
 
-
 const productsInfo = [
 	{
 		title: "Plataforma BIPE - Área do Aluno",
@@ -80,10 +79,4 @@ const productsInfo = [
 
 const buyButtonText = "Matricule-se!";
 
-export {
-	productsInfo,
-	productGroup,
-	productType,
-	colorMap,
-	buyButtonText,
-};
+export { productsInfo, productGroup, productType, colorMap, buyButtonText };

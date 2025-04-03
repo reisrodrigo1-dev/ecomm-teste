@@ -14,9 +14,9 @@ const Calendar = ({ calendar }: CalendarProps) => {
 					className="flex items-center justify-evenly gap-40 py-5 font-semibold text-xl"
 				>
 					<div className="flex w-full max-w-[250px] justify-between text-4xl text-red-900">
-						<span className="">{item.day} / {item.month}</span>
-						
-						
+						<span className="">
+							{item.day} / {item.month}
+						</span>
 					</div>
 					<p className="text-muted-foreground">{item.content}</p>
 					<div className="flex flex-1 items-end justify-end">

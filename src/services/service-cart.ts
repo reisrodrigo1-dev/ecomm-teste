@@ -38,12 +38,7 @@ const addCartItemService = async (
 		}),
 	});
 
-	const data: Order = await res.json();
-
-	// Set cookies for middleware
-	(await cookies()).set("order-id", data.OrderId.toString());
-
-	return data;
+	return await res.json();
 };
 
 const fetchCartItems = cache(async (): Promise<Order | undefined> => {
@@ -60,12 +55,7 @@ const fetchCartItems = cache(async (): Promise<Order | undefined> => {
 
 	if (!res.ok) return;
 
-	const data: Order = await res.json();
-
-	// Set cookies for middleware
-	(await cookies()).set("order-id", data.OrderId.toString());
-
-	return data;
+	return await res.json();
 });
 
 const getInstallments = async ({

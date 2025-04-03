@@ -21,7 +21,6 @@ const getProducts = async (id: number): Promise<ProductList[]> => {
 	const data: ProductList[] = await response.json();
 
 	if (!response.ok || data.length <= 0) {
-		console.log(data, id, response);
 		throw new Error(`Categorias de produtos ${id} não foram encontrados.`);
 	}
 

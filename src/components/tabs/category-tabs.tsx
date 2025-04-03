@@ -47,14 +47,16 @@ const CategoryTabs = ({
 					className="hidden data-[state=active]:block"
 				>
 					<section className="col my-8 items-center justify-center gap-4">
-						<h2
-							className={cn(
-								"my-6 font-bold text-3xl text-muted-foreground",
-								textColor,
-							)}
-						>
-							{item.title ?? item.name}
-						</h2>
+						{(item.title || item.name) && (
+							<h2
+								className={cn(
+									"my-6 font-bold text-3xl text-muted-foreground",
+									textColor,
+								)}
+							>
+								{item.title ?? item.name}
+							</h2>
+						)}
 						{children({ id: item.id, urlkey: item.categoryUrlKey })}
 					</section>
 				</TabsContent>

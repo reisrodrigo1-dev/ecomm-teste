@@ -9,4 +9,6 @@ interface Banner {
 	BannerCategoryId: number;
 	AltBannerLarge: string;
 	AltBannerSmall: string;
+	Active: boolean;
+	Order: number;
 }

@@ -1,9 +1,7 @@
 import { z } from "zod";
 
 const envSchema = z.object({
-	API_ECOMM_PREFIX: z
-		.string()
-		.default("https://apiecommerce.meucurso.com.br"),
+	API_ECOMM_PREFIX: z.string().default("https://apiecommerce.meucurso.com.br"),
 	AUTH_SECRET: z.string().default("secret"),
 	NEXTAUTH_URL: z.string().default("http://localhost:3000"),
 });

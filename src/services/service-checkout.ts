@@ -12,7 +12,6 @@ const checkoutPix = async (
 		(item) => item.MainAddress,
 	)?.StudentAddressId;
 
-
 	if (!paymentRequest.OrderId) throw new Error();
 
 	const payload: PaymentPixRequest = {
@@ -58,7 +57,6 @@ const checkoutCreditCard = async (data: PaymentCardRequest) => {
 		OrderShippingPackage: [],
 		ShippingAddressId: Number(AddressId),
 	};
-
 
 	const res = await fetch(
 		`${env.API_ECOMM_PREFIX}/BIPEStore/ProcessPaymentBrainTree`,

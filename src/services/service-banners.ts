@@ -16,7 +16,11 @@ const getBanners = async (id: BannerId): Promise<Banner[]> => {
 		},
 	);
 
-	return await response.json();
+	const banners: Banner[] = await response.json();
+
+	return banners
+		.filter((item) => item.Active)
+		.sort((a, b) => a.Order - b.Order);
 };
 
 export { getBanners };

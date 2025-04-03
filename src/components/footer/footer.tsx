@@ -98,10 +98,9 @@ const Footer = () => {
 							title="Contato"
 							className="gap-1"
 						/>
-						{/* <RaSeal /> */}
 					</div>
 				</section>
-				<hr className="my-5 w-full border-white border-t-2 sm:my-10" />
+				<hr className="my-5 w-full sm:my-10" />
 				<section className="col flex-col-reverse items-center justify-between gap-10 text-xs sm:flex-row sm:items-end sm:gap-0">
 					<div className="flex gap-5 text-center">
 						<Link href="/politica-de-privacidade">Política de privacidade</Link>
@@ -109,10 +108,11 @@ const Footer = () => {
 					</div>
 
 					<span className="text-center sm:text-end">
-						© {new Date().getFullYear()} Meucurso. Todos os direitos reservados.
-						MeuCurso Inteligência e Tecnologia Educacional Ltda - CNPJ:
-						30.976.221/0001-60 <br /> Rua Luis Coelho, 340 - Loja Terrea CONJ 31
-						A 42 62 - CEP 01.309-000 - São Paulo - SP
+						Rua Luis Coelho, 340 - Loja Terrea CONJ 31 A 42 62 - CEP 01.309-000
+						- São Paulo - SP © {new Date().getFullYear()} Meucurso.
+						<br />
+						Todos os direitos reservados. MeuCurso Inteligência e Tecnologia
+						Educacional Ltda - CNPJ: 30.976.221/0001-60
 					</span>
 				</section>
 			</div>
