@@ -22,13 +22,11 @@ import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 
 export default function CheckoutPage() {
-	const { orderId: OrderId, resetCart, products } = useCart();
-	const { Coupon } = useCoupon();
-	const { refresh, back } = useRouter();
-
-	if (products.length <= 0 || !OrderId) return back();
-
 	const { info, setPixInfo, handleModalOpen, isModalOpen } = usePix();
+	const { orderId: OrderId, resetCart, products } = useCart();
+	const { refresh, push } = useRouter();
+	const { Coupon } = useCoupon();
+
 	const form = useForm<TCheckoutSchema>({
 		resolver: zodResolver(checkoutSchema),
 		defaultValues: {
@@ -93,6 +91,8 @@ export default function CheckoutPage() {
 				break;
 		}
 	};
+
+	if (products.length <= 0 || !OrderId) return null;
 
 	return (
 		<Form {...form}>

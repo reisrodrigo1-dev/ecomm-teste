@@ -48,9 +48,10 @@ const useCart = create<Cart>()(
 
 				const orderId = get().orderId;
 
-				if (orderId) {
-					await deleteCartItem({ orderId: orderId, sku: sku });
-				}
+				if (orderId) await deleteCartItem({ orderId: orderId, sku: sku });
+
+				if (get().products.length <= 0) set({ orderId: null });
+
 				get().updateSubtotal();
 			},
 

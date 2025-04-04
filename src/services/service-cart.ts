@@ -13,7 +13,7 @@ const deleteCartItem = async ({
 	if (!session) return;
 
 	await fetch(
-		`${env.API_ECOMM_PREFIX}/BIPEStore/DeleteFromCart?OrderId=${orderId}&SKU=${sku}`,
+		`${env.API_ECOMM_PREFIX}/BIPEStore/DeleteFromCart?OrderId=${orderId}&SKU=${sku}`, // TODO Objeto não está sendo deletado OrderId - 39271, SKU - COMBOGABDET43
 		{
 			method: "DELETE",
 			headers: { Authorization: `Bearer ${session?.user?.Token}` },
@@ -43,7 +43,7 @@ const addCartItemService = async (
 
 const fetchCartItems = cache(async (): Promise<Order | undefined> => {
 	const session = await serviceSession();
-
+	const cookiesStore = await cookies();
 	if (!session) return;
 
 	const res = await fetch(
@@ -55,7 +55,12 @@ const fetchCartItems = cache(async (): Promise<Order | undefined> => {
 
 	if (!res.ok) return;
 
-	return await res.json();
+	const data: Order = await res.json();
+
+	if (data.OrderId)
+		cookiesStore.set({ name: "order-id", value: data.OrderId.toString() });
+
+	return data;
 });
 
 const getInstallments = async ({
