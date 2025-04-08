@@ -88,7 +88,9 @@ const ProductCard = memo(({ product, className }: ProductCardProps) => {
 									sizes="(max-width: 768px) 100vw, (max-width: 1200px) 70vw, 33vw"
 								/>
 							)}
-							{!product.SmallImageUrl && <Skeleton className="absolute size-full object-fill" />}
+							{!product.SmallImageUrl && (
+								<Skeleton className="absolute size-full object-fill" />
+							)}
 						</AspectRatio>
 						<ProductLabel
 							className="absolute bottom-0 z-10 w-full p-3 text-center"

@@ -49,7 +49,9 @@ const SubNavMenuChildRender = () => {
 							>
 								<Link
 									href={
-										i < 6 ? `/cursos/${item.UrlKey}` : `/categorias/${item.UrlKey}`
+										i < 6
+											? `/cursos/${item.UrlKey}`
+											: `/categorias/${item.UrlKey}`
 									}
 								>
 									<h4 className="text-start">{item.text}</h4>
