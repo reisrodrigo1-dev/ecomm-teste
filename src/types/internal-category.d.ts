@@ -7,4 +7,5 @@ interface InternalCategory {
 	urlKey: string;
 	categoryUrlKey: string;
 	frontendType: number;
+	courseUrl?: string
 }

@@ -9,7 +9,6 @@ const nextConfig: NextConfig = {
 			fullUrl: true,
 		},
 	},
-	experimental: {},
 	images: {
 		remotePatterns: [
 			{

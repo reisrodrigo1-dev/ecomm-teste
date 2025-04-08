@@ -25,6 +25,10 @@ const colorMap = {
 		color: categories.POS_EXCLUSIVA.color,
 		gradient: categories.POS_EXCLUSIVA.gradient,
 	},
+	[categories.ASS.frontendType]: {
+		color: categories.ASS.color,
+		gradient: categories.ASS.gradient,
+	},
 	0: {
 		color: categories.OAB.color,
 		gradient: categories.OAB.gradient,

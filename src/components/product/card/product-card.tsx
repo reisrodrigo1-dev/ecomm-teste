@@ -14,7 +14,9 @@ import { toast } from "sonner";
 import { Button } from "../../ui/button";
 import { Card, CardContent, CardFooter, CardHeader } from "../../ui/card";
 import { ProductLabel } from "./product-label";
-import { categoryUrlKeysMap } from "@/constants/categories-data";
+import { categoryUrlKeysMap, FrontendType } from "@/constants/categories-data";
+import { toastData } from "@/constants/toast-data";
+import { Skeleton } from "@/components/ui/skeleton";
 
 interface ProductCardProps {
 	product: ProductList;
@@ -25,8 +27,10 @@ const ProductCard = memo(({ product, className }: ProductCardProps) => {
 	const [isLoading, setIsLoading] = useState(false);
 	const { addCartItem } = useCart();
 
-	const route =
+	const routePrefix =
 		categoryUrlKeysMap[product.ApiEcommerceFrontEndTypes] || "default";
+
+	const route = `/produto/${routePrefix}/${product.URLKey}`;
 
 	const handleAddToCart = async () => {
 		const session = await serviceSession();
@@ -37,12 +41,15 @@ const ProductCard = memo(({ product, className }: ProductCardProps) => {
 			try {
 				await addCartItem({ URLKey: product.URLKey });
 				setIsLoading(false);
-			} catch {}
+			} catch {
+				toast.error(toastData.cart.error.duplicateItem);
+			}
+
 			setIsLoading(false);
 			return;
 		}
 
-		return toast.error("Faça login primeiro");
+		return toast.error(toastData.cart.error.unlogged);
 	};
 
 	const buttonColor =
@@ -51,12 +58,12 @@ const ProductCard = memo(({ product, className }: ProductCardProps) => {
 	return (
 		<Card
 			className={cn(
-				"col h-full w-full select-none overflow-hidden rounded-3xl border-accent shadow-md md:max-w-80",
+				"col h-[400px] w-[275px] select-none overflow-hidden rounded-3xl border-accent shadow-md",
 				className,
 			)}
 		>
 			<Link
-				href={`/produto/${route}/${product.URLKey}`}
+				href={route}
 				className="group col relative "
 			>
 				<CardHeader className="group relative p-0">
@@ -71,14 +78,17 @@ const ProductCard = memo(({ product, className }: ProductCardProps) => {
 							ratio={3 / 2}
 							className="relative scale-90 transform duration-200 group-hover:scale-100"
 						>
-							<Image
-								src={product.SmallImageUrl}
-								fill
-								loading="lazy"
-								alt={product.Name}
-								className="rounded-3xl"
-								sizes="(max-width: 768px) 100vw, (max-width: 1200px) 70vw, 33vw"
-							/>
+							{product.SmallImageUrl && (
+								<Image
+									src={product.SmallImageUrl}
+									fill
+									loading="lazy"
+									alt={product.Name}
+									className="rounded-3xl"
+									sizes="(max-width: 768px) 100vw, (max-width: 1200px) 70vw, 33vw"
+								/>
+							)}
+							{!product.SmallImageUrl && <Skeleton className="absolute size-full object-fill" />}
 						</AspectRatio>
 						<ProductLabel
 							className="absolute bottom-0 z-10 w-full p-3 text-center"
@@ -108,7 +118,7 @@ const ProductCard = memo(({ product, className }: ProductCardProps) => {
 					variant={"ghost"}
 					asChild
 				>
-					<Link href={`/produto/${route}/${product.URLKey}`}>Saiba mais</Link>
+					<Link href={route}>Saiba mais</Link>
 				</Button>
 			</CardFooter>
 		</Card>

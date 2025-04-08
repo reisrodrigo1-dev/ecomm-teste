@@ -35,6 +35,7 @@ export default async function Home() {
 						/>
 					)}
 				</CategoryTabs>
+
 				<h2 className="font-bold text-4xl text-muted-foreground">
 					Motivos para aderir
 				</h2>

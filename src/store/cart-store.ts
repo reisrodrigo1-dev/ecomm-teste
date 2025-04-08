@@ -50,7 +50,9 @@ const useCart = create<Cart>()(
 
 				if (orderId) await deleteCartItem({ orderId: orderId, sku: sku });
 
-				if (get().products.length <= 0) set({ orderId: null });
+				if (get().products.length <= 0) {
+					set({ orderId: null });
+				}
 
 				get().updateSubtotal();
 			},
@@ -130,7 +132,7 @@ const useCart = create<Cart>()(
 
 				try {
 					const data = await addCartItemService({
-						Children: singleProduct.Children,
+						Children: singleProduct.Children ?? [],
 						Qty: 1,
 						Selected: true,
 						SKU: singleProduct.SKU,

@@ -15,7 +15,7 @@ const billetSchema = baseSchema.extend({
 const creditCardSchema = baseSchema.extend({
 	AddressId: z.string(),
 	Number: z
-		.string({ message: "teste" })
+		.string()
 		.min(16, { message: "O número do cartão precisa ter 16 digitos." })
 		.max(19, { message: "O número do cartão precisa ter 16 digitos." })
 		.default("")

@@ -29,5 +29,5 @@ interface Product {
 	SKU: string;
 	SpecialPrice: number;
 	Teachers: Teacher[];
-	OrderItemId: number
+	OrderItemId: number;
 }

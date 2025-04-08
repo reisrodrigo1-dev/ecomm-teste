@@ -32,7 +32,7 @@ const SubNavMenuChildRender = () => {
 					size={20}
 				/>
 			)}
-			{courses?.map((item) => (
+			{courses?.map((item, i) => (
 				<div
 					className="flex w-full justify-between"
 					key={item.id}
@@ -47,7 +47,11 @@ const SubNavMenuChildRender = () => {
 								variant={"ghost"}
 								className="flex w-full items-center justify-between transition-all duration-200"
 							>
-								<Link href={`/cursos/${item.UrlKey}`}>
+								<Link
+									href={
+										i < 6 ? `/cursos/${item.UrlKey}` : `/categorias/${item.UrlKey}`
+									}
+								>
 									<h4 className="text-start">{item.text}</h4>
 									{item.ChildCategory.length > 0 && <CaretRight />}
 								</Link>

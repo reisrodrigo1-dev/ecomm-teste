@@ -10,11 +10,13 @@ import {
 interface BreadcrumbsProps {
 	productName: string;
 	cateogoryTitle: string;
+	urlkey: string;
 }
 
 const BreadcrumbsProduct = ({
 	productName,
 	cateogoryTitle,
+	urlkey,
 }: BreadcrumbsProps) => {
 	return (
 		<Breadcrumb className="font-semibold">
@@ -24,7 +26,7 @@ const BreadcrumbsProduct = ({
 				</BreadcrumbItem>
 				<BreadcrumbSeparator />
 				<BreadcrumbItem>
-					<BreadcrumbLink href="/oab">{cateogoryTitle}</BreadcrumbLink>
+					<BreadcrumbLink href={urlkey}>{cateogoryTitle}</BreadcrumbLink>
 				</BreadcrumbItem>
 				<BreadcrumbSeparator />
 				<BreadcrumbItem>

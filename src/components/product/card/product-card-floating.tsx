@@ -1,9 +1,11 @@
 "use client";
 import { CourseAttributes } from "@/components/pages/attributes/course-attributes";
+import { Sku } from "@/components/SKU/sku";
 import { Button } from "@/components/ui/button";
 import { buyButtonText, colorMap } from "@/constants/products-data";
 import { priceBr } from "@/lib/utils";
 import serviceSession from "@/services/service-session";
+import { useCart } from "@/store/cart-store";
 import { useModal } from "@/store/modal-store";
 import { useProductTree } from "@/store/product-tree-store";
 import { SpinnerGap } from "@phosphor-icons/react/dist/ssr";
@@ -20,15 +22,16 @@ const ProductCardFloating = ({ product }: ProductCardFloatingProps) => {
 
 	const [isLoading, setIsLoading] = useState(false);
 	const { handleLoginModalOpen } = useModal();
-	const { addProduct } = useProductTree();
+	const { addCartItem } = useCart();
 
 	const handleAddToCart = async () => {
 		const session = await serviceSession();
+
 		if (session) {
 			setIsLoading(true);
 
 			try {
-				await addProduct({ product });
+				await addCartItem({ URLKey: product.URLKey });
 				setIsLoading(false);
 			} catch {}
 			setIsLoading(false);
@@ -52,6 +55,7 @@ const ProductCardFloating = ({ product }: ProductCardFloatingProps) => {
 						{!isLoading && buyButtonText}
 						{isLoading && <SpinnerGap className="animate-spin" />}
 					</Button>
+					<Sku SKU={product.SKU} />
 				</div>
 			)}
 			{product.Price > 0 && (
@@ -74,7 +78,7 @@ const ProductCardFloating = ({ product }: ProductCardFloatingProps) => {
 					<CourseAttributes
 						ProductEcommerceAttributes={product.ProductEcommerceAttributes}
 					/>
-					<i className="font-thin text-xs">SKU: {product.SKU}</i>
+					<Sku SKU={product.SKU} />
 				</div>
 			)}
 		</div>

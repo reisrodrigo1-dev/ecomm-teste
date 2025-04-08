@@ -3,6 +3,7 @@ import { env } from "@/env";
 import serviceSession from "@/services/service-session";
 
 import { getToken } from "./service-token";
+import { cache } from "react";
 
 const getProducts = async (id: number): Promise<ProductList[]> => {
 	const serverToken = await getToken();
@@ -20,27 +21,28 @@ const getProducts = async (id: number): Promise<ProductList[]> => {
 	);
 	const data: ProductList[] = await response.json();
 
-	if (!response.ok || data.length <= 0) {
+	if (!response.ok || data.length <= 0)
 		throw new Error(`Categorias de produtos ${id} não foram encontrados.`);
-	}
 
 	return data;
 };
 
-const getSingleProductBySlug = async (urlkey: string): Promise<Product> => {
-	const serverToken = await getToken();
+const getSingleProductBySlug = cache(
+	async (urlkey: string): Promise<Product> => {
+		const serverToken = await getToken();
 
-	const res = await fetch(
-		`${env.API_ECOMM_PREFIX}/Products/IdEcommerce?UrlKey=${urlkey}`,
-		{
-			headers: {
-				Authorization: `Bearer ${serverToken}`,
+		const res = await fetch(
+			`${env.API_ECOMM_PREFIX}/Products/IdEcommerce?UrlKey=${urlkey}`,
+			{
+				headers: {
+					Authorization: `Bearer ${serverToken}`,
+				},
 			},
-		},
-	);
+		);
 
-	return await res.json();
-};
+		return await res.json();
+	},
+);
 
 const getFavouriteProduct = async () => {
 	const session = await serviceSession();
@@ -57,4 +59,28 @@ const getFavouriteProduct = async () => {
 	return await data.json();
 };
 
-export { getProducts, getSingleProductBySlug, getFavouriteProduct };
+const getSearchProductList = async ({
+	name,
+}: { name: string }): Promise<Product[]> => {
+	const serverToken = await getToken();
+
+	const data = await fetch(
+		`${env.API_ECOMM_PREFIX}/Products/List?Name=${name}`,
+		{
+			headers: {
+				Authorization: `Bearer ${serverToken}`,
+			},
+			cache: "force-cache",
+			next: { revalidate: 3600 }, // 1 hour
+		},
+	);
+
+	return await data.json();
+};
+
+export {
+	getProducts,
+	getSingleProductBySlug,
+	getFavouriteProduct,
+	getSearchProductList,
+};

@@ -25,7 +25,6 @@ const Banner = ({ src, link, name, isMobile }: BannerProps) => {
 		<Link href={link}>
 			<picture>
 				<Image
-					loading="lazy"
 					alt={name}
 					height={
 						isMobile
@@ -38,8 +37,11 @@ const Banner = ({ src, link, name, isMobile }: BannerProps) => {
 							: WIDTH_HEIGHT_BANNER_DESKTOP.width
 					}
 					src={src}
+					priority
+					placeholder="blur"
 					blurDataURL="/blur.jpg"
-					sizes="(max-width: 768px) 100vw, (max-width: 1200px) 100vw, 100vw"
+					quality={100}
+					sizes="100vw"
 				/>
 			</picture>
 		</Link>

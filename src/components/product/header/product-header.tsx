@@ -1,5 +1,9 @@
 import { BreadcrumbsProduct } from "@/components/breadcrumbs/breadcrumbs-product";
-import { categoryTitle } from "@/constants/categories-data";
+import {
+	categoryCourseUrl,
+	categoryTitle,
+	categoryUrlKeysMap,
+} from "@/constants/categories-data";
 import { colorMap } from "@/constants/products-data";
 import { cn } from "@/lib/utils";
 import type { HTMLAttributes } from "react";
@@ -25,7 +29,10 @@ const ProductHeader = ({
 	const headerColor =
 		colorMap[items.ApiEcommerceFrontEndTypes]?.gradient || null;
 
-	const category = categoryTitle[items.ApiEcommerceFrontEndTypes];
+	const category = categoryTitle[items.ApiEcommerceFrontEndTypes] || "Maratona";
+	const categoryUrlkey =
+		categoryCourseUrl[items.ApiEcommerceFrontEndTypes] || "/";
+
 	return (
 		<section
 			className={cn(
@@ -37,6 +44,7 @@ const ProductHeader = ({
 		>
 			<div className="contain col wrapper gap-10 px-20 pb-7">
 				<BreadcrumbsProduct
+					urlkey={categoryUrlkey}
 					productName={items?.Name}
 					cateogoryTitle={category}
 				/>
