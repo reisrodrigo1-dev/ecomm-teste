@@ -11,25 +11,31 @@ import {
 	DialogTitle,
 	DialogTrigger,
 } from "../../ui/dialog";
+import { Button } from "@/components/ui/button";
 
-const LoginModal = ({ children }: { children: ReactNode }) => {
-	const { isLoginModalOpen, handleLoginModalOpen } = useModal();
-
+const LoginModal = ({ children }: { children?: ReactNode }) => {
+	const { isLoginModalOpen, handleLoginModalOpen, handleRegisterModalOpen } =
+		useModal();
 	return (
 		<Dialog
 			open={isLoginModalOpen}
 			onOpenChange={handleLoginModalOpen}
 		>
-			<DialogTrigger asChild>{children}</DialogTrigger>
+			{children && <DialogTrigger asChild>{children}</DialogTrigger>}
 			<DialogPortal>
 				<DialogContent>
 					<DialogHeader>
 						<DialogTitle>Bem vindo ao MeuCurso</DialogTitle>
 						<DialogDescription>Entre com sua conta!</DialogDescription>
 					</DialogHeader>
-					<div className="p-2">
-						<LoginForm />
-					</div>
+					<LoginForm />
+					<Button
+						variant={"ghost"}
+						onClick={handleRegisterModalOpen}
+					>
+						Não tem uma conta?{" "}
+						<strong className="underline">Crie uma agora!</strong>
+					</Button>
 				</DialogContent>
 			</DialogPortal>
 		</Dialog>

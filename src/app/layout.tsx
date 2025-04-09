@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Sora } from "next/font/google";
 import "./globals.css";
 import { Footer } from "@/components/footer/footer";
@@ -25,6 +25,14 @@ export const metadata: Metadata = {
 	title: { default: "MeuCurso", template: "%s | MeuCurso" },
 	description:
 		"Cursos para o Exame da OAB, Carreiras Jurídicas, Carreiras Públicas, Pós Graduação Jurídica certificada pelo MEC, Cursos de Extensão Profissional. Cursos Online e Presenciais em São Paulo",
+};
+
+export const viewport: Viewport = {
+	width: "device-width",
+	initialScale: 1.0,
+	maximumScale: 1,
+	minimumScale: 1,
+	interactiveWidget: "resizes-content",
 };
 
 export default function RootLayout({
