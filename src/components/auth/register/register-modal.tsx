@@ -32,6 +32,7 @@ const RegisterModal = ({ children }: RegisterModalProps) => {
 						<DialogDescription>Entre com sua conta!</DialogDescription>
 					</DialogHeader>
 					<RegisterForm />
+
 					<Button
 						variant={"ghost"}
 						onClick={handleLoginModalOpen}

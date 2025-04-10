@@ -1,7 +1,10 @@
+import { env } from "@/env";
+import ReCAPTCHA from "react-google-recaptcha";
+
 interface CaptchaProps {}
 
 const Captcha = (props: CaptchaProps) => {
-	return <>/* Content goes here */</>;
+	return <ReCAPTCHA sitekey={env.CAPTCHA_KEY} />;
 };
 
 export { Captcha, type CaptchaProps };

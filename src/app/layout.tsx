@@ -5,6 +5,7 @@ import { Footer } from "@/components/footer/footer";
 import { MobileFooter } from "@/components/mobile/mobile-footer";
 import { ToggleSwitcher } from "@/components/ui/toggle-switcher";
 import { ContextWrapper } from "@/context/context-wrapper";
+import { GoogleTagManager } from "@next/third-parties/google";
 import { Header } from "../components/header/header";
 
 const openSans = Inter({
@@ -45,6 +46,7 @@ export default function RootLayout({
 			lang="en"
 			suppressHydrationWarning
 		>
+			<GoogleTagManager gtmId="GTM-KC3Q8PT" />
 			<body
 				className={`${openSans.variable} ${sora.variable} font-open-sans antialiased transition-all`}
 			>

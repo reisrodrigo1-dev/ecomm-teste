@@ -1,16 +1,18 @@
 import { z } from "zod";
 
+
+
 const envSchema = z.object({
-	API_ECOMM_PREFIX: z.string().default("https://apiecommerce.meucurso.com.br"),
-	AUTH_SECRET: z.string().default("secret"),
-	NEXTAUTH_URL: z.string().default("http://localhost:3000"),
+	API_ECOMM_PREFIX: z.string().nonempty(),
+	AUTH_SECRET: z.string().nonempty(),
+	NEXTAUTH_URL: z.string().nonempty(),
+	CAPTCHA_KEY: z.string().nonempty()
 });
 
-const _env = envSchema.safeParse(process.env);
 
-if (!_env.success) {
-	console.error("invalid environment variables", _env.error.format());
-	throw new Error("invalid environment variables");
-}
-
-export const env = _env.data;
+export const env = envSchema.parse({
+	API_ECOMM_PREFIX: process.env.API_ECOMM_PREFIX,
+	AUTH_SECRET: process.env.AUTH_SECRET,
+	NEXTAUTH_URL: process.env.NEXTAUTH_URL,
+	CAPTCHA_KEY: process.env.CAPTCHA_KEY
+});

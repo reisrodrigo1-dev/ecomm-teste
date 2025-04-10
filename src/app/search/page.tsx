@@ -4,11 +4,11 @@ import { getSearchProductList } from "@/services/service-products";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
-interface PageProps {
+interface SearchPageProps {
 	searchParams: Promise<{ q?: string }>;
 }
 
-export default async function SearchPage({ searchParams }: PageProps) {
+export default async function SearchPage({ searchParams }: SearchPageProps) {
 	const query = (await searchParams).q;
 
 	if (!query) return notFound();
@@ -41,5 +41,3 @@ export default async function SearchPage({ searchParams }: PageProps) {
 		</div>
 	);
 }
-
-export { SearchPage, type PageProps };
