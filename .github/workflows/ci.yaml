@@ -5,8 +5,10 @@ on:
     branches: [main]
 
 env:
- API_ECOMM_PREFIX: "teste"
-  
+  API_ECOMM_PREFIX: https://apiecommerce.meucurso.com.br
+  NEXT_PUBLIC_NEXTAUTH_URL: http://localhost:3000
+  NEXT_PUBLIC_CAPTCHA_KEY: 6Lc9G2cUAAAAAI9u_EXznu2LxoylszgWqFdf6fZc
+
 jobs:
   Check-Build:
     name: Test build
@@ -46,7 +48,7 @@ jobs:
         run: echo "${{env.API_ECOMM_PREFIX}}"
 
       - name: Build
-        run: docker build . --tag "oyeramc/ecommerce" --build-arg API_ECOMM_PREFIX=${{ env.API_ECOMM_PREFIX }} --build-arg NEXT_PUBLIC_CAPTCHA_KEY=${{ env.NEXT_PUBLIC_CAPTCHA_KEY }} --build-arg NEXT_PUBLIC_NEXTAUTH_URL=${{ env.NEXT_PUBLIC_NEXTAUTH_URL }} --build-arg AUTH_SECRET=${{ env.AUTH_SECRET }}
+        run: docker build . --tag "oyeramc/ecommerce" --build-arg API_ECOMM_PREFIX=${{ env.API_ECOMM_PREFIX }} --build-arg NEXT_PUBLIC_CAPTCHA_KEY=${{ env.NEXT_PUBLIC_CAPTCHA_KEY }} --build-arg NEXT_PUBLIC_NEXTAUTH_URL=${{ env.NEXT_PUBLIC_NEXTAUTH_URL }} --build-arg AUTH_SECRET=${{ secrets.AUTH_SECRET }}
         # uses: docker/build-push-action@v6
         # with:
         #   platforms: linux/amd64,linux/arm64
