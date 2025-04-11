@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Sora } from "next/font/google";
 import "./globals.css";
 import { Footer } from "@/components/footer/footer";
 import { MobileFooter } from "@/components/mobile/mobile-footer";
 import { ToggleSwitcher } from "@/components/ui/toggle-switcher";
 import { ContextWrapper } from "@/context/context-wrapper";
+import { GoogleTagManager } from "@next/third-parties/google";
 import { Header } from "../components/header/header";
 
 const openSans = Inter({
@@ -27,6 +28,14 @@ export const metadata: Metadata = {
 		"Cursos para o Exame da OAB, Carreiras Jurídicas, Carreiras Públicas, Pós Graduação Jurídica certificada pelo MEC, Cursos de Extensão Profissional. Cursos Online e Presenciais em São Paulo",
 };
 
+export const viewport: Viewport = {
+	width: "device-width",
+	initialScale: 1.0,
+	maximumScale: 1,
+	minimumScale: 1,
+	interactiveWidget: "resizes-content",
+};
+
 export default function RootLayout({
 	children,
 }: Readonly<{
@@ -37,6 +46,7 @@ export default function RootLayout({
 			lang="en"
 			suppressHydrationWarning
 		>
+			<GoogleTagManager gtmId="GTM-KC3Q8PT" />
 			<body
 				className={`${openSans.variable} ${sora.variable} font-open-sans antialiased transition-all`}
 			>

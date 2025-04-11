@@ -2,11 +2,10 @@
 import { CheckoutProductCard } from "@/components/checkout/checkout-product-card";
 import { useCart } from "@/store/cart-store";
 import { useCoupon } from "@/store/coupon-store";
+import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 
-interface PageProps {}
-
-export default function CarrinhoPage(_props: PageProps) {
+export default function CarrinhoPage() {
 	const { products } = useCart();
 	const { resetCoupon, Coupon } = useCoupon();
 

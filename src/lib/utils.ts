@@ -13,18 +13,46 @@ function priceBr(price: string | number) {
 	});
 }
 
-const hasPmg = (item: Product) => {
-	switch (true) {
-		case item.ProductGroupId === productGroup.PMG:
-			return true;
-		case item.ProductGroupId === productGroup.COMBO &&
-			!!item.Children.find(
-				(child) => child.ProductGroupId === productGroup.PMG,
-			):
-			return true;
-		default:
-			return false;
-	}
+const isPmg = (item: Product) => {
+	if (!item.Children) return false;
+
+	if (item.ProductGroupId === productGroup.PMG) return true;
+
+	if (item.Children?.find((tmp) => tmp.ProductGroupId === productGroup.PMG))
+		return true;
+
+	return false;
 };
 
-export { cn, priceBr, hasPmg };
+const selectPmg = ({
+	product,
+	selectedSku,
+}: { product: Product; selectedSku: string }): Product => {
+	const updated: Product = {
+		...product,
+		Children: product.Children?.map((item) => {
+			if (item.ProductGroupId === productGroup.PMG) {
+				return {
+					...item,
+					Selected: true,
+					SKU: item.ProductChildSku,
+					Children: item.Children.map((tmp) => ({
+						...tmp,
+						SKU: tmp.ProductChildSku,
+						Selected: tmp.ProductChildSku === selectedSku,
+					})),
+				};
+			}
+
+			return {
+				...item,
+				SKU: item.ProductChildSku,
+				Selected: item.ProductChildSku === selectedSku,
+			};
+		}),
+	};
+
+	return updated;
+};
+
+export { cn, priceBr, isPmg, selectPmg };

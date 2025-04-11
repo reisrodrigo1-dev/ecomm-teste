@@ -1,4 +1,4 @@
-import { Modal } from "@/components/modal/modal";
+"use client";
 import {
 	Dialog,
 	DialogContent,
@@ -7,9 +7,11 @@ import {
 	DialogHeader,
 	DialogTitle,
 } from "@/components/ui/dialog";
+import { useCart } from "@/store/cart-store";
 import { CheckCircle } from "@phosphor-icons/react/dist/ssr";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 interface PixModalProps {
 	open: boolean;
@@ -23,13 +25,26 @@ interface PixModalProps {
 }
 
 const PixModal = ({ info, open, handleOpen }: PixModalProps) => {
+	const { push } = useRouter();
+	const { resetCart } = useCart();
+
 	if (info) {
 		const { ExpiresDate, OrderId, PaymentLink, QrCodeImage } = info;
 		const date = new Date(ExpiresDate).toLocaleString("pt-Br");
 
+		const handleOpenModal = () => {
+			if (open) {
+				handleOpen();
+				resetCart();
+				push("/");
+				return;
+			}
+			handleOpen();
+		};
+
 		return (
 			<Dialog
-				onOpenChange={handleOpen}
+				onOpenChange={handleOpenModal}
 				open={open}
 			>
 				<DialogContent className="col items-center justify-center">

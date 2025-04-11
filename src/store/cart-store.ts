@@ -1,5 +1,5 @@
 import { toastData } from "@/constants/toast-data";
-import { hasPmg } from "@/lib/utils";
+import { isPmg } from "@/lib/utils";
 import {
 	addCartItemService,
 	deleteCartItem,
@@ -13,6 +13,7 @@ import { toast } from "sonner";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import { useCoupon } from "./coupon-store";
+import { productGroup } from "@/constants/products-data";
 
 const useCart = create<Cart>()(
 	persist(
@@ -26,7 +27,9 @@ const useCart = create<Cart>()(
 				set((state) => {
 					const newSubtotal = state.products.reduce((total, product) => {
 						const updatedProduct =
-							product.Children.find((item) => item.Selected) ?? product;
+							product.ProductGroupId === productGroup.PMG
+								? product.Children[0]
+								: product;
 
 						return total + updatedProduct.SpecialPrice;
 					}, 0);
@@ -45,14 +48,17 @@ const useCart = create<Cart>()(
 
 				const orderId = get().orderId;
 
-				if (orderId) {
-					await deleteCartItem({ orderId: orderId, sku: sku });
+				if (orderId) await deleteCartItem({ orderId: orderId, sku: sku });
+
+				if (get().products.length <= 0) {
+					set({ orderId: null });
 				}
+
 				get().updateSubtotal();
 			},
 
 			resetCart: () => {
-				return set({ products: [], subtotal: 0, total: 0 });
+				return set({ products: [], subtotal: 0, total: 0, orderId: null });
 			},
 
 			fetchCartItems: async () => {
@@ -60,15 +66,25 @@ const useCart = create<Cart>()(
 				if (!session) return get().resetCart();
 
 				const fetchedProducts = await fetchCartItems();
+
 				if (!fetchedProducts) return;
 
-				const filteredByProductLevel = fetchedProducts.Products.filter(
-					(item) => item.OrderItemProductLevelId === 1,
-				);
+				if (fetchedProducts.Products.length <= 0) {
+					return set({
+						orderId: null,
+						products: [],
+					});
+				}
+
+				fetchedProducts.Products.map((item) => {
+					if (item.ProductGroupId === productGroup.PMG)
+						item.SpecialPrice = item.Children[0].SpecialPrice;
+					return item;
+				});
 
 				set({
 					orderId: fetchedProducts.OrderId,
-					products: filteredByProductLevel,
+					products: fetchedProducts.Products,
 				});
 
 				get().updateSubtotal();
@@ -77,7 +93,7 @@ const useCart = create<Cart>()(
 			addCartItem: async ({ URLKey, childProduct }) => {
 				if (childProduct) {
 					try {
-						await addCartItemService({
+						const data = await addCartItemService({
 							Qty: 1,
 							SKU: childProduct.SKU,
 							Children: childProduct.Children,
@@ -85,6 +101,7 @@ const useCart = create<Cart>()(
 						});
 
 						set({
+							orderId: data?.OrderId,
 							products: [...get().products, { ...childProduct }],
 						});
 
@@ -104,9 +121,9 @@ const useCart = create<Cart>()(
 
 				const singleProduct = await getSingleProductBySlug(URLKey);
 
-				const isPmg = hasPmg(singleProduct);
+				const isProductPmg = isPmg(singleProduct);
 
-				if (isPmg) {
+				if (isProductPmg) {
 					useProductTree
 						.getState()
 						.addProduct({ product: { ...singleProduct } });
@@ -114,14 +131,15 @@ const useCart = create<Cart>()(
 				}
 
 				try {
-					await addCartItemService({
-						Children: singleProduct.Children,
+					const data = await addCartItemService({
+						Children: singleProduct.Children ?? [],
 						Qty: 1,
 						Selected: true,
 						SKU: singleProduct.SKU,
 					});
 
 					set({
+						orderId: data?.OrderId,
 						products: [...get().products, { ...singleProduct }],
 					});
 

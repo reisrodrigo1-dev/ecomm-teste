@@ -11,7 +11,6 @@ import {
 import { UserOrders } from "@/components/user/user-orders";
 
 import { ListBullets } from "@phosphor-icons/react/dist/ssr";
-import { Suspense } from "react";
 
 const ButtonOrders = () => {
 	return (
@@ -34,9 +33,7 @@ const ButtonOrders = () => {
 						Veja a lista de todos seus pedidos!
 					</DialogDescription>
 				</DialogHeader>
-				<Suspense fallback={<Spinner />}>
-					<UserOrders />
-				</Suspense>
+				<UserOrders />
 			</DialogContent>
 		</Dialog>
 	);

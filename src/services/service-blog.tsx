@@ -1,19 +1,26 @@
 "use server";
 import { blogFetchUrl } from "@/constants/links";
+import { cache } from "react";
 
 const FALLBACK_IMAGE = "/logos/meu_curso_logo.png";
 
 // Here we fetch the link provided by the first post array and return the image url
 const fetchImages = async (url: string): Promise<BlogMedia["source_url"]> => {
-	const data = await fetch(url);
+	const data = await fetch(url, {
+		cache: "force-cache",
+		next: { revalidate: 3600 }, // 1 hour
+	});
 	const res: BlogMedia = await data.json();
 	return res.source_url;
 };
 
-const fetchBlog = async (): Promise<BlogPost[] | undefined> => {
+const fetchBlog = cache(async (): Promise<BlogPost[] | undefined> => {
 	// Do the fetch in blog endpoint
 	try {
-		const data = await fetch(blogFetchUrl);
+		const data = await fetch(blogFetchUrl, {
+			cache: "force-cache",
+			next: { revalidate: 3600 }, // 1 hour
+		});
 
 		const res: BlogPost[] = await data.json();
 		// The array that we get dont have an image prop
@@ -50,6 +57,6 @@ const fetchBlog = async (): Promise<BlogPost[] | undefined> => {
 	} catch (e) {
 		console.error(e);
 	}
-};
+});
 
 export { fetchBlog };

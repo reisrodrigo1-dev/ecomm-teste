@@ -1,9 +1,10 @@
 "use client";
-import { hasPmg, priceBr } from "@/lib/utils";
+import { isPmg, priceBr } from "@/lib/utils";
 import { useCart } from "@/store/cart-store";
 import { X } from "lucide-react";
 import Image from "next/image";
 import { Button } from "../ui/button";
+import { productGroup } from "@/constants/products-data";
 
 interface CheckoutProductCardProps {
 	product: Product;
@@ -14,12 +15,13 @@ const CheckoutProductCard = ({ product }: CheckoutProductCardProps) => {
 
 	const { deleteCartItems } = useCart();
 
-	const handleDeleteItem = () => {
-		deleteCartItems(SKU);
-	};
+	const handleDeleteItem = () => deleteCartItems(SKU);
 
 	const productPmg =
-		hasPmg(product) && product.Children.find((item) => item.Selected);
+		isPmg(product) &&
+		product.Children.find(
+			(item) => item.Selected && item.ProductGroupId !== productGroup.PMG,
+		);
 
 	const price = productPmg ? productPmg.SpecialPrice : SpecialPrice;
 

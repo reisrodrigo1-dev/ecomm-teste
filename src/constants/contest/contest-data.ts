@@ -1,4 +1,4 @@
-import { CategoryIds, FrontendType } from "@/constants/products-data";
+import { CategoryIds, FrontendType } from "@/constants/categories-data";
 
 const categoriesCont: Categories = {
 	TRIBUNAIS: {

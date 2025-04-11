@@ -1,8 +1,8 @@
-import { env } from "@/env";
+import { API_URL } from "@/env/server";
 import { cache } from "react";
 
 const getToken = cache(async () => {
-	const res = await fetch(`${env.API_ECOMM_PREFIX}/api/login`, {
+	const res = await fetch(`${API_URL}/api/login`, {
 		method: "POST",
 		body: JSON.stringify({
 			Email: "lucas.martins@meucurso.com.br",

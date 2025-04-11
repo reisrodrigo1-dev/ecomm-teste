@@ -2,6 +2,17 @@ FROM node:22-alpine AS base
 
 RUN npm install -g pnpm
 
+ARG API_ECOMM_PREFIX
+ARG AUTH_SECRET
+ARG NEXT_PUBLIC_NEXTAUTH_URL
+ARG NEXT_PUBLIC_CAPTCHA_KEY
+
+# Set Env
+ENV API_ECOMM_PREFIX $API_ECOMM_PREFIX
+ENV AUTH_SECRET $AUTH_SECRET
+ENV NEXT_PUBLIC_NEXTAUTH_URL $NEXT_PUBLIC_NEXTAUTH_URL
+ENV NEXT_PUBLIC_CAPTCHA_KEY $NEXT_PUBLIC_CAPTCHA_KEY
+
 # Install dependencies only when needed
 FROM base AS deps
 # Check https://github.com/nodejs/docker-node/tree/b4117f9333da4138b03a546ec926ef50a31506c3#nodealpine to understand why libc6-compat might be needed.
@@ -29,6 +40,7 @@ FROM base AS builder
 WORKDIR /app
 
 COPY --from=deps /app/node_modules ./node_modules
+
 COPY . .
 
 # Next.js collects completely anonymous telemetry data about general usage.
@@ -66,4 +78,5 @@ ENV PORT=3000
 # server.js is created by next build from the standalone output
 # https://nextjs.org/docs/pages/api-reference/config/next-config-js/output
 ENV HOSTNAME="0.0.0.0"
+
 CMD ["node", "server.js"]

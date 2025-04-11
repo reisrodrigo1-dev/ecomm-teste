@@ -1,8 +1,8 @@
 "use client";
-import { CategoryIds } from "@/constants/products-data";
 import { cn } from "@/lib/utils";
 import { useState } from "react";
 import { Button } from "../ui/button";
+import { CategoryIds } from "@/constants/categories-data";
 
 const CategoryPicker = () => {
 	const [category, setCategory] = useState<CategoryIds>(CategoryIds.CONT);

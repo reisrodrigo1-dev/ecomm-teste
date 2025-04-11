@@ -1,6 +1,7 @@
 "use server";
-import { env } from "@/env";
+import { API_URL } from "@/env/server";
 import serviceSession from "@/services/service-session";
+import { cookies } from "next/headers";
 import { cache } from "react";
 
 const deleteCartItem = async ({
@@ -12,7 +13,7 @@ const deleteCartItem = async ({
 	if (!session) return;
 
 	await fetch(
-		`${env.API_ECOMM_PREFIX}/BIPEStore/DeleteFromCart?OrderId=${orderId}&SKU=${sku}`,
+		`${API_URL}/BIPEStore/DeleteFromCart?OrderId=${orderId}&SKU=${sku}`, // TODO Objeto não está sendo deletado OrderId - 39271, SKU - COMBOGABDET43
 		{
 			method: "DELETE",
 			headers: { Authorization: `Bearer ${session?.user?.Token}` },
@@ -25,7 +26,7 @@ const addCartItemService = async (
 ): Promise<Order | undefined> => {
 	const session = await serviceSession();
 
-	const res = await fetch(`${env.API_ECOMM_PREFIX}/BIPEStore/AddToCart`, {
+	const res = await fetch(`${API_URL}/BIPEStore/AddToCart`, {
 		method: "POST",
 		headers: {
 			Authorization: `Bearer ${session?.user?.Token}`,
@@ -42,17 +43,24 @@ const addCartItemService = async (
 
 const fetchCartItems = cache(async (): Promise<Order | undefined> => {
 	const session = await serviceSession();
-
+	const cookiesStore = await cookies();
 	if (!session) return;
 
 	const res = await fetch(
-		`${env.API_ECOMM_PREFIX}/BIPEStore/GetLatestOrderEcommerce?CustomerId=${session?.user?.CustomerId}`,
+		`${API_URL}/BIPEStore/GetLatestOrderEcommerce?CustomerId=${session?.user?.CustomerId}`,
 		{
 			headers: { Authorization: `Bearer ${session?.user?.Token}` },
 		},
 	);
 
-	return await res.json();
+	if (!res.ok) return;
+
+	const data: Order = await res.json();
+
+	if (data.OrderId)
+		cookiesStore.set({ name: "order-id", value: data.OrderId.toString() });
+
+	return data;
 });
 
 const getInstallments = async ({
@@ -66,7 +74,7 @@ const getInstallments = async ({
 	)?.StudentAddressId;
 
 	const res = await fetch(
-		`${env.API_ECOMM_PREFIX}/BIPEStore/ListInstallments?OrderId=${orderId}&Coupon=${coupon}&PaymentOperatorId=9&PaymentMethodId=2&StudentAddressId=${addressId}`,
+		`${API_URL}/BIPEStore/ListInstallments?OrderId=${orderId}&Coupon=${coupon}&PaymentOperatorId=9&PaymentMethodId=2&StudentAddressId=${addressId}`,
 		{ headers: { Authorization: `Bearer ${session?.user?.Token}` } },
 	);
 

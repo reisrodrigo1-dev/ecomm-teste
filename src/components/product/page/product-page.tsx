@@ -11,7 +11,6 @@ interface ProductPageProps {
 }
 
 const ProductPage = ({ product }: ProductPageProps) => {
-
 	return (
 		<div className="col items-center">
 			<ProductHeader items={product} />

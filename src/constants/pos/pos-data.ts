@@ -1,4 +1,4 @@
-import { CategoryIds, FrontendType } from "@/constants/products-data";
+import { CategoryIds, FrontendType } from "@/constants/categories-data";
 
 const categoriesPos: Categories = {
 	DESTAQUES: {
@@ -13,9 +13,6 @@ const categoriesPos: Categories = {
 	},
 } as const;
 
-const videosPos = [];
-
-const contestPos: CourseCards[] = [];
 const categoryEnumPOS = [categoriesPos.DESTAQUES];
 
 export { categoryEnumPOS };

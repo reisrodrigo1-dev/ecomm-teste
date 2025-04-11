@@ -4,7 +4,7 @@ import { HeaderLinks } from "../header/header-links";
 import { SearchBar } from "../header/search-bar";
 import { NavButtons } from "./nav-buttons";
 
-const Nav = () => {
+const Nav = async () => {
 	return (
 		<nav className="sticky top-0 flex w-full flex-row-reverse items-center justify-between gap-10 px-10 text-white">
 			<NavButtons />

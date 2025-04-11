@@ -34,6 +34,6 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 - [x] Ambassors
 - [ ] /professor
 - [x] footer
-- [ ] checkout page -- falta fazer o pagamento por cartão
+- [x] checkout page
 - [x] implement cart logic
 - [x] Update tailwind

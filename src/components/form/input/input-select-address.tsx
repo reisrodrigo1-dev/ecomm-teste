@@ -43,7 +43,7 @@ const InputSelectAddress = ({
 								(item) =>
 									item.Active && (
 										<SelectItem
-											value={item.AddressLine1}
+											value={item.StudentAddressId.toString()}
 											key={item.CryptId}
 										>
 											<p className="max-w-[160px] truncate text-ellipsis md:w-max">

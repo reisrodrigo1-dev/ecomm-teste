@@ -1,5 +1,7 @@
 import { getProducts } from "@/services/service-products";
 import { ProductCarousel } from "./product-carousel";
+import Link from "next/link";
+import { ProductListError } from "@/components/product/errors/product-list-error";
 
 interface ProductCarouselRenderProps {
 	category: number;
@@ -12,15 +14,19 @@ const ProductCarouselRender = async ({
 	categoryUrlKey,
 	categoryName,
 }: ProductCarouselRenderProps) => {
-	const data = await getProducts(category);
+	try {
+		const products = await getProducts(category);
 
-	return (
-		<ProductCarousel
-			categoryName={categoryName}
-			products={data}
-			categoryUrl={categoryUrlKey}
-		/>
-	);
+		return (
+			<ProductCarousel
+				categoryName={categoryName}
+				products={products}
+				categoryUrl={categoryUrlKey}
+			/>
+		);
+	} catch (error) {
+		return <ProductListError error={error} />;
+	}
 };
 
 export { ProductCarouselRender, type ProductCarouselRenderProps };

@@ -1,20 +1,26 @@
 "use server";
 import type { BannerId } from "@/constants/banners-data";
-import { env } from "@/env";
 import { getToken } from "./service-token";
+import { API_URL } from "@/env/server";
 
 const getBanners = async (id: BannerId): Promise<Banner[]> => {
 	const token = await getToken();
 	const response = await fetch(
-		`${env.API_ECOMM_PREFIX}/Banners/List?bannerCategoryId=${id}`,
+		`${API_URL}/Banners/List?bannerCategoryId=${id}`,
 		{
 			headers: {
 				Authorization: `Bearer ${token}`,
 			},
+			cache: "force-cache",
+			next: { revalidate: 60 * 15 }, // 15 min
 		},
 	);
 
-	return await response.json();
+	const banners: Banner[] = await response.json();
+
+	return banners
+		.filter((item) => item.Active)
+		.sort((a, b) => a.Order - b.Order);
 };
 
 export { getBanners };

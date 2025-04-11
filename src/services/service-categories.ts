@@ -1,4 +1,4 @@
-import { env } from "@/env";
+import { API_URL } from "@/env/server";
 import { getToken } from "./service-token";
 
 const getProductsCategoriesByUrlKey = async (
@@ -6,7 +6,7 @@ const getProductsCategoriesByUrlKey = async (
 ): Promise<CategoryPage[]> => {
 	const token = await getToken();
 	const response = await fetch(
-		`${env.API_ECOMM_PREFIX}/ProductCategories/List?UrlKey=${urlkey}`,
+		`${API_URL}/ProductCategories/List?UrlKey=${urlkey}`,
 		{ headers: { Authorization: `Bearer ${token}` } },
 	);
 
@@ -15,13 +15,10 @@ const getProductsCategoriesByUrlKey = async (
 
 const getCourseInfos = async (): Promise<Course[]> => {
 	const token = await getToken();
-	const response = await fetch(
-		`${env.API_ECOMM_PREFIX}/ProductCategories/List`,
-		{
-			headers: { Authorization: `Bearer ${token}` },
-			cache: "force-cache",
-		},
-	);
+	const response = await fetch(`${API_URL}/ProductCategories/List`, {
+		headers: { Authorization: `Bearer ${token}` },
+		cache: "force-cache",
+	});
 
 	const data: Course[] = await response.json();
 

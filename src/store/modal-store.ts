@@ -5,9 +5,15 @@ const useModal = create<ModalStore>((set, get) => ({
 	isRegisterModalOpen: false,
 	isSearchBarOpen: false,
 	handleLoginModalOpen: () =>
-		set({ isLoginModalOpen: !get().isLoginModalOpen }),
+		set({
+			isLoginModalOpen: !get().isLoginModalOpen,
+			isRegisterModalOpen: false,
+		}),
 	handleRegisterModalOpen: () =>
-		set({ isRegisterModalOpen: !get().isRegisterModalOpen }),
+		set({
+			isRegisterModalOpen: !get().isRegisterModalOpen,
+			isLoginModalOpen: false,
+		}),
 	handleSearchBarOpen: () => set({ isSearchBarOpen: !get().isSearchBarOpen }),
 }));
 

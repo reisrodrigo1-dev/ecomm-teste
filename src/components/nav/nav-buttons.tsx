@@ -4,22 +4,20 @@ import { ButtonLogin } from "@/components/buttons/button-login";
 import { ButtonStudentArea } from "@/components/buttons/button-student-area";
 import { ButtonUser } from "@/components/buttons/button-user";
 import serviceSession from "@/services/service-session";
-import { memo } from "react";
+import { Suspense, memo } from "react";
 import { SearchBar } from "../header/search-bar";
 
-interface NavButtonsProps {}
-
-const NavButtons = memo(async (_props: NavButtonsProps) => {
+const NavButtons = async () => {
 	const session = await serviceSession();
 	return (
 		<div className="flex items-center gap-3">
-			{!session?.user && <ButtonLogin />}
-			{session?.user && <ButtonUser />}
+			{!session && <ButtonLogin />}
+			{session && <ButtonUser />}
 			<ButtonStudentArea />
 			<ButtonHelpCenter />
 			<ButtonCart />
 		</div>
 	);
-});
+};
 
-export { NavButtons, type NavButtonsProps };
+export { NavButtons };

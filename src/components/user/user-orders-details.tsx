@@ -22,7 +22,10 @@ interface UserOrdersDetailsProps {
 	>;
 }
 
-const UserOrdersDetails = ({ produtos, details }: UserOrdersDetailsProps) => {
+const UserOrdersDetails = async ({
+	produtos,
+	details,
+}: UserOrdersDetailsProps) => {
 	const pixLink =
 		paymentMethodsByName.OpenPix.id === details.PaymentOperatorId &&
 		orderStatusByName["Pagamento Pendente"] === details.OrderStatusId &&

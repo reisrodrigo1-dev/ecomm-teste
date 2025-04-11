@@ -1,5 +1,5 @@
 "use server";
-import { env } from "@/env";
+import { API_URL } from "@/env/server";
 import { signIn, signOut } from "../auth";
 
 interface APISignInSchema {
@@ -8,7 +8,7 @@ interface APISignInSchema {
 }
 
 const signInService = async ({ email, password }: APISignInSchema) => {
-	const res = await fetch(`${env.API_ECOMM_PREFIX}/api/studentlogin`, {
+	const res = await fetch(`${API_URL}/api/studentlogin`, {
 		method: "POST",
 		headers: {
 			"Content-Type": "application/json",

@@ -32,7 +32,7 @@ const BilletAddressWrapper = ({ form }: BilletAddressWrapperProps) => {
 				>
 					<div className="gap-2 gap-y-3 p-1 py-4 md:grid-cols-5 lg:grid">
 						<InputSelectAddress
-							name="address"
+							name="AddressId"
 							control={form.control}
 							className="col-span-3"
 						/>

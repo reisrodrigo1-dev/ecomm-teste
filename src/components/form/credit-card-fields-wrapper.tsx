@@ -22,7 +22,7 @@ const CreditCardFieldsWrapper = ({ form }: CreditCardFieldsWrapperProps) => {
 
 	const handleCardNumberChange = (e: React.ChangeEvent<HTMLInputElement>) => {
 		const formatted = formatCardNumber(e.target.value);
-		form.setValue("cardNumber", formatted);
+		form.setValue("Number", formatted);
 	};
 
 	const handleDateNumberChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -32,7 +32,7 @@ const CreditCardFieldsWrapper = ({ form }: CreditCardFieldsWrapperProps) => {
 
 	const handleDocumentChange = (e: React.ChangeEvent<HTMLInputElement>) => {
 		const formatted = formatDocument(e.target.value);
-		form.setValue("document", formatted);
+		form.setValue("CPF", formatted);
 	};
 
 	return (
@@ -68,7 +68,7 @@ const CreditCardFieldsWrapper = ({ form }: CreditCardFieldsWrapperProps) => {
 						/>
 
 						<InputFormCustom<TCheckoutSchema>
-							name={"cardNumber"}
+							name={"Number"}
 							control={form.control}
 							placeholder="Número do cartão"
 							maxLength={19}
@@ -84,19 +84,19 @@ const CreditCardFieldsWrapper = ({ form }: CreditCardFieldsWrapperProps) => {
 							className="col-span-1"
 						/>
 						<InputFormCustom<TCheckoutSchema>
-							name={"cvc"}
+							name={"CVV"}
 							control={form.control}
 							placeholder="CVV"
 							maxLength={4}
 						/>
 						<InputFormCustom<TCheckoutSchema>
-							name={"name"}
+							name={"HolderName"}
 							control={form.control}
 							placeholder="Nome no cartão"
 							className="col-span-3"
 						/>
 						<InputFormCustom<TCheckoutSchema>
-							name={"document"}
+							name={"CPF"}
 							control={form.control}
 							placeholder="CPF"
 							onChange={handleDocumentChange}
@@ -104,14 +104,14 @@ const CreditCardFieldsWrapper = ({ form }: CreditCardFieldsWrapperProps) => {
 							className="col-span-2"
 						/>
 						<InputInstallments
-							name={"installment"}
+							name={"qtyInstallment"}
 							control={form.control}
 							placeholder="Parcelas"
 							className="col-span-5"
 						/>
 
 						<InputSelectAddress
-							name="address"
+							name="AddressId"
 							control={form.control}
 							className="col-span-3"
 						/>

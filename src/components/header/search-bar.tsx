@@ -9,7 +9,7 @@ const SearchBar = () => {
 	const navigate = useRouter();
 	const handleOnSubmit = (e: FormEvent) => {
 		e.preventDefault();
-		navigate.push(`/search?name=${encodeURIComponent(query)}`);
+		navigate.push(`/search?q=${encodeURIComponent(query)}`);
 	};
 
 	return (

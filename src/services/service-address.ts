@@ -1,12 +1,12 @@
 "use server";
-import { env } from "@/env";
+import { API_URL } from "@/env/server";
 import serviceSession from "@/services/service-session";
 
 const getAddressId = async () => {
 	const session = await serviceSession();
 
 	const res = await fetch(
-		`${env.API_ECOMM_PREFIX}/Student/Address?CustomerId=${session?.user?.CustomerId}`,
+		`${API_URL}/Student/Address?CustomerId=${session?.user?.CustomerId}`,
 		{ headers: { Authorization: `Bearer ${session?.user?.Token}` } },
 	);
 
