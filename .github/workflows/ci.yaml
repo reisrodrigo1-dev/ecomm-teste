@@ -1,8 +1,24 @@
 name: Docker publish
 
 on:
+  workflow_call:
+    secrets:
+      DOCKERHUB_TOKEN:
+        required: true
+      DOCKERHUB_USERNAME:
+        required: true
+      VM_HOST:
+        required: true
+      VM_USERNAME:
+        required: true
+      VM_SSH_PRIVATE_KEY:
+        required: true
+      VM_SSH_PORT:
+        required: true
+
   push:
     branches: [main]
+
 env:
   API_ECOMM_PREFIX: https://apiecommerce.meucurso.com.br
   NEXT_PUBLIC_NEXTAUTH_URL: https://lojameucurso.com.br
@@ -15,7 +31,7 @@ jobs:
     steps:
       - name: teste
         run: echo ${{ secrets.DOCKERHUB_USERNAME }}  ${{ secrets.DOCKERHUB_TOKEN }}
-        
+
       - name: Check out code
         uses: actions/checkout@v4
 
