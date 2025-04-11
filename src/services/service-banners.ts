@@ -1,12 +1,12 @@
 "use server";
 import type { BannerId } from "@/constants/banners-data";
-import { env } from "@/env";
 import { getToken } from "./service-token";
+import { API_URL } from "@/env/server";
 
 const getBanners = async (id: BannerId): Promise<Banner[]> => {
 	const token = await getToken();
 	const response = await fetch(
-		`${env.API_ECOMM_PREFIX}/Banners/List?bannerCategoryId=${id}`,
+		`${API_URL}/Banners/List?bannerCategoryId=${id}`,
 		{
 			headers: {
 				Authorization: `Bearer ${token}`,

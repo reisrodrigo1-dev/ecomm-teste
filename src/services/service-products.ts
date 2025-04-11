@@ -1,15 +1,15 @@
 "use server";
-import { env } from "@/env";
 import serviceSession from "@/services/service-session";
 
 import { getToken } from "./service-token";
 import { cache } from "react";
+import { API_URL } from "@/env/server";
 
 const getProducts = async (id: number): Promise<ProductList[]> => {
 	const serverToken = await getToken();
 
 	const response = await fetch(
-		`${env.API_ECOMM_PREFIX}/Products/ListEcommerce?CategoryId=${id}`,
+		`${API_URL}/Products/ListEcommerce?CategoryId=${id}`,
 		{
 			headers: {
 				Authorization: `Bearer ${serverToken}`,
@@ -32,7 +32,7 @@ const getSingleProductBySlug = cache(
 		const serverToken = await getToken();
 
 		const res = await fetch(
-			`${env.API_ECOMM_PREFIX}/Products/IdEcommerce?UrlKey=${urlkey}`,
+			`${API_URL}/Products/IdEcommerce?UrlKey=${urlkey}`,
 			{
 				headers: {
 					Authorization: `Bearer ${serverToken}`,
@@ -48,7 +48,7 @@ const getFavouriteProduct = async () => {
 	const session = await serviceSession();
 
 	const data = await fetch(
-		`${env.API_ECOMM_PREFIX}/Products/Favourite?CustomerId=${session?.user.CustomerId}`,
+		`${API_URL}/Products/Favourite?CustomerId=${session?.user.CustomerId}`,
 		{
 			headers: {
 				Authorization: `Bearer ${session?.user.Token}`,
@@ -65,7 +65,7 @@ const getSearchProductList = async ({
 	const serverToken = await getToken();
 
 	const data = await fetch(
-		`${env.API_ECOMM_PREFIX}/Products/List?Name=${name}`,
+		`${API_URL}/Products/List?Name=${name}`,
 		{
 			headers: {
 				Authorization: `Bearer ${serverToken}`,

@@ -1,7 +1,7 @@
 "use server";
-import { env } from "@/env";
 import serviceSession from "@/services/service-session";
 import { getToken } from "./service-token";
+import { API_URL } from "@/env/server";
 
 const couponServiceLogged = async ({
 	coupon,
@@ -12,7 +12,7 @@ const couponServiceLogged = async ({
 }): Promise<Coupon["checkoutDetails"]["DiscountAmount"]> => {
 	const session = await serviceSession();
 	const response = await fetch(
-		`${env.API_ECOMM_PREFIX}/Coupons/ValidCoupon?OrderId=${orderId}&CouponName=${coupon}`,
+		`${API_URL}/Coupons/ValidCoupon?OrderId=${orderId}&CouponName=${coupon}`,
 		{ headers: { Authorization: `Bearer ${session?.user.Token}` } },
 	);
 
@@ -31,7 +31,7 @@ const couponServiceNotLogged = async ({
 	const token = await getToken();
 	const promise = urlkeys.map((item) =>
 		fetch(
-			`${env.API_ECOMM_PREFIX}/Coupons/CheckCoupon?urlKey=${item}&couponName=${coupon}`,
+			`${API_URL}/Coupons/CheckCoupon?urlKey=${item}&couponName=${coupon}`,
 			{ headers: { Authorization: `Bearer ${token}` } },
 		),
 	);

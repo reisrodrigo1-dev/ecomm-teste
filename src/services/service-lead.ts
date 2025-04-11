@@ -1,6 +1,6 @@
 "use server";
 
-import { env } from "@/env";
+import { API_URL } from "@/env/server";
 import serviceSession from "./service-session";
 
 const captureLeadService = async ({ SKU }: { SKU: string }) => {
@@ -8,7 +8,7 @@ const captureLeadService = async ({ SKU }: { SKU: string }) => {
 
 	if (!session) return;
 
-	await fetch(`${env.API_ECOMM_PREFIX}/LeadCapture`, {
+	await fetch(`${API_URL}/LeadCapture`, {
 		method: "POST",
 		headers: { Authorization: `Bearer ${session?.user?.Token}` },
 		body: JSON.stringify({

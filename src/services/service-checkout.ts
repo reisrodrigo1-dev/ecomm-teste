@@ -1,5 +1,5 @@
 "use server";
-import { env } from "@/env";
+import { API_URL } from "@/env/server";
 import serviceSession from "@/services/service-session";
 
 const PAYMENT_BRAIN_TREE_ID = 2;
@@ -21,17 +21,14 @@ const checkoutPix = async (
 		OrderShippingPackage: [],
 	};
 
-	const res = await fetch(
-		`${env.API_ECOMM_PREFIX}/BIPEStore/ProcessPaymentPix`,
-		{
-			method: "POST",
-			body: JSON.stringify(payload),
-			headers: {
-				Authorization: `Bearer ${session?.user?.Token}`,
-				"Content-Type": "application/json",
-			},
+	const res = await fetch(`${API_URL}/BIPEStore/ProcessPaymentPix`, {
+		method: "POST",
+		body: JSON.stringify(payload),
+		headers: {
+			Authorization: `Bearer ${session?.user?.Token}`,
+			"Content-Type": "application/json",
 		},
-	);
+	});
 
 	return await res.json();
 };
@@ -58,17 +55,14 @@ const checkoutCreditCard = async (data: PaymentCardRequest) => {
 		ShippingAddressId: Number(AddressId),
 	};
 
-	const res = await fetch(
-		`${env.API_ECOMM_PREFIX}/BIPEStore/ProcessPaymentBrainTree`,
-		{
-			method: "POST",
-			body: JSON.stringify(payload),
-			headers: {
-				Authorization: `Bearer ${session?.user?.Token}`,
-				"Content-Type": "application/json",
-			},
+	const res = await fetch(`${API_URL}/BIPEStore/ProcessPaymentBrainTree`, {
+		method: "POST",
+		body: JSON.stringify(payload),
+		headers: {
+			Authorization: `Bearer ${session?.user?.Token}`,
+			"Content-Type": "application/json",
 		},
-	);
+	});
 
 	if (!res.ok) throw Error(await res.text());
 
