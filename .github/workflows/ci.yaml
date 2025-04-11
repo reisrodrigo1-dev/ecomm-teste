@@ -1,21 +1,6 @@
 name: Docker publish
 
 on:
-  workflow_call:
-    secrets:
-      DOCKERHUB_TOKEN:
-        required: true
-      DOCKERHUB_USERNAME:
-        required: true
-      VM_HOST:
-        required: true
-      VM_USERNAME:
-        required: true
-      VM_SSH_PRIVATE_KEY:
-        required: true
-      VM_SSH_PORT:
-        required: true
-
   push:
     branches: [main]
 
@@ -26,6 +11,7 @@ env:
 
 jobs:
   Build:
+    environment: Deploy
     name: Build Image
     runs-on: ubuntu-latest
     steps:
@@ -64,6 +50,7 @@ jobs:
   Deploy:
     name: Deploy to VM
     needs: Build
+    environment: Deploy
     runs-on: ubuntu-latest
     steps:
       - name: Deploy to VM via SSH
