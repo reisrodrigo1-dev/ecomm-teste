@@ -3,6 +3,9 @@ name: Docker Build & Publish
 on:
   pull_request:
     branches: [main]
+
+env:
+ API_ECOMM_PREFIX: "teste"
   
 jobs:
   Check-Build:
@@ -27,6 +30,7 @@ jobs:
   Build:
     name: Build Image
     runs-on: ubuntu-latest
+    environment: Deploy
   
     steps:
       - name: Check out code
