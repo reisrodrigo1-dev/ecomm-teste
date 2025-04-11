@@ -1,64 +1,77 @@
-name: Docker Build & Publish
-
+name: Docker publish
 on:
-  pull_request:
+  push:
     branches: [main]
-
 env:
   API_ECOMM_PREFIX: https://apiecommerce.meucurso.com.br
-  NEXT_PUBLIC_NEXTAUTH_URL: http://localhost:3000
+  NEXT_PUBLIC_NEXTAUTH_URL: https://lojameucurso.com.br
   NEXT_PUBLIC_CAPTCHA_KEY: 6Lc9G2cUAAAAAI9u_EXznu2LxoylszgWqFdf6fZc
 
 jobs:
-  Check-Build:
-    name: Test build
-    runs-on: ubuntu-latest
-      
-    steps:
-      - name: Check code
-        uses: actions/checkout@v4
-
-      - name: Use nodejs
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-
-      - name: Install pnpm and dependencies
-        run: |
-          npm i -g pnpm@latest
-          pnpm install
-          pnpm build
-
   Build:
     name: Build Image
     runs-on: ubuntu-latest
-    environment: Deploy
-  
     steps:
       - name: Check out code
         uses: actions/checkout@v4
-
+        
       - name: Set up QEMU
-        uses: docker/setup-qemu-action@v3      
-      
+        uses: docker/setup-qemu-action@v3
+        
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
+      
+      - name: Login to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+        
+      - name: Build and Push
+        uses: docker/build-push-action@v6
+        with:
+          platforms: linux/amd64,linux/arm64
+          tags: oyeramc/ecommerce:latest
+          push: true
+          build-args: |
+            API_ECOMM_PREFIX=${{ env.API_ECOMM_PREFIX }}
+            AUTH_SECRET=${{ secrets.AUTH_SECRET }}
+            NEXT_PUBLIC_NEXTAUTH_URL=${{ env.NEXT_PUBLIC_NEXTAUTH_URL }}
+            NEXT_PUBLIC_CAPTCHA_KEY=${{ env.NEXT_PUBLIC_CAPTCHA_KEY }}
+          secrets: |
+            "github_token=${{ secrets.GITHUB_TOKEN }}"
 
-      - name: Teste env
-        run: echo "${{env.API_ECOMM_PREFIX}}"
-
-      - name: Build
-        run: docker build . --tag "oyeramc/ecommerce" --build-arg API_ECOMM_PREFIX=${{ env.API_ECOMM_PREFIX }} --build-arg NEXT_PUBLIC_CAPTCHA_KEY=${{ env.NEXT_PUBLIC_CAPTCHA_KEY }} --build-arg NEXT_PUBLIC_NEXTAUTH_URL=${{ env.NEXT_PUBLIC_NEXTAUTH_URL }} --build-arg AUTH_SECRET=${{ secrets.AUTH_SECRET }}
-        # uses: docker/build-push-action@v6
-        # with:
-        #   platforms: linux/amd64,linux/arm64
-        #   tags: oyeramc/ecommerce
-        #   push: true
-        #   build-args: |
-        #     API_ECOMM_PREFIX=${{ env.API_ECOMM_PREFIX }}
-        #     AUTH_SECRET=${{ env.AUTH_SECRET }}
-        #     NEXT_PUBLIC_NEXTAUTH_URL=${{ env.NEXT_PUBLIC_NEXTAUTH_URL }}
-        #     NEXT_PUBLIC_CAPTCHA_KEY=${{ env.NEXT_PUBLIC_CAPTCHA_KEY }}
-        #   env: |
-        #     "github_token=${{ env.GITHUB_TOKEN }}"
-
+  Deploy:
+    name: Deploy to VM
+    needs: Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to VM via SSH
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.VM_HOST }}
+          username: ${{ secrets.VM_USERNAME }}
+          key: ${{ secrets.VM_SSH_PRIVATE_KEY }}
+          port: ${{ secrets.VM_SSH_PORT }}
+          script: |
+            # Autenticar no Docker Hub (se necessário)
+            # echo ${{ secrets.DOCKERHUB_TOKEN }} | docker login -u ${{ secrets.DOCKERHUB_USERNAME }} --password-stdin
+            
+            echo "teste"
+            # Parar e remover o container existente (se houver)
+            # docker stop ecommerce-container || true
+            # docker rm ecommerce-container || true
+            
+            # Puxar a nova imagem
+            # docker pull oyeramc/ecommerce:latest
+            
+            # Executar o novo container
+            # docker run -d \
+            #   --name ecommerce-container \
+            #   -p 3000:3000 \
+            #   -e API_ECOMM_PREFIX=${{ env.API_ECOMM_PREFIX }} \
+            #   -e AUTH_SECRET=${{ secrets.AUTH_SECRET }} \
+            #   -e NEXT_PUBLIC_NEXTAUTH_URL=${{ env.NEXT_PUBLIC_NEXTAUTH_URL }} \
+            #   -e NEXT_PUBLIC_CAPTCHA_KEY=${{ env.NEXT_PUBLIC_CAPTCHA_KEY }} \
+            #   --restart unless-stopped \
+            #   oyeramc/ecommerce:latest
