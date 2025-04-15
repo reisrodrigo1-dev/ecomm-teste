@@ -18,12 +18,13 @@ export async function generateMetadata({
 	};
 }
 
-export default async function Layout({
+export default async function PageProduct({
 	params,
 }: { params: Promise<{ categoryName: string; urlkey: string }> }) {
 	const { urlkey } = await params;
 
 	const product = await getSingleProductBySlug(urlkey);
+
 	if (!product) return notFound();
 
 	return (

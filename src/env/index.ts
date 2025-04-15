@@ -2,7 +2,7 @@ import { z } from "zod";
 
 const envSchema = z.object({
 	PORT: z.coerce.number().default(3000),
-	API_ECOMM_PREFIX: z.string().default("https://apiecommerce.meucurso"),
+	API_ECOMM_PREFIX: z.string().default("https://apiecommerce.meucurso.com.br"),
 	NEXT_PUBLIC_NEXTAUTH_URL: z.string().nonempty(),
 	NEXT_PUBLIC_CAPTCHA_KEY: z.string().nonempty(),
 });

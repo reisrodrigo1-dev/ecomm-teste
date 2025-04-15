@@ -64,16 +64,13 @@ const getSearchProductList = async ({
 }: { name: string }): Promise<Product[]> => {
 	const serverToken = await getToken();
 
-	const data = await fetch(
-		`${API_URL}/Products/List?Name=${name}`,
-		{
-			headers: {
-				Authorization: `Bearer ${serverToken}`,
-			},
-			cache: "force-cache",
-			next: { revalidate: 3600 }, // 1 hour
+	const data = await fetch(`${API_URL}/Products/List?Name=${name}`, {
+		headers: {
+			Authorization: `Bearer ${serverToken}`,
 		},
-	);
+		cache: "force-cache",
+		next: { revalidate: 3600 }, // 1 hour
+	});
 
 	return await data.json();
 };
