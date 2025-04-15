@@ -1,5 +1,5 @@
 "use server";
-import { API_URL } from "@/env/server";
+import { API_URL } from "@/env";
 import serviceSession from "@/services/service-session";
 
 const PAYMENT_BRAIN_TREE_ID = 2;

@@ -1,4 +1,5 @@
-import { API_URL } from "@/env/server";
+'use server'
+import { API_URL } from "@/env";
 import { cache } from "react";
 
 const getToken = cache(async () => {

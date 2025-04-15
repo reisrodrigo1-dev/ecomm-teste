@@ -1,7 +1,7 @@
 "use server";
 import type { BannerId } from "@/constants/banners-data";
 import { getToken } from "./service-token";
-import { API_URL } from "@/env/server";
+import { API_URL } from "@/env";
 
 const getBanners = async (id: BannerId): Promise<Banner[]> => {
 	const token = await getToken();

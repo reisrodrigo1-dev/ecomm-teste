@@ -1,5 +1,5 @@
 "use server";
-import { API_URL } from "@/env/server";
+import { API_URL } from "@/env";
 import { signIn, signOut } from "../auth";
 
 interface APISignInSchema {

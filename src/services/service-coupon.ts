@@ -1,7 +1,7 @@
 "use server";
 import serviceSession from "@/services/service-session";
 import { getToken } from "./service-token";
-import { API_URL } from "@/env/server";
+import { API_URL } from "@/env";
 
 const couponServiceLogged = async ({
 	coupon,

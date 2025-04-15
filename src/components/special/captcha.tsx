@@ -1,4 +1,4 @@
-import { CAPTCHA_KEY } from "@/env/client";
+import { CAPTCHA_KEY } from "@/env";
 import ReCAPTCHA from "react-google-recaptcha";
 
 interface CaptchaProps {}

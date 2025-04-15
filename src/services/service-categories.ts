@@ -1,4 +1,5 @@
-import { API_URL } from "@/env/server";
+'use server'
+import { API_URL } from "@/env";
 import { getToken } from "./service-token";
 
 const getProductsCategoriesByUrlKey = async (
@@ -48,7 +49,7 @@ const getCourseInfos = async (): Promise<Course[]> => {
 // Não entendi o código, só copiei do antigo ecommerce e implementei
 // Talvez tenha que ser feito uma refatoração do lado do bipe para deixar
 // Melhor utilizado
-const renderChildren = (parentId: number, categories: Course[]) => {
+const renderChildren = async (parentId: number, categories: Course[]) => {
 	return categories.filter((item) => item.parentCategoryId === parentId);
 };
 

@@ -1,5 +1,5 @@
 "use server";
-import { API_URL } from "@/env/server";
+import { API_URL } from "@/env";
 import serviceSession from "@/services/service-session";
 import { cookies } from "next/headers";
 import { cache } from "react";

@@ -3,7 +3,7 @@ import serviceSession from "@/services/service-session";
 
 import { getToken } from "./service-token";
 import { cache } from "react";
-import { API_URL } from "@/env/server";
+import { API_URL } from "@/env";
 
 const getProducts = async (id: number): Promise<ProductList[]> => {
 	const serverToken = await getToken();
