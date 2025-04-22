@@ -13,6 +13,7 @@ import { PasswordInput } from "@/components/ui/password-input";
 import { type LoginSchemaType, loginSchema } from "@/lib/form-validation";
 import { useLogin } from "@/services/client/service-auth-client";
 import { useCart } from "@/store/cart-store";
+import { useModal } from "@/store/modal-store";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 
@@ -26,6 +27,7 @@ const LoginForm = () => {
 	});
 	const { mutateAsync: login, isPending } = useLogin();
 	const { fetchCartItems } = useCart();
+	const { handleLoginModalOpen } = useModal();
 
 	const handleLogin = async (data: LoginSchemaType) => {
 		const { success, data: credentials } = loginSchema.safeParse(data);
@@ -36,6 +38,7 @@ const LoginForm = () => {
 					email: credentials.email,
 					password: credentials.password,
 				});
+				handleLoginModalOpen();
 				await fetchCartItems();
 			} catch {}
 		}

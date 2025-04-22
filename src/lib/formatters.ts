@@ -26,4 +26,14 @@ const formatDocument = (value: string) => {
 	}
 };
 
-export { formatCardNumber, formatDate, formatDocument };
+const formatCEP = (value: string) => {
+	const numericValue = value.replace(/\D/g, "");
+
+	const limitedValue = numericValue.slice(0, 8);
+
+	if (limitedValue.length <= 5) return limitedValue;
+
+	return `${limitedValue.slice(0, 5)}-${limitedValue.slice(5)}`;
+};
+
+export { formatCardNumber, formatDate, formatDocument, formatCEP };

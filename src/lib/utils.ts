@@ -6,12 +6,12 @@ function cn(...inputs: ClassValue[]) {
 	return twMerge(clsx(inputs));
 }
 
-function priceBr(price: string | number) {
+const priceBr = (price: string | number) => {
 	return Number(price).toLocaleString("pt-br", {
 		style: "currency",
 		currency: "BRL",
 	});
-}
+};
 
 const isPmg = (item: Product) => {
 	if (!item.Children) return false;
@@ -23,6 +23,7 @@ const isPmg = (item: Product) => {
 
 	return false;
 };
+
 
 const selectPmg = ({
 	product,

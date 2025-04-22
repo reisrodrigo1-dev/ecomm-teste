@@ -27,12 +27,14 @@ const InputFormCustom = <T extends FieldValues>({
 	placeholder,
 	className,
 	type = "text",
+	disabled,
 	...rest
 }: InputFormCustomProps<T>) => {
 	return (
 		<FormField
 			control={control}
 			name={name}
+			disabled={disabled}
 			render={({ field }) => (
 				<FormItem className={cn(className)}>
 					<FormLabel>{label}</FormLabel>

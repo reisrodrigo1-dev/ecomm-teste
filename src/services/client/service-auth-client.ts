@@ -9,7 +9,6 @@ const useLogin = () =>
 		mutationFn: async (value: Login) => await login(value),
 		onSuccess: () => {
 			toast.success("Login realizado com sucesso!", { duration: 3000 });
-			navigateClient("/");
 		},
 		onError: (e) => {
 			if (e instanceof Error) {

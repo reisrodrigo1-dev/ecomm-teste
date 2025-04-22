@@ -34,9 +34,10 @@ const InputSelectAddress = ({
 					<Select
 						onValueChange={field.onChange}
 						defaultValue={field.value}
+						disabled={!session.data?.user.StudentAddress}
 					>
 						<SelectTrigger>
-							<SelectValue placeholder="Selecione um endereço ativo." />
+							<SelectValue placeholder={session.data?.user.StudentAddress ? "Selecione um endereço ativo." : "Adicione um endereço."} />
 						</SelectTrigger>
 						<SelectContent>
 							{session.data?.user.StudentAddress.map(

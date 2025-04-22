@@ -13,11 +13,11 @@ export declare module "next-auth" {
 
 	interface Session {
 		user: {
-			StudentId?: number;
+			StudentId: number;
 			LastOrderId?: number;
-			Name?: string | null;
+			Name: string;
 			Token?: string | null;
-			CustomerId?: string | null;
+			CustomerId: string;
 			StudentAddress: UserAddress[];
 		};
 	}

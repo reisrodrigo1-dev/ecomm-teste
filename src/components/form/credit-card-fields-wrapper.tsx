@@ -1,3 +1,4 @@
+import { AddressModal } from "@/components/address/address-modal";
 import { CheckoutTypeSelector } from "@/components/checkout/checkout-type-selector";
 import { InputFormCustom } from "@/components/form/input/input-form-custom";
 import { InputInstallments } from "@/components/form/input/input-installments";
@@ -8,9 +9,8 @@ import {
 	formatCardNumber,
 	formatDate,
 	formatDocument,
-} from "@/lib/utils-checkout";
+} from "@/lib/formatters";
 import { AnimatePresence, motion } from "motion/react";
-import { Suspense } from "react";
 import type { UseFormReturn } from "react-hook-form";
 
 interface CreditCardFieldsWrapperProps {
@@ -50,7 +50,7 @@ const CreditCardFieldsWrapper = ({ form }: CreditCardFieldsWrapperProps) => {
 					key="credit-card"
 					className="overflow-hidden"
 				>
-					<div className="gap-2 gap-y-3 p-1 py-4 md:grid-cols-5 lg:grid">
+					<div className="items-center gap-2 gap-y-3 p-1 py-4 md:grid-cols-5 lg:grid">
 						<CheckoutTypeSelector<TCheckoutSchema>
 							register={form.register}
 							value="recurrent"
@@ -116,12 +116,14 @@ const CreditCardFieldsWrapper = ({ form }: CreditCardFieldsWrapperProps) => {
 							className="col-span-3"
 						/>
 
-						<Button
-							type="button"
-							className="col-span-2 bg-accent-primary"
-						>
-							Adicionar outro endereço
-						</Button>
+						<AddressModal>
+							<Button
+								type="button"
+								className="col-span-2 bg-accent-primary"
+							>
+								Adicionar outro endereço
+							</Button>
+						</AddressModal>
 					</div>
 				</motion.div>
 			)}
