@@ -1,4 +1,4 @@
-'use server'
+"use server";
 import { API_URL } from "@/env";
 import { cache } from "react";
 

@@ -4,9 +4,14 @@ import { useCart } from "./cart-store";
 
 const useCoupon = create<CouponStore>()(
 	persist(
-		(set) => ({
+		(set, get) => ({
 			Coupon: "",
+			isPixSelected: false,
 			DiscountAmount: 0,
+			handlePixDiscount: () => {
+				set({ isPixSelected: !get().isPixSelected });
+				useCart.getState().updateSubtotal();
+			},
 			resetCoupon: () => {
 				set({ DiscountAmount: 0, Coupon: "" });
 				useCart.getState().updateSubtotal();

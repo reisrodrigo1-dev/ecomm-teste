@@ -17,6 +17,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Barcode, CreditCard } from "@phosphor-icons/react/dist/ssr";
 import { useMutation } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
+import { useCallback, useEffect } from "react";
 
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
@@ -25,7 +26,7 @@ export default function CheckoutPage() {
 	const { info, setPixInfo, handleModalOpen, isModalOpen } = usePix();
 	const { orderId: OrderId, resetCart, products } = useCart();
 	const { refresh, push } = useRouter();
-	const { Coupon } = useCoupon();
+	const { Coupon, handlePixDiscount, isPixSelected: pixState } = useCoupon();
 
 	const form = useForm<TCheckoutSchema>({
 		resolver: zodResolver(checkoutSchema),
@@ -91,6 +92,15 @@ export default function CheckoutPage() {
 				break;
 		}
 	};
+
+	const pixSelected = form.watch("paymentMethod") === "pix";
+
+	useEffect(() => {
+		if (pixSelected) handlePixDiscount();
+
+		if (pixState) handlePixDiscount();
+		
+	}, [handlePixDiscount, pixSelected, pixState]);
 
 	if (products.length <= 0 || !OrderId) return null;
 

@@ -19,11 +19,12 @@ const TimerCouponComponent = forwardRef<TimerCouponRef, TimerCouponProps>(
 	({ callback, maxTime = 1 }, ref) => {
 		const expireAt = new Date(new Date().getTime() + maxTime * 60 * 1000);
 
-		const { totalSeconds, start, minutes, seconds, restart } = useTimer({
-			expiryTimestamp: expireAt,
-			autoStart: false,
-			onExpire: callback,
-		});
+		const { totalSeconds, start, minutes, seconds, restart, isRunning } =
+			useTimer({
+				expiryTimestamp: expireAt,
+				autoStart: false,
+				onExpire: callback,
+			});
 
 		// Expose the methods via ref
 		useImperativeHandle(ref, () => ({
@@ -31,6 +32,8 @@ const TimerCouponComponent = forwardRef<TimerCouponRef, TimerCouponProps>(
 			restart: () =>
 				restart(new Date(new Date().getTime() + maxTime * 60 * 1000)),
 		}));
+
+		if (!isRunning) return null;
 
 		return (
 			<div>

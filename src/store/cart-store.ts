@@ -15,6 +15,8 @@ import { createJSONStorage, persist } from "zustand/middleware";
 import { useCoupon } from "./coupon-store";
 import { productGroup } from "@/constants/products-data";
 
+const DISCOUNT_PERCENTAGE = 3;
+
 const useCart = create<Cart>()(
 	persist(
 		(set, get) => ({
@@ -25,6 +27,8 @@ const useCart = create<Cart>()(
 
 			updateSubtotal: () => {
 				set((state) => {
+					const isPixSelected = useCoupon.getState().isPixSelected;
+
 					const newSubtotal = state.products.reduce((total, product) => {
 						const updatedProduct =
 							product.ProductGroupId === productGroup.PMG
@@ -34,9 +38,14 @@ const useCart = create<Cart>()(
 						return total + updatedProduct.SpecialPrice;
 					}, 0);
 
+					const discount = isPixSelected
+						? useCoupon.getState().DiscountAmount +
+							(DISCOUNT_PERCENTAGE / 100) * newSubtotal
+						: useCoupon.getState().DiscountAmount;
+
 					return {
 						subtotal: newSubtotal,
-						total: newSubtotal - useCoupon.getState().DiscountAmount,
+						total: newSubtotal - discount,
 					};
 				});
 			},

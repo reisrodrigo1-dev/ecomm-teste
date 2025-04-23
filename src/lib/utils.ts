@@ -24,7 +24,6 @@ const isPmg = (item: Product) => {
 	return false;
 };
 
-
 const selectPmg = ({
 	product,
 	selectedSku,

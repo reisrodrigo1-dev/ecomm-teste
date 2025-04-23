@@ -7,8 +7,10 @@ import { Separator } from "../ui/separator";
 
 interface PaymentCardProps {}
 
+const DISCOUNT_PIX = 3; // 3%
+
 const PaymentDetails = (_props: PaymentCardProps) => {
-	const { DiscountAmount, resetCoupon } = useCoupon();
+	const { DiscountAmount, resetCoupon, isPixSelected } = useCoupon();
 	const { subtotal, total, products } = useCart();
 
 	useEffect(() => {
@@ -17,18 +19,27 @@ const PaymentDetails = (_props: PaymentCardProps) => {
 
 	if (!products) return null;
 
+	const discount = isPixSelected
+		? DiscountAmount + (DISCOUNT_PIX / 100) * total
+		: DiscountAmount;
+
 	return (
 		<div className="col gap-4 [&>div]:flex [&>div]:gap-4 [&_div_p]:flex-1 [&_div_p]:text-gray-400">
 			<div>
+				<h3 className="text-green-600/60 text-xs">
+					Pagando no pix você ganha 3% de desconto!
+				</h3>
+			</div>
+			<div>
 				<p>Subtotal:</p>
-				{DiscountAmount <= 0 && <h3>{priceBr(subtotal)}</h3>}
-				{DiscountAmount > 0 && (
+				{DiscountAmount <= 0 && !isPixSelected && <h3>{priceBr(subtotal)}</h3>}
+				{(DiscountAmount > 0 || isPixSelected) && (
 					<s className="text-red-800">{priceBr(subtotal)}</s>
 				)}
 			</div>
 			<div>
 				<p>Cupom:</p>
-				<h3>{priceBr(DiscountAmount)}</h3>
+				<h3>{priceBr(discount)}</h3>
 			</div>
 			<Separator />
 			<div>
