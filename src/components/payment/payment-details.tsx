@@ -7,10 +7,9 @@ import { Separator } from "../ui/separator";
 
 interface PaymentCardProps {}
 
-const DISCOUNT_PIX = 3; // 3%
-
 const PaymentDetails = (_props: PaymentCardProps) => {
-	const { DiscountAmount, resetCoupon, isPixSelected } = useCoupon();
+	const { DiscountAmount, resetCoupon, isPixSelected, pixDiscountPercentage } =
+		useCoupon();
 	const { subtotal, total, products } = useCart();
 
 	useEffect(() => {
@@ -20,7 +19,7 @@ const PaymentDetails = (_props: PaymentCardProps) => {
 	if (!products) return null;
 
 	const discount = isPixSelected
-		? DiscountAmount + (DISCOUNT_PIX / 100) * total
+		? DiscountAmount + (pixDiscountPercentage / 100) * total
 		: DiscountAmount;
 
 	return (

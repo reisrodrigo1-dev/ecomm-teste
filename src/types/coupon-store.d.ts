@@ -2,6 +2,7 @@ interface CouponStore {
 	Coupon: string;
 	isPixSelected: boolean;
 	DiscountAmount: number;
+	pixDiscountPercentage: number;
 	resetCoupon: () => void;
 	handlePixDiscount: () => void;
 	setCoupon: ({

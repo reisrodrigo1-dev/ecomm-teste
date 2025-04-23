@@ -7,6 +7,7 @@ const useCoupon = create<CouponStore>()(
 		(set, get) => ({
 			Coupon: "",
 			isPixSelected: false,
+			pixDiscountPercentage: 3,
 			DiscountAmount: 0,
 			handlePixDiscount: () => {
 				set({ isPixSelected: !get().isPixSelected });
