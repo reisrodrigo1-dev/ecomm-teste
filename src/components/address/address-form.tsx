@@ -13,6 +13,7 @@ import {
 	getAddressDetails,
 	registerNewAddress,
 } from "@/services/service-address";
+import { useModal } from "@/store/modal-store";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQuery } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
@@ -21,6 +22,7 @@ import { toast } from "sonner";
 interface AddressFormProps {}
 
 const AddressForm = (props: AddressFormProps) => {
+	const { handleAddressModalOpen } = useModal();
 	const form = useForm<TRegisterAddressValidation>({
 		defaultValues: {
 			city: "",
@@ -83,6 +85,7 @@ const AddressForm = (props: AddressFormProps) => {
 				});
 
 				toast.success(toastData.address.success);
+				handleAddressModalOpen();
 			} catch {
 				toast.error(toastData.address.error.register);
 			}
