@@ -22,14 +22,17 @@ const creditCardSchema = baseSchema.extend({
 		.transform((val) => val.replace(/[^0-9]+/g, "")),
 	CVV: z.coerce
 		.string()
-		.min(3, { message: "Deve conter 3 digitos ou 4" })
+		.min(3, { message: "Deve conter 3 ou 4 digitos" })
 		.max(4),
 	CPF: z
 		.string()
 		.min(11, { message: "O CPF precisa ter 11 digitos." })
 		.max(14, { message: "O CPF precisa ter 11 digitos." })
 		.transform((val) => val.replace(/[^0-9]+/g, "")),
-	expireDate: z.string().length(5).nonempty(),
+	expireDate: z
+		.string()
+		.length(5, { message: "Insira uma data válida." })
+		.nonempty(),
 	qtyInstallment: z.coerce.string().min(1).max(12),
 	HolderName: z.string().min(3),
 	cardType: z.enum(["recurrent", "credit"]),

@@ -1,15 +1,12 @@
-import { AddressModal } from "@/components/address/address-modal";
+"use client";
 import { CheckoutTypeSelector } from "@/components/checkout/checkout-type-selector";
 import { InputFormCustom } from "@/components/form/input/input-form-custom";
 import { InputInstallments } from "@/components/form/input/input-installments";
 import { InputSelectAddress } from "@/components/form/input/input-select-address";
 import { Button } from "@/components/ui/button";
 import type { TCheckoutSchema } from "@/lib/checkout-validation";
-import {
-	formatCardNumber,
-	formatDate,
-	formatDocument,
-} from "@/lib/formatters";
+import { formatCardNumber, formatDate, formatDocument } from "@/lib/formatters";
+import { useModal } from "@/store/modal-store";
 import { AnimatePresence, motion } from "motion/react";
 import type { UseFormReturn } from "react-hook-form";
 
@@ -18,6 +15,8 @@ interface CreditCardFieldsWrapperProps {
 }
 
 const CreditCardFieldsWrapper = ({ form }: CreditCardFieldsWrapperProps) => {
+	const { handleAddressModalOpen } = useModal();
+
 	const isCreditCard = form.watch("paymentMethod");
 
 	const handleCardNumberChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -116,14 +115,13 @@ const CreditCardFieldsWrapper = ({ form }: CreditCardFieldsWrapperProps) => {
 							className="col-span-3"
 						/>
 
-						<AddressModal>
-							<Button
-								type="button"
-								className="col-span-2 bg-accent-primary"
-							>
-								Adicionar outro endereço
-							</Button>
-						</AddressModal>
+						<Button
+							type="button"
+							onClick={handleAddressModalOpen}
+							className="col-span-2 bg-accent-primary"
+						>
+							Adicionar outro endereço
+						</Button>
 					</div>
 				</motion.div>
 			)}

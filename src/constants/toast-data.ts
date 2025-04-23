@@ -19,6 +19,13 @@ const toastData = {
 		},
 		success: "Produto adicionado ao carrinho!",
 	},
+	address: {
+		success: "Endereço cadastrado!",
+		error: {
+			register: "Erro ao cadastrar endereço.",
+			fetch: "Erro ao buscar cep.",
+		},
+	},
 	auth: {
 		error: {
 			invalidCredentials: "Credenciais inválidas.",

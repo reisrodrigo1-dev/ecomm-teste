@@ -20,7 +20,7 @@ interface Address {
 	City: City;
 	StateId: number;
 	StateName: string;
-	State: State2;
+	State: State;
 	Imported: boolean;
 	CryptId: any;
 	CompanyId: any;

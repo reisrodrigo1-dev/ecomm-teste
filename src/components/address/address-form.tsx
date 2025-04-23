@@ -1,22 +1,28 @@
 "use client";
+import { InputCheckboxCustom } from "@/components/form/input/input-checkbox-custom";
 import { InputFormCustom } from "@/components/form/input/input-form-custom";
 import { Button } from "@/components/ui/button";
 import { Form } from "@/components/ui/form";
+import { toastData } from "@/constants/toast-data";
 import { formatCEP } from "@/lib/formatters";
 import {
 	registerAddressValidation,
 	type TRegisterAddressValidation,
 } from "@/lib/register-address-validation";
-import { getAddressDetails } from "@/services/service-address";
+import {
+	getAddressDetails,
+	registerNewAddress,
+} from "@/services/service-address";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQuery } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
+import { toast } from "sonner";
 
 interface AddressFormProps {}
 
 const AddressForm = (props: AddressFormProps) => {
 	const form = useForm<TRegisterAddressValidation>({
-		values: {
+		defaultValues: {
 			city: "",
 			isMainAddress: false,
 			name: "",
@@ -37,22 +43,26 @@ const AddressForm = (props: AddressFormProps) => {
 
 	const postalCode = form.watch("postalCode");
 
-	const { isLoading } = useQuery({
+	const {
+		isLoading,
+		data: addressDetails,
+		isSuccess,
+	} = useQuery({
 		queryKey: ["get-address-details", postalCode],
 		queryFn: async () => {
 			if (postalCode.replace(/\D/g, "").length === 8) {
 				try {
 					const res = await getAddressDetails(postalCode.replace(/\D/g, ""));
 					if (res) {
-						form.setValue("city", res.city);
-						form.setValue("state", res.state);
-						form.setValue("district", res.district);
-						form.setValue("street", res.address);
+						form.setValue("city", res.City.Name);
+						form.setValue("state", res.State.ShortName);
+						form.setValue("district", res.bairro);
+						form.setValue("street", res.logradouro);
 						return res;
 					}
 					return null;
 				} catch (error) {
-					console.error("Erro ao buscar o endereço:", error);
+					toast.error(toastData.address.error.fetch);
 					return null;
 				}
 			}
@@ -63,58 +73,99 @@ const AddressForm = (props: AddressFormProps) => {
 		staleTime: 60000, // Cache de 1 minuto para CEPs já consultados
 	});
 
-	const handleSubmit = () => {};
+	const handleSubmit = async (data: TRegisterAddressValidation) => {
+		if (addressDetails && isSuccess)
+			try {
+				await registerNewAddress({
+					...data,
+					city: String(addressDetails.CityId),
+					state: String(addressDetails.StateId),
+				});
+
+				toast.success(toastData.address.success);
+			} catch {
+				toast.error(toastData.address.error.register);
+			}
+	};
 
 	return (
 		<Form {...form}>
 			<form
-				onSubmit={form.handleSubmit()}
-				className="grid grid-cols-5 gap-5"
+				name="address-form"
+				id="address-form"
+				onSubmit={form.handleSubmit(handleSubmit)}
+				className="grid grid-cols-5 gap-3"
 			>
 				<InputFormCustom<TRegisterAddressValidation>
 					control={form.control}
+					placeholder="Nome do destinatário"
+					className="col-span-3"
+					name="name"
+				/>
+				<InputFormCustom<TRegisterAddressValidation>
+					control={form.control}
 					name="postalCode"
-					label="CEP"
-					className="col-span-5"
+					placeholder="CEP"
+					className="col-span-2"
 					onChange={handleCepChange}
 				/>
 				<InputFormCustom<TRegisterAddressValidation>
 					control={form.control}
 					name="street"
-					label="Endereço"
+					placeholder="Endereço"
 					disabled={isLoading}
-					className="col-span-4"
+					className="col-span-3"
 				/>
 				<InputFormCustom<TRegisterAddressValidation>
 					control={form.control}
 					name="number"
-					label="Numero"
+					placeholder="Número"
+					disabled={isLoading}
+					className="col-span-1"
+				/>
+				<InputFormCustom<TRegisterAddressValidation>
+					control={form.control}
+					name="complement"
+					placeholder="complement"
 					disabled={isLoading}
 					className="col-span-1"
 				/>
 				<InputFormCustom<TRegisterAddressValidation>
 					control={form.control}
 					name="district"
-					label="Bairro"
+					placeholder="Bairro"
 					disabled={isLoading}
 					className="col-span-2"
 				/>
 				<InputFormCustom<TRegisterAddressValidation>
 					control={form.control}
 					name="city"
-					label="Cidade"
+					placeholder="Cidade"
 					disabled
 					className="col-span-2"
 				/>
 				<InputFormCustom<TRegisterAddressValidation>
 					control={form.control}
 					name="state"
-					label="UF"
+					placeholder="UF"
 					disabled
 				/>
-				<div className="col-span-5 flex justify-end">
-					<Button variant={"mc"}>Salvar</Button>
-				</div>
+				<InputCheckboxCustom<TRegisterAddressValidation>
+					control={form.control}
+					name="isMainAddress"
+					type="checkbox"
+					label="Usar como endereço principal"
+					className="col-span-4"
+				/>
+
+				<Button
+					form="address-form"
+					variant={"mc"}
+					className="col-span-1"
+					type="submit"
+				>
+					Salvar
+				</Button>
 			</form>
 		</Form>
 	);

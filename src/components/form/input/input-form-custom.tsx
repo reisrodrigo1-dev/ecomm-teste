@@ -37,16 +37,18 @@ const InputFormCustom = <T extends FieldValues>({
 			disabled={disabled}
 			render={({ field }) => (
 				<FormItem className={cn(className)}>
-					<FormLabel>{label}</FormLabel>
-					<FormControl>
-						<Input
-							type={type}
-							placeholder={placeholder}
-							{...field}
-							{...rest}
-						/>
-					</FormControl>
-					<FormMessage />
+					<div>
+						<FormLabel>{label}</FormLabel>
+						<FormControl>
+							<Input
+								type={type}
+								placeholder={placeholder}
+								{...field}
+								{...rest}
+							/>
+						</FormControl>
+					</div>
+					<FormMessage className=" text-[9px] text-red-800" />
 				</FormItem>
 			)}
 		/>

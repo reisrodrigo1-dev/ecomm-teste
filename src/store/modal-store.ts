@@ -1,9 +1,10 @@
 import { create } from "zustand";
 
 const useModal = create<ModalStore>((set, get) => ({
+	isSearchBarOpen: false,
 	isLoginModalOpen: false,
 	isRegisterModalOpen: false,
-	isSearchBarOpen: false,
+	isAddressModalOpen: false,
 	handleLoginModalOpen: () =>
 		set({
 			isLoginModalOpen: !get().isLoginModalOpen,
@@ -14,6 +15,8 @@ const useModal = create<ModalStore>((set, get) => ({
 			isRegisterModalOpen: !get().isRegisterModalOpen,
 			isLoginModalOpen: false,
 		}),
+	handleAddressModalOpen: () =>
+		set({ isAddressModalOpen: !get().isAddressModalOpen }),
 	handleSearchBarOpen: () => set({ isSearchBarOpen: !get().isSearchBarOpen }),
 }));
 

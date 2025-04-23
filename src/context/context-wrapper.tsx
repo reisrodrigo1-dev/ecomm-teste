@@ -1,4 +1,5 @@
 "use client";
+import { AddressModal } from "@/components/address/address-modal";
 import { LoginModal } from "@/components/auth/login/login-modal";
 import { RegisterModal } from "@/components/auth/register/register-modal";
 import { ProductTree } from "@/components/product/tree/product-tree";
@@ -28,6 +29,7 @@ const ContextWrapper = ({ children }: { children: ReactNode }) => {
 					{children}
 					<ProductTree />
 					<LoginModal />
+					<AddressModal />
 					<RegisterModal />
 					<Toaster richColors />
 				</QueryClientProvider>

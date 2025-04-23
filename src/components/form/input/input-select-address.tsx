@@ -1,3 +1,5 @@
+"use client";
+import { Spinner } from "@/components/special/spinner";
 import { FormField, FormItem } from "@/components/ui/form";
 import {
 	Select,
@@ -6,7 +8,9 @@ import {
 	SelectTrigger,
 } from "@/components/ui/select";
 import type { TCheckoutSchema } from "@/lib/checkout-validation";
+import { getAddress } from "@/services/service-address";
 import { SelectValue } from "@radix-ui/react-select";
+import { useQuery } from "@tanstack/react-query";
 import { useSession } from "next-auth/react";
 import { type Control, FieldValues, type Path } from "react-hook-form";
 
@@ -24,7 +28,17 @@ const InputSelectAddress = ({
 	label,
 	placeholder,
 }: InputSelectAddressProps) => {
-	const session = useSession();
+	const {
+		data: addresses,
+		isError,
+		isPending,
+	} = useQuery<Address[]>({
+		queryKey: ["get-student-address"],
+		queryFn: getAddress,
+	});
+
+	if (isError) return;
+
 	return (
 		<FormField
 			control={control}
@@ -34,18 +48,27 @@ const InputSelectAddress = ({
 					<Select
 						onValueChange={field.onChange}
 						defaultValue={field.value}
-						disabled={!session.data?.user.StudentAddress}
+						disabled={isPending || addresses?.length <= 0}
 					>
 						<SelectTrigger>
-							<SelectValue placeholder={session.data?.user.StudentAddress ? "Selecione um endereço ativo." : "Adicione um endereço."} />
+							{isPending && <Spinner />}
+							{!isPending && (
+								<SelectValue
+									placeholder={
+										addresses
+											? "Selecione um endereço ativo."
+											: "Adicione um endereço."
+									}
+								/>
+							)}
 						</SelectTrigger>
 						<SelectContent>
-							{session.data?.user.StudentAddress.map(
+							{addresses?.map(
 								(item) =>
 									item.Active && (
 										<SelectItem
 											value={item.StudentAddressId.toString()}
-											key={item.CryptId}
+											key={item.StudentAddressId.toString()}
 										>
 											<p className="max-w-[160px] truncate text-ellipsis md:w-max">
 												{item.AddressLine1}, {item.Number} - {item.CityName},{" "}

@@ -5,7 +5,7 @@ interface UserAddress {
 	FirstName: string;
 	LastName: string;
 	AddressLine1: string;
-	AddressLine2: string | null;
+	AddressLine2?: string | null;
 	Number: string;
 	Complement: string;
 	References: string | null;
@@ -17,15 +17,15 @@ interface UserAddress {
 	Active: boolean;
 	AddressType: string;
 	CityName: string;
-	City: UserAddressCity;
+	City: City;
 	StateId: number;
 	StateName: string;
-	State: UserAddressState;
+	State: State;
 	Imported: boolean;
-	CryptId: any;
-	CompanyId: any;
-	InsertedBy: any;
-	NumberOfRecords: any;
-	RecordNumber: any;
+	CryptId?: string | number | null;
+	CompanyId?: string | number | null;
+	InsertedBy?: string | number | null;
+	NumberOfRecords?: string | number | null;
+	RecordNumber?: string | number | null;
 	DateInserted: string;
 }

@@ -99,6 +99,7 @@ export default function CheckoutPage() {
 			<form
 				onSubmit={form.handleSubmit(finalizeCheckout)}
 				id="checkout-form"
+				name="checkout-form"
 				className="col"
 			>
 				<div className="flex justify-between">
