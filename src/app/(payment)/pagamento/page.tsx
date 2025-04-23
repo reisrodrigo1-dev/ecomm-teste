@@ -99,7 +99,6 @@ export default function CheckoutPage() {
 		if (pixSelected) handlePixDiscount();
 
 		if (pixState) handlePixDiscount();
-		
 	}, [handlePixDiscount, pixSelected, pixState]);
 
 	if (products.length <= 0 || !OrderId) return null;
