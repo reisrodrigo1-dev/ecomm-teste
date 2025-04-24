@@ -16,7 +16,7 @@ export declare module "next-auth" {
 			StudentId: number;
 			LastOrderId?: number;
 			Name: string;
-			Token?: string | null;
+			Token: string;
 			CustomerId: string;
 			StudentAddress: UserAddress[];
 		};

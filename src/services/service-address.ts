@@ -4,36 +4,39 @@ import { API_URL } from "@/env";
 import type { TRegisterAddressValidation } from "@/lib/register-address-validation";
 import serviceSession from "@/services/service-session";
 
-const getAddress = async (): Promise<Address[]> => {
-	const session = await serviceSession();
-
+const fetchAddresses = async ({
+	Token,
+	CustomerId,
+}: { Token: string; CustomerId: string }): Promise<Address[]> => {
 	const res = await fetch(
-		`${API_URL}/Student/Address?CustomerId=${session?.user?.CustomerId}`,
-		{ headers: { Authorization: `Bearer ${session?.user?.Token}` } },
+		`${API_URL}/Student/Address?CustomerId=${CustomerId}`,
+		{
+			headers: { Authorization: `Bearer ${Token}` },
+		},
 	);
 
 	if (!res.ok) return [];
 
-	const data: Address[] = await res.json();
+	return res.json();
+};
 
-	return data ?? [];
+const getAddress = async (): Promise<Address[]> => {
+	const session = await serviceSession();
+	if (!session) return [];
+
+	return fetchAddresses({ ...session.user });
 };
 
 const getAddressId = async () => {
 	const session = await serviceSession();
+	if (!session) return null;
 
-	const res = await fetch(
-		`${API_URL}/Student/Address?CustomerId=${session?.user?.CustomerId}`,
-		{ headers: { Authorization: `Bearer ${session?.user?.Token}` } },
-	);
+	const addresses = await fetchAddresses({ ...session.user });
 
-	const data: Address[] = await res.json();
+	const addressId = addresses.find((item) => item.MainAddress);
 
-	const addressId = data.find((item) => item.MainAddress);
-
-	return addressId?.StudentAddressId;
+	return addressId?.StudentAddressId ?? null;
 };
-
 const getAddressDetails = async (
 	postalCode: string,
 ): Promise<AddressDetailsResponse> => {
@@ -52,13 +55,13 @@ const getAddressDetails = async (
 const registerNewAddress = async (data: TRegisterAddressValidation) => {
 	const session = await serviceSession();
 
+	if (!session) throw new Error("Unauthorized");
+
 	const fullName = data.name.split(" ");
 
 	const FirstName = fullName[0];
 	// Gambiarra monstruosa pra pegar o ultimo nome sem colocar mais campos
-	const LastName = fullName.length > 1 ? fullName[fullName.length - 1] : "";
-
-	if (!session?.user) return;
+	const LastName = (fullName.length > 1 && fullName.at(-1)) || "";
 
 	const payload: AddressRegisterRequest = {
 		Active: true,
@@ -84,7 +87,10 @@ const registerNewAddress = async (data: TRegisterAddressValidation) => {
 		body: JSON.stringify(payload),
 	});
 
-	if (!res.ok) throw new Error("Erro ao salvar endereço.");
+	if (!res.ok) {
+		const message = await res.text();
+		throw new Error(`Erro ao salvar endereço: ${message}`);
+	}
 };
 
 export { getAddressId, getAddressDetails, registerNewAddress, getAddress };
