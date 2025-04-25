@@ -1,6 +1,8 @@
 "use server";
 import { API_URL } from "@/env";
 import { signIn, signOut } from "../auth";
+import { api } from "@/lib/api";
+import type { User } from "next-auth";
 
 interface APISignInSchema {
 	email: string;
@@ -8,6 +10,10 @@ interface APISignInSchema {
 }
 
 const signInService = async ({ email, password }: APISignInSchema) => {
+	// const res = await api.post<APISignInSchema, User>("/api/studentlogin", data);
+
+	// return res;
+
 	const res = await fetch(`${API_URL}/api/studentlogin`, {
 		method: "POST",
 		headers: {
