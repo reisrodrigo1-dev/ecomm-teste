@@ -1,17 +1,24 @@
 "use server";
+import { API_URL } from "@/env";
 import { signIn, signOut } from "../auth";
-import { api } from "@/lib/api";
-import { fetchCartItems } from "@/services/service-cart";
-import type { User } from "next-auth";
-import { getToken } from "next-auth/jwt";
 
 interface APISignInSchema {
 	email: string;
 	password: string;
 }
 
-const signInService = async (data: APISignInSchema) =>
-	await api.post<APISignInSchema, User>("/api/studentlogin", data);
+// DO NOT CHANGE FETCH API TO WRAPPER API.POST, IT WILL BREAK
+const signInService = async (data: APISignInSchema) => {
+	const res = await fetch(`${API_URL}/api/studentlogin`, {
+		method: "POST",
+		body: JSON.stringify(data),
+		headers: {
+			"Content-Type": "application/json",
+		},
+	});
+
+	return await res.json();
+};
 
 const login = async (value: APISignInSchema) =>
 	await signIn("credentials", {

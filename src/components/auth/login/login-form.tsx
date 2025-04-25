@@ -42,6 +42,7 @@ const LoginForm = () => {
 				});
 				refresh();
 				handleLoginModalOpen();
+				await fetchCartItems();
 			} catch {}
 		}
 	};

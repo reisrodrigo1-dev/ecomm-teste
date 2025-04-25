@@ -5,27 +5,16 @@ import { api } from "@/lib/api";
 import type { TRegisterAddressValidation } from "@/lib/register-address-validation";
 import serviceSession from "@/services/service-session";
 
-const fetchAddresses = async ({
-	Token,
-	CustomerId,
-}: { Token: string; CustomerId: string }): Promise<Address[]> => {
-	const res = await fetch(
-		`${API_URL}/Student/Address?CustomerId=${CustomerId}`,
-		{
-			headers: { Authorization: `Bearer ${Token}` },
-		},
-	);
+const fetchAddresses = async ({ CustomerId }: { CustomerId: string }) =>
+	(await api.get<Address[]>(`/Student/Address?CustomerId=${CustomerId}`, {
+		auth: "session",
+	})) ?? [];
 
-	if (!res.ok) return [];
-
-	return res.json();
-};
-
-const getAddress = async (): Promise<Address[]> => {
+const getAddress = async (): Promise<Address[] | []> => {
 	const session = await serviceSession();
 	if (!session) return [];
 
-	return fetchAddresses({ ...session.user });
+	return await fetchAddresses({ ...session.user });
 };
 
 const getAddressId = async () => {
@@ -40,15 +29,10 @@ const getAddressId = async () => {
 };
 const getAddressDetails = async (
 	postalCode: string,
-): Promise<AddressDetailsResponse> => {
-	const session = await serviceSession();
-
-	const data = await fetch(`${API_URL}`, {
-		headers: { Authorization: `Bearer ${session?.user?.Token}` },
+): Promise<AddressDetailsResponse> =>
+	await api.get(`/StudentAddresses/SearchCEP/${postalCode}`, {
+		auth: "session",
 	});
-
-	return data.json();
-};
 
 const registerNewAddress = async (data: TRegisterAddressValidation) => {
 	const session = await serviceSession();
@@ -76,7 +60,6 @@ const registerNewAddress = async (data: TRegisterAddressValidation) => {
 			FirstName,
 			LastName,
 		},
-		auth: session.user.Token,
 	});
 };
 

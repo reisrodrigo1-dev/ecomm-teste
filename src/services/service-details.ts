@@ -1,24 +1,16 @@
 "use server";
 import { API_URL } from "@/env";
+import { api } from "@/lib/api";
 import serviceSession from "@/services/service-session";
 import { cache } from "react";
 
-const getDetails = cache(async (): Promise<UserConfig> => {
+const getUserDetails = cache(async () => {
 	const session = await serviceSession();
 
-	const res = await fetch(
-		`${API_URL}/Student/customerId?customerId=${session?.user.CustomerId}`,
-		{
-			cache: "force-cache",
-			headers: {
-				Authorization: `Bearer ${session?.user?.Token}`,
-			},
-		},
+	return await api.get<UserConfig>(
+		`/Student/customerId?customerId=${session?.user.CustomerId}`,
+		{ auth: "session", cacheable: true, revalidate: 99999 },
 	);
-
-	if (!res.ok) throw new Error("Algo deu errado");
-
-	return await res.json();
 });
 
-export { getDetails };
+export { getUserDetails };

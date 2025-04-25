@@ -8,7 +8,6 @@ import {
 import { getSingleProductBySlug } from "@/services/service-products";
 import serviceSession from "@/services/service-session";
 import { useProductTree } from "@/store/product-tree-store";
-import { useSession } from "next-auth/react";
 import { toast } from "sonner";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";

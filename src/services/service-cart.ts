@@ -15,24 +15,16 @@ const deleteCartItem = async ({
 
 	await api.delete(
 		`/BIPEStore/DeleteFromCart?OrderId=${orderId}&SKU=${sku}`, // TODO Objeto não está sendo deletado OrderId - 39271, SKU - COMBOGABDET43
-		null,
-		session.user.Token,
 	);
 };
 
-const addCartItemService = async (
-	item: CartProductRequest,
-): Promise<Order | undefined> => {
+const addCartItemService = async (item: CartProductRequest) => {
 	const session = await serviceSession();
 
-	return await api.post(
-		"/BIPEStore/AddToCart",
-		{
-			CustomerId: session?.user.CustomerId,
-			Children: [item],
-		},
-		session?.user.Token,
-	);
+	return await api.post<Order>("/BIPEStore/AddToCart", {
+		CustomerId: session?.user.CustomerId,
+		Children: [item],
+	});
 };
 
 const fetchCartItems = cache(async (): Promise<Order | undefined> => {
@@ -42,7 +34,9 @@ const fetchCartItems = cache(async (): Promise<Order | undefined> => {
 
 	const res = await api.get<Order>(
 		`/BIPEStore/GetLatestOrderEcommerce?CustomerId=${session.user.CustomerId}`,
-		session.user.Token,
+		{
+			auth: "session",
+		},
 	);
 
 	if (res.OrderId)
@@ -65,7 +59,7 @@ const getInstallments = async ({
 
 	return await api.get<InstallmentFetch[]>(
 		`/BIPEStore/ListInstallments?OrderId=${orderId}&Coupon=${coupon}&PaymentOperatorId=9&PaymentMethodId=2&StudentAddressId=${addressId}`,
-		session.user.Token,
+		{ auth: "session" },
 	);
 };
 

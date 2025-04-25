@@ -2,7 +2,6 @@
 import { CheckoutProductCard } from "@/components/checkout/checkout-product-card";
 import { useCart } from "@/store/cart-store";
 import { useCoupon } from "@/store/coupon-store";
-import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 
 export default function CarrinhoPage() {
@@ -11,9 +10,7 @@ export default function CarrinhoPage() {
 
 	// biome-ignore lint/correctness/useExhaustiveDependencies: <explanation>
 	useEffect(() => {
-		if (Coupon) {
-			resetCoupon();
-		}
+		if (Coupon) resetCoupon();
 	}, []);
 	return (
 		<div className="col gap-4 text-primary">

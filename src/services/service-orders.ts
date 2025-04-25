@@ -1,21 +1,15 @@
 "use server";
-import { API_URL } from "@/env";
+import { api } from "@/lib/api";
 import serviceSession from "@/services/service-session";
 import { cache } from "react";
 
-const getOrderDetail = cache(async (): Promise<OrderDetails[]> => {
+const getOrderDetail = cache(async () => {
 	const session = await serviceSession();
 
-	const res = await fetch(
-		`${API_URL}/BIPEStore/OrdersHistory?studentId=${session?.user.StudentId}`,
-		{
-			cache: "force-cache",
-			headers: { Authorization: `Bearer ${session?.user.Token}` },
-			next: { revalidate: 3600 }, // 1 hour
-		},
+	return await api.get<OrderDetails[]>(
+		`/BIPEStore/OrdersHistory?studentId=${session?.user.StudentId}`,
+		{ auth: "session", cacheable: true, revalidate: 3600 },
 	);
-
-	return await res.json();
 });
 
 export { getOrderDetail };

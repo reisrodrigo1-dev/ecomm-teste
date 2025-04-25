@@ -1,9 +1,9 @@
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { getDetails } from "@/services/service-details";
+import { getUserDetails } from "@/services/service-details";
 
 const UserConfig = async () => {
-	const details = await getDetails();
+	const details = await getUserDetails();
 
 	return (
 		<div className="col gap-5">

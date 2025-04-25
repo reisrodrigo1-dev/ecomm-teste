@@ -1,9 +1,6 @@
 "use client";
 import { Spinner } from "@/components/special/spinner";
-import {
-	couponServiceLogged,
-	couponServiceNotLogged,
-} from "@/services/service-coupon";
+import { couponService } from "@/services/service-coupon";
 import { useCart } from "@/store/cart-store";
 import { useCoupon } from "@/store/coupon-store";
 import { useMutation } from "@tanstack/react-query";
@@ -28,20 +25,9 @@ const PaymentCoupon = memo(() => {
 	// Create ref for TimerCoupon
 	const timerRef = useRef<TimerCouponRef>(null);
 
-	// This const is for when the user is not logged and he tries to use a coupon
-	// we send all of the cart's urlkeys to the api so the api returns the % off values
-	const urlkeys = products.map((item) => item.URLKey);
-
-	// Function returns the sum of all discounts of every product in cart
-	const notLoggedCoupon = async () =>
-		await couponServiceNotLogged({
-			coupon: couponName,
-			urlkeys: urlkeys,
-		});
-
 	// Function returns the discount value directly by the back-end
 	const loggedCoupon = async () =>
-		await couponServiceLogged({
+		await couponService({
 			orderId: orderId ?? 0,
 			coupon: couponName,
 		});
@@ -58,21 +44,8 @@ const PaymentCoupon = memo(() => {
 	const { mutateAsync: setCouponMutation, isPending } = useMutation({
 		mutationKey: ["set-coupon"],
 		mutationFn: async () => {
-			switch (session.status) {
-				case "authenticated": {
-					const discount = await loggedCoupon();
-					setCoupon({ DiscountAmount: discount, Coupon: couponName });
-					break;
-				}
-				case "unauthenticated": {
-					const discount = await notLoggedCoupon();
-					setCoupon({ DiscountAmount: discount, Coupon: couponName });
-					break;
-				}
-				default:
-					toast.error("algo deu errado");
-					break;
-			}
+			const discount = await loggedCoupon();
+			setCoupon({ DiscountAmount: discount, Coupon: couponName });
 		},
 		onSuccess: () => {
 			toast.success("Cupom aplicado!");

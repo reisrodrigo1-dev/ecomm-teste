@@ -1,5 +1,5 @@
 "use server";
-import { API_URL } from "@/env";
+import { api } from "@/lib/api";
 import serviceSession from "@/services/service-session";
 
 const PAYMENT_BRAIN_TREE_ID = 2;
@@ -14,59 +14,38 @@ const checkoutPix = async (
 
 	if (!paymentRequest.OrderId) throw new Error();
 
-	const payload: PaymentPixRequest = {
-		...paymentRequest,
-		BillingAddressId: addressId,
-		ShippingAddressId: addressId,
-		OrderShippingPackage: [],
-	};
-
-	const res = await fetch(`${API_URL}/BIPEStore/ProcessPaymentPix`, {
-		method: "POST",
-		body: JSON.stringify(payload),
-		headers: {
-			Authorization: `Bearer ${session?.user?.Token}`,
-			"Content-Type": "application/json",
+	return await api.post<OpenPixResponse, PaymentPixRequest>(
+		"/BIPEStore/ProcessPaymentPix",
+		{
+			...paymentRequest,
+			BillingAddressId: addressId,
+			ShippingAddressId: addressId,
+			OrderShippingPackage: [],
 		},
-	});
-
-	return await res.json();
+	);
 };
 
 const checkoutCreditCard = async (data: PaymentCardRequest) => {
-	const session = await serviceSession();
-	if (!session) throw new Error();
-
 	const { AddressId, Card, Coupon, OrderId } = data;
 
-	if (!OrderId) throw new Error();
+	if (!OrderId) throw new Error("A OrderId não existe.");
 
-	const payload: PaymentBrainTreeRequest = {
-		BillingAddressId: Number(AddressId),
-		Card: {
-			...Card,
-			ExpMonth: Card.expireDate.substring(0, 2),
-			ExpYear: `20${Card.expireDate.substring(3, 5)}`,
-			PaymentMethodId: PAYMENT_BRAIN_TREE_ID,
+	return await api.post<unknown, PaymentBrainTreeRequest>(
+		"/BIPEStore/ProcessPaymentBrainTree",
+		{
+			BillingAddressId: Number(AddressId),
+			Card: {
+				...Card,
+				ExpMonth: Card.expireDate.substring(0, 2),
+				ExpYear: `20${Card.expireDate.substring(3, 5)}`,
+				PaymentMethodId: PAYMENT_BRAIN_TREE_ID,
+			},
+			Coupon,
+			OrderId,
+			OrderShippingPackage: [],
+			ShippingAddressId: Number(AddressId),
 		},
-		Coupon,
-		OrderId,
-		OrderShippingPackage: [],
-		ShippingAddressId: Number(AddressId),
-	};
-
-	const res = await fetch(`${API_URL}/BIPEStore/ProcessPaymentBrainTree`, {
-		method: "POST",
-		body: JSON.stringify(payload),
-		headers: {
-			Authorization: `Bearer ${session?.user?.Token}`,
-			"Content-Type": "application/json",
-		},
-	});
-
-	if (!res.ok) throw Error(await res.text());
-
-	return res.json();
+	);
 };
 
 export { checkoutPix, checkoutCreditCard };

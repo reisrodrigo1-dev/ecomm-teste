@@ -1,27 +1,13 @@
 "use server";
-import { API_URL } from "@/env";
-import { getToken } from "./service-token";
+import { api } from "@/lib/api";
 
-const getProductsCategoriesByUrlKey = async (
-	urlkey: string,
-): Promise<CategoryPage[]> => {
-	const token = await getToken();
-	const response = await fetch(
-		`${API_URL}/ProductCategories/List?UrlKey=${urlkey}`,
-		{ headers: { Authorization: `Bearer ${token}` } },
-	);
-
-	return await response.json();
-};
+const getProductsCategoriesByUrlKey = async (urlkey: string) =>
+	await api.get<CategoryPage[]>(`/ProductCategories/List?UrlKey=${urlkey}`);
 
 const getCourseInfos = async (): Promise<Course[]> => {
-	const token = await getToken();
-	const response = await fetch(`${API_URL}/ProductCategories/List`, {
-		headers: { Authorization: `Bearer ${token}` },
-		cache: "force-cache",
+	const data = await api.get<Course[]>("/ProductCategories/List", {
+		cacheable: true,
 	});
-
-	const data: Course[] = await response.json();
 
 	// Filtra apenas as categorias principais (sem parentCategoryId)
 	const parentCategories = data.filter(
