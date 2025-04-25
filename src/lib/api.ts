@@ -41,21 +41,23 @@ const query = async <TResponse = unknown>(
 		throw new Error(`Request failed [${res.status}]: ${errorText}`);
 	}
 
-	return (await res.json()) as TResponse;
+	if (!res.headers.get("content-type")) return undefined as TResponse;
+
+	return await res.json();
 };
 
 const makeRequest =
 	(method: RequestInit["method"]) =>
 	<TResponse = unknown, TBody = Record<string, unknown>>(
 		url: RequestInfo | URL,
-		body: TBody,
+		body?: TBody | null,
 		auth?: AuthType,
 	) =>
 		query<TResponse>(url, {
 			auth,
 			init: {
 				method,
-				body: JSON.stringify(body),
+				body: body && JSON.stringify(body),
 			},
 		});
 

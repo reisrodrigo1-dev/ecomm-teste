@@ -32,8 +32,6 @@ export default {
 				if (typeof email === "string" && typeof password === "string") {
 					const response = await signInService({ email, password });
 
-					console.log(response);
-
 					return { ...response };
 				}
 
@@ -48,7 +46,7 @@ export default {
 			}
 			return token;
 		},
-		async session({ session, token }) {
+		async session({ session, token, user }) {
 			return {
 				...session,
 

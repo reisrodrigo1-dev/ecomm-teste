@@ -4,8 +4,6 @@ import { ButtonLogin } from "@/components/buttons/button-login";
 import { ButtonStudentArea } from "@/components/buttons/button-student-area";
 import { ButtonUser } from "@/components/buttons/button-user";
 import serviceSession from "@/services/service-session";
-import { Suspense, memo } from "react";
-import { SearchBar } from "../header/search-bar";
 
 const NavButtons = async () => {
 	const session = await serviceSession();
