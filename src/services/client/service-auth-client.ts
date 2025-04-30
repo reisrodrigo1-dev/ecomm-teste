@@ -1,4 +1,3 @@
-import { navigateClient } from "@/lib/utils-server";
 import { login } from "@/services/service-auth";
 import { useMutation } from "@tanstack/react-query";
 import type { AuthError } from "next-auth";
@@ -7,9 +6,10 @@ import { toast } from "sonner";
 const useLogin = () =>
 	useMutation({
 		mutationFn: async (value: Login) => await login(value),
-		onSuccess: () => {
-			toast.success("Login realizado com sucesso!", { duration: 3000 });
-		},
+		onSuccess: () =>
+			toast.success("Login realizado com sucesso!", {
+				duration: 3000,
+			}),
 		onError: (e) => {
 			if (e instanceof Error) {
 				const { type, cause } = e as AuthError;
