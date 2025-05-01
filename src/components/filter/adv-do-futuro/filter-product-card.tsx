@@ -33,12 +33,14 @@ const FilterProductCard = ({ product }: FilterProductCardProps) => {
 						Matricule-se
 					</Button>
 
-					<Button
-						variant={"ghost"}
-						className=""
-					>
-						<HeartStraight />
-					</Button>
+					{false && (
+						<Button
+							variant={"ghost"}
+							className=""
+						>
+							<HeartStraight />
+						</Button>
+					)}
 				</div>
 			</div>
 		</div>
