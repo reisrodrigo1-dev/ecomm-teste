@@ -32,7 +32,7 @@ const BlogCard = ({ content, image, link, title, type }: BlogCardProps) => {
 				className={cn(
 					"relative h-[200px] w-full overflow-hidden rounded-xl bg-neutral-300 shadow-black/20 shadow-md",
 					type === "first" && "md:w-[550px]",
-					type === "second" && "lg:w-[550px] xl:size-[210px] self-center ",
+					type === "second" && "self-center lg:w-[550px] xl:size-[210px]",
 				)}
 			>
 				<Image
