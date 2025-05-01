@@ -24,6 +24,30 @@ const isPmg = (item: Product) => {
 	return false;
 };
 
+const removeDuplicateProducts = (productArrays: ProductList[][]) => {
+	const seenProductIds = new Set<number>();
+	const uniqueArrays: ProductList[][] = [];
+
+	productArrays.forEach((productArray, index) => {
+		if (!productArray) return;
+
+		const uniqueProducts = productArray.filter((product) => {
+			// Se já vimos este produto, vamos filtrá-lo
+			if (seenProductIds.has(product.ProductId)) {
+				return false;
+			}
+
+			// Caso contrário, adicionamos ao Set e mantemos o produto
+			seenProductIds.add(product.ProductId);
+			return true;
+		});
+
+		uniqueArrays[index] = uniqueProducts;
+	});
+
+	return uniqueArrays;
+};
+
 const selectPmg = ({
 	product,
 	selectedSku,
@@ -55,4 +79,4 @@ const selectPmg = ({
 	return updated;
 };
 
-export { cn, priceBr, isPmg, selectPmg };
+export { cn, priceBr, isPmg, selectPmg, removeDuplicateProducts };

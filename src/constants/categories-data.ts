@@ -35,6 +35,11 @@ enum CategoryIds {
 	POS = 3,
 	PRACT = 12,
 	SIM = 159,
+
+	// ADV DO FUTURO
+	POS_ADV_FUTURO = 248,
+	PRACT_ADV_FUTURO = 258,
+	FIRST_STEPS_ADV_FUTURO = 238,
 }
 
 type CategoryUrlKey =

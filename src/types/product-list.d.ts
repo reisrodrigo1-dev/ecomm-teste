@@ -10,4 +10,5 @@ interface ProductList {
 	SmallImageUrl: string;
 	CommingSoon: boolean;
 	Active: boolean;
+	Categories: ProductCategory[];
 }

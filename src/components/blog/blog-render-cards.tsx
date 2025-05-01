@@ -16,7 +16,7 @@ const BlogRenderCards = async () => {
 					image={firstPost.image}
 				/>
 			)}
-			<div className="col size-full items-center gap-10 xl:items-start">
+			<div className="col size-full items-center gap-5 xl:items-start">
 				{secondPosts?.map((post) => (
 					<BlogCard
 						type="second"

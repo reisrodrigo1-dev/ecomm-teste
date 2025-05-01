@@ -42,6 +42,10 @@ const ContextWrapper = ({ children }: { children: ReactNode }) => {
 				data-target="ra-verified-seal"
 				data-model="2"
 			/>
+			<Script
+				type="text/javascript"
+				src="/rd-station.js"
+			/>
 		</ThemeProvider>
 	);
 };

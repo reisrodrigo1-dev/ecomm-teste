@@ -4,8 +4,10 @@ import serviceSession from "@/services/service-session";
 import { cache } from "react";
 import { API_URL } from "@/env";
 import { api } from "@/lib/api";
+import type { CategoryIds } from "@/constants/categories-data";
+import { removeDuplicateProducts } from "@/lib/utils";
 
-const getProducts = async (id: number): Promise<ProductList[]> => {
+const getProducts = async (id: CategoryIds): Promise<ProductList[]> => {
 	const response = await api.get<ProductList[]>(
 		`/Products/ListEcommerce?CategoryId=${id}`,
 		{ cacheable: true, revalidate: 3600 }, // 1 Hour
@@ -37,9 +39,24 @@ const getSearchProductList = async ({ name }: { name: string }) =>
 		revalidate: 3600, // 1 Hour
 	});
 
+const getProductsAdvDoFuturo = async ({
+	coursesIds,
+}: { coursesIds: CategoryIds[] }) => {
+	const [first, second, third] = await Promise.all(
+		coursesIds.map(async (id) => {
+			return await getProducts(id);
+		}),
+	);
+
+	const uniqueProducts = removeDuplicateProducts([first, second, third]);
+
+	return uniqueProducts;
+};
+
 export {
 	getProducts,
-	getSingleProductBySlug,
 	getFavouriteProduct,
 	getSearchProductList,
+	getSingleProductBySlug,
+	getProductsAdvDoFuturo,
 };

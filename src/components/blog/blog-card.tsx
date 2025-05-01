@@ -25,14 +25,14 @@ const BlogCard = ({ content, image, link, title, type }: BlogCardProps) => {
 				"col h-full max-w-[600px] items-center gap-5 rounded-xl p-5 transition-all duration-200 hover:bg-accent-foreground/10 xl:items-start",
 				type === "first" && "w-full gap-10 p-0 pb-5 sm:p-5",
 				type === "second" &&
-					"w-full p-0 pb-5 sm:p-5 xl:max-w-[700px] xl:flex-row xl:p-0",
+					"w-full p-0 pb-5 sm:p-5 xl:max-w-[700px] xl:flex-row xl:p-0 xl:pl-5",
 			)}
 		>
 			<picture
 				className={cn(
 					"relative h-[200px] w-full overflow-hidden rounded-xl bg-neutral-300 shadow-black/20 shadow-md",
 					type === "first" && "md:w-[550px]",
-					type === "second" && "lg:w-[550px] xl:h-full xl:w-[270px] ",
+					type === "second" && "lg:w-[550px] xl:size-[210px] self-center ",
 				)}
 			>
 				<Image
