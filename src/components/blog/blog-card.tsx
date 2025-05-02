@@ -10,11 +10,19 @@ interface BlogCardProps {
 	content: string;
 	link: string;
 	type: "first" | "second";
+	isDarkBackground?: boolean;
 }
 
 const FALLBACK_IMAGE = "/logos/meu_curso_logo.png";
 
-const BlogCard = ({ content, image, link, title, type }: BlogCardProps) => {
+const BlogCard = ({
+	content,
+	image,
+	link,
+	title,
+	type,
+	isDarkBackground,
+}: BlogCardProps) => {
 	const htmlPurified = purify(content);
 
 	return (
@@ -49,11 +57,16 @@ const BlogCard = ({ content, image, link, title, type }: BlogCardProps) => {
 					type === "second" && "sm:p-5 xl:max-w-[400px]",
 				)}
 			>
-				<h1 className="break-keep font-bold text-lg text-muted-foreground leading-[1] lg:text-justify lg:text-2xl">
+				<h1
+					className={cn(
+						"break-keep font-bold text-lg text-muted-foreground leading-[1] lg:text-justify lg:text-2xl",
+						isDarkBackground && "text-muted dark:text-muted-foreground",
+					)}
+				>
 					{title}
 				</h1>
 				<span
-					className="text-justify"
+					className={cn("text-justify", isDarkBackground && "text-white")}
 					// biome-ignore lint/security/noDangerouslySetInnerHtml: <explanation>
 					dangerouslySetInnerHTML={{ __html: htmlPurified }}
 				/>

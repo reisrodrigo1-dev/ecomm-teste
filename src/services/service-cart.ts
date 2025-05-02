@@ -34,9 +34,7 @@ const fetchCartItems = cache(async (): Promise<Order | undefined> => {
 
 	const res = await api.get<Order>(
 		`/BIPEStore/GetLatestOrderEcommerce?CustomerId=${session.user.CustomerId}`,
-		{
-			auth: "session",
-		},
+		{ auth: "session" },
 	);
 
 	if (res.OrderId)

@@ -62,6 +62,8 @@ const query = cache(
 			next: { revalidate },
 		});
 
+		console.log(res);
+
 		if (!res.ok) {
 			const errorText = await res.text();
 			throw new Error(`Request failed [${res.status}]: ${errorText}`);

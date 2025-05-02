@@ -28,7 +28,7 @@ export default async function AdvDoFuturoPage() {
 				<div className="container items-center px-0">
 					<AdvDoFuturoFilter items={categories} />
 				</div>
-				<div className="flex w-full justify-evenly">
+				<div className="flex w-full justify-evenly text-white">
 					<div className="col items-center gap-10">
 						<p className="text-center font-bold text-xl uppercase ">
 							participe da nossa comunidade no whatsapp
@@ -42,7 +42,7 @@ export default async function AdvDoFuturoPage() {
 						<RdStation />
 					</div>
 				</div>
-				<Blog />
+				<Blog isDarkBackground />
 			</div>
 		</div>
 	);
