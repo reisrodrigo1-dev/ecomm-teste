@@ -39,6 +39,8 @@ jobs:
           platforms: linux/amd64,linux/arm64
           tags: oyeramc/ecommerce:latest
           push: true
+          cache-from: type=registry,ref=oyeramc/ecommerce:latest
+          cache-to: type=inline
           build-args: |
             API_ECOMM_PREFIX=${{ env.API_ECOMM_PREFIX }}
             AUTH_SECRET=${{ secrets.AUTH_SECRET }}
