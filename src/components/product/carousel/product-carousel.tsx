@@ -25,14 +25,14 @@ const ProductCarousel = memo(
 					align: "center",
 					skipSnaps: true,
 				}}
-				className="flex w-full min-w-75 max-w-xs flex-col lg:max-w-4xl xl:max-w-5xl"
+				className="flex w-full max-w-xs flex-col lg:max-w-4xl xl:max-w-5xl"
 			>
 				<h1 className="mb-2 text-center font-bold text-3xl">{categoryName}</h1>
 				<CarouselContent className="md:flex md:justify-start">
 					{products.map((item) => (
 						<CarouselItem
 							className={cn(
-								"flex basis-1/1 justify-center",
+								"flex basis-1/1 justify-center min-w-75",
 								products.length === 2 && "lg:basis-1/2",
 								products.length >= 3 && "lg:basis-1/3",
 							)}

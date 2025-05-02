@@ -16,6 +16,10 @@ const nextConfig: NextConfig = {
 				hostname: "*meucurso.com.br*",
 			},
 			{
+				protocol: "http",
+				hostname: "*meucurso.com.br*",
+			},
+			{
 				protocol: "https",
 				hostname: "api.openpix.com.br",
 			},

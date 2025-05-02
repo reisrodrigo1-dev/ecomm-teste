@@ -1,4 +1,5 @@
 import { Skeleton } from "@/components/ui/skeleton";
+import { SIZE_BANNER } from "@/constants/banners-data";
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useState } from "react";
@@ -11,30 +12,16 @@ interface BannerProps {
 }
 
 const Banner = ({ src, link, name, isMobile }: BannerProps) => {
-	const WIDTH_HEIGHT_BANNER_DESKTOP = {
-		width: 1840,
-		height: 600,
-	};
-
-	const WIDTH_HEIGHT_BANNER_MOBILE = {
-		height: 450,
-		width: 450,
-	};
-
 	return (
 		<Link href={link}>
 			<picture>
 				<Image
 					alt={name}
 					height={
-						isMobile
-							? WIDTH_HEIGHT_BANNER_MOBILE.height
-							: WIDTH_HEIGHT_BANNER_MOBILE.height
+						isMobile ? SIZE_BANNER.MOBILE.height : SIZE_BANNER.DESKTOP.height
 					}
 					width={
-						isMobile
-							? WIDTH_HEIGHT_BANNER_MOBILE.height
-							: WIDTH_HEIGHT_BANNER_DESKTOP.width
+						isMobile ? SIZE_BANNER.MOBILE.height : SIZE_BANNER.DESKTOP.width
 					}
 					src={src}
 					priority

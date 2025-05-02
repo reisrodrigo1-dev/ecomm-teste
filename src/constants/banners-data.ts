@@ -16,4 +16,15 @@ enum BannerId {
 	DEFENSORIA = 20,
 }
 
-export { BannerId };
+const SIZE_BANNER = {
+	DESKTOP: {
+		width: 1840,
+		height: 600,
+	},
+	MOBILE: {
+		height: 450,
+		width: 450,
+	},
+} as const;
+
+export { BannerId, SIZE_BANNER };
