@@ -6,6 +6,11 @@ import { Whatsapp } from "@/components/special/whatsapp";
 import { BannerId } from "@/constants/banners-data";
 import { CategoryIds } from "@/constants/categories-data";
 import { getProductsAdvDoFuturo } from "@/services/service-products";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+	title: "Advocacia do Futuro",
+};
 
 export default async function AdvDoFuturoPage() {
 	const categories = await getProductsAdvDoFuturo({
@@ -19,18 +24,18 @@ export default async function AdvDoFuturoPage() {
 	return (
 		<div className="col size-full items-center bg-[#161D24]">
 			<BannerCarouselRender id={BannerId.ADV_DO_FUTURO} />
-			<div className="wrapper pb-20 gap-40">
+			<div className="wrapper gap-40 pb-20">
 				<div className="container items-center px-0">
 					<AdvDoFuturoFilter items={categories} />
 				</div>
 				<div className="flex w-full justify-evenly">
-					<div className="col gap-10 items-center">
+					<div className="col items-center gap-10">
 						<p className="text-center font-bold text-xl uppercase ">
 							participe da nossa comunidade no whatsapp
 						</p>
 						<Whatsapp />
 					</div>
-					<div className="col gap-10 items-center">
+					<div className="col items-center gap-10">
 						<p className="text-center font-bold text-xl uppercase">
 							inscreva-se em nossa newsletter
 						</p>

@@ -21,7 +21,7 @@ const getProducts = async (id: CategoryIds): Promise<ProductList[]> => {
 
 const getSingleProductBySlug = cache(
 	async (urlkey: string) =>
-		await api.get<Product>(`${API_URL}/Products/IdEcommerce?UrlKey=${urlkey}`),
+		await api.get<Product>(`/Products/IdEcommerce?UrlKey=${urlkey}`),
 );
 
 const getFavouriteProduct = async () => {
@@ -34,7 +34,7 @@ const getFavouriteProduct = async () => {
 };
 
 const getSearchProductList = async ({ name }: { name: string }) =>
-	await api.get<Product[]>(`/Products/List?Name=${name}`, {
+	await api.get<ProductList[]>(`/Products/List?Name=${name}`, {
 		cacheable: true,
 		revalidate: 3600, // 1 Hour
 	});

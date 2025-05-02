@@ -25,7 +25,7 @@ const ProductCarousel = memo(
 					align: "center",
 					skipSnaps: true,
 				}}
-				className="flex w-full max-w-xs flex-col lg:max-w-4xl xl:max-w-5xl"
+				className="flex w-full min-w-75 max-w-xs flex-col lg:max-w-4xl xl:max-w-5xl"
 			>
 				<h1 className="mb-2 text-center font-bold text-3xl">{categoryName}</h1>
 				<CarouselContent className="md:flex md:justify-start">

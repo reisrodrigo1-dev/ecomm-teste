@@ -13,6 +13,7 @@ enum BannerId {
 	PASSEI = 15,
 	CONGRESS = 18,
 	ADV_DO_FUTURO = 18,
+	DEFENSORIA = 20,
 }
 
 export { BannerId };

@@ -17,6 +17,7 @@ import { ProductLabel } from "./product-label";
 import { categoryUrlKeysMap, FrontendType } from "@/constants/categories-data";
 import { toastData } from "@/constants/toast-data";
 import { Skeleton } from "@/components/ui/skeleton";
+import { HeartStraight } from "@phosphor-icons/react/dist/ssr";
 
 interface ProductCardProps {
 	product: ProductList;
@@ -115,13 +116,14 @@ const ProductCard = memo(({ product, className }: ProductCardProps) => {
 					{isLoading && <Spinner />}
 					{!isLoading && buyButtonText}
 				</Button>
-				<Button
-					className="rounded-full"
-					variant={"ghost"}
-					asChild
-				>
-					<Link href={route}>Saiba mais</Link>
-				</Button>
+				{false && (
+					<Button
+						variant={"ghost"}
+						className=""
+					>
+						<HeartStraight />
+					</Button>
+				)}
 			</CardFooter>
 		</Card>
 	);

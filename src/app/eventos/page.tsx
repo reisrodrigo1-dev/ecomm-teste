@@ -7,11 +7,16 @@ import {
 	buttonEventData,
 	categoriesEvent,
 } from "@/constants/events/events-data";
+import type { Metadata } from "next";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+	title: "Revisão Detona OAB",
+};
 
 export default function EventsPage() {
 	return (
-		<div className="col h-full items-center bg-gradient-to-br from-event-primary to-event-secondary">
+		<div className="col h-full min-h-screen w-full items-center bg-gradient-to-br from-event-primary to-event-secondary">
 			<BannerCarouselRender id={BannerId.EVENT} />
 			<div className="contain col w-max items-center justify-center gap-10 py-10">
 				<CategoryTabs

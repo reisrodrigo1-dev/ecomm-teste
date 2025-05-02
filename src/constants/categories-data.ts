@@ -15,12 +15,15 @@ enum CategoryIds {
 	OAB_EXAME_43 = 279,
 	OAB_EXAME_44 = 295,
 
-	// Public Contest
+	// PUBLIC CONTEST
 	CONT = 275,
 	CONT_TRIB = 139,
 	CONT_PROC = 140,
 	CONT_ENAM = 193,
 	CONT_ASS = 141,
+
+	// DEFENSORIAS PUBLICAS
+	DEFENSORIA = 294,
 
 	// OAB 2
 	OAB_2 = 161,

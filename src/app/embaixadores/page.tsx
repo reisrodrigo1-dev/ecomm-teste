@@ -1,6 +1,13 @@
 import { AmbassorCard } from "@/components/ambassor/ambassor-card";
 import { ambassorList, regions } from "@/constants/ambassors-data";
+import type { Metadata } from "next";
 import Image from "next/image";
+
+export const metadata: Metadata = {
+	title: "Embaixadores",
+	description:
+		"Precisando de um suporte para entender um pouco mais sobre os nossos cursos? Alguém que represente o MeuCurso em sua cidade e esteja preparado para lhe ajudar na sua rota de sucesso? Ou quem sabe aquele “cupom” de desconto especial?",
+};
 
 export default async function EmbaixadoresPage() {
 	return (

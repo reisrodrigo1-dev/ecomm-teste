@@ -1,5 +1,10 @@
 import { auth } from "@/auth";
-import { PROTECTED_ROUTES, REQUIRED_ORDER_ID_ROUTES } from "@/routes";
+import {
+	PROTECTED_ROUTES,
+	REDIRECT_ROUTES,
+	REQUIRED_ORDER_ID_ROUTES,
+} from "@/routes";
+import { getRedirect } from "@/services/service-redirect";
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 
@@ -9,8 +14,14 @@ export default auth(async (req) => {
 	const cookiesStore = cookies();
 	const orderId = (await cookiesStore).get("order-id");
 
+	// const redirects = await getRedirect();
+
+	const redirect = REDIRECT_ROUTES.find((r) => nextUrl.pathname === r.FromUrl);
+
 	const isCheckoutRoute = REQUIRED_ORDER_ID_ROUTES.includes(nextUrl.pathname);
 	const isPrivateRoute = PROTECTED_ROUTES.includes(nextUrl.pathname);
+
+	if (redirect) return NextResponse.redirect(new URL(redirect.ToUrl, nextUrl));
 
 	if (isCheckoutRoute && !orderId?.value)
 		return NextResponse.redirect(new URL("/", nextUrl));

@@ -23,9 +23,43 @@ const sora = Sora({
 });
 
 export const metadata: Metadata = {
-	title: { default: "MeuCurso", template: "%s | MeuCurso" },
+	title: {
+		default: "MeuCurso - Do seu jeito.  No seu tempo.",
+		template: "%s | MeuCurso",
+	},
 	description:
 		"Cursos para o Exame da OAB, Carreiras Jurídicas, Carreiras Públicas, Pós Graduação Jurídica certificada pelo MEC, Cursos de Extensão Profissional. Cursos Online e Presenciais em São Paulo",
+	metadataBase: new URL("https://meucurso.com.br"),
+	applicationName: "MeuCurso",
+	openGraph: {
+		siteName: "MeuCurso",
+		type: "website",
+		url: "https://meucurso.com.br",
+		description:
+			"Cursos para o Exame da OAB, Carreiras Jurídicas, Carreiras Públicas, Pós Graduação Jurídica certificada pelo MEC, Cursos de Extensão Profissional. Cursos Online e Presenciais em São Paulo",
+		title: "MeuCurso - Do seu jeito.  No seu tempo.",
+		images: [
+			{
+				url: "/metadata/preview_ecommerce.png",
+			},
+		],
+	},
+	alternates: {
+		canonical: "./",
+	},
+	robots: {
+		index: true,
+		follow: true,
+		nocache: false,
+		googleBot: {
+			index: true,
+			follow: true,
+			noimageindex: false,
+			"max-video-preview": -1,
+			"max-image-preview": "large",
+			"max-snippet": -1,
+		},
+	},
 };
 
 export const viewport: Viewport = {
