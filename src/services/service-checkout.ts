@@ -30,7 +30,7 @@ const checkoutCreditCard = async (data: PaymentCardRequest) => {
 
 	if (!OrderId) throw new Error("A OrderId não existe.");
 
-	return await api.post<unknown, PaymentBrainTreeRequest>(
+	return await api.post<Order, PaymentBrainTreeRequest>(
 		"/BIPEStore/ProcessPaymentBrainTree",
 		{
 			BillingAddressId: Number(AddressId),

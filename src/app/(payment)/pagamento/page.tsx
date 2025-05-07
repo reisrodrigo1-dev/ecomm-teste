@@ -2,6 +2,7 @@
 import { CheckoutTypeSelector } from "@/components/checkout/checkout-type-selector";
 import { BilletAddressWrapper } from "@/components/form/billet-address-wrapper";
 import { CreditCardFieldsWrapper } from "@/components/form/credit-card-fields-wrapper";
+import { CreditCardSuccessModal } from "@/components/payment/payment-success/credit-card-success-modal";
 import { PixModal } from "@/components/pix/pix-modal";
 import { Form } from "@/components/ui/form";
 import { toastData } from "@/constants/toast-data";
@@ -12,18 +13,67 @@ import {
 import { checkoutCreditCard, checkoutPix } from "@/services/service-checkout";
 import { useCart } from "@/store/cart-store";
 import { useCoupon } from "@/store/coupon-store";
-import { usePix } from "@/store/pix-store";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Barcode, CreditCard } from "@phosphor-icons/react/dist/ssr";
 import { useMutation } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect } from "react";
+import { useEffect, useState } from "react";
 
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 
+interface PaymentInfoInterface {
+	pixInfo?: {
+		ExpiresDate: string;
+		OrderId: number;
+		PaymentLink: string;
+		QrCodeImage: string;
+	};
+	creditCardInfo?: {
+		OrderId: number;
+	};
+	pixModalOpen: boolean;
+	creditCardModalOpen: boolean;
+}
+
 export default function CheckoutPage() {
-	const { info, setPixInfo, handleModalOpen, isModalOpen } = usePix();
+	const [paymentInfo, setPaymentInfo] = useState<PaymentInfoInterface>({
+		pixInfo: {
+			ExpiresDate: "",
+			OrderId: 0,
+			PaymentLink: "",
+			QrCodeImage: "",
+		},
+		creditCardInfo: {
+			OrderId: 0,
+		},
+		pixModalOpen: false,
+		creditCardModalOpen: false,
+	});
+
+	const handleOpenPixSuccessModal = (
+		data?: PaymentInfoInterface["pixInfo"],
+	) => {
+		if (!data) return setPaymentInfo({ ...paymentInfo, pixModalOpen: false });
+		return setPaymentInfo({
+			...paymentInfo,
+			pixModalOpen: true,
+			pixInfo: data,
+		});
+	};
+
+	const handleOpenCreditCardModal = (
+		data?: PaymentInfoInterface["creditCardInfo"],
+	) => {
+		if (!data)
+			return setPaymentInfo({ ...paymentInfo, creditCardModalOpen: false });
+		return setPaymentInfo({
+			...paymentInfo,
+			creditCardInfo: data,
+			creditCardModalOpen: true,
+		});
+	};
+
 	const { orderId: OrderId, resetCart, products } = useCart();
 	const { refresh, push } = useRouter();
 	const { Coupon, handlePixDiscount, isPixSelected: pixState } = useCoupon();
@@ -38,36 +88,27 @@ export default function CheckoutPage() {
 			qtyInstallment: "",
 			HolderName: "",
 			paymentMethod: "card",
-			cardType: "recurrent",
+			cardType: "credit",
 		},
 	});
 
 	const { mutateAsync: handleCardPayment } = useMutation({
 		mutationKey: ["card-checkout"],
-		mutationFn: async (data: PaymentCardRequest) => {
-			return await checkoutCreditCard(data);
-		},
+		mutationFn: async (data: PaymentCardRequest) =>
+			await checkoutCreditCard(data),
+		onSuccess: (res) => handleOpenCreditCardModal({ OrderId: res.OrderId }),
 		onError: (e) => {
-			if (e instanceof Error) {
-				return toast.error(e.message);
-			}
+			if (e instanceof Error) return toast.error(e.message);
 			return toast.error(toastData.checkout.error);
 		},
-		onSuccess: () => refresh(),
 	});
 
 	const { mutateAsync: handlePixPayment } = useMutation({
 		mutationKey: ["pix-checkout"],
-		mutationFn: async (data: PaymentPixRequest) => {
-			return await checkoutPix(data);
-		},
-
-		onSuccess: (res) => setPixInfo(res),
-
+		mutationFn: async (data: PaymentPixRequest) => await checkoutPix(data),
+		onSuccess: (res) => handleOpenPixSuccessModal(res),
 		onError: (e) => {
-			if (e instanceof Error) {
-				return toast.error(e.message);
-			}
+			if (e instanceof Error) return toast.error(e.message);
 			return toast.error(toastData.checkout.error);
 		},
 	});
@@ -77,6 +118,7 @@ export default function CheckoutPage() {
 
 		switch (data.paymentMethod) {
 			case "card":
+				if (data.cardType === "recurrent") break;
 				return handleCardPayment({
 					AddressId: data.AddressId,
 					Card: data,
@@ -84,11 +126,11 @@ export default function CheckoutPage() {
 					OrderId,
 				});
 
-			case "pix": {
+			case "pix":
 				return handlePixPayment({ OrderId });
-			}
 			case "billet":
-				console.log("boleto");
+				break;
+			default:
 				break;
 		}
 	};
@@ -111,7 +153,7 @@ export default function CheckoutPage() {
 				name="checkout-form"
 				className="col"
 			>
-				<div className="flex justify-between">
+				<div className="flex gap-5">
 					<CheckoutTypeSelector
 						register={form.register}
 						value="card"
@@ -121,13 +163,15 @@ export default function CheckoutPage() {
 						Icon={CreditCard}
 					/>
 
-					<CheckoutTypeSelector
-						register={form.register}
-						value="billet"
-						label="Boleto"
-						name="paymentMethod"
-						Icon={Barcode}
-					/>
+					{false && (
+						<CheckoutTypeSelector
+							register={form.register}
+							value="billet"
+							label="Boleto"
+							name="paymentMethod"
+							Icon={Barcode}
+						/>
+					)}
 
 					<CheckoutTypeSelector
 						register={form.register}
@@ -137,14 +181,19 @@ export default function CheckoutPage() {
 						img={{ name: "Icone pix", src: "/icons/pix.svg" }}
 					/>
 				</div>
-				<PixModal
-					handleOpen={handleModalOpen}
-					open={isModalOpen}
-					info={info}
-				/>
 				<CreditCardFieldsWrapper form={form} />
 				<BilletAddressWrapper form={form} />
 			</form>
+			<CreditCardSuccessModal
+				info={{ OrderId: paymentInfo.creditCardInfo?.OrderId }}
+				open={paymentInfo.creditCardModalOpen}
+				handleOpen={handleOpenCreditCardModal}
+			/>
+			<PixModal
+				handleOpen={handleOpenPixSuccessModal}
+				open={paymentInfo.pixModalOpen}
+				info={paymentInfo.pixInfo}
+			/>
 		</Form>
 	);
 }

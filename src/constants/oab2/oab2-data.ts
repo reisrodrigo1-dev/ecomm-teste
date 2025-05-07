@@ -90,7 +90,7 @@ const calendarOab2: Calendar[] = [
 		month: "Mar",
 		link: "teste",
 	},
-];
+]; // TODO colocar os coisos certos
 
 const categoryEnumOAB2 = [categoriesOab2.CURSOS, categoriesOab2.SIMULADOS];
 
