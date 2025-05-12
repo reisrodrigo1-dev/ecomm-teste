@@ -1,27 +1,24 @@
 "use client";
-import { List, MagnifyingGlass } from "@phosphor-icons/react/dist/ssr";
-import Image from "next/image";
 import Link from "next/link";
 import { Logo } from "../../../public/logo";
+import { MobileCourseSheet } from "@/components/mobile/mobile-course-sheet";
+import { MobileSearchBar } from "@/components/mobile/mobile-search-bar";
 
 const NavMobile = () => {
 	return (
-		<div className="flex w-full items-center justify-between">
-			<List
-				className="opacity-45"
-				size={24}
-			/>
-			<Link href="/">
-				<picture className="flex w-[175px] flex-1 items-center justify-center overflow-hidden dark:grayscale dark:invert">
+		<div className="relative flex w-full flex-row-reverse items-center justify-between">
+			<div className="relative">
+				<MobileSearchBar />
+			</div>
+			<Link
+				href="/"
+				className="z-10"
+			>
+				<picture className="flex w-[175px] items-center justify-center overflow-hidden dark:grayscale dark:invert">
 					<Logo />
 				</picture>
 			</Link>
-			<div className="flex items-center justify-end">
-				<MagnifyingGlass
-					className="text-accent-primary opacity-45"
-					size={24}
-				/>
-			</div>
+			<MobileCourseSheet />
 		</div>
 	);
 };

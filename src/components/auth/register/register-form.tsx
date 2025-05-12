@@ -40,7 +40,7 @@ const RegisterForm = (props: RegisterFormProps) => {
 					<RegisterSteps stepActive={step} />
 				</div>
 				{step === 1 && (
-					<div className="col w-full">
+					<div className="col w-full gap-4">
 						<InputFormCustom<RegisterSchemaType>
 							name={"name"}
 							control={form.control}
@@ -77,7 +77,7 @@ const RegisterForm = (props: RegisterFormProps) => {
 					</div>
 				)}
 				{step === 2 && (
-					<div className="col w-full">
+					<div className="col w-full gap-4">
 						<InputFormCustom<RegisterSchemaType>
 							name={"email"}
 							control={form.control}

@@ -18,9 +18,7 @@ const SubNavMenuChildRender = () => {
 		error,
 	} = useQuery({
 		queryKey: ["course-info"],
-		queryFn: async () => {
-			return await getCourseInfos();
-		},
+		queryFn: async () => await getCourseInfos(),
 	});
 
 	return (

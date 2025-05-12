@@ -1,10 +1,11 @@
 "use server";
 import { api } from "@/lib/api";
+import { cache } from "react";
 
 const getProductsCategoriesByUrlKey = async (urlkey: string) =>
 	await api.get<CategoryPage[]>(`/ProductCategories/List?UrlKey=${urlkey}`);
 
-const getCourseInfos = async (): Promise<Course[]> => {
+const getCourseInfos = cache(async () => {
 	const data = await api.get<Course[]>("/ProductCategories/List", {
 		cacheable: true,
 	});
@@ -30,7 +31,7 @@ const getCourseInfos = async (): Promise<Course[]> => {
 	});
 
 	return parentCategories;
-};
+});
 
 // Não entendi o código, só copiei do antigo ecommerce e implementei
 // Talvez tenha que ser feito uma refatoração do lado do bipe para deixar

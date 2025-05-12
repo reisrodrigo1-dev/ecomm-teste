@@ -5,6 +5,7 @@ const nextConfig: NextConfig = {
 	reactStrictMode: process.env.NODE_ENV === "development",
 	output: "standalone",
 	logging: {
+		incomingRequests: true,
 		fetches: {
 			fullUrl: true,
 		},
@@ -13,11 +14,11 @@ const nextConfig: NextConfig = {
 		remotePatterns: [
 			{
 				protocol: "https",
-				hostname: "*meucurso.com.br*",
+				hostname: "**meucurso.com.br*",
 			},
 			{
 				protocol: "http",
-				hostname: "*meucurso.com.br*",
+				hostname: "**meucurso.com.br*",
 			},
 			{
 				protocol: "https",

@@ -71,26 +71,38 @@ const oab2Slides = [
 const calendarOab2: Calendar[] = [
 	{
 		id: 1,
-		content: "Divulgação do gabarito definitivo e resultado preliminar.",
-		day: "12",
-		month: "Mar",
-		link: "teste",
+		content: "Realização da segunda fase (prova prático profissional)",
+		day: "15",
+		month: "Jun",
 	},
 	{
 		id: 2,
-		content: "Prazo recursal acerca do resultado preliminar da prova.",
-		day: "13 - 16",
-		month: "Mar",
-		link: "teste",
+		content:
+			"Divulgação do padrão de resposta preliminar da prova prático profissional",
+		day: "15",
+		month: "Jun",
 	},
 	{
 		id: 3,
-		content: "Decisão dos recursos e divulgação do resultado final.",
-		day: "27",
-		month: "Mar",
-		link: "teste",
+		content:
+			"Divulgação do padrão de resposta definitivo e do resultado preliminar da 2º fase (prova prático-profissinal)",
+		day: "08",
+		month: "Jul",
 	},
-]; // TODO colocar os coisos certos
+	{
+		id: 4,
+		content: "Prazo recursal acerca do resultado preliminar da 2º fase.",
+		day: "09 a 11",
+		month: "Jul",
+	},
+	{
+		id: 5,
+		content:
+			"Decisão dos recursos acerca do resultado preliminar e da divulgação do resultado final do Exame",
+		day: "23",
+		month: "Jul",
+	},
+];
 
 const categoryEnumOAB2 = [categoriesOab2.CURSOS, categoriesOab2.SIMULADOS];
 
