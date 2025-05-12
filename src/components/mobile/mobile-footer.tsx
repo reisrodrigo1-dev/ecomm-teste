@@ -39,7 +39,7 @@ const MobileFooter = () => {
 
 			<Button
 				variant={"link"}
-				onClick={!data?.user && handleLoginModalOpen}
+				onClick={!data?.user ? handleLoginModalOpen : () => {}}
 			>
 				{!data?.user && (
 					<p className="col text items-center justify-center gap-2">
