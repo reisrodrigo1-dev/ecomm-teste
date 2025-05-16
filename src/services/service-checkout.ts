@@ -1,12 +1,11 @@
 "use server";
 import { api } from "@/lib/api";
-import type { TPaymentType } from "@/lib/checkout-validation";
 import serviceSession from "@/services/service-session";
 
 const PAYMENT_BRAIN_TREE_ID = 2;
 
 interface PaymentResInterface {
-	type: TPaymentType;
+	type: PaymentType;
 	data: OpenPixResponse;
 }
 
@@ -56,6 +55,7 @@ const checkoutPix = async (
 const checkoutCreditCard = async (data: PaymentCardRequest) => {
 	const { AddressId, Card, Coupon, OrderId } = data;
 
+	if (!Card) throw new Error("O cartão não foi inserido.");
 	if (!OrderId) throw new Error("A OrderId não existe.");
 
 	return await api.post<Order, PaymentBrainTreeRequest>(

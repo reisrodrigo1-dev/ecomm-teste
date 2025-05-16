@@ -9,7 +9,7 @@ import {
 import Link from "next/link";
 import { Button } from "../ui/button";
 import { useModal } from "@/store/modal-store";
-import { STUDENT_AREA } from "@/constants/nav-constants.json";
+import info from "@/constants/nav-constants.json";
 import { useCart } from "@/store/cart-store";
 import { useSession } from "next-auth/react";
 
@@ -17,6 +17,7 @@ const MobileFooter = () => {
 	const { handleLoginModalOpen } = useModal();
 	const { data } = useSession();
 	const { products } = useCart();
+	const { STUDENT_AREA } = info;
 
 	return (
 		<div className="[&_a_button]:col fixed bottom-0 z-20 flex w-full justify-around border-neutral-700/20 border-t bg-background px-4 py-5 sm:hidden dark:border-neutral-700/70">

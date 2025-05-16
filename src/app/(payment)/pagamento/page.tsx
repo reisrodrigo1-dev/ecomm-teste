@@ -55,7 +55,7 @@ export default function CheckoutPage() {
 
 		onSuccess: ({ data, type }) => {
 			if (!data) return;
-			return handleOpenModal({ data, type: type.paymentMethod });
+			return handleOpenModal({ data, type });
 		},
 
 		onError: (e) => {

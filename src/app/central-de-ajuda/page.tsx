@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 	description: "Central de ajuda MeuCurso, encontre tudo o que precisa aqui!",
 };
 
-export default function CentralDeAjudaPage() {
+export default async function CentralDeAjudaPage() {
 	return (
 		<div className="col wrapper">
 			<div className="col items-center justify-center gap-10 px-4 transition-all duration-300">
