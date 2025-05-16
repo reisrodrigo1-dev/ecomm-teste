@@ -27,6 +27,8 @@ const ButtonLead = ({ captureLead, item }: ButtonLeadProps) => {
 				"_blank",
 				"noopener,noreferrer",
 			);
+
+		return;
 	};
 
 	return (

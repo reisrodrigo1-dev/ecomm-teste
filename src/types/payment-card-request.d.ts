@@ -1,11 +1,13 @@
 interface PaymentCardRequest {
-	Card: {
-		expireDate: string;
-	} & Pick<
-		PaymentBrainTreeRequest["Card"],
-		"CPF" | "CVV" | "HolderName" | "Number" | "qtyInstallment"
-	>;
-	AddressId: string | number;
-	OrderId?: number | null;
+	Card?:
+		| ({
+				expireDate: string;
+		  } & Pick<
+				PaymentBrainTreeRequest["Card"],
+				"CPF" | "CVV" | "HolderName" | "Number" | "qtyInstallment"
+		  >)
+		| null;
+	AddressId?: string | number | null;
+	OrderId: number;
 	Coupon?: string | null;
 }

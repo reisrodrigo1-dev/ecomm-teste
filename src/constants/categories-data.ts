@@ -30,12 +30,15 @@ enum CategoryIds {
 	OAB_2_MENTOR = 157,
 	OAB_2_SIM = 159,
 
+	// POS
+	POS = 3,
+	POS_EVENTS = 304,
+
 	// Misc
 
 	ASS = 288,
 	EBOOK = 220,
 	LIBR = 13,
-	POS = 3,
 	PRACT = 12,
 	SIM = 159,
 

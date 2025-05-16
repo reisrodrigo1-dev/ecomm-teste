@@ -33,7 +33,7 @@ const Blog = ({
 				<BlogRenderCards isDarkBackground={isDarkBackground} />
 			</Suspense>
 			<Link
-				className="group flex w-max items-center rounded-xl bg-accent p-4 font-bold text-xl transition-all duration-300 hover:bg-accent-foreground/10"
+				className="group flex w-max items-center rounded-xl bg-accent p-4 font-bold text-xl brightness-90 transition-all duration-300 hover:bg-accent-foreground/30"
 				href={meuCursoLinks.blog}
 				target="_blank"
 			>

@@ -10,16 +10,18 @@ const BlogRenderCards = async ({
 	const secondPosts = posts?.slice(1, 3);
 	return (
 		<div className="col size-full items-center gap-10 xl:h-[520px] xl:flex-row xl:items-start">
-			{firstPost && (
-				<BlogCard
-					isDarkBackground={isDarkBackground}
-					type="first"
-					content={firstPost.excerpt.rendered}
-					link={firstPost.slug}
-					title={firstPost.title.rendered}
-					image={firstPost.image}
-				/>
-			)}
+			<div className="xl:max-w-[600px] 2xl:max-w-none">
+				{firstPost && (
+					<BlogCard
+						isDarkBackground={isDarkBackground}
+						type="first"
+						content={firstPost.excerpt.rendered}
+						link={firstPost.slug}
+						title={firstPost.title.rendered}
+						image={firstPost.image}
+					/>
+				)}
+			</div>
 			<div className="col size-full items-center gap-5 xl:items-start">
 				{secondPosts?.map((post) => (
 					<BlogCard

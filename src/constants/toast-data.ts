@@ -14,7 +14,7 @@ const toastData = {
 	cart: {
 		error: {
 			duplicateItem: "O produto já está no carrinho.",
-			unlogged: "Faça login selecionar o item.",
+			unlogged: "Faça login para selecionar o item.",
 			noItems: "O carrinho está vazio.",
 		},
 		success: "Produto adicionado ao carrinho!",

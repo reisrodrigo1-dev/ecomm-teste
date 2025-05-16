@@ -30,17 +30,17 @@ const BlogCard = ({
 			target="_blank"
 			href={`${meuCursoLinks.blog}/${link}`}
 			className={cn(
-				"col h-full max-w-[600px] items-center gap-5 rounded-xl p-5 transition-all duration-200 hover:bg-accent-foreground/10 xl:items-start",
+				"col h-full max-w-[900px] items-center gap-5 rounded-xl p-5 transition-all duration-200 hover:bg-accent-foreground/10 xl:items-start",
 				type === "first" && "w-full gap-10 p-0 pb-5 sm:p-5",
 				type === "second" &&
-					"w-full p-0 pb-5 sm:p-5 xl:max-w-[700px] xl:flex-row xl:p-0 xl:pl-5",
+					"w-full p-0 pb-5 sm:p-5 xl:max-w-[750px] xl:flex-row xl:p-0 xl:pl-5 2xl:max-w-[900px]",
 			)}
 		>
 			<picture
 				className={cn(
-					"relative h-[200px] w-full overflow-hidden rounded-xl bg-neutral-300 shadow-black/20 shadow-md",
-					type === "first" && "md:w-[550px]",
-					type === "second" && "self-center lg:w-[550px] xl:size-[210px]",
+					"relative h-[200px] overflow-hidden rounded-xl bg-neutral-300 shadow-black/20 shadow-md",
+					type === "first" && "w-full",
+					type === "second" && "w-[550px] self-center 2xl:max-w-[600px]",
 				)}
 			>
 				<Image

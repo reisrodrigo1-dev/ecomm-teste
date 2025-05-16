@@ -16,15 +16,12 @@ import { useRouter } from "next/navigation";
 interface PixModalProps {
 	open: boolean;
 	handleOpen: () => void;
-	info?: {
-		OrderId: OpenPixResponse["OrderId"];
-		PaymentLink: OpenPixResponse["PaymentLink"];
-		QrCodeImage: OpenPixResponse["QrCodeImage"];
-		ExpiresDate: OpenPixResponse["ExpiresDate"];
-	};
+	info: OpenPixResponse;
 }
 
 const PixSuccessModal = ({ info, open, handleOpen }: PixModalProps) => {
+	if (!info.ExpiresDate || !info.PaymentLink || !info.QrCodeImage) return;
+
 	const { push } = useRouter();
 	const { resetCart } = useCart();
 

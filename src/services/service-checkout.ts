@@ -1,8 +1,36 @@
 "use server";
 import { api } from "@/lib/api";
+import type { TPaymentType } from "@/lib/checkout-validation";
 import serviceSession from "@/services/service-session";
 
 const PAYMENT_BRAIN_TREE_ID = 2;
+
+interface PaymentResInterface {
+	type: TPaymentType;
+	data: OpenPixResponse;
+}
+
+const paymentService = async ({
+	type,
+	data,
+}: Payment): Promise<PaymentResInterface> => {
+	if (!data?.OrderId) throw new Error();
+
+	switch (type) {
+		case "pix":
+			return {
+				type,
+				data: await checkoutPix({
+					OrderId: data.OrderId,
+					Coupon: data?.Coupon,
+				}),
+			};
+		case "card":
+			return { type, data: await checkoutCreditCard({ ...data }) };
+		default:
+			throw new Error("Algo inesperado aconteceu!");
+	}
+};
 
 const checkoutPix = async (
 	paymentRequest: PaymentPixRequest,
@@ -48,4 +76,4 @@ const checkoutCreditCard = async (data: PaymentCardRequest) => {
 	);
 };
 
-export { checkoutPix, checkoutCreditCard };
+export { checkoutPix, checkoutCreditCard, paymentService };

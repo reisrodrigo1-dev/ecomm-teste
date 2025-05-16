@@ -18,12 +18,12 @@ const ProductPage = ({ product }: ProductPageProps) => {
 				<div className="col w-max">
 					<section className="col justify-start gap-10">
 						<ProductAbout description={product.ShortDescription} />
-						{/* {product.DescriptionFileUrl && (
+						{product.DescriptionFileUrl && (
 							<ButtonLead
 								item={product}
-								captureLead={product.}
+								captureLead={product.ProductLeadCapture?.Active}
 							/>
-						)} */}
+						)}
 					</section>
 					{product.Teachers.length > 0 && (
 						<section className="col w-auto py-10">

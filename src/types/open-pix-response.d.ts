@@ -1,6 +1,6 @@
 interface OpenPixResponse {
 	OrderId: number;
-	PaymentLink: string;
-	QrCodeImage: string;
-	ExpiresDate: string;
+	PaymentLink?: string | null;
+	QrCodeImage?: string | null;
+	ExpiresDate?: string | null;
 }
