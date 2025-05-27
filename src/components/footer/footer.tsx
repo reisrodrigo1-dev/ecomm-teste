@@ -100,7 +100,7 @@ const Footer = () => {
 						/>
 					</div>
 				</section>
-				<hr className="my-5 w-full sm:my-10" />
+				<hr className="bg my-5 w-full border-white/70 sm:my-10" />
 				<section className="col flex-col-reverse items-center justify-between gap-10 text-xs sm:flex-row sm:items-end sm:gap-0">
 					<div className="flex gap-5 text-center">
 						<Link href="/politica-de-privacidade">Política de privacidade</Link>

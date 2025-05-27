@@ -7,8 +7,7 @@ import { priceBr } from "@/lib/utils";
 import serviceSession from "@/services/service-session";
 import { useCart } from "@/store/cart-store";
 import { useModal } from "@/store/modal-store";
-import { useProductTree } from "@/store/product-tree-store";
-import { SpinnerGap } from "@phosphor-icons/react/dist/ssr";
+import { SpinnerGapIcon } from "@phosphor-icons/react/dist/ssr";
 import { useState } from "react";
 import { toast } from "sonner";
 
@@ -53,7 +52,7 @@ const ProductCardFloating = ({ product }: ProductCardFloatingProps) => {
 						className={`text-xl hover:${buttonColor} transition-all duration-200 hover:brightness-75 ${buttonColor}`}
 					>
 						{!isLoading && buyButtonText}
-						{isLoading && <SpinnerGap className="animate-spin" />}
+						{isLoading && <SpinnerGapIcon className="animate-spin" />}
 					</Button>
 					<Sku SKU={product.SKU} />
 				</div>
@@ -73,7 +72,7 @@ const ProductCardFloating = ({ product }: ProductCardFloatingProps) => {
 						className={`text-xl hover:${buttonColor} transition-all duration-200 hover:brightness-75 ${buttonColor}`}
 					>
 						{!isLoading && buyButtonText}
-						{isLoading && <SpinnerGap className="animate-spin" />}
+						{isLoading && <SpinnerGapIcon className="animate-spin" />}
 					</Button>
 					<CourseAttributes
 						ProductEcommerceAttributes={product.ProductEcommerceAttributes}

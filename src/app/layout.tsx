@@ -87,6 +87,7 @@ export default function RootLayout({
 				<ContextWrapper>
 					<div className="col pointer-events-auto relative min-h-screen bg-background transition-colors duration-300">
 						<Header />
+
 						<main className="col relative flex-1 items-center ">
 							{children}
 							<ToggleSwitcher />

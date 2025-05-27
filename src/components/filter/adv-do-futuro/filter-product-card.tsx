@@ -1,5 +1,6 @@
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { Button } from "@/components/ui/button";
+import { buyButtonText } from "@/constants/products-data";
 import { HeartStraight } from "@phosphor-icons/react/dist/ssr";
 import Image from "next/image";
 import Link from "next/link";
@@ -30,7 +31,7 @@ const FilterProductCard = ({ product }: FilterProductCardProps) => {
 				</div>
 				<div className="flex items-center justify-between">
 					<Button className="w-max rounded-full bg-accent-primary p-3">
-						Matricule-se
+						{buyButtonText}
 					</Button>
 
 					{false && (

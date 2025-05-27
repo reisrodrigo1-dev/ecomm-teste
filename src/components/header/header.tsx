@@ -18,7 +18,7 @@ const Header = async () => {
 	}
 
 	return (
-		<header className="fixed top-2 z-30 self-center rounded-full border-white/5 bg-popover-foreground/75 py-4 backdrop-blur-lg dark:bg-popover/75">
+		<header className="z-30 w-full self-center border-white/5 bg-popover py-4 backdrop-blur-lg *:text-black dark:bg-popover/75 dark:*:text-white">
 			<Nav />
 		</header>
 	);

@@ -1,6 +1,9 @@
 import { ProductCard } from "@/components/product/card/product-card";
 import { cn } from "@/lib/utils";
-import { getSearchProductList } from "@/services/service-products";
+import {
+	getSearchProductList,
+	registerSearch,
+} from "@/services/service-products";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
@@ -13,7 +16,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
 
 	if (!query) return notFound();
 
-	const data = await getSearchProductList({ name: query });
+	const data = await getSearchProductList({ search: query });
 
 	return (
 		<div className="wrapper my-10 flex justify-center">

@@ -1,7 +1,7 @@
 "use client";
 import { priceBr } from "@/lib/utils";
 import { useCart } from "@/store/cart-store";
-import { ShoppingCart } from "@phosphor-icons/react/dist/ssr";
+import { ShoppingCart, ShoppingCartIcon } from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
 import { type ReactNode, useEffect } from "react";
 import { Button } from "../ui/button";
@@ -30,7 +30,7 @@ const CartSheet = ({ children }: CartSheetProps) => {
 			<SheetContent className="col gap-0 p-0">
 				<SheetHeader className="border-b border-b-gray-400/20 p-6">
 					<SheetTitle className="flex items-center gap-4">
-						<ShoppingCart
+						<ShoppingCartIcon
 							size={24}
 							weight="fill"
 							className="text-accent-primary"
@@ -48,8 +48,8 @@ const CartSheet = ({ children }: CartSheetProps) => {
 				<div className="col flex-1 items-center gap-3 overflow-auto p-3">
 					{products.map((items) => (
 						<CartProductCard
-							product={items}
 							key={items.SKU}
+							product={items}
 						/>
 					))}
 

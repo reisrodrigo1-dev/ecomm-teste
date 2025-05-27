@@ -1,4 +1,4 @@
-import { Files } from "@phosphor-icons/react/dist/ssr";
+import { Files, FilesIcon } from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
 
 interface CalendarProps {
@@ -7,7 +7,7 @@ interface CalendarProps {
 
 const Calendar = ({ calendar }: CalendarProps) => {
 	return (
-		<div className="w-full divide-y divide-amber-400 rounded-2xl bg-neutral-400/30 p-4">
+		<div className="w-full divide-y divide-amber-400 rounded-2xl bg-neutral-100/40 p-4">
 			{calendar.map((item) => (
 				<div
 					key={item.id}
@@ -18,11 +18,11 @@ const Calendar = ({ calendar }: CalendarProps) => {
 							{item.day} / {item.month}
 						</span>
 					</div>
-					<p className="text-muted-foreground">{item.content}</p>
+					<p className="text-white/90">{item.content}</p>
 					<div className="flex flex-1 items-end justify-end">
 						{item.link && (
 							<Link href={item.link}>
-								<Files size={48} />
+								<FilesIcon size={48} />
 							</Link>
 						)}
 					</div>

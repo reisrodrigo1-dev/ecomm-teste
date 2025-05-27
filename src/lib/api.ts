@@ -5,110 +5,111 @@ import { cache } from "react";
 type AuthType = "server" | "session" | undefined;
 
 const getToken = cache(async () => {
-	const res = await fetch(`${API_URL}/api/login`, {
-		method: "POST",
-		body: JSON.stringify({
-			Email: "lucas.martins@meucurso.com.br",
-			Password: "M3ucUrc0@5yEAp1",
-		}),
-		headers: {
-			"Content-Type": "application/json",
-		},
-	});
+  const res = await fetch(`${API_URL}/api/login`, {
+    method: "POST",
+    body: JSON.stringify({
+      Email: "lucas.martins@meucurso.com.br",
+      Password: "M3ucUrc0@5yEAp1",
+    }),
+    headers: {
+      "Content-Type": "application/json",
+    },
+  });
 
-	const data = await res.json();
-	return data.Token as string;
+  const data = await res.json();
+  return data.Token as string;
 });
 
 const query = cache(
-	async <TResponse = unknown>(
-		url: RequestInfo | URL,
-		option: {
-			cacheable?: boolean;
-			auth?: AuthType;
-			init?: RequestInit;
-			revalidate: number;
-		} = { cacheable: false, revalidate: 3600 },
-	): Promise<TResponse> => {
-		if (url.toString().charAt(0) !== "/") throw new Error("Malformed URL path");
+  async <TResponse = unknown>(
+    url: RequestInfo | URL,
+    option: {
+      cacheable?: boolean;
+      auth?: AuthType;
+      init?: RequestInit;
+      revalidate: number;
+    } = { cacheable: false, revalidate: 3600 }
+  ): Promise<TResponse> => {
+    if (url.toString().charAt(0) !== "/") throw new Error("Malformed URL path");
 
-		const { cacheable, init, auth, revalidate } = option;
+    const { cacheable, init, auth, revalidate } = option;
 
-		let token: string | null = null;
+    let token: string | null = null;
 
-		switch (auth) {
-			case "session": {
-				const session = await serviceSession();
-				token = session?.user.Token ?? null;
-				break;
-			}
-			case "server":
-				token = await getToken();
-				break;
+    switch (auth) {
+      case "session": {
+        const session = await serviceSession();
+        token = session?.user.Token ?? null;
+        break;
+      }
+      case "server":
+        token = await getToken();
+        break;
 
-			default:
-				token = await getToken();
-				break;
-		}
+      default:
+        token = await getToken();
+        break;
+    }
 
-		const res = await fetch(`${API_URL}${url}`, {
-			...init,
-			headers: {
-				"Content-Type": "application/json",
-				...(token && { Authorization: `Bearer ${token}` }),
-				...init?.headers,
-			},
-			cache: cacheable ? "force-cache" : "default",
-			next: { revalidate },
-		});
+    const res = await fetch(`${API_URL}${url}`, {
+      ...init,
+      headers: {
+        "Content-Type": "application/json",
+        ...(token && { Authorization: `Bearer ${token}` }),
+        ...init?.headers,
+      },
+      cache: cacheable ? "force-cache" : "default",
+      next: { revalidate },
+    });
 
-		if (!res.ok) {
-			const errorText = await res.text();
-			throw new Error(`Request failed [${res.status}]: ${errorText}`);
-		}
+    if (!res.ok) {
+      const errorText = await res.text();
+      throw new Error(`Request failed [${res.status}]: ${errorText}`);
+    }
 
-		if (!res.headers.get("content-type")) return undefined as TResponse;
+    if (!res.headers.get("content-type")) return undefined as TResponse;
 
-		return await res.json();
-	},
+    return await res.json();
+  }
 );
 
 const makeRequest =
-	(method: RequestInit["method"]) =>
-	<TResponse = unknown, TBody = Record<string, unknown>>(
-		url: RequestInfo | URL,
-		body?: TBody | null,
-	) =>
-		query<TResponse>(url, {
-			init: {
-				method,
-				body: body && JSON.stringify(body),
-			},
-			cacheable: false,
-			revalidate: 3600,
-			auth: "session",
-		});
+  (method: RequestInit["method"]) =>
+  <TResponse = unknown, TBody = Record<string, unknown>>(
+    url: RequestInfo | URL,
+    body?: TBody | null,
+    auth: "session" | "server" = "session"
+  ) =>
+    query<TResponse>(url, {
+      init: {
+        method,
+        body: body && JSON.stringify(body),
+      },
+      cacheable: false,
+      revalidate: 3600,
+      auth,
+    });
 
 export const api = {
-	get: <TResponse = unknown>(
-		url: RequestInfo | URL,
-		option: {
-			cacheable?: boolean | undefined;
-			revalidate?: number;
-			auth?: "server" | "session";
-		} = {
-			cacheable: false,
-			revalidate: 3600,
-		},
-	) =>
-		query<TResponse>(url, {
-			revalidate: option.revalidate ?? 3600,
-			cacheable: option.cacheable ?? false,
-			auth: option.auth,
-			init: { method: "GET" },
-		}),
-	post: makeRequest("POST"),
-	delete: makeRequest("DELETE"),
-	put: makeRequest("PUT"),
-	patch: makeRequest("PATCH"),
+  get: <TResponse = unknown>(
+    url: RequestInfo | URL,
+    option: {
+      cacheable?: boolean | undefined;
+      revalidate?: number;
+      auth?: "server" | "session";
+    } = {
+      cacheable: false,
+      revalidate: 3600,
+    }
+  ) =>
+    query<TResponse>(url, {
+      revalidate: option.revalidate ?? 3600,
+      cacheable: option.cacheable ?? false,
+      auth: option.auth,
+      init: { method: "GET" },
+    }),
+  post: makeRequest("POST"),
+  delete: makeRequest("DELETE"),
+  put: makeRequest("PUT"),
+  patch: makeRequest("PATCH"),
 };

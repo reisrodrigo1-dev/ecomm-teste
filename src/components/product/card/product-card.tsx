@@ -17,7 +17,7 @@ import { ProductLabel } from "./product-label";
 import { categoryUrlKeysMap, FrontendType } from "@/constants/categories-data";
 import { toastData } from "@/constants/toast-data";
 import { Skeleton } from "@/components/ui/skeleton";
-import { HeartStraight } from "@phosphor-icons/react/dist/ssr";
+import { HeartStraightIcon } from "@phosphor-icons/react/dist/ssr";
 
 interface ProductCardProps {
 	product: ProductList;
@@ -121,7 +121,7 @@ const ProductCard = memo(({ product, className }: ProductCardProps) => {
 						variant={"ghost"}
 						className=""
 					>
-						<HeartStraight />
+						<HeartStraightIcon />
 					</Button>
 				)}
 			</CardFooter>

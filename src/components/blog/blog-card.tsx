@@ -38,9 +38,9 @@ const BlogCard = ({
 		>
 			<picture
 				className={cn(
-					"relative h-[200px] overflow-hidden rounded-xl bg-neutral-300 shadow-black/20 shadow-md",
+					"relative h-[200px] overflow-hidden rounded-xl bg-neutral-300 shadow-black/20 shadow-md ",
 					type === "first" && "w-full",
-					type === "second" && "w-[550px] self-center 2xl:max-w-[600px]",
+					type === "second" && "w-full self-center 2xl:max-w-[600px]",
 				)}
 			>
 				<Image

@@ -1,5 +1,6 @@
 "use client";
 import { CheckoutProductCard } from "@/components/checkout/checkout-product-card";
+import { CouponSurprise } from "@/components/coupon/coupon-surprise";
 import { useCart } from "@/store/cart-store";
 import { useCoupon } from "@/store/coupon-store";
 import { useEffect } from "react";
@@ -20,6 +21,7 @@ export default function CarrinhoPage() {
 					key={product.SKU}
 				/>
 			))}
+			<CouponSurprise />
 		</div>
 	);
 }
