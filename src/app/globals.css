@@ -284,6 +284,7 @@
 	* {
 		@apply border-border outline-ring/50;
 	}
+
 	body {
 		@apply bg-background text-foreground;
 	}
@@ -296,5 +297,37 @@
 	html body[data-scroll-locked] {
 		overflow: visible !important;
 		margin-right: 0 !important;
+	}
+
+	.interpolation-teacher {
+		interpolate-size: allow-keywords;
+		height: 50px;
+		overflow: hidden;
+		transition: height .2s ease;
+		text-overflow: ellipsis;
+	}
+
+	.interpolation-teacher[data-open="true"] {
+		height: auto;
+	}
+
+	.navbar-top {
+		background-color: transparent;
+		color: black;
+		padding: 20px;
+		position: relative;
+		z-index: 1;
+	}
+
+	.navbar-fixed {
+		position: fixed;
+		top: 0;
+		left: 0;
+		width: 100%;
+		background-color: #333;
+		color: white;
+		padding: 10px 20px;
+		z-index: 999;
+		box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
 	}
 }

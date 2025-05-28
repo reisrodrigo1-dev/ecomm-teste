@@ -9,9 +9,10 @@ import {
 } from "@/components/ui/popover";
 import serviceSession from "@/services/service-session";
 import { PopoverArrow, PopoverPortal } from "@radix-ui/react-popover";
+import { useSession } from "next-auth/react";
 
-const ButtonUser = async () => {
-	const session = await serviceSession();
+const ButtonUser = () => {
+	const { data: session } = useSession();
 	return (
 		<Popover>
 			<PopoverTrigger asChild>

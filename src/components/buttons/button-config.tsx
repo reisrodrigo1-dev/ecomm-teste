@@ -16,7 +16,7 @@ import { Gear } from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
 import { Suspense } from "react";
 
-const ButtonConfig = async () => {
+const ButtonConfig = () => {
 	// const session = await serviceSession();
 
 	return (

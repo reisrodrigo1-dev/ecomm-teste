@@ -3,7 +3,7 @@ import {
 	HoverCardContent,
 	HoverCardTrigger,
 } from "@/components/ui/hover-card";
-import { CaretDown, CaretRight } from "@phosphor-icons/react/dist/ssr";
+import { CaretDownIcon } from "@phosphor-icons/react/dist/ssr";
 import { memo } from "react";
 import { SubNavMenuChildRender } from "./navigation-menu-render";
 
@@ -16,7 +16,7 @@ const CoursesMenu = memo(() => {
 			>
 				<HoverCardTrigger asChild>
 					<h2 className="group flex items-center gap-1 font-semibold">
-						Cursos <CaretDown weight="bold" />
+						Cursos <CaretDownIcon weight="bold" />
 					</h2>
 				</HoverCardTrigger>
 				<HoverCardContent

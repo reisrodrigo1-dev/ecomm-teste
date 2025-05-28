@@ -1,6 +1,6 @@
 import { headers } from "next/headers";
-import { Nav } from "../nav/nav";
 import { NavMobile } from "../nav/nav-mobile";
+import NavbarWithScroll from "@/components/nav/nav-bar";
 
 const Header = async () => {
 	const header = await headers();
@@ -17,11 +17,7 @@ const Header = async () => {
 		);
 	}
 
-	return (
-		<header className="z-30 w-full self-center border-white/5 bg-popover py-4 backdrop-blur-lg *:text-black dark:bg-popover/75 dark:*:text-white">
-			<Nav />
-		</header>
-	);
+	return <NavbarWithScroll />;
 };
 
 export { Header };

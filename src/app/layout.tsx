@@ -7,6 +7,7 @@ import { ToggleSwitcher } from "@/components/ui/toggle-switcher";
 import { ContextWrapper } from "@/context/context-wrapper";
 import { GoogleTagManager } from "@next/third-parties/google";
 import { Header } from "../components/header/header";
+import Navbar from "@/components/header/header-test";
 
 const openSans = Inter({
 	weight: ["300", "400", "500", "600", "700", "800"],

@@ -44,7 +44,7 @@ const TeacherCard = ({ teacher, openOverView }: TeacherCardProps) => {
 			</div>
 			<p
 				data-open={openOverView}
-				className="line-clamp-2 data-[open=true]:line-clamp-none"
+				className="interpolation-teacher"
 			>
 				{teacher.About ?? "O professor não possui resumo..."}
 			</p>
