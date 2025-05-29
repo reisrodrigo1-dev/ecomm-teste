@@ -6,12 +6,14 @@ ARG API_ECOMM_PREFIX
 ARG AUTH_SECRET
 ARG NEXT_PUBLIC_NEXTAUTH_URL
 ARG NEXT_PUBLIC_CAPTCHA_KEY
+ARG PORT
 
 # Set Env
 ENV API_ECOMM_PREFIX $API_ECOMM_PREFIX
 ENV AUTH_SECRET $AUTH_SECRET
 ENV NEXT_PUBLIC_NEXTAUTH_URL $NEXT_PUBLIC_NEXTAUTH_URL
 ENV NEXT_PUBLIC_CAPTCHA_KEY $NEXT_PUBLIC_CAPTCHA_KEY
+ENV PORT $PORT
 
 # Install dependencies only when needed
 FROM base AS deps
@@ -71,9 +73,7 @@ COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
 
 USER nextjs
 
-EXPOSE 3001
-
-ENV PORT=3001
+EXPOSE $PORT
 
 # server.js is created by next build from the standalone output
 # https://nextjs.org/docs/pages/api-reference/config/next-config-js/output
