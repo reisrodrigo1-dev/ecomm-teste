@@ -30,7 +30,7 @@ jobs:
         uses: docker/build-push-action@v6
         with:
           platforms: linux/amd64
-          tags: ${{ secrets.DOCKERHUB_USERNAME }}/${{ vars.CONTAINER_NAME }}:latest
+          tags: meucurso/${{ vars.CONTAINER_NAME }}:latest
           push: true
           cache-from: type=registry,ref=${{ secrets.DOCKERHUB_USERNAME }}/${{ vars.CONTAINER_NAME }}:latest
           cache-to: type=inline
