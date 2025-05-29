@@ -37,3 +37,4 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 - [x] checkout page
 - [x] implement cart logic
 - [x] Update tailwind
+- [ ] Finish docker CI/CD
