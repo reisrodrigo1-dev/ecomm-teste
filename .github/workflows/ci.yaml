@@ -26,6 +26,9 @@ jobs:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
+      - name: Teste
+        uses: echo ${{ env.CONTAINER_NAME }}
+
       - name: Build and Push
         uses: docker/build-push-action@v6
         with:
