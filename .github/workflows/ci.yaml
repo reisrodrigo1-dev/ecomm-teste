@@ -2,7 +2,7 @@ name: Docker publish
 
 on:
   push:
-    branches: [main]
+    branches: [production, hml]
 
 env:
   API_ECOMM_PREFIX: https://apiecommerce.meucurso.com.br
