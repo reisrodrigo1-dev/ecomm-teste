@@ -1,8 +1,6 @@
 import { BannerCarouselRender } from "@/components/banner/banner-carousel-render";
 import { Blog } from "@/components/blog/blog";
-import { ProductCarousel } from "@/components/product/carousel/product-carousel";
 import { ProductCarouselRender } from "@/components/product/carousel/product-carousel-render";
-import { CategoryTabs } from "@/components/tabs/category-tabs";
 import { BannerId } from "@/constants/banners-data";
 import { CategoryIds } from "@/constants/categories-data";
 import type { Metadata } from "next";

@@ -1,9 +1,8 @@
 "use client";
 import { Button } from "@/components/ui/button";
-import { MagnifyingGlass } from "@phosphor-icons/react";
 import { SearchIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useState, type FormEvent } from "react";
+import { type FormEvent, useState } from "react";
 
 interface MobileSearchBarProps {}
 

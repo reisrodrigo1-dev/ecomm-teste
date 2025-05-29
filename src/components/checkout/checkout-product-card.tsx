@@ -1,10 +1,10 @@
 "use client";
+import { productGroup } from "@/constants/products-data";
 import { isPmg, priceBr } from "@/lib/utils";
 import { useCart } from "@/store/cart-store";
 import { X } from "lucide-react";
 import Image from "next/image";
 import { Button } from "../ui/button";
-import { productGroup } from "@/constants/products-data";
 
 interface CheckoutProductCardProps {
 	product: Product;

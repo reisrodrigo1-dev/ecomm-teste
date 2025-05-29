@@ -11,8 +11,7 @@ import type { TCheckoutSchema } from "@/lib/checkout-validation";
 import { getAddress } from "@/services/service-address";
 import { SelectValue } from "@radix-ui/react-select";
 import { useQuery } from "@tanstack/react-query";
-import { useSession } from "next-auth/react";
-import { type Control, FieldValues, type Path } from "react-hook-form";
+import type { Control, Path } from "react-hook-form";
 
 interface InputSelectAddressProps {
 	control: Control<TCheckoutSchema>;

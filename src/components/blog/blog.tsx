@@ -1,9 +1,9 @@
 import { meuCursoLinks } from "@/constants/links";
+import { cn } from "@/lib/utils";
 import Link from "next/link";
 import { Suspense } from "react";
 import { BlogRenderCards } from "./blog-render-cards";
 import { BlogSkeleton } from "./blog-skeleton";
-import { cn } from "@/lib/utils";
 
 interface BlogProps {
 	title?: string;

@@ -3,10 +3,14 @@ import { DiscountBadge } from "@/components/price/discount-badge";
 import { Price } from "@/components/price/price";
 import { Spinner } from "@/components/special/spinner";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
+import { Skeleton } from "@/components/ui/skeleton";
+import { categoryUrlKeysMap } from "@/constants/categories-data";
 import { buyButtonText, colorMap } from "@/constants/products-data";
+import { toastData } from "@/constants/toast-data";
 import { cn } from "@/lib/utils";
 import serviceSession from "@/services/service-session";
 import { useCart } from "@/store/cart-store";
+import { HeartStraightIcon } from "@phosphor-icons/react/dist/ssr";
 import Image from "next/image";
 import Link from "next/link";
 import { memo, useState } from "react";
@@ -14,10 +18,6 @@ import { toast } from "sonner";
 import { Button } from "../../ui/button";
 import { Card, CardContent, CardFooter, CardHeader } from "../../ui/card";
 import { ProductLabel } from "./product-label";
-import { categoryUrlKeysMap, FrontendType } from "@/constants/categories-data";
-import { toastData } from "@/constants/toast-data";
-import { Skeleton } from "@/components/ui/skeleton";
-import { HeartStraightIcon } from "@phosphor-icons/react/dist/ssr";
 
 interface ProductCardProps {
 	product: ProductList;

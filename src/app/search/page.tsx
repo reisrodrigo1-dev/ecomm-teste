@@ -1,9 +1,6 @@
 import { ProductCard } from "@/components/product/card/product-card";
 import { cn } from "@/lib/utils";
-import {
-	getSearchProductList,
-	registerSearch,
-} from "@/services/service-products";
+import { getSearchProductList } from "@/services/service-products";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 

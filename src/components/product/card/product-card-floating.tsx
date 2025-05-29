@@ -1,6 +1,6 @@
 "use client";
-import { CourseAttributes } from "@/components/pages/attributes/course-attributes";
 import { Sku } from "@/components/SKU/sku";
+import { CourseAttributes } from "@/components/pages/attributes/course-attributes";
 import { Button } from "@/components/ui/button";
 import { buyButtonText, colorMap } from "@/constants/products-data";
 import { priceBr } from "@/lib/utils";

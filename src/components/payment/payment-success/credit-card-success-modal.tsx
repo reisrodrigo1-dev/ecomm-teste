@@ -1,7 +1,6 @@
 import {
 	Dialog,
 	DialogContent,
-	DialogDescription,
 	DialogFooter,
 	DialogHeader,
 	DialogTitle,
@@ -55,7 +54,10 @@ const CreditCardSuccessModal = ({
 				</div>
 
 				<DialogFooter className="col gap-5 sm:flex-col">
-					<Link href={"/"} className="flex w-max items-center gap-5 rounded-lg bg-background px-5 py-2 text-lg transition-all duration-200 hover:brightness-90">
+					<Link
+						href={"/"}
+						className="flex w-max items-center gap-5 rounded-lg bg-background px-5 py-2 text-lg transition-all duration-200 hover:brightness-90"
+					>
 						<ArrowLeft size={24} />
 						Voltar para a tela inicial
 					</Link>

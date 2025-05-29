@@ -1,8 +1,6 @@
-import { Skeleton } from "@/components/ui/skeleton";
 import { SIZE_BANNER } from "@/constants/banners-data";
 import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useState } from "react";
 
 interface BannerProps {
 	src: string;

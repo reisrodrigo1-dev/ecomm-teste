@@ -7,7 +7,6 @@ import {
 	DialogHeader,
 	DialogPortal,
 	DialogTitle,
-	DialogTrigger,
 } from "@/components/ui/dialog";
 import { useModal } from "@/store/modal-store";
 import type { ReactNode } from "react";

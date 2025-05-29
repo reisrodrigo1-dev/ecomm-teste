@@ -1,8 +1,8 @@
 "use client";
-import Link from "next/link";
-import { Logo } from "../../../public/logo";
 import { MobileCourseSheet } from "@/components/mobile/mobile-course-sheet";
 import { MobileSearchBar } from "@/components/mobile/mobile-search-bar";
+import Link from "next/link";
+import { Logo } from "../../../public/logo";
 
 const NavMobile = () => {
 	return (

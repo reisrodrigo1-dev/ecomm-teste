@@ -1,11 +1,10 @@
 import { ProductCarousel } from "@/components/product/carousel/product-carousel";
-import { ProductCarouselRender } from "@/components/product/carousel/product-carousel-render";
 import { ProfessorBanner } from "@/components/teacher/professor-page/professor-banner";
+import { getProfessorByUrl } from "@/services/service-professor";
 // import { ProfessorHeader } from "@/components/professor/professor-header";
 import type { Metadata } from "next";
 import { cache } from "react";
 import sanitize from "sanitize-html";
-import { getProfessorByUrl } from "@/services/service-professor";
 
 interface ProfessorDetailProps {
 	params: Promise<{ url: string }>;

@@ -1,12 +1,11 @@
 "use server";
 
-import serviceSession from "@/services/service-session";
-import { cache } from "react";
-import { createId } from "@paralleldrive/cuid2";
-import { api } from "@/lib/api";
 import type { CategoryIds } from "@/constants/categories-data";
+import { api } from "@/lib/api";
 import { removeDuplicateProducts } from "@/lib/utils";
+import serviceSession from "@/services/service-session";
 import { cookies } from "next/headers";
+import { cache } from "react";
 
 const getProducts = async (id: CategoryIds): Promise<ProductList[]> => {
   const response = await api.get<ProductList[]>(

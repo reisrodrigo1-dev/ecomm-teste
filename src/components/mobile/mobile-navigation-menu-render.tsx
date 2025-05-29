@@ -5,9 +5,8 @@ import {
 	AccordionItem,
 	AccordionTrigger,
 } from "@/components/ui/accordion";
-import { Button } from "@/components/ui/button";
 import { getCourseInfos } from "@/services/service-categories";
-import { CaretRight, SpinnerGap } from "@phosphor-icons/react/dist/ssr";
+import { SpinnerGap } from "@phosphor-icons/react/dist/ssr";
 import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
 

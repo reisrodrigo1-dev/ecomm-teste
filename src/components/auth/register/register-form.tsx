@@ -2,7 +2,6 @@
 import { RegisterSteps } from "@/components/auth/register/register-steps";
 import { InputFormCustom } from "@/components/form/input/input-form-custom";
 import { Captcha } from "@/components/special/captcha";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Form } from "@/components/ui/form";
 import { type RegisterSchemaType, registerSchema } from "@/lib/form-validation";

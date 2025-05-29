@@ -1,7 +1,7 @@
 import { PaymentButton } from "@/components/payment/payment-button";
+import { memo } from "react";
 import { PaymentCoupon } from "./payment-coupon";
 import { PaymentDetails } from "./payment-details";
-import { memo } from "react";
 
 const PaymentCard = memo(() => {
 	return (

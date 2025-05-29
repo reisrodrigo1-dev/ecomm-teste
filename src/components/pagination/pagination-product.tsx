@@ -73,7 +73,7 @@ const PaginationProduct = ({
 					<PaginationPrevious
 						href="#"
 						onClick={(e) => handleNavigationClick(e, currentPage - 1)}
-						className={`text-white border-white/20 hover:bg-white/10 ${currentPage === 1 ? "pointer-events-none opacity-50" : ""}`}
+						className={`border-white/20 text-white hover:bg-white/10 ${currentPage === 1 ? "pointer-events-none opacity-50" : ""}`}
 					/>
 				</PaginationItem>
 

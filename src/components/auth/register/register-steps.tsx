@@ -21,7 +21,7 @@ const RegisterSteps = ({ stepActive }: RegisterStepsProps) => {
 			<Badge
 				className={cn(
 					stepActive !== 2 && badgeVariants({ variant: "secondary" }),
-					"z-10 bg-secondary px-4 py-2 text-nowrap",
+					"z-10 text-nowrap bg-secondary px-4 py-2",
 					stepActive === 2 && "bg-accent-primary",
 				)}
 			>

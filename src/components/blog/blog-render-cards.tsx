@@ -1,6 +1,5 @@
 import { fetchBlog } from "@/services/service-blog";
 import { BlogCard } from "./blog-card";
-import { cn } from "@/lib/utils";
 
 const BlogRenderCards = async ({
 	isDarkBackground,

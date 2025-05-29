@@ -1,70 +1,69 @@
 "use server";
-import { API_URL } from "@/env";
 import { api } from "@/lib/api";
 import serviceSession from "@/services/service-session";
 import { cookies } from "next/headers";
 import { cache } from "react";
 
 const deleteCartItem = async ({
-  orderId,
-  sku,
+	orderId,
+	sku,
 }: {
-  orderId: number;
-  sku: string;
+	orderId: number;
+	sku: string;
 }) => {
-  const session = await serviceSession();
+	const session = await serviceSession();
 
-  if (!session) throw new Error("Unauthorizedyy");
+	if (!session) throw new Error("Unauthorizedyy");
 
-  await api.delete(
-    `/BIPEStore/DeleteFromCart?OrderId=${orderId}&SKU=${sku}` // TODO Objeto não está sendo deletado OrderId - 39271, SKU - COMBOGABDET43
-  );
+	await api.delete(
+		`/BIPEStore/DeleteFromCart?OrderId=${orderId}&SKU=${sku}`, // TODO Objeto não está sendo deletado OrderId - 39271, SKU - COMBOGABDET43
+	);
 };
 
 const addCartItemService = async (item: CartProductRequest) => {
-  const session = await serviceSession();
+	const session = await serviceSession();
 
-  return await api.post<Order>("/BIPEStore/AddToCart", {
-    CustomerId: session?.user.CustomerId,
-    Children: [item],
-  });
+	return await api.post<Order>("/BIPEStore/AddToCart", {
+		CustomerId: session?.user.CustomerId,
+		Children: [item],
+	});
 };
 
 const fetchCartItems = cache(async (): Promise<Order | undefined> => {
-  const session = await serviceSession();
-  const cookiesStore = await cookies();
-  if (!session) return;
+	const session = await serviceSession();
+	const cookiesStore = await cookies();
+	if (!session) return;
 
-  const res = await api.get<Order>(
-    `/BIPEStore/GetLatestOrderEcommerce?CustomerId=${session.user.CustomerId}`,
-    { auth: "session" }
-  );
+	const res = await api.get<Order>(
+		`/BIPEStore/GetLatestOrderEcommerce?CustomerId=${session.user.CustomerId}`,
+		{ auth: "session" },
+	);
 
-  if (res.OrderId)
-    cookiesStore.set({ name: "order-id", value: res.OrderId.toString() });
+	if (res.OrderId)
+		cookiesStore.set({ name: "order-id", value: res.OrderId.toString() });
 
-  return res;
+	return res;
 });
 
 const getInstallments = async ({
-  orderId,
-  coupon,
+	orderId,
+	coupon,
 }: {
-  orderId: number;
-  coupon: string;
+	orderId: number;
+	coupon: string;
 }) => {
-  const session = await serviceSession();
+	const session = await serviceSession();
 
-  if (!session) throw new Error("Unauthorized");
+	if (!session) throw new Error("Unauthorized");
 
-  const addressId = session?.user.StudentAddress.find(
-    (item) => item.MainAddress
-  )?.StudentAddressId;
+	const addressId = session?.user.StudentAddress.find(
+		(item) => item.MainAddress,
+	)?.StudentAddressId;
 
-  return await api.get<InstallmentFetch[]>(
-    `/BIPEStore/ListInstallments?OrderId=${orderId}&Coupon=${coupon}&PaymentOperatorId=9&PaymentMethodId=2&StudentAddressId=${addressId}`,
-    { auth: "session" }
-  );
+	return await api.get<InstallmentFetch[]>(
+		`/BIPEStore/ListInstallments?OrderId=${orderId}&Coupon=${coupon}&PaymentOperatorId=9&PaymentMethodId=2&StudentAddressId=${addressId}`,
+		{ auth: "session" },
+	);
 };
 
 export { getInstallments, deleteCartItem, fetchCartItems, addCartItemService };

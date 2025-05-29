@@ -1,9 +1,9 @@
 "use client";
 import { CustomTooltip } from "@/components/tooltip/custom-tooltip";
 import { Button } from "@/components/ui/button";
+import { useModal } from "@/store/modal-store";
 import { User } from "lucide-react";
 import DATA from "../../constants/nav-constants.json";
-import { useModal } from "@/store/modal-store";
 
 interface ButtonLoginProps {}
 

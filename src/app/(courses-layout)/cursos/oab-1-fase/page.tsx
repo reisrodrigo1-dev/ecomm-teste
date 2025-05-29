@@ -4,11 +4,7 @@ import { CourseCta } from "@/components/courses/course-cta";
 import { ProductCarouselRender } from "@/components/product/carousel/product-carousel-render";
 import { CategoryTabs } from "@/components/tabs/category-tabs";
 import { BannerId } from "@/constants/banners-data";
-import {
-	categoriesOab,
-	categoryEnumOAB,
-	oabVideos,
-} from "@/constants/oab/oab-data";
+import { categoryEnumOAB, oabVideos } from "@/constants/oab/oab-data";
 import type { Metadata } from "next";
 
 import { Suspense } from "react";

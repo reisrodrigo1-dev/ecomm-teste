@@ -1,8 +1,6 @@
 "use server";
-
-import { API_URL } from "@/env";
-import serviceSession from "./service-session";
 import { api } from "@/lib/api";
+import serviceSession from "./service-session";
 
 const captureLeadService = async ({ SKU }: { SKU: string }) => {
 	const session = await serviceSession();

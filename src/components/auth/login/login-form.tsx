@@ -15,6 +15,7 @@ import { useLogin } from "@/services/client/service-auth-client";
 import { useCart } from "@/store/cart-store";
 import { useModal } from "@/store/modal-store";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 
@@ -30,6 +31,7 @@ const LoginForm = () => {
 	const { fetchCartItems } = useCart();
 	const { handleLoginModalOpen } = useModal();
 	const { refresh } = useRouter();
+	const { update } = useSession();
 
 	const handleLogin = async (data: LoginSchemaType) => {
 		const { success, data: credentials } = loginSchema.safeParse(data);
@@ -43,7 +45,10 @@ const LoginForm = () => {
 				refresh();
 				handleLoginModalOpen();
 				await fetchCartItems();
-			} catch {}
+			} catch {
+			} finally {
+				await update();
+			}
 		}
 	};
 

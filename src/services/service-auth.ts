@@ -27,6 +27,8 @@ const login = async (value: APISignInSchema) =>
 		redirect: false,
 	});
 
-const logout = async () => await signOut();
+const logout = async () => {
+	await signOut({ redirect: false });
+};
 
 export { signInService, login, logout };

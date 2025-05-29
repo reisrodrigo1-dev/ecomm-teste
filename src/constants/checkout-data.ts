@@ -1,7 +1,3 @@
-import type { TCheckoutSchema } from "@/lib/checkout-validation";
-import type { HTMLInputTypeAttribute } from "react";
-import type { Control, Path } from "react-hook-form";
-
 const cardBrandType = {
 	electron: /^(4026|417500|4405|4508|4844|4913|4917)\d+$/,
 	maestro: /^(5018|5020|5038|5612|5893|6304|6759|6761|6762|6763|0604|6390)\d+$/,

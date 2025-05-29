@@ -37,7 +37,7 @@ const TeacherCarousel = ({ teachers }: TeacherCarouselProps) => {
 			>
 				{teachers.map((item) => (
 					<CarouselItem
-						className={cn("", teachers.length >= 3 && "basis-1/3")}
+						className={cn(teachers.length >= 3 && "basis-1/3")}
 						key={item.TeacherId}
 						onClick={() => handleOpen(item.TeacherId)}
 					>

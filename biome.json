@@ -34,6 +34,9 @@
 			},
 			"nursery": {
 				"useSortedClasses": "info"
+			},
+			"correctness": {
+				"noUnusedImports": "error"
 			}
 		}
 	},

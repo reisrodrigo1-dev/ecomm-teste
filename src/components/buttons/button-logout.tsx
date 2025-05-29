@@ -1,15 +1,21 @@
 "use client";
 import { Button } from "@/components/ui/button";
-import { logout } from "@/services/service-auth";
 import { useCart } from "@/store/cart-store";
-import { SignOut } from "@phosphor-icons/react/dist/ssr";
+import { SignOutIcon } from "@phosphor-icons/react/dist/ssr";
+import { useSession } from "next-auth/react";
+import { signOut } from "next-auth/react";
 
 const ButtonLogout = () => {
 	const { resetCart } = useCart();
+	const { update } = useSession();
 
 	const logoutHandle = async () => {
-		logout();
-		resetCart();
+		try {
+			resetCart();
+			await signOut({ redirect: false });
+		} catch {}
+
+		await update();
 	};
 
 	return (
@@ -20,7 +26,7 @@ const ButtonLogout = () => {
 			onClick={logoutHandle}
 		>
 			<div className="mx-2 flex w-full items-center justify-between gap-5">
-				<SignOut size={24} />
+				<SignOutIcon size={24} />
 				<span className="text-xs">Sair da conta</span>
 			</div>
 		</Button>

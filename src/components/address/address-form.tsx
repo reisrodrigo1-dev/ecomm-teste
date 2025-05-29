@@ -7,8 +7,8 @@ import { Form } from "@/components/ui/form";
 import { toastData } from "@/constants/toast-data";
 import { formatCEP } from "@/lib/formatters";
 import {
-	registerAddressValidation,
 	type TRegisterAddressValidation,
+	registerAddressValidation,
 } from "@/lib/register-address-validation";
 import {
 	getAddressDetails,

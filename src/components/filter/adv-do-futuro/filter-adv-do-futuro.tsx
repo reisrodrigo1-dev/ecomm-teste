@@ -1,7 +1,7 @@
 "use client";
-import { useCallback, useState, useMemo } from "react";
-import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useCallback, useMemo, useState } from "react";
+import { useForm } from "react-hook-form";
 
 import {
 	categoriesFilter,
@@ -9,6 +9,8 @@ import {
 } from "@/constants/adv-do-futuro-data";
 
 import { FilterProductCard } from "@/components/filter/adv-do-futuro/filter-product-card";
+import { PaginationProduct } from "@/components/pagination/pagination-product";
+import { Checkbox } from "@/components/ui/checkbox";
 import {
 	Form,
 	FormControl,
@@ -16,12 +18,10 @@ import {
 	FormItem,
 	FormLabel,
 } from "@/components/ui/form";
-import { Checkbox } from "@/components/ui/checkbox";
 import {
 	type FilterSchema,
 	filterValidation,
 } from "@/lib/validation/filter-validation";
-import { PaginationProduct } from "@/components/pagination/pagination-product";
 
 const PRODUCTS_PER_PAGE = 6; // Definir quantos produtos por página
 

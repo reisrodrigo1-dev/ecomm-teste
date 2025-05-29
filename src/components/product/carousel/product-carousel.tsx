@@ -32,7 +32,7 @@ const ProductCarousel = memo(
 					{products.map((item) => (
 						<CarouselItem
 							className={cn(
-								"flex basis-1/1 justify-center min-w-75",
+								"flex min-w-75 basis-1/1 justify-center",
 								products.length === 2 && "lg:basis-1/2",
 								products.length >= 3 && "lg:basis-1/3",
 							)}

@@ -1,4 +1,4 @@
-import { Files, FilesIcon } from "@phosphor-icons/react/dist/ssr";
+import { FilesIcon } from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
 
 interface CalendarProps {

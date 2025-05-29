@@ -1,4 +1,4 @@
-import { productGroup, productType } from "@/constants/products-data";
+import { productGroup } from "@/constants/products-data";
 import { type ClassValue, clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
 

@@ -1,7 +1,6 @@
+import { ProductListError } from "@/components/product/errors/product-list-error";
 import { getProducts } from "@/services/service-products";
 import { ProductCarousel } from "./product-carousel";
-import Link from "next/link";
-import { ProductListError } from "@/components/product/errors/product-list-error";
 
 interface ProductCarouselRenderProps {
 	category: number;

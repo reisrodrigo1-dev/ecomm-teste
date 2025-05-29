@@ -1,6 +1,5 @@
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
-import { Progressbar } from "@/components/ui/progress-bar";
 import { useTimer } from "react-timer-hook";
 
 interface CouponSurpriseProps {

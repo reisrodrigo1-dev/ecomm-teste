@@ -1,6 +1,3 @@
-import { fetchBlog } from "@/services/service-blog";
-import { Suspense } from "react";
-import { Spinner } from "../special/spinner";
 import { Blog } from "./blog";
 
 const BlogRender = ({ title }: { title?: string }) => {

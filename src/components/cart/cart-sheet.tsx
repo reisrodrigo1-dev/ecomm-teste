@@ -1,9 +1,9 @@
 "use client";
 import { priceBr } from "@/lib/utils";
 import { useCart } from "@/store/cart-store";
-import { ShoppingCart, ShoppingCartIcon } from "@phosphor-icons/react/dist/ssr";
+import { ShoppingCartIcon } from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
-import { type ReactNode, useEffect } from "react";
+import type { ReactNode } from "react";
 import { Button } from "../ui/button";
 import {
 	Sheet,

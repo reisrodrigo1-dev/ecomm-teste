@@ -2,12 +2,7 @@ import { cn } from "@/lib/utils";
 import type { Icon } from "@phosphor-icons/react/dist/lib/types";
 import Image from "next/image";
 import type { InputHTMLAttributes } from "react";
-import type {
-	FieldValues,
-	Path,
-	RegisterOptions,
-	UseFormRegister,
-} from "react-hook-form";
+import type { FieldValues, Path, UseFormRegister } from "react-hook-form";
 
 interface CheckoutTypeSelectorProps<T extends FieldValues>
 	extends InputHTMLAttributes<HTMLInputElement> {

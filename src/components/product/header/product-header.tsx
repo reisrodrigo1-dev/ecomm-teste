@@ -1,9 +1,5 @@
 import { BreadcrumbsProduct } from "@/components/breadcrumbs/breadcrumbs-product";
-import {
-	categoryCourseUrl,
-	categoryTitle,
-	categoryUrlKeysMap,
-} from "@/constants/categories-data";
+import { categoryCourseUrl, categoryTitle } from "@/constants/categories-data";
 import { colorMap } from "@/constants/products-data";
 import { cn } from "@/lib/utils";
 import type { HTMLAttributes } from "react";

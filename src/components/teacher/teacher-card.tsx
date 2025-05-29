@@ -1,10 +1,7 @@
 "use client";
-import { CustomTooltip } from "@/components/tooltip/custom-tooltip";
-import { Book, BookOpen, BookOpenText } from "@phosphor-icons/react/dist/ssr";
 import { ChevronDown } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
 
 interface TeacherCardProps {
 	teacher: Teacher;

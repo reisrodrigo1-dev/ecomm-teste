@@ -4,9 +4,9 @@ import { ProductCarouselRender } from "@/components/product/carousel/product-car
 import { MotivesToBuyCard } from "@/components/special/motives-to-buy-card";
 import { CategoryTabs } from "@/components/tabs/category-tabs";
 import { BannerId } from "@/constants/banners-data";
+import { CategoryIds } from "@/constants/categories-data";
 import { categoriesHome } from "@/constants/home/home-data";
 import { motivesToBuy } from "@/constants/motives-to-buy-data";
-import { CategoryIds } from "@/constants/categories-data";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {

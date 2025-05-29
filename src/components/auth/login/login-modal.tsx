@@ -1,5 +1,6 @@
 "use client";
 import { LoginForm } from "@/components/auth/login/login-form";
+import { Button } from "@/components/ui/button";
 import { useModal } from "@/store/modal-store";
 import type { ReactNode } from "react";
 import {
@@ -11,7 +12,6 @@ import {
 	DialogTitle,
 	DialogTrigger,
 } from "../../ui/dialog";
-import { Button } from "@/components/ui/button";
 
 const LoginModal = ({ children }: { children?: ReactNode }) => {
 	const { isLoginModalOpen, handleLoginModalOpen, handleRegisterModalOpen } =

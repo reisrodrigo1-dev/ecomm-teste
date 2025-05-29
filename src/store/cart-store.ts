@@ -1,3 +1,4 @@
+import { productGroup } from "@/constants/products-data";
 import { toastData } from "@/constants/toast-data";
 import { isPmg } from "@/lib/utils";
 import {
@@ -12,7 +13,6 @@ import { toast } from "sonner";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import { useCoupon } from "./coupon-store";
-import { productGroup } from "@/constants/products-data";
 
 const useCart = create<Cart>()(
 	persist(

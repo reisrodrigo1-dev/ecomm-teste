@@ -1,6 +1,4 @@
 "use client";
-
-import { Button } from "@/components/ui/button";
 import { SheetClose } from "@/components/ui/sheet";
 import { categoryUrlKeysMap } from "@/constants/categories-data";
 import { productGroup } from "@/constants/products-data";

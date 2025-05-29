@@ -1,6 +1,5 @@
 "use server";
 import { addressTypeId } from "@/constants/address-data";
-import { API_URL } from "@/env";
 import { api } from "@/lib/api";
 import type { TRegisterAddressValidation } from "@/lib/register-address-validation";
 import serviceSession from "@/services/service-session";
