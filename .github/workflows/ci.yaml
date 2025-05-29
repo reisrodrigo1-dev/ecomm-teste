@@ -60,7 +60,7 @@ jobs:
             # Autenticar no Docker Hub (se necessário)
             echo ${{ secrets.DOCKERHUB_TOKEN }} | docker login -u ${{ secrets.DOCKERHUB_USERNAME }} --password-stdin
 
-            Parar e remover o container existente (se houver)
+            # Parar e remover o container existente (se houver)
             docker stop ${{ vars.CONTAINER_NAME }} || true
             docker rm ${{ vars.CONTAINER_NAME }} || true
 
