@@ -27,21 +27,21 @@ jobs:
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
       - name: Teste
-        run: echo ${{ env.CONTAINER_NAME }}
+        run: echo ${{ vars.CONTAINER_NAME }}
 
       - name: Build and Push
         uses: docker/build-push-action@v6
         with:
           platforms: linux/amd64
-          tags: ${{ secrets.DOCKERHUB_USERNAME }}/${{ env.CONTAINER_NAME }}:latest
+          tags: ${{ secrets.DOCKERHUB_USERNAME }}/${{ vars.CONTAINER_NAME }}:latest
           push: true
-          cache-from: type=registry,ref=${{ secrets.DOCKERHUB_USERNAME }}/${{ env.CONTAINER_NAME }}:latest
+          cache-from: type=registry,ref=${{ secrets.DOCKERHUB_USERNAME }}/${{ vars.CONTAINER_NAME }}:latest
           cache-to: type=inline
           build-args: |
-            API_ECOMM_PREFIX=${{ env.API_ECOMM_PREFIX }}
+            API_ECOMM_PREFIX=${{ vars.API_ECOMM_PREFIX }}
             AUTH_SECRET=${{ secrets.AUTH_SECRET }}
-            NEXT_PUBLIC_NEXTAUTH_URL=${{ env.NEXT_PUBLIC_NEXTAUTH_URL }}
-            NEXT_PUBLIC_CAPTCHA_KEY=${{ env.NEXT_PUBLIC_CAPTCHA_KEY }}
+            NEXT_PUBLIC_NEXTAUTH_URL=${{ vars.NEXT_PUBLIC_NEXTAUTH_URL }}
+            NEXT_PUBLIC_CAPTCHA_KEY=${{ vars.NEXT_PUBLIC_CAPTCHA_KEY }}
           secrets: |
             "github_token=${{ secrets.GITHUB_TOKEN }}"
 
@@ -64,19 +64,19 @@ jobs:
             echo ${{ secrets.DOCKERHUB_TOKEN }} | docker login -u ${{ secrets.DOCKERHUB_USERNAME }} --password-stdin
 
             Parar e remover o container existente (se houver)
-            docker stop ${{ env.CONTAINER_NAME }} || true
-            docker rm ${{ env.CONTAINER_NAME }} || true
+            docker stop ${{ vars.CONTAINER_NAME }} || true
+            docker rm ${{ vars.CONTAINER_NAME }} || true
 
             # Puxar a nova imagem
-            docker pull ${{ secrets.DOCKERHUB_USERNAME }}/${{ env.CONTAINER_NAME }}:latest
+            docker pull ${{ secrets.DOCKERHUB_USERNAME }}/${{ vars.CONTAINER_NAME }}:latest
 
             # Executar o novo container
             docker run -d \
-              --name ${{ env.CONTAINER_NAME }} \
-              -p ${{ env.PORT }}:${{ env.PORT }} \
-              -e API_ECOMM_PREFIX=${{ env.API_ECOMM_PREFIX }} \
+              --name ${{ vars.CONTAINER_NAME }} \
+              -p ${{ vars.PORT }}:${{ vars.PORT }} \
+              -e API_ECOMM_PREFIX=${{ vars.API_ECOMM_PREFIX }} \
               -e AUTH_SECRET=${{ secrets.AUTH_SECRET }} \
-              -e NEXT_PUBLIC_NEXTAUTH_URL=${{ env.NEXT_PUBLIC_NEXTAUTH_URL }} \
-              -e NEXT_PUBLIC_CAPTCHA_KEY=${{ env.NEXT_PUBLIC_CAPTCHA_KEY }} \
+              -e NEXT_PUBLIC_NEXTAUTH_URL=${{ vars.NEXT_PUBLIC_NEXTAUTH_URL }} \
+              -e NEXT_PUBLIC_CAPTCHA_KEY=${{ vars.NEXT_PUBLIC_CAPTCHA_KEY }} \
               --restart unless-stopped \
-              ${{ secrets.DOCKERHUB_USERNAME }}/${{ env.CONTAINER_NAME }}:latest
+              ${{ secrets.DOCKERHUB_USERNAME }}/${{ vars.CONTAINER_NAME }}:latest
