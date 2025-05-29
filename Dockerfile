@@ -9,10 +9,10 @@ ARG NEXT_PUBLIC_CAPTCHA_KEY
 ARG PORT
 
 # Set Env
-ENV API_ECOMM_PREFIX = $API_ECOMM_PREFIX
-ENV NEXT_PUBLIC_NEXTAUTH_URL = $NEXT_PUBLIC_NEXTAUTH_URL
-ENV NEXT_PUBLIC_CAPTCHA_KEY = $NEXT_PUBLIC_CAPTCHA_KEY
-ENV PORT = $PORT
+ENV API_ECOMM_PREFIX $API_ECOMM_PREFIX
+ENV NEXT_PUBLIC_NEXTAUTH_URL $NEXT_PUBLIC_NEXTAUTH_URL
+ENV NEXT_PUBLIC_CAPTCHA_KEY $NEXT_PUBLIC_CAPTCHA_KEY
+ENV PORT $PORT
 
 # Install dependencies only when needed
 FROM base AS deps
@@ -71,8 +71,6 @@ COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
 
 USER nextjs
-
-RUN echo $PORT
 
 EXPOSE $PORT
 
