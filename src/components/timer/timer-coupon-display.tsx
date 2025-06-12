@@ -3,11 +3,7 @@ import { memo } from "react";
 import { Progressbar } from "../ui/progress-bar";
 import { useCoupon } from "@/store/coupon-store";
 
-interface TimerCouponDisplayProps {
-	message?: string;
-}
-
-const TimerCouponDisplay = ({ message }: TimerCouponDisplayProps) => {
+const TimerCouponDisplay = () => {
 	const {
 		timerTotalSeconds,
 		timerMinutes,
