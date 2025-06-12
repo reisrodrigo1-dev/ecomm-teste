@@ -6,50 +6,45 @@ import { useCoupon } from "@/store/coupon-store";
 import { useMutation } from "@tanstack/react-query";
 import { useSession } from "next-auth/react";
 import { redirect, usePathname } from "next/navigation";
-import { memo, useRef, useState } from "react";
+import { memo } from "react";
 import { toast } from "sonner";
-import { TimerCoupon, type TimerCouponRef } from "../timer/timer-coupon";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
+import { TimerCoupon } from "@/components/timer/timer-coupon-display";
 
 const PaymentCoupon = memo(() => {
 	const path = usePathname();
 	const session = useSession();
-
 	const { products, orderId } = useCart();
-	const { setCoupon, resetCoupon } = useCoupon();
-
-	const [startTimer, setStartTimer] = useState<boolean>(false);
-	const [couponName, setCouponName] = useState("");
-
-	// Create ref for TimerCoupon
-	const timerRef = useRef<TimerCouponRef>(null);
-
-	// Function returns the discount value directly by the back-end
-	const loggedCoupon = async () =>
-		await couponService({
-			orderId: orderId ?? 0,
-			coupon: couponName,
-		});
+	const {
+		setCoupon,
+		resetCoupon,
+		couponName,
+		DiscountAmount,
+		startTimer,
+		restartTimer,
+		isTimerRunning,
+	} = useCoupon();
 
 	const handleStartTimer = () => {
-		if (startTimer) timerRef.current?.restart();
-
-		if (!startTimer) {
-			setStartTimer(true);
-			timerRef.current?.start();
+		if (isTimerRunning) {
+			restartTimer(1, resetCoupon); // 1 minuto, reseta cupom quando expira
+		} else {
+			startTimer(1, resetCoupon); // 1 minuto, reseta cupom quando expira
 		}
 	};
 
 	const { mutateAsync: setCouponMutation, isPending } = useMutation({
 		mutationKey: ["set-coupon"],
-		mutationFn: async () => {
-			const discount = await loggedCoupon();
-			setCoupon({ DiscountAmount: discount, Coupon: couponName });
-		},
-		onSuccess: () => {
+		mutationFn: async () =>
+			await couponService({
+				orderId: orderId ?? 0,
+				coupon: couponName,
+			}),
+		onSuccess: (discount: number) => {
+			setCoupon({ DiscountAmount: discount, couponName });
+			handleStartTimer(); // Inicia o timer automaticamente
 			toast.success("Cupom aplicado!");
-			handleStartTimer();
 		},
 		onError: () => {
 			toast.error("Cupom indisponível");
@@ -60,7 +55,6 @@ const PaymentCoupon = memo(() => {
 		if (products.length > 0) {
 			return setCouponMutation();
 		}
-
 		return toast.error("Não há produtos no carrinho.");
 	};
 
@@ -68,11 +62,9 @@ const PaymentCoupon = memo(() => {
 		if (products.length > 0) {
 			return redirect("/pagamento");
 		}
-
 		if (session.status === "unauthenticated") {
 			return toast.error("Faça login para continuar a compra!");
 		}
-
 		return toast.error("Não há produtos no carrinho.");
 	};
 
@@ -83,13 +75,13 @@ const PaymentCoupon = memo(() => {
 					className="placeholder:text-gray-400 focus:outline-1 focus:ring-1"
 					placeholder="cupom"
 					value={couponName}
-					onChange={(e) => setCouponName(e.target.value)}
+					onChange={(e) =>
+						setCoupon({ DiscountAmount, couponName: e.target.value })
+					}
 				/>
-				<TimerCoupon
-					ref={timerRef}
-					callback={resetCoupon}
-					maxTime={1}
-				/>
+
+				<TimerCoupon />
+
 				<Button
 					variant={"outline"}
 					type="button"
@@ -100,7 +92,6 @@ const PaymentCoupon = memo(() => {
 					{isPending && <Spinner />}
 					Inserir cupom
 				</Button>
-
 				<Button
 					className="w-full bg-accent-primary hover:bg-accent-primary/85"
 					onClick={handleNextStep}

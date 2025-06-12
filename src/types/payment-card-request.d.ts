@@ -9,5 +9,5 @@ interface PaymentCardRequest {
 		| null;
 	AddressId?: string | number | null;
 	OrderId: number;
-	Coupon?: string | null;
+	couponName?: string | null;
 }

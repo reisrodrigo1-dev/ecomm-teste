@@ -8,11 +8,11 @@ interface CheckoutProductsListProps {}
 
 const CheckoutProductsList = (props: CheckoutProductsListProps) => {
 	const { products } = useCart();
-	const { resetCoupon, Coupon } = useCoupon();
+	const { resetCoupon, couponName } = useCoupon();
 
 	// biome-ignore lint/correctness/useExhaustiveDependencies: <explanation>
 	useEffect(() => {
-		if (Coupon) {
+		if (couponName) {
 			resetCoupon();
 		}
 	}, []);

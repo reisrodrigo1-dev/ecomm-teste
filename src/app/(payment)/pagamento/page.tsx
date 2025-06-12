@@ -33,7 +33,11 @@ interface PaymentInfoInterface {
 
 export default function CheckoutPage() {
 	const { orderId: OrderId, products } = useCart();
-	const { Coupon, handlePixDiscount, isPixSelected: pixState } = useCoupon();
+	const {
+		couponName,
+		handlePixDiscount,
+		isPixSelected: pixState,
+	} = useCoupon();
 
 	const [paymentInfo, setPaymentInfo] = useState<PaymentInfoInterface>({
 		data: { OrderId: 0 },
@@ -86,7 +90,7 @@ export default function CheckoutPage() {
 				AddressId: data.paymentMethod === "card" ? data.AddressId : null,
 				Card: data.paymentMethod === "card" ? { ...data } : null,
 				OrderId,
-				Coupon,
+				couponName,
 			},
 		});
 	};

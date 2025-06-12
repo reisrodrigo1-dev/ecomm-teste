@@ -32,12 +32,12 @@ const InputInstallments = ({
 	placeholder,
 }: InputInstallmentsProps) => {
 	const { orderId } = useCart();
-	const { Coupon } = useCoupon();
+	const { couponName } = useCoupon();
 
 	const { data, isLoading } = useFetch<InstallmentFetch[]>({
 		key: "installments",
 		// biome-ignore lint/style/noNonNullAssertion: <explanation>
-		fn: () => getInstallments({ orderId: orderId!, coupon: Coupon }),
+		fn: () => getInstallments({ orderId: orderId!, coupon: couponName }),
 	});
 
 	return (

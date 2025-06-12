@@ -2,6 +2,6 @@ interface PaymentPixRequest {
 	BillingAddressId?: number;
 	ShippingAddressId?: number;
 	OrderId: number;
-	Coupon?: string | null;
+	couponName?: string | null;
 	OrderShippingPackage?: any[];
 }

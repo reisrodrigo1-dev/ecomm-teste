@@ -7,14 +7,14 @@ import { useEffect } from "react";
 
 export default function CarrinhoPage() {
 	const { products } = useCart();
-	const { resetCoupon, Coupon } = useCoupon();
+	const { resetCoupon, couponName } = useCoupon();
 
 	// biome-ignore lint/correctness/useExhaustiveDependencies: <explanation>
 	useEffect(() => {
-		if (Coupon) resetCoupon();
+		if (couponName) resetCoupon();
 	}, []);
 	return (
-		<div className="col gap-4 text-primary">
+		<div className="col relative gap-4 text-primary">
 			{products.map((product) => (
 				<CheckoutProductCard
 					product={product}
