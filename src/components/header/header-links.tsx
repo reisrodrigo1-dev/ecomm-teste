@@ -17,6 +17,7 @@ const HeaderLinks = () => {
 					<Link
 						href={item.link}
 						target={item.target}
+						prefetch
 					>
 						{item.text}
 					</Link>
