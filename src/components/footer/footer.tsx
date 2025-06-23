@@ -1,22 +1,16 @@
 import { RaSeal } from "@/components/special/ra-seal";
 import {
-	about,
+	aboutHelp,
 	contacstArray,
 	help,
 	onlineAttendantArray,
 	presencialAttendantArray,
 } from "@/constants/help-data";
-import { socialLinks } from "@/constants/links";
 import data from "@/constants/nav-constants.json";
-import {
-	FacebookLogo,
-	InstagramLogo,
-	TwitterLogo,
-	YoutubeLogo,
-} from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
 import { Logo } from "../../../public/logo";
 import { FooterInfoColumn } from "./footer-info-column";
+import { SocialLinks } from "@/components/special/social-links";
 
 const Footer = () => {
 	return (
@@ -24,54 +18,17 @@ const Footer = () => {
 			<div className="col contain max-w- py-10">
 				<section className="col w-full justify-between gap-20 sm:flex-row md:gap-0">
 					<div className="col items-center justify-center gap-2">
-						<Link
-							href={"/"}
-							className=""
-						>
-							<Logo className="grayscale invert" />
-						</Link>
+						<Logo className="invert" />
 						<div className="flex w-full items-center justify-evenly">
-							<Link
-								target="_blank"
-								href={socialLinks.instagram}
-							>
-								<InstagramLogo
-									size={24}
-									className="hover:brightness-75"
-								/>
-							</Link>
-							<Link
-								target="_blank"
-								href={socialLinks.facebook}
-							>
-								<FacebookLogo
-									size={24}
-									className="hover:brightness-75"
-								/>
-							</Link>
-							<Link
-								target="_blank"
-								href={socialLinks.twitter}
-							>
-								<TwitterLogo
-									size={24}
-									className="hover:brightness-75"
-								/>
-							</Link>
-							<Link
-								target="_blank"
-								href={socialLinks.youtube}
-							>
-								<YoutubeLogo
-									size={24}
-									className="hover:brightness-75"
-								/>
-							</Link>
+							<SocialLinks type="instagram" />
+							<SocialLinks type="facebook" />
+							<SocialLinks type="twitter" />
+							<SocialLinks type="youtube" />
 						</div>
 						<RaSeal />
 					</div>
 					<FooterInfoColumn
-						infos={about}
+						infos={aboutHelp}
 						title="Sobre o MeuCurso"
 						titleLink="/"
 					/>

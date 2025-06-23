@@ -1,4 +1,4 @@
-import { Spinner } from "@/components/special/spinner";
+"use client";
 import { Button } from "@/components/ui/button";
 import {
 	Dialog,
@@ -12,13 +12,10 @@ import {
 } from "@/components/ui/dialog";
 import { UserConfig } from "@/components/user/user-config";
 import { meuCursoLinks } from "@/constants/links";
-import { Gear } from "@phosphor-icons/react/dist/ssr";
+import { GearIcon } from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
-import { Suspense } from "react";
 
 const ButtonConfig = () => {
-	// const session = await serviceSession();
-
 	return (
 		<Dialog>
 			<DialogTrigger asChild>
@@ -27,7 +24,7 @@ const ButtonConfig = () => {
 					className="w-full p-0"
 				>
 					<div className="mx-2 flex w-full items-center justify-between gap-5">
-						<Gear size={24} />
+						<GearIcon size={24} />
 						<span className="text-xs">Configurações</span>
 					</div>
 				</Button>
@@ -38,9 +35,7 @@ const ButtonConfig = () => {
 					<DialogDescription>
 						Aqui você pode ver as informações da sua conta!
 					</DialogDescription>
-					<Suspense fallback={<Spinner />}>
-						<UserConfig />
-					</Suspense>
+					<UserConfig />
 					<DialogFooter>
 						<Button
 							asChild

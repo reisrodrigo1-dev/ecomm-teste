@@ -1,3 +1,4 @@
+'use client'
 import { ButtonConfig } from "@/components/buttons/button-config";
 import { ButtonLogout } from "@/components/buttons/button-logout";
 import { ButtonOrders } from "@/components/buttons/button-orders";
@@ -12,30 +13,20 @@ import { useSession } from "next-auth/react";
 
 const ButtonUser = () => {
 	const { data: session } = useSession();
+
 	return (
 		<Popover>
 			<PopoverTrigger asChild>
 				<Button variant={"secondary"}>
-					<span>{session?.user.Name}</span>
+					<span>{session?.user.Name[0]}</span>
 				</Button>
 			</PopoverTrigger>
 			<PopoverPortal>
-				<PopoverContent
-					align="end"
-					className="w-max"
-				>
+				<PopoverContent align="end">
 					<PopoverArrow className="fill-border" />
-					<ul>
-						<li>
-							<ButtonOrders />
-						</li>
-						<li>
-							<ButtonConfig />
-						</li>
-						<li>
-							<ButtonLogout />
-						</li>
-					</ul>
+					<ButtonOrders />
+					<ButtonConfig />
+					<ButtonLogout />
 				</PopoverContent>
 			</PopoverPortal>
 		</Popover>

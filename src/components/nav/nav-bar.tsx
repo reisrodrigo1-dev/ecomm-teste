@@ -3,9 +3,13 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { Nav } from "./nav";
+import { usePathname } from "next/navigation";
 
 export default function NavbarWithScroll() {
 	const [scrolled, setScrolled] = useState(false);
+	const pathname = usePathname();
+
+	const isProductPage = pathname.startsWith("/produto");
 
 	useEffect(() => {
 		const handleScroll = () => {
@@ -19,23 +23,37 @@ export default function NavbarWithScroll() {
 	return (
 		<div className="relative flex justify-center">
 			<AnimatePresence initial={false}>
-				{scrolled ? (
-					<motion.header
-						key={"header-fixed"}
-						initial={{ opacity: 0, scale: 0 }}
-						animate={{ opacity: 1, scale: 1 }}
-						exit={{ opacity: 0 }}
-						className="fixed top-5 z-20 flex justify-center self-center rounded-full border border-popover-foreground/5 bg-popover/90 py-4 backdrop-blur-lg *:text-black dark:*:text-white"
-					>
-						<Nav />
-					</motion.header>
-				) : (
+				{isProductPage && (
 					<motion.header
 						key={"header-float"}
 						initial={{ opacity: 0 }}
 						animate={{ opacity: 1 }}
 						exit={{ opacity: 0 }}
-						className="relative z-30 flex w-full justify-center self-center bg-popover py-4 backdrop-blur-lg *:text-black dark:*:text-white"
+						className="relative z-30 flex w-full justify-center self-center border-b bg-background py-4 backdrop-blur-lg *:text-black dark:*:text-white"
+					>
+						<Nav />
+					</motion.header>
+				)}
+
+				{!scrolled && !isProductPage && (
+					<motion.header
+						key={"header-float"}
+						initial={{ opacity: 0 }}
+						animate={{ opacity: 1 }}
+						exit={{ opacity: 0 }}
+						className="relative z-30 flex w-full justify-center self-center border-b bg-background py-4 backdrop-blur-lg *:text-black dark:*:text-white"
+					>
+						<Nav />
+					</motion.header>
+				)}
+
+				{scrolled && !isProductPage && (
+					<motion.header
+						key={"header-fixed"}
+						initial={{ opacity: 0, scale: 0 }}
+						animate={{ opacity: 1, scale: 1 }}
+						exit={{ opacity: 0 }}
+						className="fixed top-5 z-20 flex justify-center self-center rounded-full border border-popover-foreground/5 bg-popover/75 py-4 backdrop-blur-lg *:text-black dark:*:text-white"
 					>
 						<Nav />
 					</motion.header>

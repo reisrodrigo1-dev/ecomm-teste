@@ -19,7 +19,7 @@ const contacts = {
 	tel: { value: "+551142004460", displayed: "(11) 4200-4460" },
 };
 
-const about: InfoChild[] = [
+const aboutHelp: InfoChild[] = [
 	{ infoTitle: "Blog", infoLink: "/" },
 	{ infoTitle: "Canal no Youtube", infoLink: "/" },
 	{ infoTitle: "Depoimentos", infoLink: "/" },
@@ -136,7 +136,7 @@ const faqArray = [
 export {
 	faqArray,
 	address,
-	about,
+	aboutHelp,
 	attendants,
 	contacstArray,
 	contacts,

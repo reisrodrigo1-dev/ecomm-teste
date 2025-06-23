@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default async function EmbaixadoresPage() {
 	return (
-		<div className="wrapper w-full even:bg-neutral-800">
+		<div className="wrapper mb-20 w-full even:bg-neutral-800">
 			<div className="flex">
 				<div className="col gap-5">
 					<h1 className="text-center font-bold text-4xl text-accent-primary sm:text-5xl md:text-start md:text-6xl">

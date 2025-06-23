@@ -85,10 +85,9 @@ export default function RootLayout({
 				className={`${openSans.variable} ${sora.variable} font-open-sans antialiased transition-all`}
 			>
 				<ContextWrapper>
-					<div className="col pointer-events-auto relative min-h-screen bg-background transition-colors duration-300">
+					<div className="col pointer-events-auto relative bg-background transition-colors duration-300">
 						<Header />
-
-						<main className="col relative flex-1 items-center ">
+						<main className="col relative min-h-screen flex-1 items-center">
 							{children}
 							<ToggleSwitcher />
 						</main>

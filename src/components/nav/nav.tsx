@@ -1,5 +1,4 @@
 "use client";
-import Link from "next/link";
 import { Logo } from "../../../public/logo";
 import { SearchBar } from "../header/search-bar";
 import { NavButtons } from "./nav-buttons";
@@ -11,11 +10,7 @@ const Nav = () => {
 			<NavButtons />
 			<SearchBar />
 			<NavLinks />
-			<Link href="/">
-				<div className="relative w-[150px] dark:invert">
-					<Logo />
-				</div>
-			</Link>
+			<Logo invert />
 		</nav>
 	);
 };
