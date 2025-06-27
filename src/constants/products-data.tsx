@@ -1,4 +1,5 @@
 import { categories } from "@/constants/categories-data";
+import Link from "next/link";
 
 const colorMap = {
 	[categories.CONCURSOS.frontendType]: {
@@ -73,10 +74,25 @@ const productsInfo = [
 		content: [
 			"O contrato de prestação de serviço está registrado no 5º Oficial de Registro de Títulos e Documentos Civil de Pessoa Jurídica da Comarca de São Paulo",
 			"Ao efetivar a matrícula, o aluno aceita e adere ao contrato, aos termos de uso da Plataforma BIPE e políticas acadêmicas previstas no Manual do Aluno e Descritivo do Curso",
-			"A rota de estudo poderá ser composta pelo curso(aulas e serviços de apoio ao aluno) e/ ou por e - book ou livro digital, ou mesmo livros impressos(conforme descrição do serviço / produto) de cada contratação",
+			"A rota de estudo poderá ser composta pelo curso(aulas e serviços de apoio ao aluno) e/ ou por e-book ou livro digital, ou mesmo livros impressos(conforme descrição do serviço / produto) de cada contratação",
 			"A emissão da nota fiscal relativa ao curso poderá observar o tempo de prestação de serviço(período de acesso / tempo de curso)",
 			"Havendo a aquisição de livros(físicos ou digitais), o faturamento(emissão da nota) será realizado em uma única vez",
 			"As regras relativas às políticas de cancelamento, trancamento, desistência ou migração de turmas estão disponíveis no contrato de prestação de serviços, o Manual do Aluno (meucurso.com.br/contratopos)",
+			<span key={10}>
+				Ao efetivar a matrícula, o aluno aceita e adere ao contrato:
+				<Link
+					href={"https://campanhas.meucurso.com.br/contrato-meu-curso.pdf"}
+					target="_blank"
+				>
+					Contrato Curso Livre
+				</Link>
+				, aos termos de uso da Plataforma BIPE e políticas acadêmicas previstas
+				no
+				<Link href={"https://campanhas.meucurso.com.br/manual-do-aluno-fadeg.pdf"} target="_blank">
+				Manual do Aluno
+				</Link> 
+				 e Descritivo do Curso
+			</span>,
 		],
 	},
 ];
