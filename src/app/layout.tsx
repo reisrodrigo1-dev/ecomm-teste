@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Sora } from "next/font/google";
+import { Inter, Poppins, Sora } from "next/font/google";
 import "./globals.css";
 import { Footer } from "@/components/footer/footer";
 import { MobileFooter } from "@/components/mobile/mobile-footer";
@@ -20,6 +20,13 @@ const sora = Sora({
 	subsets: ["latin"],
 	style: "normal",
 	variable: "--font-sora",
+});
+
+const poppins = Poppins({
+	weight: ["300", "400", "500", "600", "700", "800"],
+	subsets: ["latin"],
+	style: "normal",
+	variable: "--font-poppins",
 });
 
 export const metadata: Metadata = {
@@ -82,7 +89,7 @@ export default function RootLayout({
 		>
 			<GoogleTagManager gtmId="GTM-KC3Q8PT" />
 			<body
-				className={`${openSans.variable} ${sora.variable} font-open-sans antialiased transition-all`}
+				className={`${openSans.variable} ${sora.variable} ${poppins.variable} font-open-sans antialiased transition-all`}
 			>
 				<ContextWrapper>
 					<div className="col pointer-events-auto relative bg-background transition-colors duration-300">

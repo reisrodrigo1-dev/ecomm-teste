@@ -47,10 +47,12 @@ const ProductCarousel = memo(
 						</CarouselItem>
 					))}
 				</CarouselContent>
-				<div className="max-sm:relative">
-					<CarouselPrevious className="max-sm:-top-50 max-sm:right-80 " />
-					<CarouselNext className="max-sm:-top-50 max-sm:left-80 " />
-				</div>
+				{products.length > 3 && (
+					<div className="max-sm:relative">
+						<CarouselPrevious className="max-sm:-top-50 max-sm:right-80 " />
+						<CarouselNext className="max-sm:-top-50 max-sm:left-80 " />
+					</div>
+				)}
 				{products.length > 4 && (
 					<div className="flex justify-end px-2">
 						<Button

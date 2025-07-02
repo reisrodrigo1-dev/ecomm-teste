@@ -10,7 +10,6 @@ import {
 	contestVideos,
 } from "@/constants/contest/contest-data";
 import type { Metadata } from "next";
-import { Suspense } from "react";
 
 export const metadata: Metadata = {
 	title: "Curso Preparatório para Concursos Jurídicos",
@@ -21,6 +20,7 @@ export const metadata: Metadata = {
 export default function ContestCoursePage() {
 	return (
 		<div>
+			<h1 className="sr-only">Curso Preparatório para Concursos Jurídicos</h1>
 			<BannerCarouselRender id={BannerId.CONT} />
 			<div className="col wrapper gap-20">
 				<section>
@@ -32,12 +32,10 @@ export default function ContestCoursePage() {
 						defaultValue={categoryEnumCONT[0].id}
 					>
 						{({ id, urlkey }) => (
-							<Suspense fallback={"Carregando..."}>
-								<ProductCarouselRender
-									categoryUrlKey={urlkey}
-									category={id}
-								/>
-							</Suspense>
+							<ProductCarouselRender
+								categoryUrlKey={urlkey}
+								category={id}
+							/>
 						)}
 					</CategoryTabs>
 				</section>

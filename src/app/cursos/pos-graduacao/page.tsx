@@ -4,7 +4,6 @@ import { ProductCarouselRender } from "@/components/product/carousel/product-car
 import { CategoryTabs } from "@/components/tabs/category-tabs";
 import { BannerId } from "@/constants/banners-data";
 import { categoryEnumPOS } from "@/constants/pos/pos-data";
-import { Suspense } from "react";
 
 export default function PosGraduacaoCoursePage() {
 	return (
@@ -19,12 +18,10 @@ export default function PosGraduacaoCoursePage() {
 						textColor="text-white"
 					>
 						{({ id, urlkey }) => (
-							<Suspense fallback={"Carregando..."}>
-								<ProductCarouselRender
-									categoryUrlKey={urlkey}
-									category={id}
-								/>
-							</Suspense>
+							<ProductCarouselRender
+								categoryUrlKey={urlkey}
+								category={id}
+							/>
 						)}
 					</CategoryTabs>
 				</section>

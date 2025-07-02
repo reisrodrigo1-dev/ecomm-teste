@@ -5,7 +5,7 @@ import {
 	TabsTrigger,
 } from "@/components/ui/animated-tabs";
 import { cn } from "@/lib/utils";
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 
 interface ICategoryTabs {
 	mapItems: InternalCategory[];
@@ -57,7 +57,9 @@ const CategoryTabs = ({
 								{item.title ?? item.name}
 							</h2>
 						)}
-						{children({ id: item.id, urlkey: item.categoryUrlKey })}
+						<Suspense fallback={"Carregando..."}>
+							{children({ id: item.id, urlkey: item.categoryUrlKey })}
+						</Suspense>
 					</section>
 				</TabsContent>
 			))}

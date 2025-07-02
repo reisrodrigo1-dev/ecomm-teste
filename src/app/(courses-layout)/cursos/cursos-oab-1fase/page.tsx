@@ -7,8 +7,6 @@ import { BannerId } from "@/constants/banners-data";
 import { categoryEnumOAB, oabVideos } from "@/constants/oab/oab-data";
 import type { Metadata } from "next";
 
-import { Suspense } from "react";
-
 export const metadata: Metadata = {
 	title: "Preparação Completa para a Prova da OAB 1ª Fase",
 	description:
@@ -18,6 +16,9 @@ export const metadata: Metadata = {
 export default function CourseOab1Page() {
 	return (
 		<div>
+			<h1 className="sr-only">
+				Preparação Completa para a Prova da OAB 1ª Fase
+			</h1>
 			<BannerCarouselRender id={BannerId.OAB1} />
 			<div className="col wrapper items-center gap-20 ">
 				<section>
@@ -37,12 +38,10 @@ export default function CourseOab1Page() {
 						defaultValue={categoryEnumOAB[0].id}
 					>
 						{({ id, urlkey }) => (
-							<Suspense fallback={"Carregando..."}>
-								<ProductCarouselRender
-									categoryUrlKey={urlkey}
-									category={id}
-								/>
-							</Suspense>
+							<ProductCarouselRender
+								categoryUrlKey={urlkey}
+								category={id}
+							/>
 						)}
 					</CategoryTabs>
 				</section>

@@ -18,6 +18,7 @@ export const metadata: Metadata = {
 export default function CourseOab2Page() {
 	return (
 		<div>
+			<h1>Curso 2ª Fase da OAB | Online e Presencial</h1>
 			<BannerCarouselRender id={BannerId.OAB2} />
 			<BannerStripe
 				url="/banners/stripe.webp"

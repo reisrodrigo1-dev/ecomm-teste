@@ -5,7 +5,6 @@ import { BannerId } from "@/constants/banners-data";
 import { CategoryIds } from "@/constants/categories-data";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Suspense } from "react";
 
 const BUTTON_URL = "https://conteudo.meucurso.com.br/concursos-meucurso";
 
@@ -60,12 +59,10 @@ export default async function DPEPage() {
 					</div>
 				</section>
 				<section>
-					<Suspense fallback={"Carregando..."}>
-						<ProductCarouselRender
-							categoryUrlKey={"Concursos-Publicos-Defensoria-Publica"}
-							category={CategoryIds.DEFENSORIA}
-						/>
-					</Suspense>
+					<ProductCarouselRender
+						categoryUrlKey={"Concursos-Publicos-Defensoria-Publica"}
+						category={CategoryIds.DEFENSORIA}
+					/>
 				</section>
 				<Blog />
 			</div>
