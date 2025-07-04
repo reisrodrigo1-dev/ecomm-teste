@@ -1,0 +1,95 @@
+server {
+    if ($scheme = http) {
+        return 301 https://$host$request_uri;
+    }
+    large_client_header_buffers 4 32k;
+    server_name meucurso.com.br www.meucurso.com.br;
+
+    location /_next/static/chunks/1855-06ed187a760a96644.js {
+	root /usr/share/nginx/html;
+    }
+
+    location / {
+        proxy_pass http://localhost:3000;  # Se a aplicação Next.js estiver na porta 3000
+	proxy_buffer_size  32k;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header Accept-Encoding "";
+        sub_filter '</head>' '<script src="/_next/static/chunks/1855-06ed187a760a96644.js" defer></script></head>';
+        sub_filter_once on;
+
+	allow all;
+    }
+
+    location ~* ^/diagnostico/_next/static/(.*)$ {
+        proxy_pass http://localhost:3001/_next/static/$1;
+        proxy_set_header Host $host;
+        expires 1y;
+        add_header Cache-Control "public, immutable";
+    }
+    
+    # Servir arquivos estáticos do projeto Material UI
+    location ~* ^/_next/static/(.*)$ {
+        proxy_pass http://localhost:3000/_next/static/$1;
+        proxy_set_header Host $host;
+        expires 1y;
+        add_header Cache-Control "public, immutable";
+    }
+
+  location /diagnostico {
+        # Para Next.js 15, mantemos o basePath
+        proxy_pass http://localhost:3001;
+        proxy_buffer_size 32k;
+        proxy_buffers 4 32k;
+        proxy_busy_buffers_size 64k;
+        
+        # Headers necessários para Next.js
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Forwarded-Host $host;
+        proxy_set_header X-Forwarded-Port $server_port;
+        
+        # Para WebSocket e HMR (Hot Module Replacement) - Importante para Next.js 15
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection 'upgrade';
+        proxy_cache_bypass $http_upgrade;
+        
+        # Timeout settings otimizados para Next.js 15
+        proxy_connect_timeout 60s;
+        proxy_send_timeout 60s;
+        proxy_read_timeout 60s;
+        
+        # Headers específicos para Next.js 15
+        proxy_set_header X-Forwarded-Prefix /diagnostico;
+    }
+
+
+      location /ai/api/ {
+        proxy_pass http://localhost:3002;
+	proxy_buffer_size  32k;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection 'upgrade';
+        proxy_set_header Host $host;
+        proxy_cache_bypass $http_upgrade;
+
+        # Remove o prefixo /ai/api da URL antes de repassar
+        rewrite ^/ai/api/(.*)$ /$1 break;
+    }
+
+    # Configurações de SSL (opcional) para HTTPS
+    # Certificado SSL e chave privada devem ser configurados aqui
+
+    listen 80;
+    listen 443 ssl; # managed by Certbot
+    ssl_certificate /etc/letsencrypt/live/meucurso.com.br/fullchain.pem; # managed by Certbot
+    ssl_certificate_key /etc/letsencrypt/live/meucurso.com.br/privkey.pem; # managed by Certbot
+    include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem; # managed by Certbot
+
+
+}
