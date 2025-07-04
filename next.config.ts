@@ -9,7 +9,7 @@ const nextConfig: NextConfig = {
       fullUrl: true,
     },
   },
-  basePath: "/diagnostico",
+  basePath: "/v2",
 
   images: {
     remotePatterns: [
