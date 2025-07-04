@@ -8,12 +8,15 @@ import { CategoryIds } from "@/constants/categories-data";
 import { categoriesHome } from "@/constants/home/home-data";
 import { motivesToBuy } from "@/constants/motives-to-buy-data";
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 
 export const metadata: Metadata = {
 	title: "Início | MeuCurso",
 };
 
 export default async function Home() {
+	notFound();
+
 	const BANNER_STRIPE_URL = "/banners/stripe.webp";
 
 	return (
