@@ -17,9 +17,8 @@ export default auth(async (req) => {
 
   if (!nextUrl.pathname.startsWith("/diagnostico")) {
     // Redireciona para "/diagnostico" ou retorna 404
-    return NextResponse.redirect(new URL("/diagnostico", req.url));
-    // ou
-    // return new NextResponse('Not Found', { status: 404 })
+    // return NextResponse.redirect(new URL("/diagnostico", req.url));
+    return new NextResponse("Not Found", { status: 404 });
   }
 
   if (!searchCookieId) {
