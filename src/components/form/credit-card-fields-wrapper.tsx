@@ -1,5 +1,5 @@
 "use client";
-import { CheckoutTypeSelector } from "@/components/checkout/checkout-type-selector";
+import { TypeSelector } from "@/components/checkout/checkout-type-selector";
 import { InputFormCustom } from "@/components/form/input/input-form-custom";
 import { InputInstallments } from "@/components/form/input/input-installments";
 import { InputSelectAddress } from "@/components/form/input/input-select-address";
@@ -51,7 +51,7 @@ const CreditCardFieldsWrapper = ({ form }: CreditCardFieldsWrapperProps) => {
 				>
 					<div className="items-center gap-2 gap-y-3 p-1 py-4 md:grid-cols-5 lg:grid">
 						{false && (
-							<CheckoutTypeSelector<TCheckoutSchema>
+							<TypeSelector<TCheckoutSchema>
 								register={form.register}
 								value="recurrent"
 								defaultChecked
@@ -60,7 +60,7 @@ const CreditCardFieldsWrapper = ({ form }: CreditCardFieldsWrapperProps) => {
 								className="col-span-3 w-full"
 							/>
 						)}
-						<CheckoutTypeSelector<TCheckoutSchema>
+						<TypeSelector<TCheckoutSchema>
 							register={form.register}
 							value="credit"
 							label="Crédito"

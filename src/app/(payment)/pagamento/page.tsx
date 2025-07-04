@@ -1,5 +1,5 @@
 "use client";
-import { CheckoutTypeSelector } from "@/components/checkout/checkout-type-selector";
+import { TypeSelector } from "@/components/checkout/checkout-type-selector";
 import { BilletAddressWrapper } from "@/components/form/billet-address-wrapper";
 import { CreditCardFieldsWrapper } from "@/components/form/credit-card-fields-wrapper";
 import { PaymentSuccessModal } from "@/components/payment/payment-success/payment-success-modal";
@@ -13,7 +13,7 @@ import { paymentService } from "@/services/service-checkout";
 import { useCart } from "@/store/cart-store";
 import { useCoupon } from "@/store/coupon-store";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Barcode, CreditCard } from "@phosphor-icons/react/dist/ssr";
+import { BarcodeIcon, CreditCardIcon } from "@phosphor-icons/react/dist/ssr";
 import { useMutation } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 
@@ -114,26 +114,26 @@ export default function CheckoutPage() {
 				className="col"
 			>
 				<div className="flex gap-5">
-					<CheckoutTypeSelector
+					<TypeSelector
 						register={form.register}
 						value="card"
 						defaultChecked
 						label="Cartão"
 						name="paymentMethod"
-						Icon={CreditCard}
+						Icon={CreditCardIcon}
 					/>
 
 					{false && (
-						<CheckoutTypeSelector
+						<TypeSelector
 							register={form.register}
 							value="billet"
 							label="Boleto"
 							name="paymentMethod"
-							Icon={Barcode}
+							Icon={BarcodeIcon}
 						/>
 					)}
 
-					<CheckoutTypeSelector
+					<TypeSelector
 						register={form.register}
 						value="pix"
 						label="PIX"

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Poppins, Sora } from "next/font/google";
+import { Inter, Poppins, Sora, Noto_Serif } from "next/font/google";
 import "./globals.css";
 import { Footer } from "@/components/footer/footer";
 import { MobileFooter } from "@/components/mobile/mobile-footer";
@@ -13,6 +13,13 @@ const openSans = Inter({
 	subsets: ["latin"],
 	style: ["italic", "normal"],
 	variable: "--font-open-sans",
+});
+
+const notoSerif = Noto_Serif({
+	weight: ["400", "700"],
+	subsets: ["latin"],
+	style: ["italic", "normal"],
+	variable: "--font-noto-serif",
 });
 
 const sora = Sora({
@@ -89,7 +96,7 @@ export default function RootLayout({
 		>
 			<GoogleTagManager gtmId="GTM-KC3Q8PT" />
 			<body
-				className={`${openSans.variable} ${sora.variable} ${poppins.variable} font-open-sans antialiased transition-all`}
+				className={`${notoSerif.variable} ${openSans.variable} ${sora.variable} ${poppins.variable} font-open-sans antialiased transition-all`}
 			>
 				<ContextWrapper>
 					<div className="col pointer-events-auto relative bg-background transition-colors duration-300">

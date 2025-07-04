@@ -1,10 +1,10 @@
+import { AccordionMarkdown } from "@/components/accordion/accordion-markdown";
 import { ButtonLead } from "@/components/buttons/button-lead";
 import { ProductAbout } from "@/components/product/about/product-about";
 import { ProductCardFloating } from "@/components/product/card/product-card-floating";
 import { ProductHeader } from "@/components/product/header/product-header";
 import { TeacherCarousel } from "@/components/teacher/teacher-carousel";
-
-import { ProductInfo } from "../info/product-info";
+import { productsInfo } from "@/constants/common/commom-products-data";
 
 interface ProductPageProps {
 	product: Product;
@@ -32,7 +32,10 @@ const ProductPage = ({ product }: ProductPageProps) => {
 						</section>
 					)}
 					<section className="mt-10 w-auto">
-						<ProductInfo />
+						<AccordionMarkdown
+							backgroundColor="background"
+							items={productsInfo}
+						/>
 					</section>
 				</div>
 				<div className="flex flex-1 justify-center pl-3">

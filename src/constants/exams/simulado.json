@@ -1,0 +1,1428 @@
+[
+  {
+    "id": 1,
+    "questionCode": 34884,
+    "question": "Joel está sendo processado por crime de estelionato na Vara Criminal da Comarca de Estoril. Na peça de resposta à acusação, o Dr. Roberto, advogado de Joel, arrolou 03 (três) testemunhas. Dentre elas, estava Olinto Silva, residente na Comarca de Vieiras.\nO juízo da Vara Criminal da Comarca de Estoril determinou a expedição de carta precatória ao juízo da Vara Criminal da Comarca de Vieiras com a finalidade de ser ouvido Olinto Silva, notificando o Promotor de Justiça e o Defensor Público.\nNa Vara Criminal da Comarca de Vieiras, o juiz designou a audiência para oitiva de Olinto Silva, notificando somente o Ministério Público, não obstante haver Defensor Público na comarca.\nRealizada a oitiva de Olinto Silva, a deprecata foi devolvida ao Juízo da Vara Criminal da Comarca de Estoril.\nRecebida a carta precatória, o Dr. Roberto tomou ciência do seu cumprimento.\nAssinale a opção que apresenta a providência que o advogado de Joel deve tomar em sua defesa.",
+    "alternatives": [
+      {
+        "letter": "A",
+        "content": "Requerer ao Juízo da Vara Criminal da Comarca de Estoril a declaração de nulidade da audiência de oitiva de Olinto Silva, que se deu na Vara Criminal da Comarca de Vieiras, por ter sido realizado aquele ato processual sem a intimação do Defensor Público."
+      },
+      {
+        "letter": "B",
+        "content": "Requerer ao Juízo da Vara Criminal da Comarca de Vieiras a declaração de nulidade da audiência de oitiva de Olinto Silva, em razão de ter ocorrido aquele ato processual sem que tenha sido intimado como advogado de Joel."
+      },
+      {
+        "letter": "C",
+        "content": "Requerer ao Juízo da Vara Criminal da Comarca de Vieiras a declaração de nulidade da audiência de oitiva de Olinto Silva, em razão de ter ocorrido aquele ato processual sem que tenha sido intimado o Defensor Público."
+      },
+      {
+        "letter": "D",
+        "content": "Requerer ao Juízo da Vara Criminal da Comarca de Estoril a declaração de nulidade do processo a partir da expedição da carta precatória ao Juízo da Vara Criminal da Comarca de Vieiras, como também a dos atos que dela diretamente dependessem ou fossem consequência, haja vista que, como advogado de Joel, não foi intimado da remessa da referida carta ao juízo deprecado."
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "questionCode": 41471,
+    "question": "A Associação Atlética de uma renomada instituição de ensino jurídico brasileira, que possui mais de seiscentos associados, publica edital em seu site e, também, nas redes sociais, de convocação para uma Assembleia Geral, a ser realizada por meio eletrônico, trinta dias após a publicação, tendo como pauta a aprovação das contas dos diretores relativas ao exercício financeiro anterior e a alteração do estatuto.\nDiante da situação narrada, assinale a afirmativa correta.",
+    "alternatives": [
+      {
+        "letter": "A",
+        "content": "A convocação de Assembleia Geral feita pela Associação Atlética apresenta um vício formal que conduz à nulidade absoluta, haja vista a impossibilidade da realização de Assembleia Geral por meio eletrônico."
+      },
+      {
+        "letter": "B",
+        "content": "A realização de Assembleia Geral por meio eletrônico é possível juridicamente, desde que respeitada a participação e a manifestação dos associados, salvo para alteração estatutária, que deverá ser feita por reunião presencial, de modo que o edital da Associação Atlética é nulo, admitindo-se a conversão."
+      },
+      {
+        "letter": "C",
+        "content": "A realização de Assembleia Geral por meio eletrônico é válida, desde que garantida a participação e a manifestação dos associados, além do respeito às normas estatutárias, inclusive, para a finalidade de alteração dos estatutos."
+      },
+      {
+        "letter": "D",
+        "content": "A realização de Assembleia Geral por meio eletrônico é anulável, por falta de previsão legal, admitindo-se, por conseguinte, a convalidação."
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "questionCode": 45704,
+    "question": "Teresa Silva, advogada atuante na área criminal, tem como clientes Luiz, acusado de tráfico ilícito de drogas, e Roberto, acusado de crimes contra o sistema financeiro nacional. Após serem proferidas decisões judiciais que determinam o bloqueio universal dos patrimônios de Luiz e Roberto, Teresa se indaga a respeito dos meios disponíveis para obter os valores necessários ao reembolso de gastos com a defesa e ao recebimento de honorários desses clientes. Sobre esse assunto, é correto concluir que",
+    "alternatives": [
+      {
+        "letter": "A",
+        "content": "garantir-se-á a Teresa a liberação de 20% (vinte por cento) dos bens bloqueados de Luiz para o fim de reembolso de gastos com a defesa, vedado o recebimento de honorários."
+      },
+      {
+        "letter": "B",
+        "content": "garantir-se-á a Teresa a liberação de 20% (vinte por cento) dos bens bloqueados de Roberto para o fim de reembolso de gastos com a defesa e o recebimento de honorários."
+      },
+      {
+        "letter": "C",
+        "content": "Teresa poderá optar pela venda de bens de Luiz em hasta pública para o reembolso de gastos com a defesa."
+      },
+      {
+        "letter": "D",
+        "content": "Teresa não poderá realizar a adjudicação de bens de Roberto para a satisfação dos honorários devidos."
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "questionCode": 45726,
+    "question": "O Estado Alfa alterou, por meio de lei, a contribuição social para custeio do regime próprio de previdência social, cobrada dos seus servidores ativos, dos aposentados e dos pensionistas. José e Márcio são servidores públicos do mesmo órgão estadual, ganhando cada um, respectivamente, a remuneração mensal de 15 mil reais e 10 mil reais. José, ao notar que a alíquota incidente sobre sua remuneração era de 16,5%, ao passo que para Márcio a alíquota era de 14,5%, ficou indignado e, em relação a essa situação diferenciada, resolve contratar você, como advogado(a), para um eventual questionamento judicial. A respeito da posição de José, assinale a afirmativa correta.",
+    "alternatives": [
+      {
+        "letter": "A",
+        "content": "Nenhum tributo incidente sobre a renda ou proventos poderá ter alíquotas progressivas, sob pena de violar a capacidade contributiva."
+      },
+      {
+        "letter": "B",
+        "content": "É vedada a adoção de alíquotas progressivas para esta espécie de contribuição social, em respeito ao princípio da capacidade contributiva."
+      },
+      {
+        "letter": "C",
+        "content": "A progressividade tributária deve ser obrigatoriamente adotada para todos os tributos estaduais, nos termos da CRFB/88, garantindo-se efetividade ao princípio da capacidade contributiva."
+      },
+      {
+        "letter": "D",
+        "content": "Esta espécie de contribuição social poderá ter alíquotas progressivas de acordo com o valor da base de contribuição."
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "questionCode": 47468,
+    "question": "Emenda à Constituição inseriu novo direito social na Constituição Federal de 1988. Da análise do dispositivo normativo extraiu-se que a fruição do direito ali previsto somente seria possível com sua devida disciplina legal. Passados sete anos sem que o Congresso Nacional tivesse elaborado a referida regulamentação, mesmo após decisões do Supremo Tribunal Federal que reconheciam a mora e determinavam prazo razoável para a edição da norma regulamentadora, Fernando, que entende fazer jus a tal direito, procurou você, como advogado(a), a fim de saber se há alguma providência judicial a ser tomada para que possa usufruir do direito constitucionalmente previsto. Sobre a hipótese, de acordo com o sistema jurídico-constitucional vigente, assinale a afirmativa que apresenta, corretamente, sua orientação.",
+    "alternatives": [
+      {
+        "letter": "A",
+        "content": "A via judicial não é cabível, posto que, com base no princípio da separação de poderes, somente a produção de lei regulamentadora pelo Congresso Nacional viabilizará a fruição do referido direito social."
+      },
+      {
+        "letter": "B",
+        "content": "Fernando poderá ingressar com mandado de injunção perante o Superior Tribunal de Justiça, o qual, reconhecendo a existência de mora por parte do Congresso Nacional, poderá determinar que este Tribunal edite a lei regulamentadora imediatamente."
+      },
+      {
+        "letter": "C",
+        "content": "O mandado de injunção, a ser impetrado por Fernando perante o Supremo Tribunal Federal, pode ser utilizado para requerer que o Tribunal estabeleça as condições em que se dará o exercício do referido direito social, de modo a permitir a sua fruição."
+      },
+      {
+        "letter": "D",
+        "content": "Fernando tem a possibilidade de ajuizar uma ação direta de inconstitucionalidade por omissão perante o Supremo Tribunal Federal, requerendo que o Tribunal promova sua implementação imediata para todos que façam jus ao direito social."
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "questionCode": 47486,
+    "question": "O Estado Alfa notificou João em 05/05/2022 para, no prazo legal de 30 dias, pagar ou impugnar sua dívida de IPVA referente aos anos de 2020 e 2021. Este, por sua vez, quedou-se inerte e deixou transcorrer o referido prazo sem nada fazer. Logo em seguida, em 15/06/2022, a Secretaria de Fazenda do Estado Alfa, nos termos da legislação, encaminhou a Certidão de Dívida Ativa (CDA) devidamente inscrita em seus registros para o Cartório de Protesto de Títulos local, que expediu intimação ao devedor para pagamento da obrigação tributária, com os acréscimos legais e emolumentos cartorários. João, preocupado com as repercussões decorrentes do protesto extrajudicial da CDA em seu nome, sobretudo em relação aos órgãos de proteção ao crédito, como o Serasa e o Serviço de Proteção ao Crédito – SPC, consulta você, como advogado(a). Diante desse cenário, assinale a afirmativa correta.",
+    "alternatives": [
+      {
+        "letter": "A",
+        "content": "Tal protesto viola o sigilo fiscal do contribuinte e cria um dano ao seu nome, honra e imagem."
+      },
+      {
+        "letter": "B",
+        "content": "Por não se tratar de um ato de natureza tributária, tal protesto será admissível apenas para a cobrança da dívida não tributária."
+      },
+      {
+        "letter": "C",
+        "content": "Ao possuir previsão legal expressa, não se consubstanciando em uma sanção ilegítima, o ato de protesto é válido."
+      },
+      {
+        "letter": "D",
+        "content": "Embora se admita tal protesto, não se autoriza a inserção do nome de João nos cadastros de órgãos de proteção ao crédito."
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "questionCode": 48340,
+    "question": "Sebastião, advogado, celebrou contrato de mandato com o cliente Amir, para representá-lo extrajudicialmente, tendo realizado diligências em prol da resolução do imbróglio. Desde a celebração do mandato, passaram-se mais de 20 (vinte) anos, mas as atividades para as quais Amir contratou Sebastião, por sua própria natureza, se protraíram no tempo, sendo ainda necessárias a Amir. Sobre a hipótese apresentada, assinale a afirmativa correta.",
+    "alternatives": [
+      {
+        "letter": "A",
+        "content": "O mandato extinguiu-se pelo decurso do tempo, salvo se previsto prazo diverso no respectivo instrumento."
+      },
+      {
+        "letter": "B",
+        "content": "O mandato extinguiu-se pelo decurso do tempo, sendo vedada a previsão de prazo diverso no respectivo instrumento."
+      },
+      {
+        "letter": "C",
+        "content": "O mandato não se extinguiu pelo decurso do tempo, salvo se foi consignado prazo no respectivo instrumento."
+      },
+      {
+        "letter": "D",
+        "content": "O mandato não se extinguiu pelo decurso do tempo, sendo vedada a estipulação de prazo no respectivo instrumento."
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "questionCode": 48342,
+    "question": "Pedro, contador com vasta experiência e sólida carreira, decide fazer uma segunda graduação, tornando-se bacharel em Direito. Depois da aprovação no Exame de Ordem Unificado e da inscrição nos quadros da Ordem dos Advogados do Brasil, Pedro pretende continuar prestando serviços contábeis, sem prejuízo do exercício concomitante da nova atividade. Acerca da intenção de Pedro, bem como dos limites ético-normativos para a publicidade profissional da sua nova atividade, assinale a afirmativa correta.",
+    "alternatives": [
+      {
+        "letter": "A",
+        "content": "Pedro não poderá exercer de modo concomitante as atividades de contador e advogado, pois, de acordo com o Estatuto da Advocacia e da OAB, a prestação de serviços contábeis é incompatível com o exercício simultâneo da advocacia."
+      },
+      {
+        "letter": "B",
+        "content": "Não há óbice ético para o duplo exercício das atividades de contador e advogado, podendo Pedro se valer da divulgação conjunta dos serviços oferecidos, desde que não seja por meio de inscrições em muros, paredes, veículos, elevadores ou em qualquer espaço público."
+      },
+      {
+        "letter": "C",
+        "content": "Embora não haja incompatibilidade para o exercício concomitante das duas atividades, não será permitido a Pedro divulgar sua nova profissão de modo conjunto com a de contador."
+      },
+      {
+        "letter": "D",
+        "content": "D) Pedro poderá fazer uso de mala direta, distribuição de panfletos ou formas assemelhadas de publicidade, visando a captação de clientela para a sua nova atividade, mas não poderá mencionar, nessa publicidade, os serviços de contabilidade."
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "questionCode": 48371,
+    "question": "A sociedade empresária Sabiá tomou conhecimento de um edital de licitação elaborado pelo Município Alfa para promover a permissão de determinado serviço público de competência local, razão pela qual procura sua assessoria jurídica, a fim de dirimir algumas dúvidas acerca da mencionada modalidade de delegação. Acerca das peculiaridades da permissão de serviços públicos, à luz do disposto na CRFB/88 e na Lei nº 8.987/95, assinale a afirmativa correta.",
+    "alternatives": [
+      {
+        "letter": "A",
+        "content": "A modalidade licitatória deverá ser necessariamente aquela designada como diálogo competitivo."
+      },
+      {
+        "letter": "B",
+        "content": "Não é necessária a realização de licitação para a formalização da delegação pretendida pelo Município Alfa."
+      },
+      {
+        "letter": "C",
+        "content": "É necessária a constituição de uma sociedade de propósito específico para a formalização do respectivo contrato."
+      },
+      {
+        "letter": "D",
+        "content": "A delegação pretendida poderá ser realizada para pessoa física ou jurídica que demonstre capacidade para a prestação do serviço por sua conta e risco."
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "questionCode": 48385,
+    "question": "O juiz da falência da sociedade empresária Refrigeração Abaíra Ltda. determinou que o administrador judicial ficasse responsável pela guarda dos bens arrecadados. O administrador judicial, entretanto, apresentou justificativas que o impossibilitavam de assumir tal encargo. Foi proposto ao juiz que os bens situados fora do estabelecimento da falida ficassem sob a guarda do Sr. Belmonte, conhecido empresário na Comarca, e sob a responsabilidade do administrador judicial. Para os bens situados dentro do estabelecimento, inclusive o próprio imóvel, propôs o administrador judicial que a Sra. América Dourada, ex_x0002_administradora da sociedade e representante da falida no processo, fosse nomeada depositária dos bens. Sobre a proposta do administrador judicial, assinale a afirmativa correta.",
+    "alternatives": [
+      {
+        "letter": "A",
+        "content": "É ilícita, porque é uma atribuição legal e personalíssima do administrador judicial ter os bens arrecadados do falido sob sua guarda."
+      },
+      {
+        "letter": "B",
+        "content": "Deve ser acatada, pois é permitido que os bens arrecadados fiquem sob a guarda da pessoa por ele escolhida e sob sua responsabilidade, podendo também qualquer dos representantes do falido ser nomeado depositário dos bens."
+      },
+      {
+        "letter": "C",
+        "content": "Deve ser rejeitada, ante a vedação legal que o falido ou qualquer de seus representantes seja nomeado depositário de quaisquer bens."
+      },
+      {
+        "letter": "D",
+        "content": "Deve ser aceita somente se os depositários indicados – Sr. Belmonte e Sra. América Dourada – prestarem caução antes de serem imitidos na posse dos bens."
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "questionCode": 48389,
+    "question": "Felipe propôs ação de reparação de danos contra Gustavo fundada em responsabilidade extracontratual, em razão de Felipe ter sido atacado pelo cachorro de Gustavo, enquanto transitava pela rua perto de sua casa. Em primeira instância, os pedidos formulados por Felipe em sua petição inicial foram julgados totalmente procedentes. Depois da publicação da sentença de procedência, Gustavo interpôs apelação para buscar a reforma integral da sentença. Simultaneamente, Felipe opôs embargos de declaração contra a sentença para obter a majoração dos honorários de sucumbência, considerando que não foi fixado o percentual mínimo previsto no Art. 85, § 2º, do Código de Processo Civil. Sobre essa situação hipotética, assinale a afirmativa que apresenta, corretamente, a conduta que você, como advogado(a) do embargado, deverá adotar.",
+    "alternatives": [
+      {
+        "letter": "A",
+        "content": "Apresentar nova apelação após o julgamento dos embargos de declaração opostos por Felipe, independentemente do resultado do julgamento dos embargos de declaração."
+      },
+      {
+        "letter": "B",
+        "content": "Complementar ou alterar as razões de apelação, se houver o acolhimento dos embargos de declaração opostos por Felipe."
+      },
+      {
+        "letter": "C",
+        "content": "Ratificar as razões de sua apelação após o julgamento dos embargos opostos por Felipe, sob pena de não conhecimento do recurso de apelação."
+      },
+      {
+        "letter": "D",
+        "content": "Apresentar nova apelação após o julgamento dos embargos de declaração opostos por Felipe se os os embargos de declaração forem acolhidos."
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "questionCode": 48391,
+    "question": "O engenheiro civil José Carlos Silva trabalha em Aracaju/SE. Ele realizou a reforma da casa de Luzia, no valor de R$ 15.000,00 (quinze mil reais). O serviço foi devidamente prestado, sem qualquer reclamação por eventuais falhas por parte de Luzia. Contudo, Luzia não efetuou o pagamento no prazo estipulado. José Carlos procurou Luzia para resolver o pagamento da dívida sem buscar o Poder Judiciário e, após diversas tratativas, Luzia assinou um documento particular em que reconhece a dívida de R$ 15.000,00 (quinze mil reais). O referido instrumento também foi assinado por duas testemunhas. Porém, no prazo estipulado para cumprimento da obrigação, Luzia não efetuou o pagamento e José Carlos ajuizou uma execução de título extrajudicial em face de Luzia. Depois da citação e da ausência do pagamento de Luzia, José Carlos pede ao Juiz que Luzia indique bens sujeitos à penhora, sob pena de multa, pois caso não indique, sua conduta poderá ser considerada atentatória à dignidade da justiça. Sobre o requerimento de José Carlos, assinale a afirmativa correta.",
+    "alternatives": [
+      {
+        "letter": "A",
+        "content": "José Carlos não poderá efetuar esse requerimento, pois não é possível o arbitramento de multa caso Luzia não indique bens sujeitos à penhora."
+      },
+      {
+        "letter": "B",
+        "content": "José Carlos poderá efetuar esse requerimento, sendo considerada atentatória à dignidade da justiça conduta comissiva ou omissiva da executada que intimada, não indica ao juiz quais são e onde estão os bens sujeitos à penhora e os respectivos valores, nem exibe prova de sua propriedade e, se for o caso, a certidão negativa de ônus."
+      },
+      {
+        "letter": "C",
+        "content": "José Carlos poderá efetuar esse requerimento, sendo possível o arbitramento de multa superior a 30% do valor atualizado da execução, mas não poderá ocorrer nenhuma outra sanção de natureza processual ou material em face da executada."
+      },
+      {
+        "letter": "D",
+        "content": "José Carlos não poderá efetuar esse requerimento, pois é sua obrigação indicar os bens possíveis de penhora de Luzia."
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "questionCode": 48395,
+    "question": "Arthur resolveu furtar os cabos de eletricidade da linha férrea de sua cidade, a fim de revender o cobre, clandestinamente. Contudo, após iniciar o corte para retirar os fios de cobre, foi surpreendido pelo trem, que o atropelou, vindo a sofrer a amputação dos membros inferiores. Arthur foi denunciado como incurso nas penas do delito de furto. Sobre o caso, assinale a afirmativa que apresenta a linha de defesa correta.",
+    "alternatives": [
+      {
+        "letter": "A",
+        "content": "Deve ser reconhecida a tentativa, com a correspondente diminuição da pena, já que o delito não chegou a se consumar."
+      },
+      {
+        "letter": "B",
+        "content": "Pode ser reduzida a pena diante do arrependimento posterior, uma vez que, em razão do fato, Arthur perdeu os dois membros inferiores."
+      },
+      {
+        "letter": "C",
+        "content": "Arthur deve ser absolvido, pois está-se diante de crime impossível, por absoluta ineficácia do meio."
+      },
+      {
+        "letter": "D",
+        "content": "Arthur pode ser beneficiado com o perdão judicial, diante do sofrimento que lhe foi imposto pelas consequências do delito."
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "questionCode": 48396,
+    "question": "Júlio desferiu um tapa no rosto de Jacinto, que foi projetado contra um poste em que havia um fio de alta tensão exposto, algo que não foi visto nem poderia ser imaginado por Júlio, pois já era noite e havia pouca iluminação. Jacinto recebeu uma forte descarga elétrica, que foi causa suficiente de sua morte. \nSobre a responsabilidade de Júlio pelo resultado morte, assinale a afirmativa correta.",
+    "alternatives": [
+      {
+        "letter": "A",
+        "content": "Júlio deve responder pelo homicídio doloso de Jacinto, tendo em vista que o resultado morte não teria ocorrido se não fosse a agressão dolosa."
+      },
+      {
+        "letter": "B",
+        "content": "A descarga elétrica é uma concausa superveniente relativamente independente que, por si só, produziu o resultado morte, devendo Júlio responder por lesão corporal."
+      },
+      {
+        "letter": "C",
+        "content": "Júlio agiu com dolo no delito antecedente e culpa no consequente, devendo responder por delito preterdoloso de lesão corporal seguida de morte."
+      },
+      {
+        "letter": "D",
+        "content": "A descarga elétrica pode ser imputada a Júlio, ante a violação objetiva de um dever de cuidado, devendo Júlio ser responsabilizado por homicídio culposo."
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "questionCode": 48398,
+    "question": "Paulo é investigado em um Inquérito Policial pelos crimes de ameaça e lesão corporal em face de sua esposa, Maria. Ao longo da investigação, foi decretada medida protetiva de afastamento de 1.000m em relação à vítima. Posteriormente, movido por ciúmes em razão de uma mensagem de Maria a um amigo, Paulo foi ao encontro dela com o intuito de questioná-la sobre o fato, violando a medida protetiva da qual já havia sido regularmente intimado. Tendo em vista o que preconiza a Lei nº 11.340/2006, está correto afirmar que Paulo.",
+    "alternatives": [
+      {
+        "letter": "A",
+        "content": "praticou um crime de ação penal pública incondicionada."
+      },
+      {
+        "letter": "B",
+        "content": "está incurso nas penas de um crime inafiançável."
+      },
+      {
+        "letter": "C",
+        "content": "cometeu uma contravenção penal que comporta o oferecimento de proposta de suspensão condicional do processo."
+      },
+      {
+        "letter": "D",
+        "content": "pode ser submetido a um decreto de prisão preventiva em seu desfavor, mas não cometeu crime."
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "questionCode": 48399,
+    "question": "Antônio, funcionário público, foi designado como servidor responsável por conduzir a licitação de um Hospital Público que desejava adquirir 100.000 (cem mil) doses de um determinado medicamento. Patrícia, funcionária da sociedade empresária Medicante Ltda., descobre o contato de Antônio e, de seu celular pessoal, manda um áudio no qual se oferece para dividir sua comissão com o funcionário público caso a sua empresa fosse a vencedora. O valor \nda comissão de Patrícia era de R$50.000,00 (cinquenta mil reais), em caso de vitória na licitação. Antônio, indignado com a proposta de Patrícia, encaminha os fatos aos seus superiores que enviam Notícia de Crime à autoridade policial com atribuição para investigar os fatos. Tomando por base o fato de não ter havido o pagamento do valor oferecido, assinale a opção que indica o crime pelo qual Patrícia poderá ser responsabilizada.",
+    "alternatives": [
+      {
+        "letter": "A",
+        "content": "Corrupção passiva tentada, na medida em que o crime é material, sendo necessário o efetivo pagamento da vantagem indevida para o crime ser consumado."
+      },
+      {
+        "letter": "B",
+        "content": "Corrupção passiva consumada, na medida em que o crime é formal, bastando o oferecimento da vantagem ilícita ao servidor público para a sua consumação."
+      },
+      {
+        "letter": "C",
+        "content": "Corrupção ativa tentada, na medida em que o crime é material, sendo necessário o efetivo pagamento da vantagem indevida para o crime ser consumado."
+      },
+      {
+        "letter": "D",
+        "content": "Corrupção ativa consumada, na medida em que o crime é formal, bastando o oferecimento da vantagem ilícita ao servidor público para a sua consumação."
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "questionCode": 48400,
+    "question": "O médico João dos Santos, durante a realização de uma cirurgia na perna de um paciente, cometeu um erro que acabou provocando a necessária amputação do membro do paciente.\nA pena cominada à lesão corporal culposa é de dois meses a um ano, à lesão corporal grave é de um a cinco anos e à lesão corporal gravíssima, de dois a oito anos. \nSobre a atuação do médico João Santos, assinale a afirmativa correta.",
+    "alternatives": [
+      {
+        "letter": "A",
+        "content": "Ele cometeu o crime de lesão corporal culposa, devendo sua conduta ser julgada perante o Juizado Especial Criminal, o que, pela pena abstratamente cominada, torna aplicáveis, em tese, as medidas despenalizadoras da Lei nº 9.099/95."
+      },
+      {
+        "letter": "B",
+        "content": "Ele, apesar de não ter atuado com dolo, cometeu o crime de lesão corporal gravíssima em razão da perda de membro do paciente, não fazendo jus a nenhuma das medidas despenalizadoras da Lei nº 9.099/95, devendo o caso ser julgado perante a Vara Criminal."
+      },
+      {
+        "letter": "C",
+        "content": "Ele, apesar de não ter atuado com dolo, cometeu o crime de lesão corporal grave em razão da inutilização do membro e, apesar de ser julgado perante a Vara Criminal, fará jus à suspensão condicional do processo, medida despenalizadora prevista na Lei nº 9.099/95."
+      },
+      {
+        "letter": "D",
+        "content": "Ele cometeu o crime de lesão corporal gravíssima em razão da perda de membro do paciente, apesar de não ter atuado com dolo, e, em função da pena cominada ao delito, fará jus à suspensão condicional do processo, medida despenalizadora prevista na Lei nº 9.099/95."
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "questionCode": 48404,
+    "question": "Roberto Jorge, após regular pronúncia, foi levado a Júri, ocasião em que foi mantido algemado durante toda a sessão de julgamento, com a justificativa de ser pessoa de índole perigosa, já que responde à acusação por crime doloso contra a vida. A defesa técnica impugnou, sem sucesso, a determinação do Juízo. O Ministério Público, em plenário, postulou a condenação do acusado, asseverando que sua periculosidade fica comprovada pela necessidade do uso de algemas durante o julgamento. Roberto Jorge foi condenado pelo Conselho de Sentença, tendo sido aplicada pena privativa de liberdade de 15 (quinze) anos de reclusão. Você, como advogado(a) de Roberto Jorge, interpôs apelação criminal. Assinale a afirmativa que apresenta, corretamente, o objetivo da sua demanda.",
+    "alternatives": [
+      {
+        "letter": "A",
+        "content": "Postular a reforma da sentença, com a absolvição do acusado, pois este foi prejudicado no julgamento em razão do uso artbitrário de algemas."
+      },
+      {
+        "letter": "B",
+        "content": "Arguir a nulidade posterior à pronúncia, em razão da manutenção do réu algemado, sem necessidade concreta, e da referência a este fato pelo órgão do Ministério Público."
+      },
+      {
+        "letter": "C",
+        "content": "Arguir a nulidade da sessão de julgamento, em razão da manutenção do réu algemado; a manifestação do Ministério Público, contudo, não é vedada pela lei processual."
+      },
+      {
+        "letter": "D",
+        "content": "Postular a redução das penas aplicadas pelo Juiz-Presidente, pois o uso de algemas e sua menção como argumento de autoridade não caracterizam nenhuma nulidade."
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "questionCode": 48410,
+    "question": "Alexandre, Reginaldo e Maurício eram empregados da mesma sociedade empresária, mas em períodos distintos. Alexandre pediu demissão após 2 (dois) anos de trabalho, pois já estava cansado de trabalhar para o mesmo empregador e já era idoso contando com 71 (setenta e um) anos de idade. Reginaldo se aposentou após 3 (três) anos, pois já contava com idade e tempo de serviço anterior, apesar de ter 62 (sessenta e dois) anos. Maurício foi dispensado sem justa causa, após quatro meses, mesmo sendo jovem e contando com 25 (vinte e cinco) anos de idade. Os três consultaram você, como advogado(a), acerca da possibilidade de levantamento imediato dos valores depositados a título de FGTS dos contratos terminados. Observando a legislação em vigor e adstrito aos dados do enunciado, assinale a afirmativa que apresenta, corretamente, sua \norientação.",
+    "alternatives": [
+      {
+        "letter": "A",
+        "content": "Os três poderão receber, imediatamente, os valores do FGTS."
+      },
+      {
+        "letter": "B",
+        "content": "Alexandre e Maurício não poderão receber os valores imediatamente, pois um pediu demissão e o outro teve contrato inferior a seis meses."
+      },
+      {
+        "letter": "C",
+        "content": "Apenas Alexandre não poderá movimentar sua conta vinculada e receber os valores imediatamente."
+      },
+      {
+        "letter": "D",
+        "content": "Apenas Maurício, por haver sido dispensado sem justa causa, tem direito ao recebimento imediato do FGTS."
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "questionCode": 48415,
+    "question": "Jeferson trabalhou em São Paulo de 2018 a 2023, quando foi dispensado sem justa causa e voltou para sua cidade de origem, Fortaleza/CE. Entendendo ter realizado sobrejornada sem receber, Jeferson contratou um advogado na sua cidade que ajuizou reclamação trabalhista distribuída a uma das Varas de Fortaleza/CE requerendo o pagamento de horas extras. A ex-empregadora foi citada para a audiência, que ocorrerá em quatro meses, mas pretende deslocar o feito para São Paulo, pois foi o único local da prestação de serviços e onde o autor foi contratado. Para tanto, a ex-empregadora o(a) contratou como advogado(a).\nNa qualidade de advogado(a) da sociedade empresária, considerando os fatos e o que dispõe a CLT, assinale a afirmativa correta.",
+    "alternatives": [
+      {
+        "letter": "A",
+        "content": "A sociedade empresária poderá apresentar a exceção de incompetência territorial até a audiência."
+      },
+      {
+        "letter": "B",
+        "content": "A sociedade empresária deve apresentar a exceção de incompetência territorial em até dez dias corridos, contados da citação."
+      },
+      {
+        "letter": "C",
+        "content": "A sociedade empresária deverá apresentar a exceção de incompetência territorial em cinco dias úteis, contados da citação."
+      },
+      {
+        "letter": "D",
+        "content": "Não se poderá apresentar exceção de incompetência territorial, porque a ação pode ser ajuizada no domicílio do autor, ainda que não coincida com o local da prestação dos serviços."
+      }
+    ]
+  },
+  {
+    "id": 21,
+    "questionCode": 48418,
+    "question": "Em sede de reclamação trabalhista na qual você advoga para o empregado, foi celebrado acordo entre as partes ainda na fase de conhecimento, antes da prolação da sentença. Na petição de lavra conjunta entre os advogados das partes nada constou acerca das custas processuais. \nSeu cliente é beneficiário da gratuidade de justiça, conforme decisão constante do processo desde o início. \nSobre as custas processuais, considerando o silêncio das partes e havendo acordo, segundo o texto da CLT, assinale a afirmativa correta.",
+    "alternatives": [
+      {
+        "letter": "A",
+        "content": "As custas deverão incidir em 2% sobre o valor do acordo e serão divididas em frações iguais pelas partes, sendo que, no caso de seu cliente, não haverá o pagamento por força da gratuidade de justiça."
+      },
+      {
+        "letter": "B",
+        "content": "As custas deverão incidir em 10% sobre o valor do acordo e serão integralmente recolhidas pela parte ré."
+      },
+      {
+        "letter": "C",
+        "content": "As custas deverão incidir em 2% sobre o valor do acordo e ficarão integralmente sob responsabilidade da parte autora que, na hipótese, está dispensada do recolhimento por força da gratuidade de justiça."
+      },
+      {
+        "letter": "D",
+        "content": "As custas deverão incidir em 5% sobre o valor da causa, já que não houve prolação de sentença, e serão rateadas igualmente pelas partes, dispensado o autor do recolhimento pela gratuidade de justiça."
+      }
+    ]
+  },
+  {
+    "id": 22,
+    "questionCode": 50715,
+    "question": "O empresário João Pedro, movido pelo sentimento de vingança, contrata o advogado Beraldo para propor ação de cobrança contra seu ex-sócio Marcos, apresentando frágeis documentos que comprovariam uma suposta dívida. A ação foi proposta e, concedida medida cautelar pelo juiz da causa, gerou diversos danos a Marcos, a partir da indisponibilidade de seus bens e do bloqueio de todos os seus ativos bancários initio litis. Ao final, porém, o pedido foi julgado totalmente improcedente, sendo expressamente reconhecida a lide temerária. Acerca da responsabilidade do advogado nessa hipotética situação, assinale a afirmativa correta.",
+    "alternatives": [
+      {
+        "letter": "A",
+        "content": "Beraldo poderá ser responsabilizado subsidiariamente pelos prejuízos causados, caso demonstrada culpa ou dolo no exercício da profissão, o que deverá ser apurado nos próprios autos."
+      },
+      {
+        "letter": "B",
+        "content": "Beraldo e João Pedro poderão ser responsabilizados solidariamente pelos prejuízos causados, desde que demonstrada a coligação entre ambos para lesar Marcos, o que deverá ser apurado em ação própria."
+      },
+      {
+        "letter": "C",
+        "content": "Beraldo não poderá ser responsabilizado pelos prejuízos causados, pois o Estatuto da Advocacia e da OAB não prevê consequência jurídica para a hipótese de lide temerária."
+      },
+      {
+        "letter": "D",
+        "content": "Beraldo poderá ser responsabilizado solidariamente pelos prejuízos causados, desde que seja demonstrada a coligação com João Pedro para lesar Marcos, o que deverá ser apurado nos próprios autos."
+      }
+    ]
+  },
+  {
+    "id": 23,
+    "questionCode": 50717,
+    "question": "Gilson, advogado recém inscrito nos quadros da Ordem dos Advogados do Brasil, estava em dúvida entre constituir sociedade unipessoal de advocacia, o que, em seu entender, lhe traria maior autonomia e liberdade, ou aceitar a proposta recebida da sociedade empresária XYZ, para atuar como advogado empregado em regime de dedicação exclusiva. Após estudar a legislação correlata, Gilson aceitou a proposta de emprego da sociedade empresária XYZ. Acerca desse vínculo contratual, de acordo com o texto legal do Estatuto da Advocacia, assinale a afirmativa correta.",
+    "alternatives": [
+      {
+        "letter": "A",
+        "content": "Nas causas em que Gilson atuar como advogado empregado da empresa XYZ, ou de pessoa por esta representada, os honorários de sucumbência lhe pertencerão."
+      },
+      {
+        "letter": "B",
+        "content": "Gilson estará eticamente obrigado a prestar serviços profissionais de interesse pessoal dos diretores da sociedade empresária XYZ."
+      },
+      {
+        "letter": "C",
+        "content": "A jornada de trabalho de Gilson não poderá exceder a duração diária de 4 (quatro) horas contínuas e a de 20 (vinte) horas semanais."
+      },
+      {
+        "letter": "D",
+        "content": "Em virtude da dedicação exclusiva, Gilson não poderá ser remunerado pelas horas trabalhadas excedentes à jornada normal prevista na legislação."
+      }
+    ]
+  },
+  {
+    "id": 24,
+    "questionCode": 50724,
+    "question": "Ubirajara é membro de uma comunidade indígena situada em terras regularmente demarcadas, ali vivendo conforme as tradições dos seus ancestrais. Em determinado momento, ele resolveu tentar nova vida em uma cidade brasileira. Sem recursos para dar início a esse projeto, decidiu vender a terra em que habitava desde seu nascimento para um grupo de agricultores, que pretende ali se instalar definitivamente. Sobre a hipótese narrada, segundo a ordem jurídico-constitucional brasileira, assinale a afirmativa correta.",
+    "alternatives": [
+      {
+        "letter": "A",
+        "content": "Ubirajara somente poderá dispor das terras se a alienação, comprovadamente, atender aos imperativos da ordem econômica brasileira."
+      },
+      {
+        "letter": "B",
+        "content": "Ubirajara, caso figure como proprietário das terras no registro de imóveis da localidade, poderá aliená-las, assegurado o direito de participação da comunidade no valor da venda."
+      },
+      {
+        "letter": "C",
+        "content": "Ubirajara não pode efetivar a venda almejada, pois as terras em questão não são passíveis de alienação e nem mesmo de disposição."
+      },
+      {
+        "letter": "D",
+        "content": "Ubirajara somente poderia alienar as terras após a devida autorização por parte da comunidade indígena, que é a proprietária das terras."
+      }
+    ]
+  },
+  {
+    "id": 25,
+    "questionCode": 50727,
+    "question": "Uma Proposta de Emenda à Constituição (PEC) foi apresentada pelo Presidente da República à Câmara dos Deputados. Tal PEC, para alguns parlamentares, versa sobre matéria que é manifestamente ofensiva ao núcleo essencial do pacto federativo. Apesar disso, é aprovada pelas comissões competentes e colocada em pauta, pela Mesa, para a votação pelo Plenário. Diversos deputados federais do bloco de oposição, inconformados com essa situação, consultam você, como advogado(a), sobre possível medida judicial para que seja reconhecida a incompatibilidade da PEC com a Constituição da República, de modo a impedir a votação pelo Plenário.\nDiante de tal contexto, assinale, como advogado(a), a opção que se harmoniza com o sistema brasileiro de controle de constitucionalidade.",
+    "alternatives": [
+      {
+        "letter": "A",
+        "content": "A PEC, enquanto não for aprovada e convertida em um ato normativo, vigente e eficaz, não pode ser objeto de nenhum tipo de controle de constitucionalidade."
+      },
+      {
+        "letter": "B",
+        "content": "É possível que a PEC seja considerada inconstitucional em sede de mandado de segurança impetrado no Supremo Tribunal Federal por qualquer deputado federal."
+      },
+      {
+        "letter": "C",
+        "content": "É cabível uma ação direta de inconstitucionalidade perante o Supremo Tribunal Federal, ajuizada por qualquer partido político com representação no Congresso  Nacional."
+      },
+      {
+        "letter": "D",
+        "content": "Como a PEC viola preceito fundamental, pode ser deflagrado o controle abstrato de constitucionalidade, via arguição de descumprimento de preceito fundamental, perante o Supremo Tribunal Federal."
+      }
+    ]
+  },
+  {
+    "id": 26,
+    "questionCode": 50737,
+    "question": "Lei Ordinária do Município Alfa, publicada no Diário Oficial Municipal em 30/09/2020, instituiu uma Taxa de Fiscalização de Estabelecimentos Comerciais – TFEC, incidente sobre o setor de materiais de construção. Sua produção de efeitos se deu a partir de 01/01/2021, com a finalidade de aferir o cumprimento das normas de segurança e urbanização local e a taxa passou a ser cobrada por meio de alíquotas específicas, fixadas no valor de R$ 150,00 para empresas com capital social de até R$ 100.000,00, de R$ 300,00 para empresas com capital social de até R$ 500.000,00 e de R$ 1.500,00 para empresas com capital social superior a R$ 500.000,00. A associação dos empresários daquele setor empresarial pretende questionar essa cobrança. Diante desse cenário, a cobrança da referida taxa",
+    "alternatives": [
+      {
+        "letter": "A",
+        "content": "é legal e constitucional, por estar dentro da competência tributária do respectivo município, fundada no seu regular poder de polícia."
+      },
+      {
+        "letter": "B",
+        "content": "não respeita o princípio da anterioridade, sendo inconstitucional nesse aspecto."
+      },
+      {
+        "letter": "C",
+        "content": "é devida por atender aos princípios da progressividade e da capacidade contributiva, ao cobrar maior valor sobre a empresa com maior capital social e cobrar menor valor sobre a empresa com menor capital social."
+      },
+      {
+        "letter": "D",
+        "content": "é ilegal por ser calculada com base no capital social das empresas."
+      }
+    ]
+  },
+  {
+    "id": 27,
+    "questionCode": 50739,
+    "question": "Em 2022, a Organização Religiosa ABC recebeu em doação lojas que pretende alugar para destinar a renda obtida com os aluguéis ao pagamento de auxílio ministerial para a subsistência de seus ministros religiosos e suas famílias. Temendo que o Fisco municipal, já em janeiro de 2023, venha a fazer o lançamento dos IPTUs referentes a tais lojas, a Organização Religiosa ABC procurou você, como advogado(a), nesse mesmo mês de janeiro de 2023, para que seja promovida medida judicial a fim de que o Fisco se abstenha de fazer tal lançamento, sabendo que terá de ser produzida prova nos autos – por perito contábil indicado pelo Juízo – acerca da destinação que se pretende dar a esses aluguéis. Diante desse cenário, assinale a opção que indica a ação a ser proposta.",
+    "alternatives": [
+      {
+        "letter": "A",
+        "content": "Mandado de Segurança Preventivo."
+      },
+      {
+        "letter": "B",
+        "content": "Medida Cautelar Fiscal."
+      },
+      {
+        "letter": "C",
+        "content": "Ação Anulatória."
+      },
+      {
+        "letter": "D",
+        "content": "Ação Declaratória."
+      }
+    ]
+  },
+  {
+    "id": 28,
+    "questionCode": 50742,
+    "question": "Diante do grande déficit de servidores, o Estado Alfa realizou concurso público para o cargo da polícia penal, com previsão de cinquenta vagas. O respectivo edital previu o prazo de um ano para o certame, prorrogável por igual período, bem como a realização de exame psicotécnico, de caráter eliminatório, com base em previsão constante da lei e do edital. Após a homologação do certame, ficou constando que Eulália fora aprovada em quadragésimo lugar. Durante o prazo de validade do concurso anterior, o Estado Alfa abriu novo concurso para o preenchimento de mais cinquenta vagas para o mesmo cargo, com as mesmas previsões editalícias mencionadas, no qual Carlos foi o primeiro colocado. Recentemente, Carlos foi convocado para nomeação para o cargo em questão, enquanto, até a presente data, Eulália ainda não havia sido chamada, apesar de o seu certame ainda estar no prazo de validade. Nesse contexto, Eulália buscou a sua assessoria jurídica para fins de esclarecer as suas dúvidas acerca da situação vivenciada, hipótese em que você informou corretamente o que se segue.",
+    "alternatives": [
+      {
+        "letter": "A",
+        "content": "Eulália não tem direito subjetivo de ser nomeada, considerando que a aprovação em concurso gera mera expectativa de direito."
+      },
+      {
+        "letter": "B",
+        "content": "Os concursos em questão estão viciados, na medida em que é nula a previsão editalícia que exija exame psicotécnico de caráter eliminatório."
+      },
+      {
+        "letter": "C",
+        "content": "A convocação de Carlos caracteriza a preterição do direito de Eulália, já que ela tem prioridade de ser chamada sobre novos concursados."
+      },
+      {
+        "letter": "D",
+        "content": "O prazo de validade estabelecido para os mencionados concursos é inválido, pois a Constituição exige o período razoável de no mínimo dois anos, prorrogável por mais um ano."
+      }
+    ]
+  },
+  {
+    "id": 29,
+    "questionCode": 50743,
+    "question": "Há mais de dez anos o Município Delta trava uma batalha judicial com a sociedade empresária Ipsilone, em decorrência de uma construção irregular, que, apesar de não causar qualquer tipo de risco, não logrou obter a devida licença administrativa por violar formalmente Há mais de dez anos o Município Delta trava uma batalha judicial com a sociedade empresária Ipsilone, em decorrência de uma construção irregular, que, apesar de não causar qualquer tipo de risco, não logrou obter a devida licença administrativa por violar formalmente as normas então vigentes, mas que trouxe diversos benefícios sociais e turísticos para a coletividade. Em decorrência do clamor público, o prefeito do Município Delta determinou a realização de uma consulta pública, para viabilizar a celebração de um compromisso que encerrasse a situação jurídica contenciosa, com vistas a melhor atender ao interesse geral. Em razão disso, os representantes da sociedade Ipsilone buscaram você, como advogado(a), com o objetivo de esclarecer se a conduta do prefeito está adequada ao ordenamento jurídico, notadamente no que concerne às normas de interpretação e aplicação do Direito Público. Diante dessa situação hipotética, com base no texto da Lei de Introdução às normas do Direito Brasileiro, assinale a opção que apresenta, corretamente, sua orientação sobre a mencionada consulta.",
+    "alternatives": [
+      {
+        "letter": "A",
+        "content": "É vedado ao Município Delta realizar o almejado compromisso com a sociedade Ipsilone em decorrência do princípio da indisponibilidade do interesse público."
+      },
+      {
+        "letter": "B",
+        "content": "O referido compromisso poderá conferir à sociedade Ipsilone a desoneração permanente de dever reconhecido por orientação geral, diante do princípio da supremacia do interesse público."
+      },
+      {
+        "letter": "C",
+        "content": "O compromisso pretendido deve produzir efeitos a partir da respectiva formalização, antes mesmo de sua publicação oficial, à luz do princípio da transparência."
+      },
+      {
+        "letter": "D",
+        "content": "O compromisso em questão deverá buscar solução jurídica proporcional, equânime, eficiente e compatível com os interesses gerais."
+      }
+    ]
+  },
+  {
+    "id": 30,
+    "questionCode": 50749,
+    "question": "Lúcia, após negociações, concordou em vender para Cristina um imóvel pelo valor de R$ 500.000,00. Diante disso, as partes celebraram contrato definitivo de compra e venda, prevendo o objeto do contrato (o imóvel), o preço (R$ 500.000,00), a forma de pagamento e outras estipulações de caráter acessório. O contrato foi firmado por meio de instrumento particular. Considerando essas informações, sobre o contrato celebrado assinale a afirmativa correta.",
+    "alternatives": [
+      {
+        "letter": "A",
+        "content": "É anulável, pois a escritura pública é essencial à sua validade."
+      },
+      {
+        "letter": "B",
+        "content": "É nulo, pois contém vício de consentimento consistente em erro."
+      },
+      {
+        "letter": "C",
+        "content": "É plenamente válido, produzindo integralmente os seus efeitos, uma vez que a compra e venda definitiva tem como elementos essenciais a coisa, o preço e o consenso das partes."
+      },
+      {
+        "letter": "D",
+        "content": "É nulo, porque a compra e venda definitiva deveria ter sido celebrada mediante escritura pública, mas é possível sua conversão em contrato preliminar de compra e venda, o que pode ser feito mediante instrumento particular."
+      }
+    ]
+  },
+  {
+    "id": 31,
+    "questionCode": 50754,
+    "question": "João é proprietário de um terreno e, por meio de escritura pública devidamente registrada no registro de imóveis, concedeu a Paula o direito real de superfície sobre esse imóvel, podendo Paula nele plantar pelo período de cinco anos. Decorridos dois anos da celebração do contrato, João decidiu vender o terreno a Fábio. Antes de ultimada a venda, Paula foi informada da intenção de venda e ofereceu a João as mesmas condições para que ela própria adquirisse o terreno. Diante dessa situação, considerando a disciplina prevista no Código Civil, assinale a afirmativa correta.",
+    "alternatives": [
+      {
+        "letter": "A",
+        "content": "João não pode vender o imóvel a terceiros durante o prazo de vigência do direito real de superfície, de modo que, apenas após o decurso do prazo de cinco anos, João pode vender o imóvel a Fábio."
+      },
+      {
+        "letter": "B",
+        "content": "João pode vender o imóvel a Fábio, ainda que Paula tenha oferecido as mesmas condições para adquirir o terreno, mas, uma vez adquirido o terreno, Fábio estará obrigado a respeitar o direito real de superfície de Paula."
+      },
+      {
+        "letter": "C",
+        "content": "João apenas restará obrigado a vender o imóvel a Paula se as condições oferecidas por ela forem melhores do que as oferecidas por Fábio, o que não é o caso."
+      },
+      {
+        "letter": "D",
+        "content": "João é obrigado a respeitar o direito de preferência de Paula, em igualdade de condições, na aquisição do imóvel, caso decida vender o terreno."
+      }
+    ]
+  },
+  {
+    "id": 32,
+    "questionCode": 50759,
+    "question": "Em 2019, a constituição da sociedade limitada unipessoal, de modo permanente, passou a ser possível. Nas opções a seguir, são apresentadas normas aplicáveis às sociedades limitadas, em geral, mas apenas uma delas apresenta norma aplicável tanto às sociedades limitadas pluripessoais quanto às unipessoais. Assinale-a.",
+    "alternatives": [
+      {
+        "letter": "A",
+        "content": "A possibilidade de realização de deliberações em reunião ou assembleia."
+      },
+      {
+        "letter": "B",
+        "content": "A ocorrência de dissolução de pleno direito mediante distrato."
+      },
+      {
+        "letter": "C",
+        "content": "A possibilidade de designação de administrador em ato separado."
+      },
+      {
+        "letter": "D",
+        "content": "A solidariedade pela exata estimação dos bens conferidos ao capital social."
+      }
+    ]
+  },
+  {
+    "id": 33,
+    "questionCode": 50765,
+    "question": "Bruno, após sofrer um grave acidente de carro, foi levado para a urgência do Hospital Bom Sorriso. Ao chegar ao local em uma ambulância, mesmo sendo coberto pelo seu plano de saúde e não havendo nenhuma pendência financeira, a cirurgia de urgência de Bruno foi negada pelo plano. Desesperada, a mãe de Bruno ligou para a central de atendimento do plano e encaminhou por e-mail o laudo médico que mencionava que, se a cirurgia não fosse feita no prazo de 48 horas, Bruno poderia morrer. O plano de saúde, por sua vez, negou novamente a realização da cirurgia, sem qualquer motivação. Com o laudo médico que diz ser fundamental a cirurgia para a sobrevivência de Bruno, a carteira do plano de saúde, um documento que comprova que Bruno não está inadimplente com o plano e um comprovante da negativa do plano de saúde, a mãe de Bruno procura você, como advogado(a), para a defesa do direito e, especialmente, a indicação de pedido de tutela de urgência. Com base nos elementos apresentados e na possibilidade do pedido de tutela de urgência, assinale a afirmativa que apresenta, corretamente, sua orientação.",
+    "alternatives": [
+      {
+        "letter": "A",
+        "content": "Para a concessão da tutela de urgência, basta apenas a existência de elementos que evidenciem a probabilidade do direito, sendo dispensável a comprovação do perigo de dano ou o risco ao resultado útil do processo."
+      },
+      {
+        "letter": "B",
+        "content": "Para a concessão da tutela de urgência, deverão existir elementos que evidenciem a probabilidade do direito e o perigo de dano ou o risco ao resultado útil do processo."
+      },
+      {
+        "letter": "C",
+        "content": "Caso a tutela de urgência seja concedida para a realização da cirurgia de Bruno, o juiz não precisará motivar seu convencimento, em razão da urgência."
+      },
+      {
+        "letter": "D",
+        "content": "Caso a tutela de urgência não seja concedida, não é possível a interposição de recurso, pois a demanda se estabilizará."
+      }
+    ]
+  },
+  {
+    "id": 34,
+    "questionCode": 50772,
+    "question": "Amanda, maior e capaz, e Fernando, menor púbere, ingressaram em um supermercado com a intenção de furtar mercadorias. Assim, percorreram os corredores do supermercado, logrando coletar cerca de R$ 2.000,00 em mercadorias. A ação delituosa levantou a suspeita dos seguranças, que perceberam a ação de ambos pelas câmeras de vigilância do supermercado. Por isso, quando Amanda e Fernando se dirigiam à saída do estabelecimento, foram abordados pelos vigilantes, ainda dentro do supermercado, momento em que lograram realizar a prisão em flagrante de Amanda, que foi, então, denunciada por furto qualificado pelo concurso de agentes em concurso formal com o delito de corrupção de menores. Na qualidade de advogado(a) de Amanda, assinale a opção que apresenta a tese de Direito Penal que, corretamente, deve ser sustentada em seu favor.",
+    "alternatives": [
+      {
+        "letter": "A",
+        "content": "A incidência da causa de diminuição de pena da tentativa."
+      },
+      {
+        "letter": "B",
+        "content": "A incidência do princípio da insignificância, excluindo a tipicidade material do fato."
+      },
+      {
+        "letter": "C",
+        "content": "A absorção do delito de corrupção de menores pela qualificadora do concurso de pessoas."
+      },
+      {
+        "letter": "D",
+        "content": "A tese de atipicidade da conduta, ante a impossibilidade material de consumação do crime."
+      }
+    ]
+  },
+  {
+    "id": 35,
+    "questionCode": 50778,
+    "question": "Francisco e seu filho Alfredo depredaram o carro de Terezinha, o que motivou o ajuizamento de queixa-crime em face de Francisco e Alfredo, dentro do prazo decadencial, pelo crime de dano qualificado por motivo egoístico, disposto no Art. 163, inciso IV, do CP. No curso da ação penal, Francisco e Terezinha começaram a ter um relacionamento amoroso. Terezinha perdoou expressamente Francisco nos autos da queixa-crime. Intimado, Francisco aceitou o perdão da ofendida, o Juízo declarou a extinção da punibilidade em face de Francisco, mas, determinou o seguimento da ação penal em relação a Alfredo. Diante do caso narrado, assinale a opção que apresenta, corretamente, os princípios que você, como advogado(a) de Alfredo, deve alegar no interesse de seu cliente.",
+    "alternatives": [
+      {
+        "letter": "A",
+        "content": "Da indivisibilidade e da disponibilidade."
+      },
+      {
+        "letter": "B",
+        "content": "Da divisibilidade e da intranscendência das penas."
+      },
+      {
+        "letter": "C",
+        "content": "Da legalidade e da presunção de inocência."
+      },
+      {
+        "letter": "D",
+        "content": "Do ne bis in idem e da individualização das penas."
+      }
+    ]
+  },
+  {
+    "id": 36,
+    "questionCode": 50780,
+    "question": "A família de Luís procura você, como advogado(a), explicando que existe uma lei nova, mais benéfica, que se aplica ao caso do seu parente. Você, ao estudar o caso, descobriu que já havia trânsito em julgado da condenação e que a lei era realmente mais benéfica. Nessa hipótese, você deve",
+    "alternatives": [
+      {
+        "letter": "A",
+        "content": "propor ação de revisão criminal, para que possa ser aplicada a lei mais benéfica."
+      },
+      {
+        "letter": "B",
+        "content": "informar à família que, como existiu trânsito em julgado, a nova lei, mais benéfica, não se aplica."
+      },
+      {
+        "letter": "C",
+        "content": "peticionar ao Juiz da Vara de Execuções Penais, requerendo a aplicação da nova lei, mais benéfica."
+      },
+      {
+        "letter": "D",
+        "content": "propor habeas corpus perante o Supremo Tribunal Federal para aplicação da nova lei, mais benéfica."
+      }
+    ]
+  },
+  {
+    "id": 37,
+    "questionCode": 50791,
+    "question": "Constantino é empregado em uma indústria de fabricação de móveis. O empregador ficou ciente de que o Ministério Público Estadual apresentou denúncia contra Constantino pela prática de fato típico, antijurídico e culpável, praticado durante uma assembleia de condomínio contra um morador do mesmo prédio. A denúncia foi recebida pelo juiz criminal e o processo penal teve início. A sociedade empresária consulta você, como advogado(a), para saber que efeito jurídico essa situação terá no contrato de trabalho. De acordo com a legislação em vigor, assinale a afirmativa que, corretamente, apresenta sua resposta.",
+    "alternatives": [
+      {
+        "letter": "A",
+        "content": "O contrato de trabalho de Constantino ficará suspenso pelo recebimento da denúncia."
+      },
+      {
+        "letter": "B",
+        "content": "O recebimento da denúncia é falta grave que automaticamente ensejará a extinção do contrato por justa causa."
+      },
+      {
+        "letter": "C",
+        "content": "Nenhuma consequência haverá no contrato de trabalho, porque a presunção é de inocência."
+      },
+      {
+        "letter": "D",
+        "content": "O contrato de trabalho ficará interrompido e Constantino será considerado licenciado até o término da ação penal."
+      }
+    ]
+  },
+  {
+    "id": 38,
+    "questionCode": 50794,
+    "question": "Roberta é estagiária numa fábrica de tecelagem, mesmo lugar onde Rogéria atua como aprendiz e que Fabiane trabalha como subgerente. No ano de 2024, as três trabalhadoras engravidaram. O empregador consultou você, como advogado(a), sobre a possibilidade de dispensar essas trabalhadoras sem justa causa, porque os sócios decidiram investir em máquinas modernas, automatizadas, e dispensar 50% da mão de obra. Considerando os fatos narrados e a norma de regência, assinale a opção que apresenta a orientação correta que você prestou.",
+    "alternatives": [
+      {
+        "letter": "A",
+        "content": "Apenas Fabiane possui garantia no emprego."
+      },
+      {
+        "letter": "B",
+        "content": "Somente Rogéria e Fabiane possuem garantia no emprego."
+      },
+      {
+        "letter": "C",
+        "content": "Roberta, Rogéria e Fabiane não poderão ser dispensadas em razão da garantia no emprego oriunda da gravidez."
+      },
+      {
+        "letter": "D",
+        "content": "Todas as trabalhadoras citadas poderão ser dispensadas sem justa causa em razão da força maior apresentada pela empresa."
+      }
+    ]
+  },
+  {
+    "id": 39,
+    "questionCode": 50795,
+    "question": "Pedro é advogado e sua audiência está marcada para as 17 horas, mas ele está preocupado, porque já são 16h30, sua audiência não foi apregoada e ele viu, pela pauta, que ainda há três processos complexos de instrução para serem apreciados pelo magistrado que são anteriores ao seu, sendo certo que o início da pauta de audiências se deu às 14 horas. Considerando os fatos narrados e o que dispõe a CLT, assinale a afirmativa correta.",
+    "alternatives": [
+      {
+        "letter": "A",
+        "content": "A audiência de Pedro ocorrerá independentemente do horário em que as anteriores terminarem."
+      },
+      {
+        "letter": "B",
+        "content": "Cada juiz determina o horário de término de suas audiências."
+      },
+      {
+        "letter": "C",
+        "content": "As audiências devem ocorrer até as 18 horas, salvo situação urgente."
+      },
+      {
+        "letter": "D",
+        "content": "As audiências devem ser paralisadas às 17h30."
+      }
+    ]
+  },
+  {
+    "id": 40,
+    "questionCode": 53890,
+    "question": "Determinada operação de combate à corrupção conduzida pela Polícia Federal reuniu elementos indicativos de autoria e materialidade da prática de crime por parte de Cláudio, advogado regularmente inscrito na Ordem dos Advogados do Brasil. Com base nesses elementos, a Justiça Federal expediu mandado de busca e apreensão, específico e pormenorizado, o qual foi cumprido, na presença de representante da OAB, no endereço residencial de Cláudio, o qual também lhe servia como local de trabalho. Foram apreendidos e periciados um notebook e dois aparelhos de telefone celular, todos contendo informações sobre diversos processos de clientes patrocinados por Cláudio. A respeito da validade jurídica da diligência realizada e da utilização das informações  encontradas nas mídias apreendidas, assinale a afirmativa correta.",
+    "alternatives": [
+      {
+        "letter": "A",
+        "content": "A medida cautelar decretada é inválida, uma vez que o Estatuto da Advocacia assegura a inviolabilidade absoluta do escritório ou local de trabalho do advogado, e, portanto, as informações encontradas sobre os clientes de Cláudio não podem ser  utilizadas."
+      },
+      {
+        "letter": "B",
+        "content": "A medida cautelar decretada é válida, porque não foi cumprida no escritório de Cláudio, mas na sua residência, porém as informações encontradas sobre os clientes de Cláudio estão protegidas de modo insuperável pelo Estatuto da Advocacia e, portanto, não podem ser utilizadas."
+      },
+      {
+        "letter": "C",
+        "content": "A medida cautelar decretada é inválida, tendo em vista a inviolabilidade do escritório ou local de trabalho do advogado, mas as informações encontradas sobre os clientes de Cláudio podem ser utilizadas, caso esses clientes também figurem formalmente como investigados."
+      },
+      {
+        "letter": "D",
+        "content": "A medida cautelar decretada é válida, e as informações encontradas sobre os clientes de Cláudio poderão ser utilizadas se esses clientes forem formalmente investigados como partícipes ou coautores pela prática do mesmo crime que deu causa à decretação da medida."
+      }
+    ]
+  },
+  {
+    "id": 41,
+    "questionCode": 53896,
+    "question": "A sociedade empresária Alfa contratou o advogado João Carlos para propor ação de repetição de indébito tributário contra a Fazenda Nacional. Foi outorgado mandato específico para a referida demanda e celebrado o respectivo contrato de honorários. No decorrer da prestação dos serviços, devido ao grande conhecimento de João Carlos em outras áreas do direito, bem como à sua pronta disponibilidade, os responsáveis pela Alfa passaram a consultá-lo informalmente sobre diversos assuntos da empresa, inclusive adotando medidas e tomando decisões a partir das orientações verbais prestadas. Seis meses após o início dessas consultas, a empresa Alfa e João Carlos formalizaram outro contrato de honorários advocatícios, com efeitos prospectivos, desta feita para a prestação da atividade consultiva em curso. Acerca da atuação profissional de João Carlos durante o período anterior à formalização do contrato de honorários, assinale a afirmativa correta.",
+    "alternatives": [
+      {
+        "letter": "A",
+        "content": "Não há como reconhecer as atividades prestadas por João Carlos no período anterior à formalização do contrato de honorários, pois a atuação do  advogado, salvo em situações urgentes, exige a prova do mandato."
+      },
+      {
+        "letter": "B",
+        "content": "A outorga de mandato para as atividades de consultoria jurídica é prescindível, porém a falta de formalização dos serviços prestados, por meio de contrato de honorários, torna o período anterior insuscetível de reconhecimento."
+      },
+      {
+        "letter": "C",
+        "content": "As atividades prestadas por João Carlos no período podem ser reconhecidas, uma vez que a consultoria jurídica independe de outorga de mandato ou formalização por contrato de honorários, sendo desinfluente o modo pelo qual foram prestados os serviços."
+      },
+      {
+        "letter": "D",
+        "content": "O não reconhecimento das atividades prestadas por João Carlos no período anterior à formalização do contrato de honorários decorre do fato de que a atuação se deu de forma verbal, de tal modo que, se a atuação tivesse se dado por escrito, as atividades prestadas poderiam ser reconhecidas."
+      }
+    ]
+  },
+  {
+    "id": 42,
+    "questionCode": 53897,
+    "question": "Rita, advogada regularmente inscrita na OAB, compareceu ao Detran para providenciar a transferência de um veículo que acabara de adquirir. Instada a apresentar seu documento de identificação civil, Rita apresentou sua carteira da OAB, a qual não foi aceita  pelo funcionário da repartição, que afirmou ser imprescindível a apresentação da Carteira de identidade (Registro Geral) ou da Carteira Nacional de Habilitação (CNH). Com base no enunciado, a recusa do documento emitido pela OAB foi",
+    "alternatives": [
+      {
+        "letter": "A",
+        "content": "ilegítima, uma vez que o documento emitido pela OAB constitui prova de identidade civil para todos os fins legais."
+      },
+      {
+        "letter": "B",
+        "content": "correta, pois, à míngua de previsão legal, não poderia o funcionário do Detran admitir a carteira da OAB como documento de identificação civil."
+      },
+      {
+        "letter": "C",
+        "content": "inválida, pois, embora não haja expressa previsão legal, a carteira da OAB tem sido admitida como documento válido de identificação civil pela prática consuetudinária."
+      },
+      {
+        "letter": "D",
+        "content": "inadequada, porém não ilegal, uma vez que os documentos de identidade profissional do advogado estão previstos somente no Regulamento Geral da Advocacia, não sendo exigível que o funcionário do Detran conheça as normas internas da OAB."
+      }
+    ]
+  },
+  {
+    "id": 43,
+    "questionCode": 53900,
+    "question": "No processo legislativo afeto ao projeto de Lei Complementar nº XXX e à proposta de Emenda Constitucional nº YYY, o Congresso Nacional aprovou a redação final de ambas. Como divulgado pela imprensa, auxiliares do Presidente da República entendiam que, tanto o projeto de Lei Complementar quanto a proposta de Emenda Constitucional melhor atenderiam aos seus objetivos se fossem suprimidos alguns dispositivos de ambos. Com essa convicção, sugeriram que o Presidente da República usasse do seu poder de veto, a fim de adequar os referidos textos àquilo que entendiam ser melhor para os interesses do país. Sobre o poder de veto do Poder Executivo, segundo o sistema jurídico constitucional brasileiro, assinale a afirmativa correta.",
+    "alternatives": [
+      {
+        "letter": "A",
+        "content": "A Constituição da República não concede o poder de veto ao Chefe do Poder Executivo, por ser um instituto jurídico que desequilibraria a divisão de poderes."
+      },
+      {
+        "letter": "B",
+        "content": "O Presidente da República pode vetar parte do projeto de Lei Complementar nº XXX, mas não têm poderes para fazer o mesmo em relação à proposta de Emenda Constitucional nº YYY."
+      },
+      {
+        "letter": "C",
+        "content": "O poder de veto do Presidente da República se restringe às leis ordinárias, logo, não poderá vetar dispositivos do projeto de Lei Complementar nº XXX e da proposta de Emenda Constitucional nº YYY."
+      },
+      {
+        "letter": "D",
+        "content": "Os dispositivos pertencentes ao projeto de Lei Complementar nº XXX e à proposta de Emenda Constitucional nº YYY podem ser vetados, conforme as competências concedidas àquele que detém a Chefia do Poder Executivo."
+      }
+    ]
+  },
+  {
+    "id": 44,
+    "questionCode": 53903,
+    "question": "O governador do Estado Alfa determinou, de forma deliberada, que Alfa deixasse de realizar os depósitos para pagamento de dívida fundada que possui com a União. Alertado sobre possíveis consequências jurídico-políticas passíveis de recaírem sobre o Estado Alfa, após dois anos de suspensão dos pagamentos, decidiu consultar o Procurador-Geral do Estado sobre a repercussão que tal situação poderia causar. Sobre a hipótese apresentada, segundo o sistema jurídico-constitucional brasileiro, assinale a opção que apresenta, corretamente, o parecer do Procurador-Geral do Estado.",
+    "alternatives": [
+      {
+        "letter": "A",
+        "content": "O Presidente da República poderá decretar a intervenção federal no Estado Alfa, sendo necessária a apreciação a posteriori do Congresso Nacional."
+      },
+      {
+        "letter": "B",
+        "content": "O Estado Alfa, em razão de sua condição de ente autônomo da República Federativa do Brasil, não se sujeita à intervenção por parte da União."
+      },
+      {
+        "letter": "C",
+        "content": "O Presidente da República somente poderá decretar intervenção federal no Estado Alfa após decisão judicial por parte do Supremo Tribunal Federal."
+      },
+      {
+        "letter": "D",
+        "content": "O Presidente da República poderá decretar intervenção federal no Estado Alfa, a ser executada pelo Congresso Nacional, diretamente ou por meio da autoridade que indicar."
+      }
+    ]
+  },
+  {
+    "id": 45,
+    "questionCode": 53905,
+    "question": "Renato Carlos, renomado pianista, foi convidado para se apresentar em um grande evento musical internacional sediado no Brasil. Ao tentar se inscrever no evento, foi informado de que era obrigatório estar inscrito em uma ordem dos músicos para poder se apresentar publicamente no país. Surpreendido com a informação, procurou você, como advogado(a), e solicitou que fosse analisada a compatibilidade da exigência com o sistema jurídico-constitucional brasileiro. Em relação à exigência, assinale a opção que indica, corretamente, a orientação dada.",
+    "alternatives": [
+      {
+        "letter": "A",
+        "content": "É válida, pois se harmoniza com o poder regulamentar das entidades de classe, regra a ser observada no exercício profissional no Brasil."
+      },
+      {
+        "letter": "B",
+        "content": "Viola a ordem constitucional, pois a liberdade profissional é um direito com alto grau de amplitude, sendo vedado ao legislador estabelecer condições para o seu exercício."
+      },
+      {
+        "letter": "C",
+        "content": "Está de acordo com a Constituição da República, pois visa zelar pelo regular exercício da profissão de músico no país, garantindo maior qualidade no  desempenho profissional."
+      },
+      {
+        "letter": "D",
+        "content": "Encontra-se em desacordo com a Constituição da República, pois, além de não proteger interesse público relevante, viola o princípio da liberdade de expressão artística."
+      }
+    ]
+  },
+  {
+    "id": 46,
+    "questionCode": 53917,
+    "question": "Certa carga foi abandonada no Porto de Santos (SP) pela sociedade empresária Importação 100% Ltda. Em razão disso, passado o prazo previsto e obedecidas as formalidades da legislação tributária, foi aplicada pela Secretaria Especial da Receita Federal do Brasil (SERFB) a pena de perdimento de mercadoria importada por abandono. José, participando de leilão da SERFB, logra êxito em arrematar a carga abandonada. Sobre a arrematação de mercadorias abandonadas em leilão promovido pela SERFB, à luz do Código  Tributário Nacional, assinale a afirmativa correta.",
+    "alternatives": [
+      {
+        "letter": "A",
+        "content": "José é considerado contribuinte do Imposto de Importação em relação às mercadorias abandonadas que arrematou."
+      },
+      {
+        "letter": "B",
+        "content": "José será considerado responsável tributário pelo Imposto de Importação devido, juntamente com a Importação 100% Ltda."
+      },
+      {
+        "letter": "C",
+        "content": "A base de cálculo do Imposto de Importação em leilão promovido pela SERFB será o valor de mercado que tais bens alcançariam."
+      },
+      {
+        "letter": "D",
+        "content": "José, por ser pessoa física, não poderia arrematar bens oriundos da aplicação de pena de perdimento de mercadoria importada por abandono.﻿"
+      }
+    ]
+  },
+  {
+    "id": 47,
+    "questionCode": 53921,
+    "question": "Em decorrência de uma denúncia anônima, as autoridades competentes da União promoveram investigação e verificaram que Wagner, servidor público federal estável, cometeu infração disciplinar que também é capitulada como crime contra a Administração Pública. Em razão disso, de forma motivada, foi instaurado o respectivo processo administrativo disciplinar que, após exceder o prazo para a sua conclusão, sem prejuízo para a defesa, resultou na sua demissão. Wagner não se conforma com a mencionada penalidade, pois acredita na existência de vícios que fulminam o aludido processo administrativo disciplinar. Ainda, os fatos ocorreram seis anos antes da sua instauração, razão pela qual Wagner procurou você, como advogado(a).\nVocê apurou que a  administração tomou conhecimento dos fatos três anos antes da instauração do processo administrativo disciplinar e que o respectivo crime estaria sujeito ao prazo prescricional de oito anos na esfera penal. Sobre a penalidade aplicada, assinale a opção que apresenta a orientação correta.",
+    "alternatives": [
+      {
+        "letter": "A",
+        "content": "Os prazos de prescrição da lei penal devem ser aplicados às infrações disciplinares capituladas como crime."
+      },
+      {
+        "letter": "B",
+        "content": "O excesso de prazo para a conclusão do processo administrativo disciplinar, por si só, enseja a nulidade da penalidade, mesmo que não tenha havido prejuízo para a defesa."
+      },
+      {
+        "letter": "C",
+        "content": "A penalidade aplicada é nula, na medida em que o processo administrativo disciplinar não poderia ser instaurado após a investigação levada a efeito em razão de denúncia anônima."
+      },
+      {
+        "letter": "D",
+        "content": "O exercício da pretensão disciplinar está fulminado pela prescrição, pois transcorreram mais de cinco anos entre a ocorrência do fato e a instauração do respectivo processo administrativo disciplinar."
+      }
+    ]
+  },
+  {
+    "id": 48,
+    "questionCode": 53923,
+    "question": "Após o devido procedimento licitatório, foi formalizado com a sociedade empresária Esperta determinado contrato de prestação de serviços contínuos com dedicação exclusiva de mão de obra, sendo certo que, no curso do contrato, a contratada, ou seja, a sociedade Esperta, inadimpliu com diversos encargos previdenciários e trabalhistas, decorrentes da aludida avença.\nEm razão disso, a Administração contratante consultou a respectiva assessoria jurídica para dirimir as dúvidas atinentes à responsabilização do Poder Público e/ou as condutas que poderiam ser adotadas na situação descrita, à luz do disposto na Lei nº 14.133/2021. Assinale a opção que apresenta a informação correta a ser prestada pela assessoria jurídica.",
+    "alternatives": [
+      {
+        "letter": "A",
+        "content": "Somente a Administração Pública será objetivamente responsável pelos encargos trabalhistas e previdenciários resultantes da mencionada inexecução do contrato."
+      },
+      {
+        "letter": "B",
+        "content": "Com relação aos encargos previdenciários, a responsabilização da Administração é subsidiária, desde que comprovada a falha na fiscalização do cumprimento das obrigações do contratado."
+      },
+      {
+        "letter": "C",
+        "content": "A fiscalização por parte da Administração contratante exime o contratado de responsabilidade, tanto com relação aos encargos trabalhistas quanto no que concerne aos previdenciários."
+      },
+      {
+        "letter": "D",
+        "content": "A Administração contratante, mediante disposição em edital ou em contrato, poderá, em caso de inadimplemento, efetuar diretamente o pagamento das verbas trabalhistas, que serão deduzidas do pagamento devido ao contratado."
+      }
+    ]
+  },
+  {
+    "id": 49,
+    "questionCode": 53926,
+    "question": "Miguel Tavares vendeu um imóvel para Margarida Pinto localizado na comarca de Caxias do Sul, RS. Ficou avençado que a imissão da posse ocorreria na celebração da escritura pública, e o pagamento seria feito em 48 prestações. Após o pagamento de 38 prestações, a compradora, em virtude de desemprego, passou a não ter condições financeiras para a quitação das prestações, fato que foi imediatamente comunicado ao vendedor.\nDiante da inadimplência, Miguel contratou uma sociedade empresária,  conferindo expressamente amplos poderes para a cobrança. A sociedade empresária entrou em contato com a compradora dezenas de vezes por dia cobrando a dívida. O teor do contato era a cobrança, tendo sido emitidas centenas de recados e mensagens por cerca de 45 dias, em horários diferentes, inclusive, pela madrugada. Além disso, a sociedade empresária publicou dezenas de comunicados em redes sociais com alcance na região de Caxias do Sul, informando a todos a inadimplência da compradora, que era marcada em todas as publicações.\nDiante da situação hipotética narrada, com base no ordenamento jurídico brasileiro, assinale a afirmativa correta.",
+    "alternatives": [
+      {
+        "letter": "A",
+        "content": "A atitude da sociedade empresária é válida, visto que age em nome da vendedora, no exercício regular de seu direito."
+      },
+      {
+        "letter": "B",
+        "content": "Por ser terceira interposta, a conduta da sociedade empresária é considerada ato lícito, não conduzindo à responsabilidade civil."
+      },
+      {
+        "letter": "C",
+        "content": "O eventual ato ilícito cometido pela sociedade empresária só atinge a vendedora se for demonstrado o dolo omissivo de sua conduta."
+      },
+      {
+        "letter": "D",
+        "content": "A conduta da sociedade empresária, que age em nome da vendedora, excede manifestamente os limites impostos pelo seu fim econômico ou social, pela boa-fé ou pelos bons costumes, caracterizando ato ilícito."
+      }
+    ]
+  },
+  {
+    "id": 50,
+    "questionCode": 53929,
+    "question": "Ivan, André e Caio celebraram negócio jurídico pelo qual se obrigaram a entregar um veículo da marca M a Bruna. Na data avençada para o cumprimento da  obrigação, Ivan deu à Bruna um carro da marca M de sua propriedade. Sobre a situação hipotética apresentada, assinale a afirmativa correta.",
+    "alternatives": [
+      {
+        "letter": "A",
+        "content": "Bruna pode exigir de André e de Caio as suas respectivas cotas-partes na dívida."
+      },
+      {
+        "letter": "B",
+        "content": "Ivan pode cobrar de André e de Caio, em dinheiro, as respectivas cotas-partes no débito."
+      },
+      {
+        "letter": "C",
+        "content": "André e Caio permanecem coobrigados perante Bruna pela parte que lhes cabe na dívida."
+      },
+      {
+        "letter": "D",
+        "content": "Tanto André como Caio permanecem responsáveis pela entrega de um carro, agora perante Ivan."
+      }
+    ]
+  },
+  {
+    "id": 51,
+    "questionCode": 53930,
+    "question": "Maria, idosa de 75 anos, mãe de três filhos, decidiu contratar você, como advogado(a), para estruturar seu planejamento sucessório. A intenção de Maria era a de realizar a transferência antecipada da propriedade de um de seus imóveis (cujo valor representa 40% de seu patrimônio) para seu filho mais velho. No entanto, ela pretendia reservar para si o direito de permanecer no bem para usá-lo e explorá-lo economicamente, até a sua morte. Em razão disso, você propôs que ela fizesse uma doação com reserva de usufruto, por escritura pública, com cláusula que colocava o bem na parte disponível de seu patrimônio, seguida de um registro no Cartório de Registro de Imóveis, o que foi feito por Maria. Poucos anos depois, Maria faleceu. Diante da situação jurídica posta, assinale a afirmativa correta.",
+    "alternatives": [
+      {
+        "letter": "A",
+        "content": "A doação deve ser declarada nula, porque caracteriza-se como inoficiosa."
+      },
+      {
+        "letter": "B",
+        "content": "O herdeiro donatário é obrigado, em colação, a conferir o valor da doação para igualar as legítimas."
+      },
+      {
+        "letter": "C",
+        "content": "Os três filhos de Maria herdam, via sucessão legítima, o seu direito de usufruto sobre o bem imóvel."
+      },
+      {
+        "letter": "D",
+        "content": "O usufruto é extinto, consolidando-se a propriedade plena ao donatário com o cancelamento do registro."
+      }
+    ]
+  },
+  {
+    "id": 52,
+    "questionCode": 53936,
+    "question": "O Código Civil, ao tratar da caracterização do empresário, afasta desse instituto as pessoas naturais que exercem profissão intelectual, de natureza científica, literária ou artística. Todavia, o Código Civil admitiu a possibilidade de essas pessoas virem a ser reputadas empresárias e, como tal, sujeitarem-se à inscrição na Junta Comercial. Assinale a opção que apresenta a condição para que isso ocorra.",
+    "alternatives": [
+      {
+        "letter": "A",
+        "content": "O exercício da profissão intelectual deve congregar emprego habitual de mão de obra e insumos."
+      },
+      {
+        "letter": "B",
+        "content": "A pessoa natural deve exercer atividade econômica com o concurso de auxiliares ou colaboradores."
+      },
+      {
+        "letter": "C",
+        "content": "O exercício da profissão, de natureza científica, literária ou artística, deve constituir elemento de empresa."
+      },
+      {
+        "letter": "D",
+        "content": "A pessoa natural deve optar pelo Simples Nacional e ser enquadrada como Microempreendedor Individual."
+      }
+    ]
+  },
+  {
+    "id": 53,
+    "questionCode": 53938,
+    "question": "Maura Chalé, sócia administradora da sociedade Produtora de Laticínios Santana do Manhuaçu Ltda., procura você, como advogado(a), informando que a sociedade é titular da marca de produto Chalé e deseja saber quais os direitos assegurados por leiao titular de marca de produto. Sobre a hipótese narrada, com base na legislação, assinale a afirmativa correta.",
+    "alternatives": [
+      {
+        "letter": "A",
+        "content": "A sociedade pode licenciar o uso da marca de produto Chalé e zelar pela sua integridade material ou reputação."
+      },
+      {
+        "letter": "B",
+        "content": "A sociedade pode impedir que empresários utilizem sinais distintivos que lhes são próprios, juntamente com a marca, na sua promoção e comercialização."
+      },
+      {
+        "letter": "C",
+        "content": "A sociedade pode proibir que fabricantes de acessórios utilizem a marca para indicar a destinação do produto, ainda que obedecidas as práticas leais de concorrência."
+      },
+      {
+        "letter": "D",
+        "content": "A sociedade pode vetar a citação da marca em discurso, obra científica ou literária, com ou sem conotação comercial, independentemente de prejuízo ao caráter distintivo."
+      }
+    ]
+  },
+  {
+    "id": 54,
+    "questionCode": 53940,
+    "question": "Ana Carolina procurou você, como advogado(a), para elaborar sua defesa em demanda pelo procedimento comum movida por Eduardo perante Vara Cível com o objetivo de obter indenização em virtude de suposto inadimplemento de Ana Carolina, qual seja, ter entregado uma quantidade de soja menor do que a que fora acordada contratualmente. Nessa reunião, Ana Carolina relatou que a indenização não era devida, porque ela havia entregado a quantidade de soja prevista no contrato. Ana Carolina relatou ainda que, na realidade, Eduardo não tinha realizado o pagamento integral previsto em contrato.\nSobre a demanda movida por Eduardo visando ao pagamento da quantia que lhe é devida, assinale a opção que apresenta a medida cabível que você, na condição de advogado(a) de Ana Carolina, indicou.",
+    "alternatives": [
+      {
+        "letter": "A",
+        "content": "Ana Carolina terá que ajuizar uma nova demanda autônoma visando ao pagamento da quantia devida por Eduardo."
+      },
+      {
+        "letter": "B",
+        "content": "Ana Carolina poderá apresentar reconvenção para cobrar a quantia que lhe é devida por Eduardo, sendo que essa medida deverá ser formulada na contestação."
+      },
+      {
+        "letter": "C",
+        "content": "Ana Carolina poderá apresentar reconvenção para cobrar a quantia que lhe é devida por Eduardo, sendo que essa medida deverá ser formulada em petição apartada da contestação."
+      },
+      {
+        "letter": "D",
+        "content": "Ana Carolina poderá formular pedido contraposto para cobrar a quantia que lhe é devida por Eduardo, sendo que essa medida deverá ser formulada em petição apartada da contestação."
+      }
+    ]
+  },
+  {
+    "id": 55,
+    "questionCode": 53942,
+    "question": "Gabriela adquiriu um pacote de viagens com a sociedade empresária VoaMais, mas não conseguiu embarcar, pois, na última hora, houve o cancelamento de seu bilhete aéreo. Em consequência, Gabriela ajuizou ação indenizatória por danos morais e materiais em face de VoaMais. Foi proferida sentença de procedência do pedido, com a concessão da tutela provisória na sentença, condenando a ré ao pagamento de R$ 30.000,00 (trinta mil reais). Inconformada, a ré interpôs recurso de apelação. Gabriela, então, procurou você, na qualidade de advogado(a), com o objetivo de receber imediatamente o valor previsto na condenação, independentemente do julgamento da apelação interposta pela ré.\nAssinale a opção que apresenta, corretamente, sua orientação sobre o tema.",
+    "alternatives": [
+      {
+        "letter": "A",
+        "content": "Ela não poderá iniciar o cumprimento da sentença antes do julgamento da apelação interposta, uma vez que o crédito não é de natureza alimentar, tampouco restou demonstrada situação de necessidade."
+      },
+      {
+        "letter": "B",
+        "content": "Ela poderá iniciar o cumprimento da sentença, na modalidade definitiva, tendo em vista que a tutela provisória foi concedida na sentença."
+      },
+      {
+        "letter": "C",
+        "content": "Ela poderá iniciar o cumprimento da sentença, na modalidade provisória, que correrá por sua iniciativa e responsabilidade, sendo certo que, no caso de reforma da sentença, o cumprimento fica sem efeito, liquidando-se eventuais prejuízos exclusivamente em ação autônoma."
+      },
+      {
+        "letter": "D",
+        "content": "Ela poderá iniciar o cumprimento da sentença, na modalidade provisória, mas o levantamento de depósito em dinheiro dependerá, em regra, de caução idônea prestada nos próprios autos."
+      }
+    ]
+  },
+  {
+    "id": 56,
+    "questionCode": 53945,
+    "question": "Em uma tarde de domingo, voltando do shopping com seu namorado, Marisa se distraiu e colidiu contra a traseira do automóvel de Leandro. Assustada com a reação de Leandro, que saiu do carro aos gritos, Marisa foge. Leandro anotou a placa do carro e ajuizou uma ação indenizatória por danos materiais em face de Marisa, em razão dos prejuízos causados a seu automóvel. Considerando que Marisa contratou o seguro do veículo, denunciou a seguradora à lide. Acerca de tais fatos, assinale a afirmativa correta.",
+    "alternatives": [
+      {
+        "letter": "A",
+        "content": "Marisa deve pedir a citação da seguradora até a decisão saneadora."
+      },
+      {
+        "letter": "B",
+        "content": "Se a empresa seguradora contestar o pedido de Leandro, o processo prosseguirá tendo, na ação principal, em litisconsórcio, Marisa e a seguradora."
+      },
+      {
+        "letter": "C",
+        "content": "Sendo julgado procedente o pedido de indenização por danos materiais, Leandro deve pedir o cumprimento de sentença somente contra Marisa."
+      },
+      {
+        "letter": "D",
+        "content": "Sendo julgado procedente o pedido de indenização por danos materiais, mesmo apresentando contestação quanto ao mérito, a seguradora não será condenada em honorários de sucumbência."
+      }
+    ]
+  },
+  {
+    "id": 57,
+    "questionCode": 53952,
+    "question": "Antônio e Rogério praticaram, em comunhão de ações e desígnios, um ilícito penal, e ambos foram condenados. Antônio e o Ministério Público interpuseram tempestivos recursos, ao passo que Rogério perdeu o prazo de recurso, porém constatou que havia prescrição da pretensão punitiva na modalidade retroativa, o que foi sustentado por sua defesa em contrarrazões recursais. Nesse caso, considerando os efeitos dos recursos, assinale a afirmativa correta.",
+    "alternatives": [
+      {
+        "letter": "A",
+        "content": "O efeito devolutivo do recurso permite que o Juiz reconsidere a decisão recorrida."
+      },
+      {
+        "letter": "B",
+        "content": "O efeito translativo do recurso permite a Rogério arguir a prescrição em suas contrarrazões."
+      },
+      {
+        "letter": "C",
+        "content": "O efeito substitutivo do recurso permite que o Tribunal conheça toda a matéria impugnada."
+      },
+      {
+        "letter": "D",
+        "content": "O efeito extensivo do recurso permite que Rogério aproveite qualquer decisão favorável a Antônio."
+      }
+    ]
+  },
+  {
+    "id": 58,
+    "questionCode": 53953,
+    "question": "Em um inquérito policial, o Juiz decretou, de ofício, a prisão preventiva de Débora, sem que esta possuísse qualquer antecedente criminal, apontando como fundamento para a prisão a gravidade em abstrato do crime de homicídio culposo. Certo de que não houve a decretação anterior de medida cautelar diversa da prisão, assinale a opção que apresenta, corretamente, a alegação que você, como advogado(a) de Débora, deve apresentar.",
+    "alternatives": [
+      {
+        "letter": "A",
+        "content": "O magistrado não pode decretar prisão preventiva de ofício, bem como não é cabível a decretação de prisão preventiva em delitos culposos."
+      },
+      {
+        "letter": "B",
+        "content": "O magistrado pode, de ofício, decretar prisão preventiva, e a gravidade em abstrato do crime é fundamento legítimo para a decretação de preventiva."
+      },
+      {
+        "letter": "C",
+        "content": "O magistrado pode decretar prisão preventiva de ofício no inquérito e no processo, mas a gravidade em abstrato de um crime não é motivo legítimo para a decretação de preventiva."
+      },
+      {
+        "letter": "D",
+        "content": "O magistrado não pode decretar prisão preventiva de ofício, mas a gravidade em abstrato de um crime é um motivo legítimo para a decretação da prisão preventiva mesmo quando o suspeito for primário."
+      }
+    ]
+  },
+  {
+    "id": 59,
+    "questionCode": 53960,
+    "question": "Geraldo trabalha desde 2022 para uma sociedade empresária, atua na região metropolitana do Estado e recebe um salário fixo de R$ 4.000,00, sem qualquer desconto, exceto o imposto sobre a renda e o INSS. Além disso, desfruta de um pacote de benefícios que inclui auxílio-alimentação em forma de ticket, habitação num luxuoso apartamento, plano de saúde e auxílio-educação (compreendendo os valores relativos à matrícula, à mensalidade, à anuidade, aos livros e ao material didático). Geraldo consultou você, como advogado(a), para saber quais benefícios devem ter seu valor integrado à sua remuneração. Sobre a questão levantada por Geraldo, de acordo com os dados do enunciado e com o texto da CLT, assinale a afirmativa correta.",
+    "alternatives": [
+      {
+        "letter": "A",
+        "content": "Apenas a educação integrará a remuneração."
+      },
+      {
+        "letter": "B",
+        "content": "Apenas o valor do plano de saúde não integrará a remuneração."
+      },
+      {
+        "letter": "C",
+        "content": "Apenas habitação, fornecida pelo trabalho, integrará a remuneração."
+      },
+      {
+        "letter": "D",
+        "content": "Alimentação, habitação, plano de saúde e auxílio-educação integrarão a remuneração."
+      }
+    ]
+  },
+  {
+    "id": 60,
+    "questionCode": 53964,
+    "question": "Em sede de acordo coletivo, firmado em janeiro de 2024 e com vigência de dois anos, entre uma sociedade empresária e o sindicato da categoria profissional, constou cláusula determinando que o tempo de deslocamento dos empregados do portão até o interior da sociedade empresária, onde se situa o relógio de ponto, seria computado na jornada de trabalho. Isso porque o deslocamento é feito em transporte fornecido pela sociedade empresária e dura cerca de 20 minutos. Sobre a jornada, não consta mais nada na norma coletiva. A sociedade empresária, por liberalidade, mantém salas de recreação, biblioteca e uma capela. A utilização desses espaços antes e após o trabalho e durante os intervalos é facultada aos empregados. Em razão do ajuizamento de uma ação trabalhista por um ex-empregado, a sociedade empresária indagou a você, como advogado(a), se todos esses períodos, seja o de deslocamento, seja o tempo despendido nos espaços mencionados, deveriam integrar a jornada de trabalho.\nAcerca do tema, com base na CLT, assinale a afirmativa correta.",
+    "alternatives": [
+      {
+        "letter": "A",
+        "content": "Todos os períodos não se computam na jornada de trabalho dos empregados."
+      },
+      {
+        "letter": "B",
+        "content": "Apenas o tempo de utilização da capela deve ser computado na jornada, pois o Estado é laico."
+      },
+      {
+        "letter": "C",
+        "content": "Apenas o período de deslocamento deve integrar a jornada por força da norma coletiva. Os demais períodos não são considerados tempo à disposição."
+      },
+      {
+        "letter": "D",
+        "content": "O período de deslocamento assim como o período de utilização da biblioteca, voltado para o estudo, devem ser computados na jornada. Os demais períodos não são computados na jornada."
+      }
+    ]
+  },
+  {
+    "id": 61,
+    "questionCode": 53965,
+    "question": "Em sede de reclamação trabalhista você advoga para a parte autora. Dos três pedidos formulados, você sagrou-se vitorioso em dois, horas extras e equiparação salarial, sucumbindo apenas no pedido de integração da habitação. Atendendo a um desejo de seu cliente, optou-se por não recorrer, tendo o prazo recursal transcorrido integralmente. A ré, por sua vez e no seu prazo, apresentou recurso pertinente e, agora, o processo encontra-se com prazo para você contrarrazoar o recurso da ré. Ocorre que seu cliente mudou de opinião, já que o processo irá se alongar por conta do recurso da ré. Diante disso, indagou-lhe se caberia alguma medida processual para que fosse reexaminada a questão relativa à integração da habitação. Com base no enunciado e no entendimento consolidado do TST, assinale a afirmativa correta.",
+    "alternatives": [
+      {
+        "letter": "A",
+        "content": "Caberá recurso adesivo."
+      },
+      {
+        "letter": "B",
+        "content": "Caberá recurso ordinário."
+      },
+      {
+        "letter": "C",
+        "content": "Caberá agravo de instrumento."
+      },
+      {
+        "letter": "D",
+        "content": "Não há medida a ser adotada, transitando em julgado a decisão do pedido de integração da habitação."
+      }
+    ]
+  },
+  {
+    "id": 62,
+    "questionCode": 53968,
+    "question": "Em 2024, o Juiz proferiu sentença ilíquida em reclamação trabalhista, na qual você advoga para o autor, que foi julgada procedente. O feito havia sido ajuizado no final do ano de 2022. O Juízo elaborou e tornou líquida a conta, tendo aberto um prazo para as partes se manifestarem. A parte ré silenciou-se e você apresentou sua impugnação, que não foi acolhida pelo Juiz. Ato contínuo, houve decisão homologatória da sentença de liquidação. As partes foram intimadas. A ré garantiu o juízo e apresentou embargos à execução.\nVocê apresentou impugnação de credor e contraminuta aos embargos à execução apresentados pela ré. Diante desta circunstância, assinale a afirmativa correta.",
+    "alternatives": [
+      {
+        "letter": "A",
+        "content": "Você deverá sustentar em contraminuta aos embargos à execução que a ré apenas poderia questionar a sentença de liquidação por meio dos embargos à penhora."
+      },
+      {
+        "letter": "B",
+        "content": "Tendo em vista que sua impugnação à conta do juízo foi rejeitada, a matéria atinente à sua impugnação de credor deve ser diversa, não podendo ser renovada a discussão da impugnação à conta de liquidação."
+      },
+      {
+        "letter": "C",
+        "content": "Na sua contraminuta, assim como na impugnação de credor, caberá apenas discutir a matéria relativa às razões pelas quais os valores apurados estariam incorretos, não havendo o que se arguir acerca da não impugnação da ré à conta de liquidação, por ser facultativa."
+      },
+      {
+        "letter": "D",
+        "content": "Está preclusa a arguição de matérias que impugnam os cálculos homologados em sede de embargos à execução da ré, uma vez que a parte não apresentou impugnação aos cálculos no momento oportuno, cabendo ao advogado do autor formular essa alegação na contraminuta aos embargos da ré."
+      }
+    ]
+  }
+]

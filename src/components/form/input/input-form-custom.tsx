@@ -48,7 +48,7 @@ const InputFormCustom = <T extends FieldValues>({
 							/>
 						</FormControl>
 					</div>
-					<FormMessage className=" text-[9px] text-red-800" />
+					<FormMessage className="text-[9px] text-red-800" />
 				</FormItem>
 			)}
 		/>

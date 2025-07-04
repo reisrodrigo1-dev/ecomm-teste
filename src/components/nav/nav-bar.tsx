@@ -9,7 +9,10 @@ export default function NavbarWithScroll() {
 	const [scrolled, setScrolled] = useState(false);
 	const pathname = usePathname();
 
-	const isProductPage = pathname.startsWith("/produto");
+	const fixedNavBarPaths = ["/produto", "/diagnostico/exame"];
+	const isProductPage = fixedNavBarPaths.some((path) =>
+		pathname.startsWith(path),
+	);
 
 	useEffect(() => {
 		const handleScroll = () => {

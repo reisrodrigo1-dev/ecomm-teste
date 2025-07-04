@@ -8,6 +8,7 @@
 	--font-open-sans: var(--font-open-sans);
 	--font-sora: var(--font-sora);
 	--font-poppins: var(--font-poppins);
+	--font-noto-serif: var(--font-noto-serif);
 }
 
 :root {
@@ -67,7 +68,8 @@
 
 	--event-gradient-primary: oklch(0.62 0.1815 326.01);
 	--event-gradient-secondary: oklch(0.58 0.2035 355.37);
-
+	--diagnosis-gradient-primary: oklch(45% 0.2 313);
+	--diagnosis-gradient-secondary: oklch(61% 0.21 27);
 	--radius: 0.5rem;
 }
 .dark {
@@ -158,6 +160,9 @@
 	--color-event-secondary: var(--event-gradient-secondary);
 	--color-course-enam-primary: var(--course-enam-primary);
 	--color-course-enam-secondary: var(--course-enam-secondary);
+
+	--color-diagnosis-gradient-primary: var(--diagnosis-gradient-primary);
+	--color-diagnosis-gradient-secondary: var(--diagnosis-gradient-secondary);
 
 	--radius-lg: var(--radius);
 	--radius-md: calc(var(--radius) - 2px);
@@ -261,6 +266,10 @@
 
 @utility gradient-oab {
 	@apply bg-linear-to-r/srgb from-course-oab-gradient-primary from-5% to-course-oab-gradient-secondary to-95%;
+}
+
+@utility gradient-diagnosis {
+	@apply bg-linear-to-r from-diagnosis-gradient-primary to-diagnosis-gradient-secondary bg-red-500;
 }
 
 @utility gradient-pos {

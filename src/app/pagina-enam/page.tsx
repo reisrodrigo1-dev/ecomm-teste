@@ -1,4 +1,4 @@
-import { AccordionComponent } from "@/components/accordion/accordion-component";
+import { AccordionMarkdown } from "@/components/accordion/accordion-markdown";
 import { Blog } from "@/components/blog/blog";
 import { ProductCarouselRender } from "@/components/product/carousel/product-carousel-render";
 import { Button } from "@/components/ui/button";
@@ -24,10 +24,10 @@ export default function EnamPage() {
 				width={1232}
 				height={465}
 			/>
-			<div className="wrapper col max-w-7xl items-center gap-20 p-5">
+			<div className="wrapper col max-w-7xl items-center gap-20 p-5 ">
 				<section className="flex justify-center gap-10">
 					<div className="flex-1">
-						<p className="text-justify font-poppins text-xl">
+						<p className="text-justify font-poppins text-white text-xl">
 							Desenvolvido especialmente para bacharéis em Direito que almejam a
 							carreira judicial, nosso curso oferece uma preparação completa e
 							eficaz para o Exame Nacional da Magistratura. Com aulas online e
@@ -76,7 +76,10 @@ export default function EnamPage() {
 					category={CategoryIds.CONT_ENAM}
 				/>
 				<Blog isDarkBackground />
-				<AccordionComponent className="w-full" items={enamData.accordion} />
+				<AccordionMarkdown
+					className="w-full text-white"
+					items={enamData.accordion}
+				/>
 			</div>
 		</div>
 	);
