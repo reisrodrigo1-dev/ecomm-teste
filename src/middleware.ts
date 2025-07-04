@@ -15,7 +15,7 @@ export default auth(async (req) => {
   const orderId = cookiesStore.get("order-id");
   const searchCookieId = cookiesStore.get("search-cookie-id")?.value;
 
-  if (!nextUrl.pathname.startsWith("/diagnostico")) {
+  if (!nextUrl.pathname.startsWith("/v2/diagnostico")) {
     return new NextResponse("Not Found", { status: 404 });
   }
 
