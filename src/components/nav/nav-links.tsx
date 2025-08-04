@@ -1,13 +1,13 @@
 import { headerLinks } from "@/constants/header-links-data";
 import { cn } from "@/lib/utils";
-import { CoursesMenu } from "../menu/courses-menu";
+import { CourseMenu } from "../course-menu/course-menu";
 import { ActiveLink } from "@/components/special/active-link";
 
 const NavLinks = () => {
 	return (
 		<ul className="flex w-[500px] items-start gap-4 text-nowrap font-medium text-sm transition-all duration-400 peer-focus-within:pointer-events-none peer-focus-within:w-0 peer-focus-within:opacity-0">
 			<li>
-				<CoursesMenu />
+				<CourseMenu />
 			</li>
 			{headerLinks.map((item) => (
 				<li key={item.id}>

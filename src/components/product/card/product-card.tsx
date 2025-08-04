@@ -59,25 +59,24 @@ const ProductCard = memo(({ product, className }: ProductCardProps) => {
 	return (
 		<Card
 			className={cn(
-				"col h-[400px] w-[275px] select-none overflow-hidden rounded-3xl border-accent shadow-md",
+				"col relative h-[400px] w-[275px] select-none overflow-hidden rounded-2xl border-accent shadow-md",
 				className,
 			)}
 		>
-			<Link
-				href={route}
-				className="group col relative "
-			>
-				<CardHeader className="group relative p-0">
-					<DiscountBadge
-						price={product.Price}
-						specialPrice={product.SpecialPrice}
-						className="absolute top-3 left-2 z-10 shadow-md"
-					/>
-
-					<picture className="relative w-full overflow-hidden ">
+			<DiscountBadge
+				price={product.Price}
+				specialPrice={product.SpecialPrice}
+				className="absolute top-2 left-2 z-10 m-1 shadow-md"
+			/>
+			<CardHeader className="group relative h-full max-h-[180px] p-2 duration-200 hover:p-0">
+				<Link
+					href={route}
+					className="group col relative"
+				>
+					<picture className="relative w-full overflow-hidden">
 						<AspectRatio
 							ratio={3 / 2}
-							className="relative scale-90 transform duration-200 group-hover:scale-100"
+							className="relative"
 						>
 							{product.SmallImageUrl && (
 								<Image
@@ -85,7 +84,7 @@ const ProductCard = memo(({ product, className }: ProductCardProps) => {
 									fill
 									loading="lazy"
 									alt={product.Name}
-									className="rounded-3xl"
+									className="rounded-[8px]"
 									sizes="(max-width: 768px) 100vw, (max-width: 1200px) 70vw, 33vw"
 								/>
 							)}
@@ -98,8 +97,8 @@ const ProductCard = memo(({ product, className }: ProductCardProps) => {
 							name={product.Name}
 						/>
 					</picture>
-				</CardHeader>
-			</Link>
+				</Link>
+			</CardHeader>
 			<CardContent className="col flex-1 justify-center">
 				<Price
 					fullPrice={product.Price}

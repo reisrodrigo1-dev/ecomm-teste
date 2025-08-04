@@ -1,28 +1,25 @@
 import { BannerCarouselRender } from "@/components/banner/banner-carousel-render";
-import { Blog } from "@/components/blog/blog";
-import { ProductCarouselRender } from "@/components/product/carousel/product-carousel-render";
-import { MotivesToBuyCard } from "@/components/special/motives-to-buy-card";
-import { CategoryTabs } from "@/components/tabs/category-tabs";
 import { BannerId } from "@/constants/banners-data";
-import { CategoryIds } from "@/constants/categories-data";
+import { Blog } from "@/components/blog/blog";
 import { categoriesHome } from "@/constants/home/home-data";
+import { CategoryIds } from "@/constants/categories-data";
+import { CategoryTabs } from "@/components/tabs/category-tabs";
 import { motivesToBuy } from "@/constants/motives-to-buy-data";
+import { MotivesToBuyCard } from "@/components/special/motives-to-buy-card";
+import { ProductCarouselRender } from "@/components/product/carousel/product-carousel-render";
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 
 export const metadata: Metadata = {
-	title: "Início | MeuCurso",
+	title: "Início",
 };
 
 export default async function Home() {
-	notFound();
-
 	const BANNER_STRIPE_URL = "/banners/stripe.webp";
 
 	return (
 		<div className="col w-full items-center justify-center">
 			<BannerCarouselRender
-				stripe={BANNER_STRIPE_URL}
+				stripe={{ imageURL: BANNER_STRIPE_URL, redirectTo: "raio-x-oab" }}
 				id={BannerId.HOME}
 			/>
 

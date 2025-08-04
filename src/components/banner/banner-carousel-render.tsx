@@ -4,7 +4,7 @@ import { BannerCarousel } from "./banner-carousel";
 
 interface BannerCarouselRenderProps {
 	id: BannerId;
-	stripe?: string;
+	stripe?: { imageURL: string; redirectTo: string };
 }
 
 const BannerCarouselRender = async ({

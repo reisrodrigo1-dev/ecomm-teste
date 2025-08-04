@@ -7,6 +7,7 @@ import { ToggleSwitcher } from "@/components/ui/toggle-switcher";
 import { ContextWrapper } from "@/context/context-wrapper";
 import { GoogleTagManager } from "@next/third-parties/google";
 import { Header } from "../components/header/header";
+import { GTM } from "@/constants/config";
 
 const openSans = Inter({
 	weight: ["300", "400", "500", "600", "700", "800"],
@@ -38,7 +39,7 @@ const poppins = Poppins({
 
 export const metadata: Metadata = {
 	title: {
-		default: "MeuCurso - Do seu jeito.  No seu tempo.",
+		default: "MeuCurso - Do seu jeito. No seu tempo.",
 		template: "%s | MeuCurso",
 	},
 	description:
@@ -91,10 +92,10 @@ export default function RootLayout({
 }>) {
 	return (
 		<html
-			lang="en"
+			lang="pt-BR"
 			suppressHydrationWarning
 		>
-			<GoogleTagManager gtmId="GTM-KC3Q8PT" />
+			<GoogleTagManager gtmId={GTM.id} />
 			<body
 				className={`${notoSerif.variable} ${openSans.variable} ${sora.variable} ${poppins.variable} font-open-sans antialiased transition-all`}
 			>

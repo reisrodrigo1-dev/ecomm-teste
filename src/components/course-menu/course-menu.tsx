@@ -5,9 +5,9 @@ import {
 } from "@/components/ui/hover-card";
 import { CaretDownIcon } from "@phosphor-icons/react/dist/ssr";
 import { memo } from "react";
-import { SubNavMenuChildRender } from "./navigation-menu-render";
+import { SubCourseMenu } from "./sub-course-menu";
 
-const CoursesMenu = memo(() => {
+const CourseMenu = memo(() => {
 	return (
 		<div className="group">
 			<HoverCard
@@ -23,11 +23,11 @@ const CoursesMenu = memo(() => {
 					align="start"
 					className="group-[navigation] flex w-full cursor-pointer flex-col whitespace-nowrap text-nowrap"
 				>
-					<SubNavMenuChildRender />
+					<SubCourseMenu />
 				</HoverCardContent>
 			</HoverCard>
 		</div>
 	);
 });
 
-export { CoursesMenu };
+export { CourseMenu };

@@ -12,7 +12,7 @@ import { BannerStripe } from "./banner-stripe";
 
 interface BannerCarouselProps {
 	banners?: Banner[];
-	stripe?: string;
+	stripe?: { imageURL: string; redirectTo: string };
 }
 
 const BannerCarousel = ({ banners, stripe }: BannerCarouselProps) => {
@@ -62,7 +62,8 @@ const BannerCarousel = ({ banners, stripe }: BannerCarouselProps) => {
 			{stripe && (
 				<BannerStripe
 					name="Imersão 42"
-					url={stripe}
+					imageURL={stripe.imageURL}
+					redirectTo={stripe.redirectTo}
 				/>
 			)}
 		</div>

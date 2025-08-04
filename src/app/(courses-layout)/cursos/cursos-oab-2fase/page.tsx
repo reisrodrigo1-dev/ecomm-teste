@@ -1,5 +1,4 @@
 import { BannerCarouselRender } from "@/components/banner/banner-carousel-render";
-import { BannerStripe } from "@/components/banner/banner-stripe";
 import { Calendar } from "@/components/calendar/calendar";
 import { CourseCta } from "@/components/courses/course-cta";
 import { ProductCarouselRender } from "@/components/product/carousel/product-carousel-render";
@@ -18,12 +17,8 @@ export const metadata: Metadata = {
 export default function CourseOab2Page() {
 	return (
 		<div>
-			<h1>Curso 2ª Fase da OAB | Online e Presencial</h1>
+			<h1 className="sr-only">Curso 2ª Fase da OAB | Online e Presencial</h1>
 			<BannerCarouselRender id={BannerId.OAB2} />
-			<BannerStripe
-				url="/banners/stripe.webp"
-				name="banner-stripe"
-			/>
 			<div className="col wrapper gap-20">
 				<section className="px-40">
 					<CourseCta

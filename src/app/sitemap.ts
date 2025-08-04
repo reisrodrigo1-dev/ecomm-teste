@@ -14,7 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 			priority: 0.5,
 		},
 		{
-			url: `${BASE_URL}/cursos/oab-1-fase`,
+			url: `${BASE_URL}/cursos/cursos-oab-1fase`,
 			changeFrequency: "weekly",
 			priority: 0.5,
 		},

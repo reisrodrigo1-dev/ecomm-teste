@@ -8,7 +8,7 @@ import * as React from "react";
 
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { CaretLeft, CaretRight } from "@phosphor-icons/react/dist/ssr";
+import { CaretLeftIcon, CaretRightIcon } from "@phosphor-icons/react/dist/ssr";
 import { Skeleton } from "./skeleton";
 
 type CarouselApi = UseEmblaCarouselType[1];
@@ -299,7 +299,7 @@ const CarouselFixedPrev = React.forwardRef<
 			onClick={scrollPrev}
 			{...props}
 		>
-			<CaretLeft className="absolute" />
+			<CaretLeftIcon className="absolute" />
 			<span className="sr-only">Previous slide</span>
 		</Button>
 	);
@@ -324,7 +324,7 @@ const CarouselFixedNext = React.forwardRef<
 			)}
 			{...props}
 		>
-			<CaretRight className="absolute" />
+			<CaretRightIcon className="absolute" />
 			<span className="sr-only">Previous slide</span>
 		</Button>
 	);

@@ -4,22 +4,26 @@ import Image from "next/image";
 import Link from "next/link";
 
 interface BannerStripeProps {
-	url: string;
+	imageURL: string;
+	redirectTo: string;
 	name: string;
 }
 
-const BannerStripe = ({ name, url }: BannerStripeProps) => {
+const BannerStripe = ({ name, imageURL, redirectTo }: BannerStripeProps) => {
+	const href = redirectTo.startsWith("https://")
+		? redirectTo
+		: `${meuCursoLinks.content}${redirectTo[0] === "/" ? redirectTo : `/${redirectTo}`}`;
+
 	return (
 		<Link
-			href={`${meuCursoLinks.content}/oab-2-fase-meucurso`}
+			href={href}
 			target="_blank"
 			className="relative flex h-max w-full max-w-[450px] md:max-w-[1840px]"
 		>
-			{/* to be defined */}
 			<AspectRatio ratio={10}>
 				<Image
 					alt={name}
-					src={url}
+					src={imageURL}
 					fill
 				/>
 			</AspectRatio>

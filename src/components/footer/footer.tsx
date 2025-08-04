@@ -14,7 +14,7 @@ import { SocialLinks } from "@/components/special/social-links";
 
 const Footer = () => {
 	return (
-		<footer className="col items-center bg-footer text-white">
+		<footer className="col items-center bg-footer font-poppins text-white">
 			<div className="col contain max-w- py-10">
 				<section className="col w-full justify-between gap-20 sm:flex-row md:gap-0">
 					<div className="col items-center justify-center gap-2">

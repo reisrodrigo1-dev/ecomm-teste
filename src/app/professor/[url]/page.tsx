@@ -42,13 +42,7 @@ export default async function ProfessorDetailsPage({
 	const sanitizedDescription = sanitize(professor.Description);
 
 	return (
-		<div className="col mt-25 items-center">
-			{/* <ProfessorHeader
-				bgColor={marketplace.BackgroundColor}
-				fontColor={marketplace.FontColor}
-				name={professor.Name}
-				logo={professor.ProfileImageURL}
-			/> */}
+		<div className="col items-center">
 			<ProfessorBanner
 				name={professor.Name}
 				img={{
