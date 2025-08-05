@@ -4,13 +4,16 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { BlogRenderCards } from "./blog-render-cards";
 import { BlogSkeleton } from "./blog-skeleton";
+import type { BlogTags } from "@/constants/blog.data";
 
 interface BlogProps {
 	title?: string;
 	isDarkBackground?: boolean;
+	tags?: BlogTags | null | undefined | "";
 }
 
 const Blog = ({
+	tags,
 	isDarkBackground,
 	title = "Acompanhe as últimas noticias",
 }: BlogProps) => {
@@ -30,7 +33,10 @@ const Blog = ({
 				</h3>
 			</div>
 			<Suspense fallback={<BlogSkeleton />}>
-				<BlogRenderCards isDarkBackground={isDarkBackground} />
+				<BlogRenderCards
+					tags={tags}
+					isDarkBackground={isDarkBackground}
+				/>
 			</Suspense>
 			<Link
 				className="group flex w-max items-center rounded-xl bg-accent p-4 font-bold text-xl brightness-90 transition-all duration-300 hover:bg-accent-foreground/30"

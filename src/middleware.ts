@@ -14,6 +14,9 @@ export default auth(async (req) => {
   const cookiesStore = await cookies();
   const orderId = cookiesStore.get("order-id");
   const searchCookieId = cookiesStore.get("search-cookie-id")?.value;
+  const requestHeaders = new Headers(req.headers);
+
+  requestHeaders.set("x-pathname", req.nextUrl.pathname);
 
   if (!searchCookieId) {
     const cookieId = createId();
@@ -34,6 +37,8 @@ export default auth(async (req) => {
 
   if (isPrivateRoute && !isLoggedIn)
     return NextResponse.redirect(new URL("/", nextUrl));
+
+  return NextResponse.next({ request: { headers: requestHeaders } });
 });
 
 export const config = {
