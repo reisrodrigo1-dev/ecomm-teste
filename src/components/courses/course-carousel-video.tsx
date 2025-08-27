@@ -21,13 +21,21 @@ const CourseCarouselVideo = ({
 }: CourseCarouselVideoProps) => {
 	return (
 		<div className="col items-center gap-10">
-			<h3 className="font-bold text-4xl text-muted-foreground">{title}</h3>
-			<Carousel className="w-full max-w-[1250px]">
+			<h3 className="text-center font-bold text-muted-foreground text-xl md:text-4xl">
+				{title}
+			</h3>
+			<Carousel
+				opts={{
+					align: "start",
+					skipSnaps: true,
+				}}
+				className="w-full max-w-[1250px]"
+			>
 				<CarouselContent>
 					{videos.map((item) => (
 						<CarouselItem
 							key={item.id}
-							className="group w-[378px] basis-1/3"
+							className="group basis-1/1 md:basis-1/3"
 						>
 							<Link
 								target="_blank"

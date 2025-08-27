@@ -22,6 +22,7 @@ const MobileNavigationMenuRender = (props: MobileNavigationMenuRenderProps) => {
 		queryKey: ["course-info"],
 		queryFn: async () => await getCourseInfos(),
 	});
+
 	return (
 		<div className="max-h-175 min-h-50 overflow-y-scroll">
 			{isError && error.message}

@@ -79,7 +79,7 @@ export default function CheckoutPage() {
 			HolderName: "",
 			paymentMethod: "card",
 			cardType: "credit",
-		},
+		} as TCheckoutSchema,
 	});
 
 	const finalizeCheckout = async (data: TCheckoutSchema) => {

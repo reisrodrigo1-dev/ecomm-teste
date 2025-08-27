@@ -38,7 +38,7 @@ export default function NavbarWithScroll() {
 					</motion.header>
 				)}
 
-				{!scrolled && !isProductPage && (
+				{!isProductPage && !scrolled && (
 					<motion.header
 						key={"header-float"}
 						initial={{ opacity: 0 }}
@@ -50,7 +50,7 @@ export default function NavbarWithScroll() {
 					</motion.header>
 				)}
 
-				{scrolled && !isProductPage && (
+				{!isProductPage && scrolled && (
 					<motion.header
 						key={"header-fixed"}
 						initial={{ opacity: 0, scale: 0 }}

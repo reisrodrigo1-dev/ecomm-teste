@@ -6,7 +6,7 @@ interface Cart {
 
 	updateSubtotal: () => void;
 	deleteCartItems: (sku: string) => Promise<void>;
-	fetchCartItems: () => Promise<void>;
+	fetchCart: () => Promise<void>;
 	resetCart: () => void;
 	addCartItem: ({
 		URLKey,

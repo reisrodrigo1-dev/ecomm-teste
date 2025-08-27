@@ -5,6 +5,7 @@ import { ProductCarouselRender } from "@/components/product/carousel/product-car
 import { CategoryTabs } from "@/components/tabs/category-tabs";
 import { BannerId } from "@/constants/banners-data";
 import { calendarOab2, categoryEnumOAB2 } from "@/constants/oab2/oab2-data";
+import { segundaFaseData } from "@/constants/pages";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 
@@ -20,19 +21,17 @@ export default function CourseOab2Page() {
 			<h1 className="sr-only">Curso 2ª Fase da OAB | Online e Presencial</h1>
 			<BannerCarouselRender id={BannerId.OAB2} />
 			<div className="col wrapper gap-20">
-				<section className="px-40">
+				<section>
 					<CourseCta
-						title="A metodologia que vai te levar à aprovação na 2ª fase OAB"
-						description={
-							"No MeuCurso, acreditamos que a educação de qualidade é a chave para o sucesso em concursos públicos. Nosso compromisso é oferecer uma preparação completa e eficaz, com foco em disciplinas essenciais como a meteorologia. \n Proporcionamos um ambiente de aprendizado interativo e dinâmico, onde os estudantes podem acompanhar seu progresso e revisar conteúdos conforme necessário. Nossa plataforma é projetada para manter os alunos engajados e motivados, oferecendo uma experiência de estudo personalizada e eficiente."
-						}
+						title={segundaFaseData.title}
+						description={segundaFaseData.description}
 						video={{
 							title: "OAB 2 FASE",
 							url: "https://www.youtube.com/embed/z8q_uF-VvSI?si=FesOQD1IgBJbvFEM",
 						}}
 					/>
 				</section>
-				<section className="px-40">
+				<section>
 					<Calendar calendar={calendarOab2} />
 				</section>
 				<section>

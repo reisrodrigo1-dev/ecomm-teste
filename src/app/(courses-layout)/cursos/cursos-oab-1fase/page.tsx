@@ -5,6 +5,7 @@ import { ProductCarouselRender } from "@/components/product/carousel/product-car
 import { CategoryTabs } from "@/components/tabs/category-tabs";
 import { BannerId } from "@/constants/banners-data";
 import { categoryEnumOAB, oabVideos } from "@/constants/oab/oab-data";
+import { primeiraFaseData } from "@/constants/pages";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -20,11 +21,11 @@ export default function CourseOab1Page() {
 				Preparação Completa para a Prova da OAB 1ª Fase
 			</h1>
 			<BannerCarouselRender id={BannerId.OAB1} />
-			<div className="col wrapper items-center gap-20 ">
+			<div className="col wrapper gap-20">
 				<section>
 					<CourseCta
-						title="Prova OAB: 1ª fase é no MeuCurso!"
-						description="Passar no Exame de Ordem depende não apenas de conteúdo, mas de uma metodologia que reúna uma lógica de disciplinas e temas essenciais e um estudo com saber + treino + revisão !"
+						title={primeiraFaseData.title}
+						description={primeiraFaseData.description}
 						button={{ link: "#cursos", title: "QUERO COMEÇAR MEUS ESTUDOS!" }}
 						video={{
 							title: "OAB 1 FASE",

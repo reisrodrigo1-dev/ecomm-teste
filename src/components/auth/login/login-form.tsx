@@ -28,7 +28,7 @@ const LoginForm = () => {
 		},
 	});
 	const { mutateAsync: login, isPending } = useLogin();
-	const { fetchCartItems } = useCart();
+	const { fetchCart } = useCart();
 	const { handleLoginModalOpen } = useModal();
 	const { refresh } = useRouter();
 	const { update } = useSession();
@@ -44,7 +44,7 @@ const LoginForm = () => {
 				});
 				refresh();
 				handleLoginModalOpen();
-				await fetchCartItems();
+				await fetchCart();
 			} catch {
 			} finally {
 				await update();

@@ -50,7 +50,7 @@ const CategoryTabs = ({
 						{(item.title || item.name) && (
 							<h2
 								className={cn(
-									"my-6 font-bold text-3xl text-muted-foreground",
+									"my-6 font-bold text-muted-foreground text-xl md:text-3xl",
 									textColor,
 								)}
 							>

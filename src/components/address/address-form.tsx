@@ -23,18 +23,18 @@ import { toast } from "sonner";
 const AddressForm = () => {
 	const { handleAddressModalOpen } = useModal();
 	const form = useForm<TRegisterAddressValidation>({
+		resolver: zodResolver(registerAddressValidation),
 		defaultValues: {
-			city: "",
-			isMainAddress: false,
-			name: "",
-			number: "",
 			postalCode: "",
 			state: "",
-			street: "",
+			city: "",
+			number: "",
 			complement: "",
+			name: "",
 			district: "",
+			street: "",
+			isMainAddress: false,
 		},
-		resolver: zodResolver(registerAddressValidation),
 	});
 
 	const handleCepChange = (e: React.ChangeEvent<HTMLInputElement>) => {

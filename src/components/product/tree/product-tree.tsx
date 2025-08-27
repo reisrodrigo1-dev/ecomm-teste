@@ -19,13 +19,13 @@ import { useCart } from "@/store/cart-store";
 import { useProductTree } from "@/store/product-tree-store";
 import { useSession } from "next-auth/react";
 import Image from "next/image";
-import { type FormEvent, useEffect, useState } from "react";
+import { type FormEvent, useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 
 const ProductTree = () => {
 	const [loading, setLoading] = useState(false);
-	const { fetchCartItems, addCartItem } = useCart();
+	const { fetchCart, addCartItem } = useCart();
 	const { register, watch } = useForm({});
 
 	const session = useSession();
@@ -41,12 +41,6 @@ const ProductTree = () => {
 	const isDeepPmg = product?.Children.find(
 		(item) => item.ProductGroupId === productGroup.PMG,
 	);
-
-	useEffect(() => {
-		if (session.status === "authenticated") {
-			fetchCartItems();
-		}
-	}, [session.status, fetchCartItems]);
 
 	const handleAddToCart = async (e: FormEvent) => {
 		e.preventDefault();

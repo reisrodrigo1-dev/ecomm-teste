@@ -8,10 +8,9 @@ import {
 	diagnosisSchema,
 	type DiagnosisValidationType,
 } from "@/lib/validation/diagnosis-validation";
-import { getProfile } from "@/services/service-diagnosis";
 import { zodResolver } from "@hookform/resolvers/zod";
+
 import { useForm } from "react-hook-form";
-import { toast } from "sonner";
 
 const DiagnosisForm = () => {
 	const form = useForm<DiagnosisValidationType>({
@@ -25,12 +24,6 @@ const DiagnosisForm = () => {
 
 	const submit = async (data: DiagnosisValidationType) => {
 		const parsed = diagnosisSchema.parse(data);
-
-		try {
-			await getProfile(parsed);
-		} catch {
-			toast.error("deu erro aqui zé");
-		}
 	};
 
 	return (
