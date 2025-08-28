@@ -1,15 +1,16 @@
 import { CategoryIds, FrontendType } from "@/constants/categories-data";
 
 const categoriesOab: Categories = {
-	EXAME44: {
-		id: CategoryIds.OAB_EXAME_44,
-		name: "EXAME - 44",
-		categoryUrlKey: "OAB-1-fase-Destaques-44",
+	EXAME45: {
+		id: CategoryIds.OAB_EXAME_45,
+		name: "EXAME - 45",
+		categoryUrlKey: "OAB-1-fase-Destaques-45",
 		frontendType: FrontendType.OAB,
 		urlKey: "OAB",
 		color: "bg-course-oab-primary",
 		title: "COMECE SEUS ESTUDOS AGORA!",
 		active: true,
+		itemsPerView: 4,
 	},
 	EVENTOS: {
 		id: CategoryIds.OAB_EVENT,
@@ -37,6 +38,66 @@ const categoryEnumOAB = Object.values(categoriesOab).filter(
 	(item) => item.active,
 );
 
+const calendarOab: Record<"exame" | "cronograma", Calendar[]> = {
+	exame: [
+		{
+			content: "Edital de Abertura",
+			day: "01",
+			id: 1,
+			month: "Out",
+		},
+		{
+			content: "Período de inscrições",
+			day: "06 a 13",
+			id: 2,
+			month: "Out",
+		},
+		{
+			content: "Exame 44º - Edital Complementar da Repescagem",
+			day: "10",
+			id: 3,
+			month: "Nov",
+		},
+		{
+			content: "Inscrições na Repescagem - Reprovados no Exame 44º",
+			day: "17 a 24",
+			id: 4,
+			month: "Nov",
+		},
+		{
+			content: "Prova Objetiva - 1ª fase",
+			day: "21",
+			id: 5,
+			month: "Dez",
+		},
+		{
+			content: "Prova - 2ªfase",
+			day: "22",
+			id: 6,
+			month: "Fev",
+		},
+	],
+	cronograma: [
+		{
+			content: "Intensivo Semanal - Presencial ou Online",
+			day: "18",
+			id: 1,
+			month: "Ago",
+		},
+		{
+			content: "Regular Final de Semana - Presencial ou Online",
+			day: "23",
+			id: 2,
+			month: "Ago",
+		},
+		{
+			content: "Extensivo OAB Online",
+			day: "Inicio Imediato",
+			id: 3,
+		},
+	],
+} as const;
+
 const oabVideos = [
 	{
 		id: 1,
@@ -55,4 +116,4 @@ const oabVideos = [
 	},
 ];
 
-export { categoryEnumOAB, categoriesOab, oabVideos };
+export { categoryEnumOAB, categoriesOab, oabVideos, calendarOab };

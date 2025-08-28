@@ -1,10 +1,15 @@
 import { BannerCarouselRender } from "@/components/banner/banner-carousel-render";
+import { Calendar } from "@/components/calendar/calendar";
 import { CourseCarouselVideo } from "@/components/courses/course-carousel-video";
 import { CourseCta } from "@/components/courses/course-cta";
 import { ProductCarouselRender } from "@/components/product/carousel/product-carousel-render";
 import { CategoryTabs } from "@/components/tabs/category-tabs";
 import { BannerId } from "@/constants/banners-data";
-import { categoryEnumOAB, oabVideos } from "@/constants/oab/oab-data";
+import {
+	calendarOab,
+	categoryEnumOAB,
+	oabVideos,
+} from "@/constants/oab/oab-data";
 import { primeiraFaseData } from "@/constants/pages";
 import type { Metadata } from "next";
 
@@ -29,8 +34,18 @@ export default function CourseOab1Page() {
 						button={{ link: "#cursos", title: "QUERO COMEÇAR MEUS ESTUDOS!" }}
 						video={{
 							title: "OAB 1 FASE",
-							url: "https://www.youtube.com/embed/PDt2tNaWe6E?si=3bH2fkjrHcidbJJS",
+							url: "https://www.youtube.com/embed/0YnUTzNMovg",
 						}}
+					/>
+				</section>
+				<section className="col items-center justify-center gap-10">
+					<Calendar
+						title="Cronograma MeuCurso - 45º Exame de Ordem (Cursos)"
+						calendar={calendarOab.cronograma}
+					/>
+					<Calendar
+						title="Calendário Exame de Ordem - 45º"
+						calendar={calendarOab.exame}
 					/>
 				</section>
 				<section>
@@ -38,8 +53,9 @@ export default function CourseOab1Page() {
 						mapItems={categoryEnumOAB}
 						defaultValue={categoryEnumOAB[0].id}
 					>
-						{({ id, urlkey }) => (
+						{({ id, urlkey, itemsPerView }) => (
 							<ProductCarouselRender
+								itemsPerView={itemsPerView}
 								categoryUrlKey={urlkey}
 								category={id}
 							/>

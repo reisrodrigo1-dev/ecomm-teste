@@ -3,5 +3,6 @@ interface Calendar {
 	day: string;
 	id: number;
 	link?: string;
-	month: Month;
+	month?: Month | null;
+	highlighted?: boolean;
 }

@@ -15,17 +15,43 @@ interface ProductProductProps {
 	products: ProductList[];
 	categoryUrl: string;
 	categoryName?: string;
+	itemsPerView?: number;
 }
 
 const ProductCarousel = memo(
-	({ products, categoryUrl, categoryName }: ProductProductProps) => {
+	({
+		products,
+		categoryUrl,
+		categoryName,
+		itemsPerView = 3,
+	}: ProductProductProps) => {
+		const howManyItems = () => {
+			switch (true) {
+				case itemsPerView === 4 && products.length > 3:
+					return 4;
+				case itemsPerView === 3 && products.length >= 3:
+					return 3;
+				case itemsPerView === 2 && products.length >= 2:
+					return 2;
+				case products.length === 2:
+					return 2;
+			}
+		};
+
+		const showItemsPerView = howManyItems();
+
 		return (
 			<Carousel
 				opts={{
-					align: "center",
+					align: "start",
 					skipSnaps: true,
 				}}
-				className="flex w-full max-w-xs flex-col lg:max-w-4xl xl:max-w-5xl"
+				className={cn(
+					"flex w-full max-w-xs flex-col lg:max-w-xl",
+					showItemsPerView === 4 && "xl:max-w-7xl",
+					showItemsPerView === 3 && "xl:max-w-5xl",
+					showItemsPerView === 2 && "xl:max-w-5xl",
+				)}
 			>
 				<h1 className="mb-2 text-center font-bold text-3xl">{categoryName}</h1>
 				<CarouselContent className="md:flex md:justify-start">
@@ -33,8 +59,9 @@ const ProductCarousel = memo(
 						<CarouselItem
 							className={cn(
 								"flex min-w-75 basis-1/1 justify-center",
-								products.length === 2 && "lg:basis-1/2",
-								products.length >= 3 && "lg:basis-1/3",
+								showItemsPerView === 4 && "lg:basis-1/4",
+								showItemsPerView === 3 && "lg:basis-1/3",
+								showItemsPerView === 2 && "lg:basis-1/2",
 							)}
 							key={item.ProductId}
 						>

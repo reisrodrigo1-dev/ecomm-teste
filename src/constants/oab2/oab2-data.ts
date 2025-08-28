@@ -9,6 +9,7 @@ const categoriesOab2: Categories = {
 		urlKey: "OAB2",
 		title: "COMECE SEUS ESTUDOS AGORA!",
 		color: "bg-course-oab-primary",
+		itemsPerView: 4,
 	},
 	MENTORIAS: {
 		id: CategoryIds.OAB_2_MENTOR,
@@ -71,36 +72,88 @@ const oab2Slides = [
 const calendarOab2: Calendar[] = [
 	{
 		id: 1,
-		content: "Realização da segunda fase (prova prático profissional)",
-		day: "15",
-		month: "Jun",
+		content: "Realização da 1ª fase (prova objetiva)",
+		day: "17",
+		month: "Ago",
 	},
 	{
 		id: 2,
-		content:
-			"Divulgação do padrão de resposta preliminar da prova prático profissional",
-		day: "15",
-		month: "Jun",
+		content: "Divulgação do gabarito preliminar da prova objetiva",
+		day: "17",
+		month: "Ago",
 	},
 	{
 		id: 3,
-		content:
-			"Divulgação do padrão de resposta definitivo e do resultado preliminar da 2º fase (prova prático-profissinal)",
-		day: "08",
-		month: "Jul",
+		content: "19h aula estratégia de estudos da 2ª Fase",
+		day: "18",
+		month: "Ago",
+		highlighted: true,
 	},
 	{
 		id: 4,
-		content: "Prazo recursal acerca do resultado preliminar da 2º fase.",
-		day: "09 a 11",
-		month: "Jul",
+		content: "Prazo recursal contra o gabarito preliminar da 1ª fase",
+		day: "18/08 a 20/08",
+		month: "Ago",
 	},
 	{
 		id: 5,
+		content: "Início das aulas regulares 2ª fase OAB MeuCurso",
+		day: "19",
+		month: "Ago",
+		highlighted: true,
+	},
+	{
+		id: 6,
 		content:
-			"Decisão dos recursos acerca do resultado preliminar e da divulgação do resultado final do Exame",
-		day: "23",
-		month: "Jul",
+			"Divulgação do gabarito definitivo da 1ª fase e resposta aos recursos",
+		day: "03",
+		month: "Set",
+		highlighted: false,
+	},
+	{
+		id: 7,
+		content: "Resultado preliminar da 1ª fase",
+		day: "03",
+		month: "Set",
+		highlighted: false,
+	},
+	{
+		id: 8,
+		content:
+			"Prazo recursal contra o resultado preliminar da 1ª fase (erro material)",
+		day: "04 a 05",
+		month: "Set",
+		highlighted: false,
+	},
+	{
+		id: 9,
+		content: "Divulgação do resultado final da 1ª fase (prova objetiva)",
+		day: "17",
+		month: "Set",
+		highlighted: false,
+	},
+	{
+		id: 10,
+		content:
+			"Divulgação dos locais de realização da prova prático-profissional",
+		day: "13",
+		month: "Out",
+		highlighted: false,
+	},
+	{
+		id: 11,
+		content: "Realização da 2ª fase (prova prático-profissional)",
+		day: "19",
+		month: "Out",
+		highlighted: false,
+	},
+	{
+		id: 12,
+		content:
+			"Divulgação do padrão de resposta preliminar da prova prático-profissional",
+		day: "19",
+		month: "Out",
+		highlighted: false,
 	},
 ];
 

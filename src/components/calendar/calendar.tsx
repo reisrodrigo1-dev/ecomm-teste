@@ -1,33 +1,54 @@
-import { FilesIcon } from "@phosphor-icons/react/dist/ssr";
-import Link from "next/link";
+import {
+	Table,
+	TableBody,
+	TableCell,
+	TableHead,
+	TableHeader,
+	TableRow,
+} from "@/components/ui/table";
+import { cn } from "@/lib/utils";
 
 interface CalendarProps {
 	calendar: Calendar[];
+	title?: string;
+	caption?: string;
 }
 
-const Calendar = ({ calendar }: CalendarProps) => {
+const Calendar = ({
+	calendar,
+	title = "teste",
+	caption = "Cronograma",
+}: CalendarProps) => {
 	return (
-		<div className="w-full divide-y divide-amber-400 rounded-2xl bg-neutral-100/40 p-4">
-			{calendar.map((item) => (
-				<div
-					key={item.id}
-					className="flex items-center justify-evenly gap-40 py-5 font-semibold text-xl"
-				>
-					<div className="flex w-full max-w-[250px] justify-between text-4xl text-red-900">
-						<span className="">
-							{item.day} / {item.month}
-						</span>
-					</div>
-					<p className="text-white/90">{item.content}</p>
-					<div className="flex flex-1 items-end justify-end">
-						{item.link && (
-							<Link href={item.link}>
-								<FilesIcon size={48} />
-							</Link>
-						)}
-					</div>
-				</div>
-			))}
+		<div className="col w-full gap-4 md:max-w-6xl">
+			<h3 className="text-center font-bold text-lg">{title}</h3>
+			<div className="overflow-hidden rounded-xl shadow-sm">
+				<Table className="rounded-xl text-center">
+					<TableHeader>
+						<TableRow className="bg-red-800 *:text-center *:text-white hover:bg-red-800">
+							<TableHead>Datas</TableHead>
+							<TableHead>Eventos</TableHead>
+						</TableRow>
+					</TableHeader>
+					<TableBody>
+						{calendar.map((item) => (
+							<TableRow
+								key={item.id}
+								className={cn(
+									"bg-background",
+									item.highlighted && "bg-neutral-200 dark:bg-neutral-800",
+								)}
+							>
+								<TableCell>
+									{item.day}
+									{item?.month ? ` / ${item?.month}` : ""}
+								</TableCell>
+								<TableCell>{item.content}</TableCell>
+							</TableRow>
+						))}
+					</TableBody>
+				</Table>
+			</div>
 		</div>
 	);
 };

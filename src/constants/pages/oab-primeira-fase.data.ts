@@ -10,10 +10,8 @@ turmas online ou presenciais (São Paulo) para o Exame de
 Ordem, com professores altamente reconhecidos e com
 excelentes índices de aprovação.
 
-* *Online OAB* – com aulas ao vivo e/ou gravadas
-
-* *Preencial OAB São Paulo* – sede MeuCurso
-    (também com acesso ao conteúdo online).`,
+* **Online OAB** – com aulas ao vivo e/ou gravadas
+* **Preencial OAB São Paulo** – sede MeuCurso (também com acesso ao conteúdo online).`,
 };
 
 export { data };

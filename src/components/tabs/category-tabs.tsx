@@ -10,7 +10,10 @@ import { Suspense, type ReactNode } from "react";
 interface ICategoryTabs {
 	mapItems: InternalCategory[];
 	defaultValue: string | number;
-	children: ({ id, urlkey }: { id: number; urlkey: string }) => ReactNode;
+	children: ({
+		id,
+		urlkey,
+	}: { id: number; urlkey: string; itemsPerView?: number }) => ReactNode;
 	textColor?: string;
 }
 
@@ -58,7 +61,11 @@ const CategoryTabs = ({
 							</h2>
 						)}
 						<Suspense fallback={"Carregando..."}>
-							{children({ id: item.id, urlkey: item.categoryUrlKey })}
+							{children({
+								id: item.id,
+								urlkey: item.categoryUrlKey,
+								itemsPerView: item.itemsPerView,
+							})}
 						</Suspense>
 					</section>
 				</TabsContent>

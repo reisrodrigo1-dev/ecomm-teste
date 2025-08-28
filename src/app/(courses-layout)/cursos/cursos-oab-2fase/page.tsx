@@ -32,7 +32,10 @@ export default function CourseOab2Page() {
 					/>
 				</section>
 				<section>
-					<Calendar calendar={calendarOab2} />
+					<Calendar
+						title="Cronograma MeuCurso - 45º Exame de Ordem (Cursos)"
+						calendar={calendarOab2}
+					/>
 				</section>
 				<section>
 					<CategoryTabs

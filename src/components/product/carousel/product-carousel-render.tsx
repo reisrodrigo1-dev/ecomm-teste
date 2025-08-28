@@ -6,12 +6,14 @@ interface ProductCarouselRenderProps {
 	category: number;
 	categoryUrlKey: string;
 	categoryName?: string;
+	itemsPerView?: number;
 }
 
 const ProductCarouselRender = async ({
 	category,
 	categoryUrlKey,
 	categoryName,
+	itemsPerView,
 }: ProductCarouselRenderProps) => {
 	try {
 		const products = await getProducts(category);
@@ -19,8 +21,9 @@ const ProductCarouselRender = async ({
 		return (
 			<ProductCarousel
 				categoryName={categoryName}
-				products={products}
 				categoryUrl={categoryUrlKey}
+				itemsPerView={itemsPerView}
+				products={products}
 			/>
 		);
 	} catch (error) {
