@@ -36,10 +36,10 @@ const BannerStripeForm = ({
 	const submit = async (data: StripeValidation) => {
 		try {
 			await insertStripe(data);
-			toast.success("Tripa adicionada!");
+			toast.success("Tripa adicionada com sucesso!");
 		} catch (e) {
 			if (e instanceof Error)
-				return toast.error(`Ocorreu um erro ${e.message}`);
+				return toast.error(`Ocorreu um erro: ${e.message}`);
 		}
 	};
 
@@ -60,6 +60,7 @@ const BannerStripeForm = ({
 							</FormLabel>
 							<FormControl>
 								<Input
+									className="placeholder:font-extralight placeholder:text-neutral-400/70"
 									autoComplete="off"
 									placeholder={image ?? "https://example.com/img.png"}
 									{...field}
@@ -80,6 +81,7 @@ const BannerStripeForm = ({
 							<FormControl>
 								<Input
 									autoComplete="off"
+									className="placeholder:font-extralight placeholder:text-neutral-400/70"
 									placeholder={link ?? "https://example.com/campanha-1"}
 									{...field}
 								/>
@@ -99,6 +101,7 @@ const BannerStripeForm = ({
 							<FormControl>
 								<Input
 									autoComplete="off"
+									className="placeholder:font-extralight placeholder:text-neutral-400/70"
 									placeholder={campaingName ?? "Exemplo de campanha..."}
 									{...field}
 								/>

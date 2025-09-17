@@ -1,24 +1,22 @@
 "use server";
 
-import { auth } from "@/auth";
 import { db } from "@/lib/utils";
 import { verifyAccount } from "@/lib/utils.server";
 import type { StripeValidation } from "@/lib/validation/stripe-validation";
+import serviceSession from "@/services/service-session";
 
 const insertStripe = async (data: StripeValidation) => {
-	const session = await auth();
+	const session = await serviceSession();
+	if (!session) throw new Error("Acesso não autorizado");
 
-	await verifyAccount();
-	if (!session?.user) throw new Error("Não logado.");
-
-
-	return await db.stripe.create({
-		data: {
-			createdBy: session.user.Name,
-			...data,
-		},
-	});
-
+	try {
+		await verifyAccount();
+		return await db.stripe.create({
+			data: { ...data, createdBy: session?.user.Email },
+		});
+	} catch (e) {
+		throw new Error("Acesso não autorizado");
+	}
 };
 
 export { insertStripe };

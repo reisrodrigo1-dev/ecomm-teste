@@ -5,10 +5,9 @@ import Link from "next/link";
 
 const BannerStripe = async () => {
 	const stripeBanner = await db.stripe.findFirst({
-		orderBy: {
-			createdAt: "desc",
-		},
+		orderBy: { createdAt: "desc" },
 	});
+
 	if (!stripeBanner) return;
 
 	return (

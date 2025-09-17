@@ -15,12 +15,12 @@ datasource db {
 }
 
 model Stripe {
-  id            String   @id @default(nanoid())
-  link          String
-  image         String
+  id           String   @id @default(cuid())
+  link         String
+  image        String
   campaingName String
-  createdBy     String
-  createdAt     DateTime @default(now())
+  createdBy    String
+  createdAt    DateTime @default(now())
 }
 
 enum EventType {
@@ -34,4 +34,9 @@ model Cronogram {
   description String
   link        String?
   event_type  EventType
+}
+
+model Admins {
+  id    String @id @default(cuid())
+  email String @unique
 }

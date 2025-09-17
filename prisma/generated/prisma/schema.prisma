@@ -15,7 +15,7 @@ datasource db {
 }
 
 model Stripe {
-  id           String   @id @default(nanoid())
+  id           String   @id @default(cuid())
   link         String
   image        String
   campaingName String
@@ -34,4 +34,9 @@ model Cronogram {
   description String
   link        String?
   event_type  EventType
+}
+
+model Admins {
+  id    String @id @default(cuid())
+  email String @unique
 }

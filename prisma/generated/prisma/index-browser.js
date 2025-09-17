@@ -134,6 +134,11 @@ exports.Prisma.CronogramScalarFieldEnum = {
   event_type: 'event_type'
 };
 
+exports.Prisma.AdminsScalarFieldEnum = {
+  id: 'id',
+  email: 'email'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -150,7 +155,8 @@ exports.EventType = exports.$Enums.EventType = {
 
 exports.Prisma.ModelName = {
   Stripe: 'Stripe',
-  Cronogram: 'Cronogram'
+  Cronogram: 'Cronogram',
+  Admins: 'Admins'
 };
 
 /**

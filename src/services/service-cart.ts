@@ -1,5 +1,6 @@
 "use server";
 import { api } from "@/lib/api";
+import { getAddress } from "@/services/service-address";
 import serviceSession from "@/services/service-session";
 import { cookies } from "next/headers";
 import { cache } from "react";
@@ -13,7 +14,7 @@ const deleteCartItem = async ({
 }) => {
 	const session = await serviceSession();
 
-	if (!session) throw new Error("Unauthorizedyy");
+	if (!session) throw new Error("Unauthorized");
 
 	await api.delete(
 		`/BIPEStore/DeleteFromCart?OrderId=${orderId}&SKU=${sku}`, // TODO Objeto não está sendo deletado OrderId - 39271, SKU - COMBOGABDET43
@@ -52,13 +53,8 @@ const getInstallments = async ({
 	orderId: number;
 	coupon: string;
 }) => {
-	const session = await serviceSession();
-
-	if (!session) throw new Error("Unauthorized");
-
-	const addressId = session?.user.StudentAddress.find(
-		(item) => item.MainAddress,
-	)?.StudentAddressId;
+	const address = await getAddress();
+	const addressId = address.find((item) => item.MainAddress)?.StudentAddressId;
 
 	return await api.get<InstallmentFetch[]>(
 		`/BIPEStore/ListInstallments?OrderId=${orderId}&Coupon=${coupon}&PaymentOperatorId=9&PaymentMethodId=2&StudentAddressId=${addressId}`,
