@@ -1,29 +1,26 @@
 import { AspectRatio } from "@/components/ui/aspect-ratio";
-import { meuCursoLinks } from "@/constants/links";
+import { db } from "@/lib/utils";
 import Image from "next/image";
 import Link from "next/link";
 
-interface BannerStripeProps {
-	imageURL: string;
-	redirectTo: string;
-	name: string;
-}
-
-const BannerStripe = ({ name, imageURL, redirectTo }: BannerStripeProps) => {
-	const href = redirectTo.startsWith("https://")
-		? redirectTo
-		: `${meuCursoLinks.content}${redirectTo[0] === "/" ? redirectTo : `/${redirectTo}`}`;
+const BannerStripe = async () => {
+	const stripeBanner = await db.stripe.findFirst({
+		orderBy: {
+			createdAt: "desc",
+		},
+	});
+	if (!stripeBanner) return;
 
 	return (
 		<Link
-			href={href}
+			href={stripeBanner.link}
 			target="_blank"
 			className="relative flex h-max w-full max-w-[450px] md:max-w-[1840px]"
 		>
 			<AspectRatio ratio={10}>
 				<Image
-					alt={name}
-					src={imageURL}
+					alt={stripeBanner.campaingName}
+					src={stripeBanner.image}
 					fill
 				/>
 			</AspectRatio>
@@ -31,4 +28,4 @@ const BannerStripe = ({ name, imageURL, redirectTo }: BannerStripeProps) => {
 	);
 };
 
-export { BannerStripe, type BannerStripeProps };
+export { BannerStripe };

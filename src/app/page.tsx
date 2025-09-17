@@ -8,20 +8,16 @@ import { motivesToBuy } from "@/constants/motives-to-buy-data";
 import { MotivesToBuyCard } from "@/components/special/motives-to-buy-card";
 import { ProductCarouselRender } from "@/components/product/carousel/product-carousel-render";
 import type { Metadata } from "next";
+// import { db } from "@/lib/utils.server";
 
 export const metadata: Metadata = {
 	title: "Início",
 };
 
 export default async function Home() {
-	const BANNER_STRIPE_URL = "/banners/stripe.webp";
-
 	return (
 		<div className="col w-full items-center justify-center">
-			<BannerCarouselRender
-				stripe={{ imageURL: BANNER_STRIPE_URL, redirectTo: "raio-x-oab" }}
-				id={BannerId.HOME}
-			/>
+			<BannerCarouselRender stripe id={BannerId.HOME} />
 
 			<div className="contain col items-center justify-center gap-10 py-10">
 				<CategoryTabs

@@ -33,6 +33,8 @@ export default {
         if (typeof email === "string" && typeof password === "string") {
           const response = await signInService({ email, password });
 
+          console.log(response)
+
           return { ...response };
         }
 
