@@ -76,6 +76,6 @@ jobs:
               -e AUTH_SECRET=${{ secrets.AUTH_SECRET }} \
               -e NEXT_PUBLIC_NEXTAUTH_URL=${{ vars.NEXT_PUBLIC_NEXTAUTH_URL }} \
               -e NEXT_PUBLIC_CAPTCHA_KEY=${{ vars.NEXT_PUBLIC_CAPTCHA_KEY }} \
-              -e DATABASE_URL=${{ secrets.DATABASE_URL }} \
+              -e DATABASE_URL='${{ secrets.DATABASE_URL }}' \
               --restart unless-stopped \
               ${{ secrets.DOCKERHUB_USERNAME }}/${{ vars.CONTAINER_NAME }}:latest
