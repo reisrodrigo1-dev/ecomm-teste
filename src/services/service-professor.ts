@@ -4,7 +4,7 @@ import { cache } from "react";
 
 const getProfessorList = async () =>
 	await api.get<Professor[]>("/Marketplaces/List", {
-		cacheable: true,
+		cacheable: "force-cache",
 		revalidate: 18000, // 5 Hours
 	});
 

@@ -3,7 +3,7 @@ import { priceBr } from "@/lib/utils";
 import { useCart } from "@/store/cart-store";
 import { ShoppingCartIcon } from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 import { Button } from "../ui/button";
 import {
 	Sheet,
@@ -22,7 +22,11 @@ interface CartSheetProps {
 }
 
 const CartSheet = ({ children }: CartSheetProps) => {
-	const { products, subtotal } = useCart();
+	const { products, subtotal, fetchCart } = useCart();
+
+	useEffect(() => {
+		fetchCart();
+	}, [fetchCart]);
 
 	return (
 		<Sheet>

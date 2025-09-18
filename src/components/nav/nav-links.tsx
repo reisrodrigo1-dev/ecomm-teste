@@ -9,19 +9,22 @@ const NavLinks = () => {
 			<li>
 				<CourseMenu />
 			</li>
-			{headerLinks.map((item) => (
-				<li key={item.id}>
-					<ActiveLink
-						className={cn(item.bold && "font-black")}
-						hasUnderline
-						href={item.link}
-						prefetch
-						target={item.target}
-					>
-						{item.text}
-					</ActiveLink>
-				</li>
-			))}
+			{headerLinks.map(
+				(item) =>
+					!item.isDeactive && (
+						<li key={item.id}>
+							<ActiveLink
+								className={cn(item.bold && "font-black")}
+								hasUnderline
+								href={item.link}
+								prefetch
+								target={item.target}
+							>
+								{item.text}
+							</ActiveLink>
+						</li>
+					),
+			)}
 		</ul>
 	);
 };

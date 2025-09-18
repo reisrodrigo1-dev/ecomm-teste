@@ -3,7 +3,6 @@ import { api } from "@/lib/api";
 import { getAddress } from "@/services/service-address";
 import serviceSession from "@/services/service-session";
 import { cookies } from "next/headers";
-import { cache } from "react";
 
 const deleteCartItem = async ({
 	orderId,
@@ -17,34 +16,38 @@ const deleteCartItem = async ({
 	if (!session) throw new Error("Unauthorized");
 
 	await api.delete(
-		`/BIPEStore/DeleteFromCart?OrderId=${orderId}&SKU=${sku}`, // TODO Objeto não está sendo deletado OrderId - 39271, SKU - COMBOGABDET43
+		`/BIPEStore/DeleteFromCart?OrderId=${orderId}&SKU=${sku}`,
 	);
 };
 
 const addCartItemService = async (item: CartProductRequest) => {
 	const session = await serviceSession();
 
-	return await api.post<Order>("/BIPEStore/AddToCart", {
-		CustomerId: session?.user.CustomerId,
-		Children: [item],
-	});
+	try {
+		return await api.post<Order>("/BIPEStore/AddToCart", {
+			CustomerId: session?.user.CustomerId,
+			Children: [item],
+		});
+	} catch (e) {
+		console.log(e);
+	}
 };
 
-const fetchCartItems = cache(async (): Promise<Order | undefined> => {
+const fetchCartItems = async (): Promise<Order | undefined> => {
 	const session = await serviceSession();
 	const cookiesStore = await cookies();
 	if (!session) return;
 
 	const res = await api.get<Order>(
 		`/BIPEStore/GetLatestOrderEcommerce?CustomerId=${session.user.CustomerId}`,
-		{ auth: "session" },
+		{ auth: "session", cacheable: "no-cache" },
 	);
 
 	if (res.OrderId)
 		cookiesStore.set({ name: "order-id", value: res.OrderId.toString() });
 
 	return res;
-});
+};
 
 const getInstallments = async ({
 	orderId,

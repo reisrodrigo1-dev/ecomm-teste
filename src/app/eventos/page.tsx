@@ -9,12 +9,14 @@ import {
 } from "@/constants/events/events-data";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 
 export const metadata: Metadata = {
 	title: "Revisão Detona OAB",
 };
 
 export default function EventsPage() {
+	notFound();
 	return (
 		<div className="col h-full min-h-screen w-full items-center bg-gradient-to-br from-event-primary to-event-secondary">
 			<BannerCarouselRender id={BannerId.EVENT} />

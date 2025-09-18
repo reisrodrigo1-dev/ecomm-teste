@@ -21,7 +21,7 @@ const BannerCarouselRender = async ({
 		<div className="relative">
 			<BannerCarousel banners={banners} />
 			{stripe && <BannerStripe />}
-			{isAccessible && <BannerStripeModal />}
+			{isAccessible.ok && <BannerStripeModal />}
 		</div>
 	);
 };

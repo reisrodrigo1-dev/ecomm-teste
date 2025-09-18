@@ -17,7 +17,6 @@ import { toastData } from "@/constants/toast-data";
 import { priceBr, selectPmg } from "@/lib/utils";
 import { useCart } from "@/store/cart-store";
 import { useProductTree } from "@/store/product-tree-store";
-import { useSession } from "next-auth/react";
 import Image from "next/image";
 import { type FormEvent, useState } from "react";
 import { useForm } from "react-hook-form";
@@ -25,18 +24,17 @@ import { toast } from "sonner";
 
 const ProductTree = () => {
 	const [loading, setLoading] = useState(false);
-	const { fetchCart, addCartItem } = useCart();
-	const { register, watch } = useForm({});
 
-	const session = useSession();
+	const { addCartItem } = useCart();
+	const { register, watch } = useForm({});
 
 	const { isOpen, product, handleTreeOpen } = useProductTree();
 
 	const selectedSku = watch("sku") ?? product?.Children[0].ProductChildSku;
 
-	const selectedProduct = product?.Children.find(
-		(item) => item.ProductChildSku === selectedSku,
-	);
+	const selectedProduct =
+		product?.Children.find((item) => item.ProductChildSku === selectedSku) ??
+		product?.Children[0];
 
 	const isDeepPmg = product?.Children.find(
 		(item) => item.ProductGroupId === productGroup.PMG,
@@ -95,7 +93,7 @@ const ProductTree = () => {
 									src={product.SmallImageUrl}
 								/>
 							</AspectRatio>
-							{selectedProduct && (
+							{selectedProduct?.SpecialPrice && (
 								<p className="col text-end text-muted-foreground text-sm">
 									<span>{priceBr(selectedProduct.SpecialPrice)}</span>
 									<span>

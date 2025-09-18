@@ -42,9 +42,9 @@ const LoginForm = () => {
 					email: credentials.email,
 					password: credentials.password,
 				});
-				refresh();
-				handleLoginModalOpen();
 				await fetchCart();
+				handleLoginModalOpen();
+				refresh();
 			} catch {
 			} finally {
 				await update();

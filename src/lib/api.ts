@@ -3,6 +3,7 @@ import serviceSession from "@/services/service-session";
 import { cache } from "react";
 
 type AuthType = "server" | "session" | undefined;
+type CacheOptions = "force-cache" | "no-cache" | "default";
 
 const getToken = cache(async () => {
 	const res = await fetch(`${API_URL}/api/login`, {
@@ -24,11 +25,11 @@ const query = cache(
 	async <TResponse = unknown>(
 		url: RequestInfo | URL,
 		option: {
-			cacheable?: boolean;
+			cacheable?: CacheOptions;
 			auth?: AuthType;
 			init?: RequestInit;
-			revalidate: number;
-		} = { cacheable: false, revalidate: 3600 },
+			revalidate: number | false;
+		} = { cacheable: "default", revalidate: false },
 	): Promise<TResponse> => {
 		const isAnotherUrl = url.toString().startsWith("http");
 		const malformedUrl = !isAnotherUrl && url.toString().charAt(0) !== "/";
@@ -63,12 +64,13 @@ const query = cache(
 				...(token && { Authorization: `Bearer ${token}` }),
 				...init?.headers,
 			},
-			cache: cacheable ? "force-cache" : "default",
+			cache: cacheable ?? "default",
 			next: { revalidate },
 		});
 
 		if (!res.ok) {
 			const errorText = await res.text();
+
 			throw new Error(`Request failed [${res.status}]: ${errorText}`);
 		}
 
@@ -90,7 +92,7 @@ const makeRequest =
 				method,
 				body: body && JSON.stringify(body),
 			},
-			cacheable: false,
+			cacheable: "default",
 			revalidate: 2,
 			auth,
 		});
@@ -99,17 +101,17 @@ export const api = {
 	get: <TResponse = unknown>(
 		url: RequestInfo | URL,
 		option: {
-			cacheable?: boolean | undefined;
-			revalidate?: number;
+			cacheable?: CacheOptions;
+			revalidate?: number | false;
 			auth?: "server" | "session";
 		} = {
-			cacheable: false,
-			revalidate: 3600,
+			cacheable: "default",
+			revalidate: false,
 		},
 	) =>
 		query<TResponse>(url, {
-			revalidate: option.revalidate ?? 3600,
-			cacheable: option.cacheable ?? false,
+			revalidate: option.revalidate ?? false,
+			cacheable: option.cacheable ?? "default",
 			auth: option.auth,
 			init: { method: "GET" },
 		}),

@@ -8,7 +8,7 @@ const getUserDetails = cache(async () => {
 
 	return await api.get<UserConfig>(
 		`/Student/customerId?customerId=${session?.user.CustomerId}`,
-		{ auth: "session", cacheable: true, revalidate: 99999 },
+		{ auth: "session", cacheable: "force-cache", revalidate: 99999 },
 	);
 });
 

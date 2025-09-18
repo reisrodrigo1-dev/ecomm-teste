@@ -8,7 +8,7 @@ const getOrderDetail = cache(async () => {
 
 	return await api.get<OrderDetails[]>(
 		`/BIPEStore/OrdersHistory?studentId=${session?.user.StudentId}`,
-		{ auth: "session", cacheable: true, revalidate: 3600 },
+		{ auth: "session", cacheable: "force-cache", revalidate: 3600 },
 	);
 });
 

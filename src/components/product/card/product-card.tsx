@@ -36,21 +36,19 @@ const ProductCard = memo(({ product, className }: ProductCardProps) => {
 	const handleAddToCart = async () => {
 		const session = await serviceSession();
 
-		if (session) {
-			setIsLoading(true);
+		if (!session) return toast.error(toastData.cart.error.unlogged);
 
-			try {
-				await addCartItem({ URLKey: product.URLKey });
-				setIsLoading(false);
-			} catch {
-				toast.error(toastData.cart.error.duplicateItem);
-			}
+		setIsLoading(true);
 
+		try {
+			await addCartItem({ URLKey: product.URLKey });
 			setIsLoading(false);
-			return;
+		} catch {
+			toast.error(toastData.cart.error.duplicateItem);
 		}
 
-		return toast.error(toastData.cart.error.unlogged);
+		setIsLoading(false);
+		return;
 	};
 
 	const buttonColor =
