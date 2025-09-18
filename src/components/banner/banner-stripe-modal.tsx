@@ -9,7 +9,7 @@ import {
 	DialogTitle,
 	DialogTrigger,
 } from "@/components/ui/dialog";
-import { db } from "@/lib/utils";
+import db from "@/lib/prisma";
 import { PencilLineIcon } from "@phosphor-icons/react/dist/ssr";
 
 const BannerStripeModal = async () => {

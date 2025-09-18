@@ -1,5 +1,3 @@
-import { PrismaClient } from "../../prisma/generated/prisma";
-
 import { productGroup } from "@/constants/products-data";
 import { type ClassValue, clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
@@ -7,8 +5,6 @@ import { twMerge } from "tailwind-merge";
 function cn(...inputs: ClassValue[]) {
 	return twMerge(clsx(inputs));
 }
-
-export const db = new PrismaClient();
 
 const priceBr = (price: string | number) => {
 	return Number(price).toLocaleString("pt-br", {

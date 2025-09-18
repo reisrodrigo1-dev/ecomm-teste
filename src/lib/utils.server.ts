@@ -1,5 +1,5 @@
 "use server";
-import { db } from "@/lib/utils";
+import db from "@/lib/prisma";
 import serviceSession from "@/services/service-session";
 
 const verifyAccount = async () => {
@@ -12,7 +12,7 @@ const verifyAccount = async () => {
 
 	if (!admins?.email) throw new Error();
 
-	return true
+	return true;
 };
 
 export { verifyAccount };

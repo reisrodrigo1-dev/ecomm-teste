@@ -1,5 +1,5 @@
 import { AspectRatio } from "@/components/ui/aspect-ratio";
-import { db } from "@/lib/utils";
+import db from "@/lib/prisma";
 import Image from "next/image";
 import Link from "next/link";
 

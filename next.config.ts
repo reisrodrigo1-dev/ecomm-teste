@@ -5,10 +5,12 @@ const nextConfig: NextConfig = {
 	output: "standalone",
 	logging: {
 		incomingRequests: true,
+
 		fetches: {
 			fullUrl: true,
 		},
 	},
+
 	images: {
 		qualities: [25, 50, 75, 100],
 		remotePatterns: [

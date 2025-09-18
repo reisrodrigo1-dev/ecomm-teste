@@ -40,7 +40,9 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 .deploy.sh
+
 build.sh
+deploy.sh
 
 certificates
 /src/generated/prisma

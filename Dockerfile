@@ -44,6 +44,8 @@ WORKDIR /app
 
 COPY --from=deps /app/node_modules ./node_modules
 
+COPY --from=deps /app/prisma ./prisma
+
 COPY . .
 
 # Next.js collects completely anonymous telemetry data about general usage.
@@ -51,8 +53,6 @@ COPY . .
 # Uncomment the following line in case you want to disable telemetry during the build.
 
 
-COPY prisma ./prisma/
-RUN pnpx prisma generate
 RUN pnpm build
 
 # Production image, copy all the files and run next
@@ -67,6 +67,8 @@ ENV NEXT_TELEMETRY_DISABLED=1
 RUN addgroup --system --gid 1001 nodejs
 
 RUN adduser --system --uid 1001 nextjs
+
+COPY --from=builder /app/prisma ./prisma
 
 COPY --from=builder /app/public ./public
 

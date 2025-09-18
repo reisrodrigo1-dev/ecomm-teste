@@ -1,6 +1,6 @@
 "use server";
 
-import { db } from "@/lib/utils";
+import db from "@/lib/prisma";
 import { verifyAccount } from "@/lib/utils.server";
 import type { StripeValidation } from "@/lib/validation/stripe-validation";
 import serviceSession from "@/services/service-session";
