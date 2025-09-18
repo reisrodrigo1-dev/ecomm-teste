@@ -8,12 +8,11 @@ generator client {
   provider      = "prisma-client-js"
   output        = "./generated/prisma"
   binaryTargets = ["native", "linux-musl-openssl-3.0.x"] // Add the correct target here
-  
 }
 
 datasource db {
-  provider = "sqlite"
-  url      = "file:./dev.db"
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
 }
 
 model Stripe {

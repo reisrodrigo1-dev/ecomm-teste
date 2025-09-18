@@ -86,6 +86,9 @@ Prisma.NullTypes = {
  * Enums
  */
 exports.Prisma.TransactionIsolationLevel = makeStrictEnum({
+  ReadUncommitted: 'ReadUncommitted',
+  ReadCommitted: 'ReadCommitted',
+  RepeatableRead: 'RepeatableRead',
   Serializable: 'Serializable'
 });
 
@@ -114,6 +117,11 @@ exports.Prisma.AdminsScalarFieldEnum = {
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
+};
+
+exports.Prisma.QueryMode = {
+  default: 'default',
+  insensitive: 'insensitive'
 };
 
 exports.Prisma.NullsOrder = {
@@ -172,17 +180,18 @@ const config = {
   "datasourceNames": [
     "db"
   ],
-  "activeProvider": "sqlite",
+  "activeProvider": "postgresql",
+  "postinstall": false,
   "inlineDatasources": {
     "db": {
       "url": {
-        "fromEnvVar": null,
-        "value": "file:./dev.db"
+        "fromEnvVar": "DATABASE_URL",
+        "value": null
       }
     }
   },
-  "inlineSchema": "// This is your Prisma schema file,\n// learn more about it in the docs: https://pris.ly/d/prisma-schema\n\n// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?\n// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init\n\ngenerator client {\n  provider      = \"prisma-client-js\"\n  output        = \"./generated/prisma\"\n  binaryTargets = [\"native\", \"linux-musl-openssl-3.0.x\"] // Add the correct target here\n}\n\ndatasource db {\n  provider = \"sqlite\"\n  url      = \"file:./dev.db\"\n}\n\nmodel Stripe {\n  id           String   @id @default(cuid())\n  link         String\n  image        String\n  campaingName String\n  createdBy    String\n  createdAt    DateTime @default(now())\n}\n\nenum EventType {\n  OAB\n  OAB2\n}\n\nmodel Cronogram {\n  id          String    @id @default(cuid())\n  date        String\n  description String\n  link        String?\n  event_type  EventType\n}\n\nmodel Admins {\n  id    String @id @default(cuid())\n  email String @unique\n}\n",
-  "inlineSchemaHash": "71fcaf5156d5699561646c9123fcb79eaf189d0e776814be309af7f12b0114a4",
+  "inlineSchema": "// This is your Prisma schema file,\n// learn more about it in the docs: https://pris.ly/d/prisma-schema\n\n// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?\n// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init\n\ngenerator client {\n  provider      = \"prisma-client-js\"\n  output        = \"./generated/prisma\"\n  binaryTargets = [\"native\", \"linux-musl-openssl-3.0.x\"] // Add the correct target here\n}\n\ndatasource db {\n  provider = \"postgresql\"\n  url      = env(\"DATABASE_URL\")\n}\n\nmodel Stripe {\n  id           String   @id @default(cuid())\n  link         String\n  image        String\n  campaingName String\n  createdBy    String\n  createdAt    DateTime @default(now())\n}\n\nenum EventType {\n  OAB\n  OAB2\n}\n\nmodel Cronogram {\n  id          String    @id @default(cuid())\n  date        String\n  description String\n  link        String?\n  event_type  EventType\n}\n\nmodel Admins {\n  id    String @id @default(cuid())\n  email String @unique\n}\n",
+  "inlineSchemaHash": "f2f582f12d02cc95a107b0da6c2cb2627df51218aecad77034d3985933fccc39",
   "copyEngine": true
 }
 config.dirname = '/'
@@ -200,7 +209,9 @@ config.engineWasm = {
 config.compilerWasm = undefined
 
 config.injectableEdgeEnv = () => ({
-  parsed: {}
+  parsed: {
+    DATABASE_URL: typeof globalThis !== 'undefined' && globalThis['DATABASE_URL'] || typeof process !== 'undefined' && process.env && process.env.DATABASE_URL || undefined
+  }
 })
 
 if (typeof globalThis !== 'undefined' && globalThis['DEBUG'] || typeof process !== 'undefined' && process.env && process.env.DEBUG || undefined) {

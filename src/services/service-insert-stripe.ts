@@ -11,10 +11,17 @@ const insertStripe = async (data: StripeValidation) => {
 
 	try {
 		await verifyAccount();
-		return await db.stripe.create({
-			data: { ...data, createdBy: session?.user.Email },
+		const teste = await db.stripe.create({
+			data: {
+				...data,
+				image: `https://campanhas.meucurso.com.br/tripa/${data.image}`,
+				createdBy: session?.user.Email,
+			},
 		});
+
+		console.log(teste);
 	} catch (e) {
+		console.log(e)
 		throw new Error("Acesso não autorizado");
 	}
 };
