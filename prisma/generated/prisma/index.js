@@ -153,6 +153,10 @@ const config = {
         "fromEnvVar": null,
         "value": "rhel-openssl-3.0.x",
         "native": true
+      },
+      {
+        "fromEnvVar": null,
+        "value": "linux-musl-openssl-3.0.x"
       }
     ],
     "previewFeatures": [],
@@ -179,8 +183,8 @@ const config = {
       }
     }
   },
-  "inlineSchema": "// This is your Prisma schema file,\n// learn more about it in the docs: https://pris.ly/d/prisma-schema\n\n// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?\n// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init\n\ngenerator client {\n  provider = \"prisma-client-js\"\n  output   = \"./generated/prisma\"\n}\n\ndatasource db {\n  provider = \"sqlite\"\n  url      = \"file:./dev.db\"\n}\n\nmodel Stripe {\n  id           String   @id @default(cuid())\n  link         String\n  image        String\n  campaingName String\n  createdBy    String\n  createdAt    DateTime @default(now())\n}\n\nenum EventType {\n  OAB\n  OAB2\n}\n\nmodel Cronogram {\n  id          String    @id @default(cuid())\n  date        String\n  description String\n  link        String?\n  event_type  EventType\n}\n\nmodel Admins {\n  id    String @id @default(cuid())\n  email String @unique\n}\n",
-  "inlineSchemaHash": "10da24702aa48b63a581cf60788803af454956fde26cde8345fbc8edfe5d3369",
+  "inlineSchema": "// This is your Prisma schema file,\n// learn more about it in the docs: https://pris.ly/d/prisma-schema\n\n// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?\n// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init\n\ngenerator client {\n  provider      = \"prisma-client-js\"\n  output        = \"./generated/prisma\"\n  binaryTargets = [\"native\", \"linux-musl-openssl-3.0.x\"] // Add the correct target here\n}\n\ndatasource db {\n  provider = \"sqlite\"\n  url      = \"file:./dev.db\"\n}\n\nmodel Stripe {\n  id           String   @id @default(cuid())\n  link         String\n  image        String\n  campaingName String\n  createdBy    String\n  createdAt    DateTime @default(now())\n}\n\nenum EventType {\n  OAB\n  OAB2\n}\n\nmodel Cronogram {\n  id          String    @id @default(cuid())\n  date        String\n  description String\n  link        String?\n  event_type  EventType\n}\n\nmodel Admins {\n  id    String @id @default(cuid())\n  email String @unique\n}\n",
+  "inlineSchemaHash": "71fcaf5156d5699561646c9123fcb79eaf189d0e776814be309af7f12b0114a4",
   "copyEngine": true
 }
 
@@ -221,6 +225,10 @@ Object.assign(exports, Prisma)
 // file annotations for bundling tools to include these files
 path.join(__dirname, "libquery_engine-rhel-openssl-3.0.x.so.node");
 path.join(process.cwd(), "prisma/generated/prisma/libquery_engine-rhel-openssl-3.0.x.so.node")
+
+// file annotations for bundling tools to include these files
+path.join(__dirname, "libquery_engine-linux-musl-openssl-3.0.x.so.node");
+path.join(process.cwd(), "prisma/generated/prisma/libquery_engine-linux-musl-openssl-3.0.x.so.node")
 // file annotations for bundling tools to include these files
 path.join(__dirname, "schema.prisma");
 path.join(process.cwd(), "prisma/generated/prisma/schema.prisma")

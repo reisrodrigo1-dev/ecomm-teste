@@ -52,6 +52,7 @@ COPY . .
 
 
 COPY prisma ./prisma/
+RUN pnpx prisma generate
 RUN pnpm build
 
 # Production image, copy all the files and run next
