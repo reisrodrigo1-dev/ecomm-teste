@@ -50,6 +50,8 @@ COPY . .
 # Learn more here: https://nextjs.org/telemetry
 # Uncomment the following line in case you want to disable telemetry during the build.
 
+
+COPY prisma ./prisma/
 RUN pnpm build
 
 # Production image, copy all the files and run next
