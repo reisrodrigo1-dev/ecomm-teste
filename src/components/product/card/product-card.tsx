@@ -43,9 +43,10 @@ const ProductCard = memo(({ product, className }: ProductCardProps) => {
 		setIsLoading(true);
 
 		try {
-			await addCartItem({ URLKey: product.URLKey });
+			const data = await addCartItem({ URLKey: product.URLKey });
 			setIsLoading(false);
-			return push("/carrinho");
+			if (data?.redirect) return push(data.redirect);
+			return;
 		} catch {
 			toast.error(toastData.cart.error.duplicateItem);
 		}

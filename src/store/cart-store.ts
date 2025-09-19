@@ -112,9 +112,11 @@ const useCart = create<Cart>()((set, get) => ({
 				});
 
 				get().updateSubtotal();
-				return toast.success(toastData.cart.success);
+				toast.success(toastData.cart.success);
+				return { redirect: "/carrinho" };
 			} catch {
-				return toast.error(toastData.generic.error);
+				toast.error(toastData.generic.error);
+				return;
 			}
 		}
 
@@ -122,7 +124,10 @@ const useCart = create<Cart>()((set, get) => ({
 			(item) => item.URLKey === URLKey,
 		);
 
-		if (alreadyInCart) return toast.error(toastData.cart.error.duplicateItem);
+		if (alreadyInCart) {
+			toast.error(toastData.cart.error.duplicateItem);
+			return;
+		}
 
 		const singleProduct = await getSingleProductBySlug(URLKey);
 
@@ -149,9 +154,11 @@ const useCart = create<Cart>()((set, get) => ({
 			});
 
 			get().updateSubtotal();
-			return toast.success(toastData.cart.success);
+			toast.success(toastData.cart.success);
+			return { redirect: "/carrinho" };
 		} catch {
-			return toast.error(toastData.generic.error);
+			toast.error(toastData.generic.error);
+			return;
 		}
 	},
 }));

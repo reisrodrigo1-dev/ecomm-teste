@@ -52,14 +52,15 @@ const ProductTree = () => {
 			});
 			setLoading(true);
 			try {
-				await addCartItem({
+				const data = await addCartItem({
 					URLKey: updatedProduct.URLKey,
 					childProduct: updatedProduct,
 				});
 
 				setLoading(false);
 				handleTreeOpen();
-				return push("/carrinho");
+				if (data?.redirect) return push(data.redirect);
+				return
 			} catch {
 				toast.error(toastData.generic.error);
 				return setLoading(false);
