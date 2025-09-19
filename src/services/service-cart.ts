@@ -3,6 +3,7 @@ import { api } from "@/lib/api";
 import { getAddress } from "@/services/service-address";
 import serviceSession from "@/services/service-session";
 import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
 
 const deleteCartItem = async ({
 	orderId,
@@ -22,10 +23,12 @@ const addCartItemService = async (item: CartProductRequest) => {
 	const session = await serviceSession();
 
 	try {
-		return await api.post<Order>("/BIPEStore/AddToCart", {
+		const data = await api.post<Order>("/BIPEStore/AddToCart", {
 			CustomerId: session?.user.CustomerId,
 			Children: [item],
 		});
+		redirect("/carrinho");
+		return data;
 	} catch (e) {
 		console.error(e);
 	}

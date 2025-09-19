@@ -18,6 +18,7 @@ import { priceBr, selectPmg } from "@/lib/utils";
 import { useCart } from "@/store/cart-store";
 import { useProductTree } from "@/store/product-tree-store";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import { type FormEvent, useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
@@ -27,6 +28,7 @@ const ProductTree = () => {
 
 	const { addCartItem } = useCart();
 	const { register, watch } = useForm({});
+	const { push } = useRouter();
 
 	const { isOpen, product, handleTreeOpen } = useProductTree();
 
@@ -56,7 +58,8 @@ const ProductTree = () => {
 				});
 
 				setLoading(false);
-				return handleTreeOpen();
+				handleTreeOpen();
+				return push("/carrinho");
 			} catch {
 				toast.error(toastData.generic.error);
 				return setLoading(false);

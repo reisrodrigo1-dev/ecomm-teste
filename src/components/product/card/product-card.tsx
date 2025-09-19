@@ -18,6 +18,7 @@ import { toast } from "sonner";
 import { Button } from "../../ui/button";
 import { Card, CardContent, CardFooter, CardHeader } from "../../ui/card";
 import { ProductLabel } from "./product-label";
+import { useRouter } from "next/navigation";
 
 interface ProductCardProps {
 	product: ProductList;
@@ -27,6 +28,7 @@ interface ProductCardProps {
 const ProductCard = memo(({ product, className }: ProductCardProps) => {
 	const [isLoading, setIsLoading] = useState(false);
 	const { addCartItem } = useCart();
+	const { push } = useRouter();
 
 	const routePrefix =
 		categoryUrlKeysMap[product.ApiEcommerceFrontEndTypes] || "default";
@@ -43,11 +45,13 @@ const ProductCard = memo(({ product, className }: ProductCardProps) => {
 		try {
 			await addCartItem({ URLKey: product.URLKey });
 			setIsLoading(false);
+			return push("/carrinho");
 		} catch {
 			toast.error(toastData.cart.error.duplicateItem);
 		}
 
 		setIsLoading(false);
+
 		return;
 	};
 
