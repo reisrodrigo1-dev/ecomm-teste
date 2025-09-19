@@ -24,7 +24,7 @@ export default async function Home() {
 			<div className="contain col items-center justify-center gap-10 py-10">
 				<CategoryTabs
 					mapItems={categoriesHome}
-					defaultValue={CategoryIds.OAB.toString()}
+					defaultValue={categoriesHome[0].id.toString()}
 				>
 					{({ id, urlkey }) => (
 						<ProductCarouselRender

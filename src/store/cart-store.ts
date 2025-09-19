@@ -18,7 +18,8 @@ const useCart = create<Cart>()((set, get) => ({
 	subtotal: 0,
 	total: 0,
 	orderId: null,
-
+	isLoadingPayment: false,
+	setLoadingPayment: () => set({ isLoadingPayment: !get().isLoadingPayment }),
 	updateSubtotal: () => {
 		set((state) => {
 			const isPixSelected = useCoupon.getState().isPixSelected;

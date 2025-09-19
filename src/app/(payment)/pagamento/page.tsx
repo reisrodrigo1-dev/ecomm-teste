@@ -15,6 +15,7 @@ import { useCoupon } from "@/store/coupon-store";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { BarcodeIcon, CreditCardIcon } from "@phosphor-icons/react/dist/ssr";
 import { useMutation } from "@tanstack/react-query";
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
 import { useForm } from "react-hook-form";
@@ -32,7 +33,12 @@ interface PaymentInfoInterface {
 }
 
 export default function CheckoutPage() {
-	const { orderId: OrderId, products } = useCart();
+	const {
+		orderId: OrderId,
+		products,
+		resetCart,
+		setLoadingPayment,
+	} = useCart();
 	const {
 		couponName,
 		handlePixDiscount,
@@ -50,19 +56,29 @@ export default function CheckoutPage() {
 		type,
 	}: { data: PaymentInfoInterface["data"]; type: PaymentType }) => {
 		if (!data) return setPaymentInfo({ ...paymentInfo, openModal: false });
+
 		return setPaymentInfo({ data, type, openModal: true });
 	};
 
+	const { push } = useRouter();
+
 	const { mutateAsync: handlePayment } = useMutation({
-		mutationFn: async ({ data, type }: Payment) =>
-			await paymentService({ type, data }),
+		mutationFn: async ({ data, type }: Payment) => {
+			setLoadingPayment();
+			return await paymentService({ type, data });
+		},
 
 		onSuccess: ({ data, type }) => {
 			if (!data) return;
-			return handleOpenModal({ data, type });
+			setLoadingPayment();
+			return handleOpenModal({
+				data,
+				type,
+			});
 		},
 
 		onError: (e) => {
+			setLoadingPayment();
 			if (e instanceof Error) return toast.error(e.message);
 			return toast.error(toastData.checkout.error);
 		},
@@ -84,6 +100,7 @@ export default function CheckoutPage() {
 
 	const finalizeCheckout = async (data: TCheckoutSchema) => {
 		if (products.length <= 0 || !OrderId) return;
+
 		return handlePayment({
 			type: data.paymentMethod,
 			data: {
@@ -146,6 +163,10 @@ export default function CheckoutPage() {
 			</form>
 
 			<PaymentSuccessModal
+				handleOpen={() => {
+					resetCart();
+					push("/");
+				}}
 				type={paymentInfo.type ?? "pix"}
 				data={paymentInfo.data}
 				open={paymentInfo.openModal}

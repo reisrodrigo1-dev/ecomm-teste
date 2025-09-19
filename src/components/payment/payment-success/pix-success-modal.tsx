@@ -20,10 +20,10 @@ interface PixModalProps {
 }
 
 const PixSuccessModal = ({ info, open, handleOpen }: PixModalProps) => {
-	if (!info.ExpiresDate || !info.PaymentLink || !info.QrCodeImage) return;
-
 	const { push } = useRouter();
 	const { resetCart } = useCart();
+
+	if (!info.ExpiresDate || !info.PaymentLink || !info.QrCodeImage) return;
 
 	if (info) {
 		const { ExpiresDate, OrderId, PaymentLink, QrCodeImage } = info;

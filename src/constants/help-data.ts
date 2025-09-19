@@ -5,7 +5,7 @@ const attendants = {
 	},
 	online: {
 		dia_util: "Segunda a Sexta: 08:00 às 20:00",
-		other: "Sábado: 08:00 às 14:00",
+		other: "Sábado: 08:00 às 13:00",
 	},
 };
 
@@ -49,6 +49,10 @@ const presencialAttendantArray: InfoChild[] = [
 	{
 		infoTitle: attendants.presencial.other,
 	},
+	{
+		infoTitle:
+			"Rua Luis Coelho, 340 - Loja Terrea\nCONJ 31 A 42 6 - CEP 01.309-000\nSão Paulo - SP",
+	},
 ];
 
 const onlineAttendantArray: InfoChild[] = [
@@ -57,6 +61,11 @@ const onlineAttendantArray: InfoChild[] = [
 	},
 	{
 		infoTitle: attendants.online.other,
+	},
+	{
+		infoTitle: "WhatsApp: +55 (11) 99188-4370",
+		infoLink: "https://api.whatsapp.com/send?phone=5511991884370",
+		openNewTab: true,
 	},
 ];
 

@@ -3,6 +3,8 @@ interface Cart {
 	subtotal: number;
 	total: number;
 	orderId: number | null;
+	isLoadingPayment: boolean;
+	setLoadingPayment: VoidFunction;
 
 	updateSubtotal: () => void;
 	deleteCartItems: (sku: string) => Promise<void>;

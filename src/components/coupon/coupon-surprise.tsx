@@ -65,7 +65,7 @@ const CouponSurprise = ({ maxMin = 5 }: CouponSurpriseProps) => {
 			<div className=" px-5 pb-5">
 				<div>
 					<p>
-						Cupom Relâmpago: <strong>{"LOREM"}</strong>
+						Cupom Relâmpago: <strong>MC3OFF</strong>
 					</p>
 					<p>
 						Você ganhou um <strong>DESCONTO ESPECIAL</strong>

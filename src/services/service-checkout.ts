@@ -21,7 +21,7 @@ const paymentService = async ({
 				type,
 				data: await checkoutPix({
 					OrderId: data.OrderId,
-					couponName: data?.couponName,
+					Coupon: data?.couponName,
 				}),
 			};
 		case "card":
@@ -57,6 +57,7 @@ const checkoutCreditCard = async (data: PaymentCardRequest) => {
 	return await api.post<Order, PaymentBrainTreeRequest>(
 		"/BIPEStore/ProcessPaymentBrainTree",
 		{
+			OrderId,
 			BillingAddressId: Number(AddressId),
 			Card: {
 				...Card,
@@ -64,8 +65,7 @@ const checkoutCreditCard = async (data: PaymentCardRequest) => {
 				ExpYear: `20${Card.expireDate.substring(3, 5)}`,
 				PaymentMethodId: PAYMENT_BRAIN_TREE_ID,
 			},
-			couponName,
-			OrderId,
+			Coupon: couponName,
 			OrderShippingPackage: [],
 			ShippingAddressId: Number(AddressId),
 		},

@@ -24,6 +24,7 @@ const PaymentCoupon = memo(() => {
 		startTimer,
 		restartTimer,
 		isTimerRunning,
+		pauseTimer,
 	} = useCoupon();
 
 	const handleStartTimer = () => {
@@ -36,11 +37,14 @@ const PaymentCoupon = memo(() => {
 
 	const { mutateAsync: setCouponMutation, isPending } = useMutation({
 		mutationKey: ["set-coupon"],
-		mutationFn: async () =>
-			await couponService({
+		mutationFn: async () => {
+			const coupon = await couponService({
 				orderId: orderId ?? 0,
 				coupon: couponName,
-			}),
+			});
+
+			return coupon;
+		},
 		onSuccess: (discount: number) => {
 			setCoupon({ DiscountAmount: discount, couponName });
 			handleStartTimer(); // Inicia o timer automaticamente
@@ -60,6 +64,7 @@ const PaymentCoupon = memo(() => {
 
 	const handleNextStep = () => {
 		if (products.length > 0) {
+			pauseTimer();
 			return redirect("/pagamento");
 		}
 		if (session.status === "unauthenticated") {

@@ -15,9 +15,7 @@ const deleteCartItem = async ({
 
 	if (!session) throw new Error("Unauthorized");
 
-	await api.delete(
-		`/BIPEStore/DeleteFromCart?OrderId=${orderId}&SKU=${sku}`,
-	);
+	await api.delete(`/BIPEStore/DeleteFromCart?OrderId=${orderId}&SKU=${sku}`);
 };
 
 const addCartItemService = async (item: CartProductRequest) => {
@@ -29,7 +27,7 @@ const addCartItemService = async (item: CartProductRequest) => {
 			Children: [item],
 		});
 	} catch (e) {
-		console.log(e);
+		console.error(e);
 	}
 };
 

@@ -5,12 +5,14 @@ interface PaymentSuccessModalProps {
 	type: PaymentType;
 	open: boolean;
 	data: OpenPixResponse;
+	handleOpen: VoidFunction;
 }
 
 const PaymentSuccessModal = ({
 	type,
 	data,
 	open,
+	handleOpen,
 }: PaymentSuccessModalProps) => {
 	switch (type) {
 		case "pix":
@@ -18,7 +20,7 @@ const PaymentSuccessModal = ({
 				<PixSuccessModal
 					open={open}
 					info={data}
-					handleOpen={() => false}
+					handleOpen={handleOpen}
 				/>
 			);
 
@@ -27,7 +29,7 @@ const PaymentSuccessModal = ({
 				<CreditCardSuccessModal
 					info={data}
 					open={open}
-					handleOpen={() => false}
+					handleOpen={handleOpen}
 				/>
 			);
 
