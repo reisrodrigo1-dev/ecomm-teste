@@ -30,10 +30,10 @@ const ProductCard = memo(({ product, className }: ProductCardProps) => {
 	const { addCartItem } = useCart();
 	const { push } = useRouter();
 
-	const routePrefix =
-		categoryUrlKeysMap[product.ApiEcommerceFrontEndTypes] || "default";
+	// const routePrefix =
+	// 	categoryUrlKeysMap[product.ApiEcommerceFrontEndTypes] || "default";
 
-	const route = `/produto/${routePrefix}/${product.URLKey}`;
+	const route = `/produto/${product.URLKey}`;
 
 	const handleAddToCart = async () => {
 		const session = await serviceSession();
