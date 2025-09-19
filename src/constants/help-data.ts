@@ -20,13 +20,25 @@ const contacts = {
 };
 
 const aboutHelp: InfoChild[] = [
-	{ infoTitle: "Blog", infoLink: "/" },
-	{ infoTitle: "Canal no Youtube", infoLink: "/" },
+	{
+		infoTitle: "Blog",
+		infoLink: "https://blog.meucurso.com.br",
+		openNewTab: true,
+	},
+	{
+		infoTitle: "Canal no Youtube",
+		infoLink: "https://www.youtube.com/@MeuCursooficial",
+		openNewTab: true,
+	},
 	{ infoTitle: "Depoimentos", infoLink: "/" },
 	{ infoTitle: "Embaixadores", infoLink: "/Ambassors" },
-	{ infoTitle: "Livraria", infoLink: "/" },
+	{ infoTitle: "Livraria", infoLink: "/livraria" },
 	{ infoTitle: "Parceiros", infoLink: "/" },
-	{ infoTitle: "Trabalhe Conosco", infoLink: "/" },
+	{
+		infoTitle: "Trabalhe Conosco",
+		infoLink: "https://www.meucurso.solides.jobs",
+		openNewTab: true,
+	},
 	{ infoTitle: "/Professor", infoLink: "/Professor" },
 ];
 

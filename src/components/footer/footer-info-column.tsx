@@ -30,7 +30,12 @@ const FooterInfoColumn = ({
 						)}
 					>
 						{item.infoLink && (
-							<Link href={item.infoLink}>{item.infoTitle}</Link>
+							<Link
+								target={item.openNewTab ? "_blank" : "_self"}
+								href={item.infoLink}
+							>
+								{item.infoTitle}
+							</Link>
 						)}
 						{!item.infoLink && item.infoTitle}
 					</h4>

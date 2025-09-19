@@ -27,7 +27,8 @@ enum CategoryIds {
 	DEFENSORIA = 294,
 
 	// OAB 2
-	OAB_2 = 161,
+	OAB_2 = 328,
+	OAB_2_PAGE = 161,
 	OAB_2_MENTOR = 157,
 	OAB_2_SIM = 159,
 
@@ -42,6 +43,9 @@ enum CategoryIds {
 	LIBR = 13,
 	PRACT = 12,
 	SIM = 159,
+	DESTAQUES = 296,
+	RETA_FINAL = 327,
+	RESOL_QUEST = 311,
 
 	// ADV DO FUTURO
 	POS_ADV_FUTURO = 248,
@@ -78,7 +82,6 @@ const categories: Categories = {
 		courseUrl: "/cursos/oab-1-fase",
 		gradient: "gradient-oab",
 	},
-
 	OAB2: {
 		id: CategoryIds.OAB_2,
 		name: "OAB 2ª FASE",
@@ -151,6 +154,14 @@ const categories: Categories = {
 		color: "bg-black",
 		courseUrl: "/cursos/oab-1-fase",
 		gradient: "bg-linear-to-r from-black to-red-500",
+	},
+	DESTAQUES: {
+		id: CategoryIds.DESTAQUES,
+		name: "Destaques",
+		urlKey: "destaques-HOME",
+		categoryUrlKey: "destaques-HOME",
+		color: "bg-course-oab-primary",
+		frontendType: 0,
 	},
 } as const;
 
