@@ -79,7 +79,7 @@ const categories: Categories = {
 		frontendType: FrontendType.OAB, // Frontend Type
 		categoryUrlKey: "oab-1-fase-destaques", // Url who is used in 'ver mais' in product carousels
 		color: "bg-course-oab-primary",
-		courseUrl: "/cursos/oab-1-fase",
+		courseUrl: "/cursos/cursos-oab-1fase",
 		gradient: "gradient-oab",
 	},
 	OAB2: {
@@ -89,7 +89,7 @@ const categories: Categories = {
 		frontendType: FrontendType.OAB_2,
 		categoryUrlKey: "oab-2-fase-todas-as-areas",
 		color: "bg-course-oab-primary",
-		courseUrl: "/cursos/oab-2-fase",
+		courseUrl: "/cursos/cursos-oab-2fase",
 		gradient: "gradient-oab",
 	},
 	POS: {
@@ -152,7 +152,7 @@ const categories: Categories = {
 		frontendType: FrontendType.ASS,
 		urlKey: "assinatura",
 		color: "bg-black",
-		courseUrl: "/cursos/oab-1-fase",
+		courseUrl: "/cursos/cursos-oab-1fase",
 		gradient: "bg-linear-to-r from-black to-red-500",
 	},
 	DESTAQUES: {

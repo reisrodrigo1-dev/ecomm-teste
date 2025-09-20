@@ -14,9 +14,12 @@ const ProductPage = ({ product }: ProductPageProps) => {
 	return (
 		<div className="col items-center">
 			<ProductHeader items={product} />
-			<div className="contain p-10 px-20">
-				<div className="col w-max">
-					<section className="col justify-start gap-10">
+			<div className="col contain gap-20 p-10 px-4 md:flex-row-reverse md:gap-0 md:px-20">
+				<div className="flex flex-1 justify-center pl-3">
+					<ProductCardFloating product={product} />
+				</div>
+				<div className="col w-auto">
+					<section className="col center justify-start gap-10 md:items-start">
 						<ProductAbout description={product.ShortDescription} />
 						{product.DescriptionFileUrl && (
 							<ButtonLead
@@ -25,21 +28,20 @@ const ProductPage = ({ product }: ProductPageProps) => {
 							/>
 						)}
 					</section>
-					{product.Teachers.length > 0 && (
-						<section className="col w-auto py-10">
-							<p className="font-medium text-2xl">Conheça os professores</p>
-							<TeacherCarousel teachers={product.Teachers} />
-						</section>
-					)}
-					<section className="mt-10 w-auto">
+					<section className="w-auto">
+						{product.Teachers.length > 0 && (
+							<div className="col py-10 ">
+								<p className="font-medium text-2xl">Conheça os professores</p>
+								<TeacherCarousel teachers={product.Teachers} />
+							</div>
+						)}
+					</section>
+					<section className="mt-10 w-auto ">
 						<AccordionMarkdown
 							backgroundColor="background"
 							items={productsInfo}
 						/>
 					</section>
-				</div>
-				<div className="flex flex-1 justify-center pl-3">
-					<ProductCardFloating product={product} />
 				</div>
 			</div>
 		</div>
