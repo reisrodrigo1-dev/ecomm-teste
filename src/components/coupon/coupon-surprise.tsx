@@ -53,7 +53,7 @@ const CouponSurprise = ({ maxMin = 5 }: CouponSurpriseProps) => {
 	return (
 		<div
 			className={cn(
-				"col -left-250 fixed bottom-100 z-20 max-w-150 gap-5 overflow-hidden rounded border border-accent-primary bg-background transition-all duration-550",
+				"col -left-250 fixed bottom-25 z-20 max-w-150 gap-5 overflow-hidden rounded border border-accent-primary bg-background transition-all duration-550",
 				isRunning && percentage < 100 && "left-10",
 			)}
 		>
