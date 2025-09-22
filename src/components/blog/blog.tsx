@@ -15,7 +15,7 @@ interface BlogProps {
 const Blog = ({
 	tags,
 	isDarkBackground,
-	title = "Acompanhe as últimas noticias",
+	title = "Acompanhe as últimas notícias",
 }: BlogProps) => {
 	return (
 		<div className="col contain w-full gap-10">
