@@ -164,16 +164,14 @@ const ProductTree = () => {
 							<div className="flex justify-between">
 								<Button
 									form="tree-form"
-									variant={"outline"}
+									variant={"mc"}
 									type="submit"
 									disabled={loading}
 								>
 									{loading && <Spinner />}
 									{!loading && "Selecionar item"}
 								</Button>
-								<DialogClose asChild>
-									<Button variant={"mc"}>Fechar</Button>
-								</DialogClose>
+								
 							</div>
 						</form>
 					</section>
