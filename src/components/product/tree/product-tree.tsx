@@ -4,7 +4,6 @@ import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { Button } from "@/components/ui/button";
 import {
 	Dialog,
-	DialogClose,
 	DialogContent,
 	DialogDescription,
 	DialogHeader,
@@ -60,7 +59,7 @@ const ProductTree = () => {
 				setLoading(false);
 				handleTreeOpen();
 				if (data?.redirect) return push(data.redirect);
-				return
+				return;
 			} catch {
 				toast.error(toastData.generic.error);
 				return setLoading(false);
@@ -161,8 +160,9 @@ const ProductTree = () => {
 										</div>
 									))}
 							</div>
-							<div className="flex justify-between">
+							<div className="flex justify-end">
 								<Button
+									className="text-white"
 									form="tree-form"
 									variant={"mc"}
 									type="submit"
@@ -171,7 +171,6 @@ const ProductTree = () => {
 									{loading && <Spinner />}
 									{!loading && "Selecionar item"}
 								</Button>
-								
 							</div>
 						</form>
 					</section>
