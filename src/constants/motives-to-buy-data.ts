@@ -22,7 +22,7 @@ const motivesToBuy: { title: string; content: string }[] = [
 	{
 		title: "Garantia Meu Curso",
 		content:
-			"Na repescagem, se começar antes da lista... geramos o crédito se seu nome vier na lista do exame anterior!(consulte o regulamento)",
+			"Na repescagem, se começar antes da lista, geramos o crédito se seu nome vier na lista do exame anterior!(consulte o regulamento)",
 	},
 ];
 
