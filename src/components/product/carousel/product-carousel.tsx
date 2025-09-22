@@ -87,7 +87,7 @@ const ProductCarousel = memo(
 							variant={"outline"}
 							type="button"
 						>
-							<Link href={`categorias/${categoryUrl}`}>Ver mais</Link>
+							<Link href={`/categorias/${categoryUrl}`}>Ver mais</Link>
 						</Button>
 					</div>
 				)}
