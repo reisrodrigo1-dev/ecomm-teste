@@ -4,7 +4,6 @@ import { Price } from "@/components/price/price";
 import { Spinner } from "@/components/special/spinner";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { Skeleton } from "@/components/ui/skeleton";
-import { categoryUrlKeysMap } from "@/constants/categories-data";
 import { buyButtonText, colorMap } from "@/constants/products-data";
 import { toastData } from "@/constants/toast-data";
 import { cn } from "@/lib/utils";
@@ -19,6 +18,7 @@ import { Button } from "../../ui/button";
 import { Card, CardContent, CardFooter, CardHeader } from "../../ui/card";
 import { ProductLabel } from "./product-label";
 import { useRouter } from "next/navigation";
+import { useModal } from "@/store/modal-store";
 
 interface ProductCardProps {
 	product: ProductList;
@@ -27,6 +27,7 @@ interface ProductCardProps {
 
 const ProductCard = memo(({ product, className }: ProductCardProps) => {
 	const [isLoading, setIsLoading] = useState(false);
+	const { handleLoginModalOpen } = useModal();
 	const { addCartItem } = useCart();
 	const { push } = useRouter();
 
@@ -36,11 +37,14 @@ const ProductCard = memo(({ product, className }: ProductCardProps) => {
 	const route = `/produto/${product.URLKey}`;
 
 	const handleAddToCart = async () => {
-		const session = await serviceSession();
-
-		if (!session) return toast.error(toastData.cart.error.unlogged);
-
 		setIsLoading(true);
+
+		const session = await serviceSession();
+		if (!session) {
+			toast.error(toastData.cart.error.unlogged);
+			handleLoginModalOpen();
+			return setIsLoading(false);
+		}
 
 		try {
 			const data = await addCartItem({ URLKey: product.URLKey });
