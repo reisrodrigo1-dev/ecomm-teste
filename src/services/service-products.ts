@@ -54,10 +54,13 @@ const registerSearch = async ({ search }: { search: string }) => {
 const getSearchProductList = async ({ search }: { search: string }) => {
 	await registerSearch({ search });
 
-	return await api.get<ProductList[]>(`/Products/List?Name=${search}`, {
-		cacheable: "force-cache",
-		revalidate: 3600, // 1 Hour
-	});
+	return await api.get<ProductList[]>(
+		`/Products/List?Name=${encodeURIComponent(search)}`,
+		{
+			cacheable: "force-cache",
+			revalidate: 3600, // 1 Hour
+		},
+	);
 };
 
 const getProductsAdvDoFuturo = async ({

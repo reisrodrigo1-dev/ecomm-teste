@@ -4,7 +4,7 @@ const categoriesOab: Categories = {
 	EXAME45: {
 		id: CategoryIds.OAB_EXAME_45,
 		name: "EXAME - 45",
-		categoryUrlKey: "OAB-1-fase-Destaques-45",
+		categoryUrlKey: "OAB-1-Fase-45-Exame",
 		frontendType: FrontendType.OAB,
 		urlKey: "OAB",
 		color: "bg-course-oab-primary",

@@ -14,7 +14,7 @@ const categoriesOab2: Categories = {
 	RETA: {
 		id: CategoryIds.RETA_FINAL,
 		name: "Reta Final",
-		categoryUrlKey: "",
+		categoryUrlKey: "oab-2-fase-reta-final",
 		frontendType: FrontendType.OAB_2,
 		urlKey: "OAB2",
 		color: "bg-course-oab-primary",
