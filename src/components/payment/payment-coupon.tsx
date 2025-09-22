@@ -11,11 +11,15 @@ import { toast } from "sonner";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import { TimerCoupon } from "@/components/timer/timer-coupon-display";
+import { checkoutFree } from "@/services/service-checkout";
+import { useSuccessCheckoutModal } from "@/store/success-payment-store";
+import { FrontendType } from "@/constants/categories-data";
 
 const PaymentCoupon = memo(() => {
 	const path = usePathname();
 	const session = useSession();
-	const { products, orderId } = useCart();
+	const { products, orderId, subtotal } = useCart();
+	const { handleIsModalOpen } = useSuccessCheckoutModal();
 	const {
 		setCoupon,
 		resetCoupon,
@@ -32,6 +36,21 @@ const PaymentCoupon = memo(() => {
 			restartTimer(1, resetCoupon); // 1 minuto, reseta cupom quando expira
 		} else {
 			startTimer(1, resetCoupon); // 1 minuto, reseta cupom quando expira
+		}
+	};
+
+	const handlePaymentFree = async () => {
+		if (!orderId) return;
+		const frontendType =
+			products.length === 1 ? FrontendType.VEST : FrontendType.DEFAULT;
+		try {
+			const data = await checkoutFree({ OrderId: orderId });
+			return handleIsModalOpen({
+				req: { ...data, frontendType: frontendType },
+				type: "free",
+			});
+		} catch {
+			toast.error("Ocorreu um erro ao finalizar o pedido");
 		}
 	};
 
@@ -97,13 +116,24 @@ const PaymentCoupon = memo(() => {
 					{isPending && <Spinner />}
 					Inserir cupom
 				</Button>
-				<Button
-					className="w-full bg-accent-primary hover:bg-accent-primary/85"
-					onClick={handleNextStep}
-					disabled={isPending}
-				>
-					Prosseguir com a compra
-				</Button>
+				{subtotal <= 0 && products.length >= 1 && (
+					<Button
+						variant={"mc"}
+						onClick={handlePaymentFree}
+						disabled={isPending}
+					>
+						Finalizar compra
+					</Button>
+				)}
+				{subtotal > 0 && (
+					<Button
+						className="w-full bg-accent-primary hover:bg-accent-primary/85"
+						onClick={handleNextStep}
+						disabled={isPending}
+					>
+						Prosseguir com a compra
+					</Button>
+				)}
 			</div>
 		);
 	return null;

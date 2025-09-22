@@ -7,7 +7,6 @@ import { ToggleSwitcher } from "@/components/ui/toggle-switcher";
 import { ContextWrapper } from "@/context/context-wrapper";
 import { GoogleTagManager } from "@next/third-parties/google";
 import { Header } from "../components/header/header";
-import { GTM } from "@/constants/config";
 
 const openSans = Inter({
 	weight: ["300", "400", "500", "600", "700", "800"],
@@ -95,7 +94,6 @@ export default function RootLayout({
 			lang="pt-BR"
 			suppressHydrationWarning
 		>
-			<GoogleTagManager gtmId={GTM.id} />
 			<body
 				className={`${notoSerif.variable} ${openSans.variable} ${sora.variable} ${poppins.variable} font-open-sans antialiased transition-all`}
 			>
@@ -108,6 +106,7 @@ export default function RootLayout({
 						</main>
 						<Footer />
 						<MobileFooter />
+						<GoogleTagManager gtmId={"GTM-KC3Q8PT"} />
 					</div>
 				</ContextWrapper>
 			</body>

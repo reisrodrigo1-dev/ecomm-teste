@@ -1,6 +1,7 @@
 import { CheckoutHeader } from "@/components/checkout/checkout-header";
 import { CheckoutSteps } from "@/components/checkout/checkout-steps";
 import { PaymentCard } from "@/components/payment/payment-card";
+import { PaymentSuccessModal } from "@/components/payment/payment-success/payment-success-modal";
 import { headers } from "next/headers";
 import type { ReactNode } from "react";
 
@@ -25,6 +26,8 @@ export default async function Layout({ children }: LayoutProps) {
 				{!isMobile && <CheckoutSteps />}
 				<PaymentCard />
 			</div>
+
+			<PaymentSuccessModal />
 		</div>
 	);
 }

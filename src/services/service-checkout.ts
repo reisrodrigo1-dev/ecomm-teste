@@ -31,6 +31,16 @@ const paymentService = async ({
 	}
 };
 
+const checkoutFree = async ({
+	OrderId,
+}: { OrderId: number | null }): Promise<OpenPixResponse> => {
+	return await api.post(
+		"/BIPEStore/ProcessPaymentFree",
+		{ OrderId },
+		"session",
+	);
+};
+
 const checkoutPix = async (
 	paymentRequest: PaymentPixRequest,
 ): Promise<OpenPixResponse> => {
@@ -72,4 +82,4 @@ const checkoutCreditCard = async (data: PaymentCardRequest) => {
 	);
 };
 
-export { checkoutPix, checkoutCreditCard, paymentService };
+export { checkoutPix, checkoutCreditCard, paymentService, checkoutFree };

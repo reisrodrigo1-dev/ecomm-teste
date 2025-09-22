@@ -2,8 +2,8 @@
 import { TypeSelector } from "@/components/checkout/checkout-type-selector";
 import { BilletAddressWrapper } from "@/components/form/billet-address-wrapper";
 import { CreditCardFieldsWrapper } from "@/components/form/credit-card-fields-wrapper";
-import { PaymentSuccessModal } from "@/components/payment/payment-success/payment-success-modal";
 import { Form } from "@/components/ui/form";
+import { FrontendType } from "@/constants/categories-data";
 import { toastData } from "@/constants/toast-data";
 import {
 	type TCheckoutSchema,
@@ -12,55 +12,23 @@ import {
 import { paymentService } from "@/services/service-checkout";
 import { useCart } from "@/store/cart-store";
 import { useCoupon } from "@/store/coupon-store";
+import { useSuccessCheckoutModal } from "@/store/success-payment-store";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { BarcodeIcon, CreditCardIcon } from "@phosphor-icons/react/dist/ssr";
 import { useMutation } from "@tanstack/react-query";
-import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 
-interface PaymentInfoInterface {
-	openModal: boolean;
-	type: PaymentType | null;
-	data: {
-		OrderId: number;
-		PaymentLink?: OpenPixResponse["PaymentLink"] | null;
-		QrCodeImage?: OpenPixResponse["QrCodeImage"] | null;
-		ExpiresDate?: OpenPixResponse["ExpiresDate"] | null;
-	};
-}
-
 export default function CheckoutPage() {
-	const {
-		orderId: OrderId,
-		products,
-		resetCart,
-		setLoadingPayment,
-	} = useCart();
+	const { orderId: OrderId, products, setLoadingPayment } = useCart();
 	const {
 		couponName,
 		handlePixDiscount,
 		isPixSelected: pixState,
 	} = useCoupon();
-
-	const [paymentInfo, setPaymentInfo] = useState<PaymentInfoInterface>({
-		data: { OrderId: 0 },
-		type: null,
-		openModal: false,
-	});
-
-	const handleOpenModal = ({
-		data,
-		type,
-	}: { data: PaymentInfoInterface["data"]; type: PaymentType }) => {
-		if (!data) return setPaymentInfo({ ...paymentInfo, openModal: false });
-
-		return setPaymentInfo({ data, type, openModal: true });
-	};
-
-	const { push } = useRouter();
+	const { handleIsModalOpen } = useSuccessCheckoutModal();
 
 	const { mutateAsync: handlePayment } = useMutation({
 		mutationFn: async ({ data, type }: Payment) => {
@@ -71,8 +39,8 @@ export default function CheckoutPage() {
 		onSuccess: ({ data, type }) => {
 			if (!data) return;
 			setLoadingPayment();
-			return handleOpenModal({
-				data,
+			return handleIsModalOpen({
+				req: { ...data, frontendType: FrontendType.DEFAULT },
 				type,
 			});
 		},
@@ -161,16 +129,6 @@ export default function CheckoutPage() {
 				<CreditCardFieldsWrapper form={form} />
 				<BilletAddressWrapper form={form} />
 			</form>
-
-			<PaymentSuccessModal
-				handleOpen={() => {
-					resetCart();
-					push("/");
-				}}
-				type={paymentInfo.type ?? "pix"}
-				data={paymentInfo.data}
-				open={paymentInfo.openModal}
-			/>
 		</Form>
 	);
 }

@@ -68,6 +68,7 @@ enum FrontendType {
 	NEW_POS = 8,
 	PRACT = 9,
 	ASS = 10,
+	VEST = 11,
 	DEFAULT = 0,
 }
 

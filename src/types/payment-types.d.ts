@@ -1,1 +1,1 @@
-type PaymentType = "pix" | "card" | "billet";
+type PaymentType = "pix" | "card" | "billet" | "free";
