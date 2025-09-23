@@ -12,6 +12,7 @@ import { useProductTree } from "@/store/product-tree-store";
 import { toast } from "sonner";
 import { create } from "zustand";
 import { useCoupon } from "./coupon-store";
+import { CartError } from "@/errors";
 
 const useCart = create<Cart>()((set, get) => ({
 	products: [],
@@ -97,8 +98,10 @@ const useCart = create<Cart>()((set, get) => ({
 	},
 
 	addCartItem: async ({ URLKey, childProduct }) => {
+		const session = await serviceSession();
 		if (childProduct) {
 			try {
+				if (!session) throw new CartError("UNAUTHORIZED");
 				const data = await addCartItemService({
 					Qty: 1,
 					SKU: childProduct.SKU,
@@ -114,8 +117,8 @@ const useCart = create<Cart>()((set, get) => ({
 				get().updateSubtotal();
 				toast.success(toastData.cart.success);
 				return { redirect: "/carrinho" };
-			} catch {
-				toast.error(toastData.generic.error);
+			} catch (e) {
+				if (e instanceof CartError) toast.error(e.message);
 				return;
 			}
 		}
@@ -141,6 +144,7 @@ const useCart = create<Cart>()((set, get) => ({
 		}
 
 		try {
+			if (!session) throw new CartError("UNAUTHORIZED");
 			const data = await addCartItemService({
 				Children: singleProduct.Children ?? [],
 				Qty: 1,
@@ -156,8 +160,8 @@ const useCart = create<Cart>()((set, get) => ({
 			get().updateSubtotal();
 			toast.success(toastData.cart.success);
 			return { redirect: "/carrinho" };
-		} catch {
-			toast.error(toastData.generic.error);
+		} catch (e) {
+			if (e instanceof CartError) toast.error(e.message);
 			return;
 		}
 	},
