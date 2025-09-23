@@ -6,7 +6,7 @@ export default function robots(): MetadataRoute.Robots {
 			userAgent: "*",
 			allow: "/",
 			disallow: [
-				" /Scripts/",
+				"/Scripts/",
 				"/Account/",
 				"/CheckEmail/",
 				"/NewPassword/",

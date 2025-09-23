@@ -18,7 +18,7 @@ const Blog = ({
 	title = "Acompanhe as últimas notícias",
 }: BlogProps) => {
 	return (
-		<div className="col contain w-full gap-10">
+		<div className="col contain mb-5 w-full gap-10">
 			<div className="col">
 				<h2
 					className={cn(

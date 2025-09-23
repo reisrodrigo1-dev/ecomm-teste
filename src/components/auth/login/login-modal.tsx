@@ -12,6 +12,8 @@ import {
 	DialogTitle,
 	DialogTrigger,
 } from "../../ui/dialog";
+import { LINKS } from "@/constants/config";
+import Link from "next/link";
 
 const LoginModal = ({ children }: { children?: ReactNode }) => {
 	const { isLoginModalOpen, handleLoginModalOpen, handleRegisterModalOpen } =
@@ -29,13 +31,26 @@ const LoginModal = ({ children }: { children?: ReactNode }) => {
 						<DialogDescription>Entre com sua conta!</DialogDescription>
 					</DialogHeader>
 					<LoginForm />
-					<Button
-						variant={"ghost"}
-						onClick={handleRegisterModalOpen}
-					>
-						Não tem uma conta?{" "}
-						<strong className="underline">Crie uma agora!</strong>
-					</Button>
+					<div className="col">
+						<Button
+							variant={"ghost"}
+							onClick={handleRegisterModalOpen}
+						>
+							Não tem uma conta?{" "}
+							<strong className="underline">Crie uma agora!</strong>
+						</Button>
+						<Button
+							asChild
+							variant={"ghost"}
+						>
+							<Link href={LINKS.resetPassword}>
+								Esqueceu a senha?
+								<strong className="text-accent-primary underline">
+									Resetar senha!
+								</strong>
+							</Link>
+						</Button>
+					</div>
 				</DialogContent>
 			</DialogPortal>
 		</Dialog>

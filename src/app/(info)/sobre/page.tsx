@@ -2,6 +2,8 @@ import { AboutCard } from "@/components/about/about-card";
 import { about } from "@/constants/sobre";
 import Image from "next/image";
 
+export const dynamic = "force-static";
+
 export default function SobrePage() {
 	const paragraphs = about.whois.text.split("\n");
 

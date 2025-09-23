@@ -3,7 +3,6 @@ import { api } from "@/lib/api";
 import { getAddress } from "@/services/service-address";
 import serviceSession from "@/services/service-session";
 import { cookies } from "next/headers";
-import { redirect } from "next/navigation";
 
 const deleteCartItem = async ({
 	orderId,
@@ -23,12 +22,10 @@ const addCartItemService = async (item: CartProductRequest) => {
 	const session = await serviceSession();
 
 	try {
-		const data = await api.post<Order>("/BIPEStore/AddToCart", {
+		return await api.post<Order>("/BIPEStore/AddToCart", {
 			CustomerId: session?.user.CustomerId,
 			Children: [item],
 		});
-		redirect("/carrinho");
-		return data;
 	} catch (e) {
 		console.error(e);
 	}
@@ -39,15 +36,16 @@ const fetchCartItems = async (): Promise<Order | undefined> => {
 	const cookiesStore = await cookies();
 	if (!session) return;
 
-	const res = await api.get<Order>(
-		`/BIPEStore/GetLatestOrderEcommerce?CustomerId=${session.user.CustomerId}`,
-		{ auth: "session", cacheable: "no-cache" },
-	);
+	try {
+		const res = await api.get<Order>(
+			`/BIPEStore/GetLatestOrderEcommerce?CustomerId=${session.user.CustomerId}`,
+			{ auth: "session", cacheable: "no-cache" },
+		);
 
-	if (res.OrderId)
-		cookiesStore.set({ name: "order-id", value: res.OrderId.toString() });
-
-	return res;
+		if (res.OrderId)
+			cookiesStore.set({ name: "order-id", value: res.OrderId.toString() });
+		return res;
+	} catch (e) {}
 };
 
 const getInstallments = async ({
