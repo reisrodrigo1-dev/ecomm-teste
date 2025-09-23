@@ -39,13 +39,6 @@ const ProductCard = memo(({ product, className }: ProductCardProps) => {
 	const handleAddToCart = async () => {
 		setIsLoading(true);
 
-		const session = await serviceSession();
-		if (!session) {
-			toast.error(toastData.cart.error.unlogged);
-			handleLoginModalOpen();
-			return setIsLoading(false);
-		}
-
 		try {
 			const data = await addCartItem({ URLKey: product.URLKey });
 			setIsLoading(false);
