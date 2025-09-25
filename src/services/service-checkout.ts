@@ -13,7 +13,7 @@ const paymentService = async ({
 	type,
 	data,
 }: Payment): Promise<PaymentResInterface> => {
-	if (!data?.OrderId) throw new Error();
+	if (!data?.OrderId) throw new Error("A OrderId não existe");
 
 	switch (type) {
 		case "pix":
@@ -45,7 +45,7 @@ const checkoutPix = async (
 	paymentRequest: PaymentPixRequest,
 ): Promise<OpenPixResponse> => {
 	const addressId = await getAddressId();
-	if (!paymentRequest.OrderId) throw new Error();
+	if (!paymentRequest.OrderId) throw new Error("A OrderId não existe");
 
 	return await api.post<OpenPixResponse, PaymentPixRequest>(
 		"/BIPEStore/ProcessPaymentPix",

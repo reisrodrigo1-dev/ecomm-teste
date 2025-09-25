@@ -7,7 +7,6 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { buyButtonText, colorMap } from "@/constants/products-data";
 import { toastData } from "@/constants/toast-data";
 import { cn } from "@/lib/utils";
-import serviceSession from "@/services/service-session";
 import { useCart } from "@/store/cart-store";
 import { HeartStraightIcon } from "@phosphor-icons/react/dist/ssr";
 import Image from "next/image";

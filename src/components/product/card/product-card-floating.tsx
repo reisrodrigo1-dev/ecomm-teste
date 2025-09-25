@@ -3,11 +3,11 @@ import { Sku } from "@/components/SKU/sku";
 import { CourseAttributes } from "@/components/pages/attributes/course-attributes";
 import { Button } from "@/components/ui/button";
 import { buyButtonText, colorMap } from "@/constants/products-data";
+import { toastData } from "@/constants/toast-data";
 import { priceBr } from "@/lib/utils";
-import serviceSession from "@/services/service-session";
 import { useCart } from "@/store/cart-store";
-import { useModal } from "@/store/modal-store";
 import { SpinnerGapIcon } from "@phosphor-icons/react/dist/ssr";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
 
@@ -16,30 +16,29 @@ interface ProductCardFloatingProps {
 }
 
 const ProductCardFloating = ({ product }: ProductCardFloatingProps) => {
-	const buttonColor =
-		colorMap[product.ApiEcommerceFrontEndTypes]?.color || null;
-
 	const [isLoading, setIsLoading] = useState(false);
-	const { handleLoginModalOpen } = useModal();
 	const { addCartItem } = useCart();
+	const { push } = useRouter();
 
 	const handleAddToCart = async () => {
-		const session = await serviceSession();
+		setIsLoading(true);
 
-		if (session) {
-			setIsLoading(true);
-
-			try {
-				await addCartItem({ URLKey: product.URLKey });
-				setIsLoading(false);
-			} catch {}
+		try {
+			const data = await addCartItem({ URLKey: product.URLKey });
 			setIsLoading(false);
+			if (data?.redirect) return push(data.redirect);
 			return;
+		} catch {
+			toast.error(toastData.cart.error.duplicateItem);
 		}
 
-		handleLoginModalOpen();
-		return toast.error("Faça login primeiro");
+		setIsLoading(false);
+
+		return;
 	};
+
+	const buttonColor =
+		colorMap[product.ApiEcommerceFrontEndTypes]?.color || null;
 
 	return (
 		<div className="sticky top-40 h-max rounded-2xl bg-muted p-5 px-10 shadow-black/25 shadow-md">
