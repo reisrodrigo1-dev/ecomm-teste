@@ -1,8 +1,10 @@
-type Errors = "DUPLICATED" | "UNAUTHORIZED";
+type Errors = "DUPLICATED" | "UNAUTHORIZED" | "NOITEMTODELETE" | "NOORDERID";
 
 const errorMessages: Record<Errors, string> = {
 	DUPLICATED: "Produto já está no carrinho",
 	UNAUTHORIZED: "Faça login para adicionar ao carrinho",
+	NOITEMTODELETE: "Não foi possível deletar o item do carrinho",
+	NOORDERID: "Não há uma OrderId",
 };
 
 export class CartError extends Error {

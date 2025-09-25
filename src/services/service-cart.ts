@@ -21,14 +21,10 @@ const deleteCartItem = async ({
 const addCartItemService = async (item: CartProductRequest) => {
 	const session = await serviceSession();
 
-	try {
-		return await api.post<Order>("/BIPEStore/AddToCart", {
-			CustomerId: session?.user.CustomerId,
-			Children: [item],
-		});
-	} catch (e) {
-		console.error(e);
-	}
+	return await api.post<Order>("/BIPEStore/AddToCart", {
+		CustomerId: session?.user.CustomerId,
+		Children: [item],
+	});
 };
 
 const fetchCartItems = async (): Promise<Order | undefined> => {

@@ -1,4 +1,3 @@
-import { productGroup } from "@/constants/products-data";
 import { toastData } from "@/constants/toast-data";
 import { isPmg } from "@/lib/utils";
 import {
@@ -10,161 +9,174 @@ import { getSingleProductBySlug } from "@/services/service-products";
 import serviceSession from "@/services/service-session";
 import { useProductTree } from "@/store/product-tree-store";
 import { toast } from "sonner";
-import { create } from "zustand";
+import { create, type StoreApi } from "zustand";
 import { useCoupon } from "./coupon-store";
 import { CartError } from "@/errors";
+import {
+	calculateDiscount,
+	getEffectivePrice,
+	isProductAlreadyInCart,
+	processProduct,
+} from "@/lib/cart-utils";
 
-const useCart = create<Cart>()((set, get) => ({
+const defaultState = {
 	products: [],
 	subtotal: 0,
 	total: 0,
 	orderId: null,
 	isLoadingPayment: false,
+	isFetchLoading: false,
+};
+
+const useCart = create<Cart>()((set, get) => ({
+	...defaultState,
 	setLoadingPayment: () => set({ isLoadingPayment: !get().isLoadingPayment }),
+
 	updateSubtotal: () => {
 		set((state) => {
-			const isPixSelected = useCoupon.getState().isPixSelected;
+			const couponState = useCoupon.getState();
+			const { isPixSelected, DiscountAmount, pixDiscountPercentage } =
+				couponState;
 
 			const newSubtotal = state.products.reduce((total, product) => {
-				const updatedProduct =
-					product.ProductGroupId === productGroup.PMG &&
-					product.Children.length > 0
-						? product.Children[0]
-						: product;
-
-				return total + updatedProduct.SpecialPrice;
+				const effectivePrice = getEffectivePrice({ ...product, qty: 1 });
+				return total + effectivePrice;
 			}, 0);
 
-			const discount = isPixSelected
-				? useCoupon.getState().DiscountAmount +
-					(useCoupon.getState().pixDiscountPercentage / 100) * newSubtotal
-				: useCoupon.getState().DiscountAmount;
+			const discount = calculateDiscount({
+				subtotal: newSubtotal,
+				isPixSelected,
+				discountAmount: DiscountAmount,
+				pixDiscountPercentage,
+			});
 
 			return {
 				subtotal: newSubtotal,
-				total: newSubtotal - discount,
+				total: Math.max(0, newSubtotal - discount),
 			};
 		});
 	},
 
 	deleteCartItems: async (sku: string) => {
-		set((state) => ({
-			products: state.products.filter((item) => item.SKU !== sku),
-		}));
+		const { orderId, updateSubtotal, fetchCart } = get();
 
-		const orderId = get().orderId;
+		if (!orderId) throw new CartError("NOORDERID");
 
-		if (orderId) await deleteCartItem({ orderId: orderId, sku: sku });
+		try {
+			set((state) => ({
+				products: state.products.filter((item) => item.SKU !== sku),
+			}));
 
-		if (get().products.length <= 0) {
-			set({ orderId: null });
-		}
-
-		get().updateSubtotal();
-	},
-
-	resetCart: () => {
-		return set({ products: [], subtotal: 0, total: 0, orderId: null });
-	},
-
-	fetchCart: async () => {
-		const session = serviceSession();
-		if (!session) return get().resetCart();
-
-		const fetchedProducts = await fetchCartItems();
-
-		if (!fetchedProducts || fetchedProducts.Products.length <= 0) {
-			set({ orderId: null, products: [] });
-			return;
-		}
-
-		fetchedProducts.Products.map((item) => {
-			if (
-				item.ProductGroupId === productGroup.PMG &&
-				item.Children.length > 0
-			) {
-				item.SpecialPrice = item.Children[0].SpecialPrice;
+			if (orderId) await deleteCartItem({ orderId: orderId, sku: sku });
+			if (get().products.length <= 0) {
+				set({ orderId: null });
+			}
+			get().updateSubtotal();
+			toast.success("Item removido com sucesso!");
+		} catch (e) {
+			if (e instanceof CartError) {
+				toast.error(e.message);
+				return;
 			}
 
-			return item;
-		});
+			toast.error("Ocorreu um erro ao tirar o item do carrinho");
+			fetchCart();
+		}
+	},
 
-		set({
-			orderId: fetchedProducts.OrderId,
-			products: fetchedProducts.Products,
-		});
+	resetCart: () => set(defaultState),
 
-		get().updateSubtotal();
+	fetchCart: async () => {
+		const { resetCart, updateSubtotal } = get();
+
+		try {
+			const session = serviceSession();
+			if (!session) {
+				resetCart();
+				return;
+			}
+			const fetchedProducts = await fetchCartItems();
+			if (!fetchedProducts?.Products?.length) {
+				set({ orderId: null, products: [] });
+				return;
+			}
+
+			const processedProducts = fetchedProducts.Products.map((item) =>
+				processProduct({ ...item, qty: 1 }),
+			);
+
+			set({ orderId: fetchedProducts.OrderId, products: processedProducts });
+
+			updateSubtotal();
+		} catch (e) {
+			console.error("Erro ao buscar o carrinho:", e);
+			toast.error("Erro ao carregar o carrinho");
+		}
 	},
 
 	addCartItem: async ({ URLKey, childProduct }) => {
-		const session = await serviceSession();
-		if (childProduct) {
-			try {
-				if (!session) throw new CartError("UNAUTHORIZED");
-				const data = await addCartItemService({
-					Qty: 1,
-					SKU: childProduct.SKU,
-					Children: childProduct.Children,
-					Selected: true,
-				});
-
-				set({
-					orderId: data?.OrderId,
-					products: [...get().products, { ...childProduct }],
-				});
-
-				get().updateSubtotal();
-				toast.success(toastData.cart.success);
-				return { redirect: "/carrinho" };
-			} catch (e) {
-				if (e instanceof CartError) toast.error(e.message);
-				return;
-			}
-		}
-
-		const alreadyInCart = !!get().products.find(
-			(item) => item.URLKey === URLKey,
-		);
-
-		if (alreadyInCart) {
-			toast.error(toastData.cart.error.duplicateItem);
-			return;
-		}
-
-		const singleProduct = await getSingleProductBySlug(URLKey);
-
-		const isProductPmg = isPmg(singleProduct);
-
-		if (isProductPmg) {
-			await useProductTree
-				.getState()
-				.addProduct({ product: { ...singleProduct } });
-			return;
-		}
+		const { products, updateSubtotal } = get();
 
 		try {
+			const session = await serviceSession();
+
 			if (!session) throw new CartError("UNAUTHORIZED");
-			const data = await addCartItemService({
-				Children: singleProduct.Children ?? [],
-				Qty: 1,
-				Selected: true,
-				SKU: singleProduct.SKU,
-			});
 
-			set({
-				orderId: data?.OrderId,
-				products: [...get().products, { ...singleProduct }],
-			});
+			if (childProduct)
+				return await addProductToCart(childProduct, updateSubtotal, set, get);
 
-			get().updateSubtotal();
-			toast.success(toastData.cart.success);
-			return { redirect: "/carrinho" };
+			if (isProductAlreadyInCart(products, URLKey)) {
+				toast.error(toastData.cart.error.duplicateItem);
+				return;
+			}
+
+			const singleProduct = await getSingleProductBySlug(URLKey);
+
+			if (isPmg(singleProduct)) {
+				await useProductTree.getState().addProduct({ product: singleProduct });
+				return;
+			}
+
+			return await addProductToCart(singleProduct, updateSubtotal, set, get);
 		} catch (e) {
-			if (e instanceof CartError) toast.error(e.message);
-			return;
+			handleCartError(e);
 		}
 	},
 }));
+
+async function addProductToCart(
+	singleProduct: Omit<CartProduct, "qty">,
+	updateSubtotal: () => void,
+	set: StoreApi<Cart>["setState"],
+	get: StoreApi<Cart>["getState"],
+): Promise<{ redirect: string }> {
+	const data = await addCartItemService({
+		Qty: 1,
+		Children: singleProduct.Children ?? [],
+		Selected: true,
+		SKU: singleProduct.SKU,
+	});
+
+	set({
+		orderId: data?.OrderId,
+		products: [...get().products, { ...singleProduct }],
+	});
+
+	updateSubtotal();
+	toast.success(toastData.cart.success);
+
+	return { redirect: "/carrinho" };
+}
+
+function handleCartError(error: unknown): void {
+	console.error("Cart operation failed:", error);
+
+	if (error instanceof CartError) {
+		toast.error(error.message);
+	}
+	if (error instanceof Error) {
+		toast.error(error.message);
+	}
+}
 
 export { useCart };
