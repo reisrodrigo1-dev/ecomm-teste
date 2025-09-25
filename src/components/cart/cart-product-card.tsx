@@ -11,7 +11,8 @@ import Link from "next/link";
 const CartProductCard = ({ product }: { product: Product }) => {
 	const { Name, SpecialPrice, SmallImageUrl: img, SKU, URLKey } = product;
 	const { deleteCartItems } = useCart();
-	const handleDeleteItem = () => deleteCartItems(SKU);
+
+	const handleDeleteItem = async () => await deleteCartItems(SKU);
 
 	const productPmg =
 		isPmg(product) &&

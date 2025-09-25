@@ -1,4 +1,6 @@
 import { productGroup } from "@/constants/products-data";
+import { CartError } from "@/errors";
+import { toast } from "sonner";
 
 interface CalculateDiscountInterface {
 	subtotal: number;
@@ -47,9 +49,25 @@ const isProductAlreadyInCart = (
 	URLKey: string,
 ): boolean => products.some((item) => item.URLKey === URLKey);
 
+const handleCartError = (error: unknown): void => {
+	console.error("Cart operation failed:", error);
+
+	switch (true) {
+		case error instanceof CartError:
+			toast.error(error.message);
+			break;
+		case error instanceof Error:
+			toast.error(error.message);
+			break;
+		default:
+			toast.error("Erro inesperado");
+	}
+};
+
 export {
 	getEffectivePrice,
 	calculateDiscount,
+	handleCartError,
 	processProduct,
 	isProductAlreadyInCart,
 };

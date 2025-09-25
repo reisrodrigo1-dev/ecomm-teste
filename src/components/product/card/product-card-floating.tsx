@@ -3,39 +3,19 @@ import { Sku } from "@/components/SKU/sku";
 import { CourseAttributes } from "@/components/pages/attributes/course-attributes";
 import { Button } from "@/components/ui/button";
 import { buyButtonText, colorMap } from "@/constants/products-data";
-import { toastData } from "@/constants/toast-data";
+import { useHandleAddToCart } from "@/hooks/handle-add-to-cart";
 import { priceBr } from "@/lib/utils";
-import { useCart } from "@/store/cart-store";
+
 import { SpinnerGapIcon } from "@phosphor-icons/react/dist/ssr";
-import { useRouter } from "next/navigation";
-import { useState } from "react";
-import { toast } from "sonner";
 
 interface ProductCardFloatingProps {
 	product: Product;
 }
 
 const ProductCardFloating = ({ product }: ProductCardFloatingProps) => {
-	const [isLoading, setIsLoading] = useState(false);
-	const { addCartItem } = useCart();
-	const { push } = useRouter();
-
-	const handleAddToCart = async () => {
-		setIsLoading(true);
-
-		try {
-			const data = await addCartItem({ URLKey: product.URLKey });
-			setIsLoading(false);
-			if (data?.redirect) return push(data.redirect);
-			return;
-		} catch {
-			toast.error(toastData.cart.error.duplicateItem);
-		}
-
-		setIsLoading(false);
-
-		return;
-	};
+	const { handleAddToCart, isLoading } = useHandleAddToCart({
+		URLKey: product.URLKey,
+	});
 
 	const buttonColor =
 		colorMap[product.ApiEcommerceFrontEndTypes]?.color || null;

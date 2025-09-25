@@ -58,29 +58,22 @@ const useCart = create<Cart>()((set, get) => ({
 	},
 
 	deleteCartItems: async (sku: string) => {
-		const { orderId, updateSubtotal, fetchCart } = get();
+		const { orderId, updateSubtotal, products } = get();
 
-		if (!orderId) throw new CartError("NOORDERID");
+		if (!orderId) throw new CartError("NO_ORDER_ID");
 
+		const prev = products;
+
+		set({ products: prev.filter((item) => item.SKU !== sku) });
 		try {
-			set((state) => ({
-				products: state.products.filter((item) => item.SKU !== sku),
-			}));
-
-			if (orderId) await deleteCartItem({ orderId: orderId, sku: sku });
-			if (get().products.length <= 0) {
-				set({ orderId: null });
-			}
-			get().updateSubtotal();
+			await deleteCartItem({ orderId: orderId, sku });
+			updateSubtotal();
 			toast.success("Item removido com sucesso!");
+			if (products.length <= 0) set({ orderId: null });
 		} catch (e) {
-			if (e instanceof CartError) {
-				toast.error(e.message);
-				return;
-			}
-
-			toast.error("Ocorreu um erro ao tirar o item do carrinho");
-			fetchCart();
+			set({ products: prev });
+			toast.error("Erro ao remover item");
+			return;
 		}
 	},
 
@@ -117,30 +110,24 @@ const useCart = create<Cart>()((set, get) => ({
 	addCartItem: async ({ URLKey, childProduct }) => {
 		const { products, updateSubtotal } = get();
 
-		try {
-			const session = await serviceSession();
+		const session = await serviceSession();
 
-			if (!session) throw new CartError("UNAUTHORIZED");
+		if (!session) throw new CartError("UNAUTHORIZED");
 
-			if (childProduct)
-				return await addProductToCart(childProduct, updateSubtotal, set, get);
+		if (childProduct)
+			return await addProductToCart(childProduct, updateSubtotal, set, get);
 
-			if (isProductAlreadyInCart(products, URLKey)) {
-				toast.error(toastData.cart.error.duplicateItem);
-				return;
-			}
+		if (isProductAlreadyInCart(products, URLKey))
+			throw new CartError("DUPLICATED");
 
-			const singleProduct = await getSingleProductBySlug(URLKey);
+		const singleProduct = await getSingleProductBySlug(URLKey);
 
-			if (isPmg(singleProduct)) {
-				await useProductTree.getState().addProduct({ product: singleProduct });
-				return;
-			}
-
-			return await addProductToCart(singleProduct, updateSubtotal, set, get);
-		} catch (e) {
-			handleCartError(e);
+		if (isPmg(singleProduct)) {
+			await useProductTree.getState().addProduct({ product: singleProduct });
+			return;
 		}
+
+		return await addProductToCart(singleProduct, updateSubtotal, set, get);
 	},
 }));
 
@@ -166,17 +153,6 @@ async function addProductToCart(
 	toast.success(toastData.cart.success);
 
 	return { redirect: "/carrinho" };
-}
-
-function handleCartError(error: unknown): void {
-	console.error("Cart operation failed:", error);
-
-	if (error instanceof CartError) {
-		toast.error(error.message);
-	}
-	if (error instanceof Error) {
-		toast.error(error.message);
-	}
 }
 
 export { useCart };
