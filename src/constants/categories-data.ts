@@ -35,7 +35,8 @@ enum CategoryIds {
 	// POS
 	POS = 3,
 	POS_EVENTS = 304,
-
+	POS_MODULES = 329,
+	POS_EVENTS_2 = 321,
 	// Misc
 
 	ASS = 288,
