@@ -1,4 +1,4 @@
-// useHandleAddToCart.ts
+"use client"
 import { useCallback, useState } from "react";
 import { useRouter } from "next/navigation";
 import { handleCartError } from "@/lib/cart-utils";

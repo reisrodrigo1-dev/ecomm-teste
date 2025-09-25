@@ -16,7 +16,7 @@ interface CalendarProps {
 
 const Calendar = ({
 	calendar,
-	title = "teste",
+	title = "Cronograma",
 	caption = "Cronograma",
 }: CalendarProps) => {
 	return (

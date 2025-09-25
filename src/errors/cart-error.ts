@@ -13,11 +13,23 @@ const errorMessages: Record<Errors, string> = {
 
 export class CartError extends Error {
 	public readonly errorCode: Errors;
+	public readonly message: string;
 
 	constructor(errorCode: Errors) {
-		super(errorMessages[errorCode]); // mensagem definida aqui
+		super(errorMessages[errorCode]);
 		this.name = "CartError";
 		this.errorCode = errorCode;
-		Object.setPrototypeOf(this, new.target.prototype); // boa prática para herança de Error
+		this.message = errorMessages[errorCode];
+		Object.setPrototypeOf(this, new.target.prototype);
+	}
+
+	handleSpecificError(handleLoginModalOpen?: () => void) {
+		if (this.errorCode === "UNAUTHORIZED" && handleLoginModalOpen) {
+			handleLoginModalOpen();
+		}
+	}
+
+	logError() {
+		console.error(`[CartError]: ${this.errorCode} - ${this.message}`);
 	}
 }
