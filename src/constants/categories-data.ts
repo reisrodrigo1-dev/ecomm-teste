@@ -35,6 +35,7 @@ enum CategoryIds {
 
 	// POS
 	POS = 3,
+	POS_CURSOS = 300,
 	POS_EVENTS = 304,
 	POS_MODULES = 329,
 	POS_EVENTS_2 = 321,
@@ -155,7 +156,7 @@ const categories: Categories = {
 		categoryUrlKey: "assinatura",
 		frontendType: FrontendType.ASS,
 		urlKey: "assinatura",
-		color: "bg-black",
+		color: "bg-accent-primary",
 		courseUrl: "/cursos/cursos-oab-1fase",
 		gradient: "bg-linear-to-r from-black to-red-500",
 	},

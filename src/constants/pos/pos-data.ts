@@ -2,8 +2,8 @@ import { CategoryIds, FrontendType } from "@/constants/categories-data";
 
 const categoriesPos: Categories = {
 	POS: {
-		id: CategoryIds.POS,
-		name: "DESTAQUES",
+		id: CategoryIds.POS_CURSOS,
+		name: "CURSO",
 		categoryUrlKey: "pos-graduacao",
 		frontendType: FrontendType.POS,
 		urlKey: "",
@@ -13,7 +13,7 @@ const categoriesPos: Categories = {
 	},
 	MODULAR: {
 		id: CategoryIds.POS_MODULES,
-		name: "Pós Graduação Modulas",
+		name: "Pós Graduação Modulos",
 		categoryUrlKey: "",
 		frontendType: FrontendType.POS,
 		urlKey: "",
