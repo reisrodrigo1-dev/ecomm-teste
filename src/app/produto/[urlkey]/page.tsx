@@ -7,7 +7,7 @@ import { TeacherCarousel } from "@/components/teacher/teacher-carousel";
 import { productsInfo } from "@/constants/common/commom-products-data";
 import { getSingleProductBySlug } from "@/services/service-products";
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { redirect } from "next/navigation";
 
 export async function generateMetadata({
 	params,
@@ -31,7 +31,7 @@ export default async function PageProduct({
 
 	const product = await getSingleProductBySlug(urlkey);
 
-	if (!product) return notFound();
+	if (!product) return redirect("/");
 
 	return (
 		<div className="col w-full items-center">

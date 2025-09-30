@@ -93,10 +93,7 @@ const ProductCard = memo(({ product, className }: ProductCardProps) => {
 					{!isLoading && buyButtonText}
 				</Button>
 				{false && (
-					<Button
-						variant={"ghost"}
-						className=""
-					>
+					<Button variant={"ghost"}>
 						<HeartStraightIcon />
 					</Button>
 				)}

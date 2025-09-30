@@ -15,6 +15,7 @@ enum CategoryIds {
 	OAB_EXAME_43 = 279,
 	OAB_EXAME_44 = 295,
 	OAB_EXAME_45 = 317,
+	OAB_EXAME_46 = 332,
 
 	// PUBLIC CONTEST
 	CONT = 275,
@@ -37,8 +38,8 @@ enum CategoryIds {
 	POS_EVENTS = 304,
 	POS_MODULES = 329,
 	POS_EVENTS_2 = 321,
-	// Misc
 
+	// Misc
 	ASS = 288,
 	EBOOK = 220,
 	LIBR = 13,
@@ -47,6 +48,7 @@ enum CategoryIds {
 	DESTAQUES = 296,
 	RETA_FINAL = 327,
 	RESOL_QUEST = 311,
+	EVENTOS_PRIMEIRA_FASE = 333,
 
 	// ADV DO FUTURO
 	POS_ADV_FUTURO = 248,
