@@ -120,3 +120,5 @@ export const api = {
 	put: makeRequest("PUT"),
 	patch: makeRequest("PATCH"),
 };
+
+export { getToken };

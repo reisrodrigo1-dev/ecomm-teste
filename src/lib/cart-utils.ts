@@ -29,7 +29,8 @@ const calculateDiscount = ({
 	if (!isPixSelected) return discountAmount;
 	const pixDiscount = (pixDiscountPercentage / 100) * subtotal;
 
-	return discountAmount + pixDiscount;
+	// return discountAmount + pixDiscount;
+	return discountAmount;
 };
 
 const processProduct = (product: CartProduct): CartProduct => {

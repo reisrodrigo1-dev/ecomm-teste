@@ -28,9 +28,6 @@ const UserOrdersDetails = ({ produtos, details }: UserOrdersDetailsProps) => {
 		orderStatusByName["Pagamento Pendente"] === details.OrderStatusId &&
 		details.Financial.OrderFinancialPayments[0].Link;
 
-
-		console.log(produtos, details)
-
 	return (
 		<Table>
 			<TableCaption className="w-full">

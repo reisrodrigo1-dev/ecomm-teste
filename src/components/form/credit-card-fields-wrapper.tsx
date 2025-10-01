@@ -6,7 +6,9 @@ import { InputSelectAddress } from "@/components/form/input/input-select-address
 import { Button } from "@/components/ui/button";
 import type { TCheckoutSchema } from "@/lib/checkout-validation";
 import { formatCardNumber, formatDate, formatDocument } from "@/lib/formatters";
+import { getAddressId } from "@/services/service-address";
 import { useModal } from "@/store/modal-store";
+import { useQuery } from "@tanstack/react-query";
 import { AnimatePresence, motion } from "motion/react";
 import type { UseFormReturn } from "react-hook-form";
 
@@ -16,6 +18,10 @@ interface CreditCardFieldsWrapperProps {
 
 const CreditCardFieldsWrapper = ({ form }: CreditCardFieldsWrapperProps) => {
 	const { handleAddressModalOpen } = useModal();
+	const { data: addressId, isLoading } = useQuery({
+		queryKey: ["get-address"],
+		queryFn: () => getAddressId(),
+	});
 
 	const isCreditCard = form.watch("paymentMethod");
 
@@ -104,12 +110,6 @@ const CreditCardFieldsWrapper = ({ form }: CreditCardFieldsWrapperProps) => {
 							maxLength={14}
 							className="col-span-2"
 						/>
-						<InputInstallments
-							name={"qtyInstallment"}
-							control={form.control}
-							placeholder="Parcelas"
-							className="col-span-5"
-						/>
 
 						<InputSelectAddress
 							name="AddressId"
@@ -124,6 +124,18 @@ const CreditCardFieldsWrapper = ({ form }: CreditCardFieldsWrapperProps) => {
 						>
 							Adicionar outro endereço
 						</Button>
+						{!addressId && !isLoading && (
+							<p className="col-span-full font-light text-red-800 text-xs">
+								Para selecionar o número de parcelas e concluir sua compra,
+								informe o endereço de cobrança do seu cartão de crédito.
+							</p>
+						)}
+						<InputInstallments
+							name={"qtyInstallment"}
+							control={form.control}
+							placeholder="Parcelas"
+							className="col-span-5"
+						/>
 					</div>
 				</motion.div>
 			)}

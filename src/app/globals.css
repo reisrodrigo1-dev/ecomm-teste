@@ -350,4 +350,15 @@
 		z-index: 999;
 		box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
 	}
+
+	/* Fix para ReCAPTCHA funcionar em modais */
+	iframe[src*="google.com/recaptcha"] {
+		z-index: 2147483647 !important;
+		pointer-events: auto !important;
+	}
+
+	div[style*="z-index: 2000000000"] {
+		z-index: 2147483647 !important;
+		pointer-events: auto !important;
+	}
 }

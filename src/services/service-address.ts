@@ -7,6 +7,7 @@ import serviceSession from "@/services/service-session";
 const fetchAddresses = async ({ CustomerId }: { CustomerId: string }) =>
 	(await api.get<Address[]>(`/Student/Address?CustomerId=${CustomerId}`, {
 		auth: "session",
+		cacheable: "no-cache",
 	})) ?? [];
 
 const getAddress = async (): Promise<Address[] | []> => {
@@ -44,8 +45,9 @@ const registerNewAddress = async (data: TRegisterAddressValidation) => {
 	// Gambiarra monstruosa pra pegar o ultimo nome sem colocar mais campos
 	const LastName = (fullName.length > 1 && fullName.at(-1)) || "";
 
-	return await api.post<AddressRegisterRequest>("/StudentAddresses", {
-		data: {
+	return await api.post<AddressRegisterRequest>(
+		"/StudentAddresses",
+		{
 			Active: true,
 			AddressLine1: data.street,
 			AddressTypeId: addressTypeId.BILLING,
@@ -59,7 +61,8 @@ const registerNewAddress = async (data: TRegisterAddressValidation) => {
 			FirstName,
 			LastName,
 		},
-	});
+		"session",
+	);
 };
 
 export { getAddressId, getAddressDetails, registerNewAddress, getAddress };

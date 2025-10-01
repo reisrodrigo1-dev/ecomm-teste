@@ -17,11 +17,13 @@ import {
 import { useModal } from "@/store/modal-store";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQuery } from "@tanstack/react-query";
+import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 
 const AddressForm = () => {
 	const { handleAddressModalOpen } = useModal();
+	const { refresh } = useRouter();
 	const form = useForm<TRegisterAddressValidation>({
 		resolver: zodResolver(registerAddressValidation),
 		defaultValues: {
@@ -92,6 +94,7 @@ const AddressForm = () => {
 		onSuccess: () => {
 			toast.success(toastData.address.success);
 			handleAddressModalOpen();
+			refresh();
 		},
 		onError: (e) => toast.error(e.message),
 	});
