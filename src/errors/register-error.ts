@@ -1,17 +1,16 @@
-type Errors = "SAME_CPF" | "SAME_EMAIL" | "INVALID_CPF" | "SAME_USER";
-
-const errorMessages: Record<Errors, string> = {
+const errorMessages: Record<RegisterErrors, string> = {
 	INVALID_CPF: "O CPF é inválido.",
 	SAME_CPF: "O CPF já foi usado por uma conta anteriormente.",
 	SAME_EMAIL: "Esse email já está em uso.",
-	SAME_USER: "O usuário já foi cadastrado."
+	SAME_USER: "O usuário já foi cadastrado.",
+	DEFAULT: "Ocorreu um erro ao se registrar, tente novamente mais tarde.",
 };
 
 export class RegisterError extends Error {
-	public readonly errorCode: Errors;
+	public readonly errorCode: RegisterErrors;
 	public readonly message: string;
 
-	constructor(errorCode: Errors) {
+	constructor(errorCode: RegisterErrors) {
 		super(errorMessages[errorCode]);
 		this.name = "RegisterError";
 		this.errorCode = errorCode;

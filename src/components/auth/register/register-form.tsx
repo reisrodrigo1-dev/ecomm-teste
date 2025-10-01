@@ -13,7 +13,6 @@ import {
 	FormMessage,
 } from "@/components/ui/form";
 import { PasswordInput } from "@/components/ui/password-input";
-import { RegisterError } from "@/errors/register-error";
 import { type RegisterSchemaType, registerSchema } from "@/lib/form-validation";
 import {
 	formatDateOfBirth,
@@ -84,41 +83,6 @@ const RegisterForm = (props: RegisterFormProps) => {
 		};
 	};
 
-	const registerAccount = async (data: RegisterSchemaType) => {
-		try {
-			const result = await signUp({
-				...formatRequest(data),
-				Token: isVerified.token,
-			});
-
-			if (!result.success) {
-				recaptchaRef.current?.reset();
-
-				if (result.error?.includes("Invalid CPF")) {
-					return toast.error(new RegisterError("INVALID_CPF").message);
-				}
-
-				if (result.error?.includes("This user is already")) {
-					return toast.error(new RegisterError("SAME_USER").message);
-				}
-
-				return toast.error("Erro ao criar conta. Tente novamente.");
-			}
-
-			toast.success("Conta criada com sucesso!");
-
-			await signIn("credentials", {
-				email: data.Email,
-				password: data.Password,
-				redirect: true,
-				redirectTo: "https://meucurso.com.br",
-			});
-		} catch (e) {
-			recaptchaRef.current?.reset();
-			toast.error("Erro inesperado. Tente novamente.");
-		}
-	};
-
 	const handleDateOfBirthNumberChange = (
 		e: React.ChangeEvent<HTMLInputElement>,
 	) => {
@@ -153,6 +117,32 @@ const RegisterForm = (props: RegisterFormProps) => {
 	function handleExpired() {
 		setIsVerified({ ok: false, token: "" });
 	}
+
+	const registerAccount = async (data: RegisterSchemaType) => {
+		try {
+			const result = await signUp({
+				...formatRequest(data),
+				Token: isVerified.token,
+			});
+
+			if (!result.success) {
+				recaptchaRef.current?.reset();
+				return toast.error(result.error);
+			}
+
+			toast.success("Conta criada com sucesso!");
+
+			await signIn("credentials", {
+				email: data.Email,
+				password: data.Password,
+				redirect: true,
+				redirectTo: "https://meucurso.com.br",
+			});
+		} catch (e) {
+			recaptchaRef.current?.reset();
+			toast.error("Erro inesperado. Tente novamente.");
+		}
+	};
 
 	return (
 		<Form {...form}>
