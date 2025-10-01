@@ -71,8 +71,6 @@ const query = cache(
 		if (!res.ok) {
 			const errorText = await res.text();
 
-			console.error(res)
-
 			throw new Error(`Request failed [${res.status}]: ${errorText}`);
 		}
 
