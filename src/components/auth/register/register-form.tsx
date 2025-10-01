@@ -96,6 +96,7 @@ const RegisterForm = (props: RegisterFormProps) => {
 				email: data.Email,
 				password: data.Password,
 				redirect: true,
+				redirectTo: "https://meucurso.com.br",
 			});
 		} catch (e) {
 			if (e instanceof Error) toast.error(e.message);
