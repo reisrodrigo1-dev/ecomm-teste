@@ -87,7 +87,7 @@ const RegisterForm = (props: RegisterFormProps) => {
 		try {
 			await signUp({
 				...formatRequest(data),
-				token: isVerified.token,
+				Token: isVerified.token,
 			});
 
 			toast.success("Conta criada com sucesso!");

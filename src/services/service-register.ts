@@ -4,7 +4,7 @@ import { api } from "@/lib/api";
 import type { RegisterSchemaType } from "@/lib/form-validation";
 
 interface Data extends RegisterSchemaType {
-	token: string;
+	Token: string;
 }
 
 const signUp = async (credentials: Data) =>
