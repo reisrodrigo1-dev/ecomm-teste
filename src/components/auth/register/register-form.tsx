@@ -23,6 +23,7 @@ import { login } from "@/services/service-auth";
 import { signUp } from "@/services/service-register";
 
 import { zodResolver } from "@hookform/resolvers/zod";
+import { signIn } from "next-auth/react";
 import { useRef, useState } from "react";
 import type ReCAPTCHA from "react-google-recaptcha";
 import { useForm } from "react-hook-form";
@@ -91,7 +92,11 @@ const RegisterForm = (props: RegisterFormProps) => {
 			});
 
 			toast.success("Conta criada com sucesso!");
-			await login({ email: data.Email, password: data.Password });
+			await signIn("credentials", {
+				email: data.Email,
+				password: data.Password,
+				redirect: true,
+			});
 		} catch (e) {
 			if (e instanceof Error) toast.error(e.message);
 		}
