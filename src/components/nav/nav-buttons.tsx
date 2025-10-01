@@ -9,8 +9,8 @@ import { memo } from "react";
 const NavButtons = memo(({ session }: { session: Session | null }) => {
 	return (
 		<div className="flex items-center gap-3">
-			{!session?.user && <ButtonLogin />}
 			{session?.user && <ButtonUser user={session.user} />}
+			{!session?.user && <ButtonLogin />}
 			<ButtonStudentArea />
 			<ButtonHelpCenter />
 			<ButtonCart />

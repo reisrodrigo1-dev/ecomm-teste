@@ -6,6 +6,7 @@ import { auth } from "@/auth";
 const Header = async () => {
 	const header = await headers();
 	const session = await auth();
+
 	const userAgent = header.get("user-agent");
 	const isMobile = userAgent?.match(
 		/Android|BlackBerry|iPhone|iPad|iPod|Opera Mini|IEMobile|WPDesktop/i,

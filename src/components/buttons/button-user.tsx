@@ -1,4 +1,3 @@
-"use client";
 import { ButtonConfig } from "@/components/buttons/button-config";
 import { ButtonLogout } from "@/components/buttons/button-logout";
 import { ButtonOrders } from "@/components/buttons/button-orders";
