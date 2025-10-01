@@ -3,20 +3,19 @@ import { ButtonHelpCenter } from "@/components/buttons/button-help-center";
 import { ButtonLogin } from "@/components/buttons/button-login";
 import { ButtonStudentArea } from "@/components/buttons/button-student-area";
 import { ButtonUser } from "@/components/buttons/button-user";
-import { useSession } from "next-auth/react";
+import type { Session } from "next-auth";
+import { memo } from "react";
 
-const NavButtons = () => {
-	const { data } = useSession();
-
+const NavButtons = memo(({ session }: { session: Session | null }) => {
 	return (
 		<div className="flex items-center gap-3">
-			{!data?.user && <ButtonLogin />}
-			{data?.user && <ButtonUser />}
+			{!session?.user && <ButtonLogin />}
+			{session?.user && <ButtonUser user={session.user} />}
 			<ButtonStudentArea />
 			<ButtonHelpCenter />
 			<ButtonCart />
 		</div>
 	);
-};
+});
 
 export { NavButtons };

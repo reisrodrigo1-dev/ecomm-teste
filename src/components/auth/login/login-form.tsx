@@ -45,10 +45,8 @@ const LoginForm = () => {
 				await fetchCart();
 				handleLoginModalOpen();
 				refresh();
-			} catch {
-			} finally {
 				await update();
-			}
+			} catch {}
 		}
 	};
 

@@ -17,7 +17,7 @@
     "@next/third-parties": "^15.5.4",
     "@paralleldrive/cuid2": "^2.2.2",
     "@phosphor-icons/react": "^2.1.10",
-    "@prisma/adapter-better-sqlite3": "^6.16.2",
+    "@prisma/adapter-better-sqlite3": "^6.16.3",
     "@prisma/client": "6.16.2",
     "@radix-ui/react-accordion": "^1.2.12",
     "@radix-ui/react-aspect-ratio": "^1.1.7",
@@ -66,17 +66,17 @@
   "devDependencies": {
     "@biomejs/biome": "1.9.4",
     "@next/bundle-analyzer": "^15.5.4",
-    "@tailwindcss/postcss": "^4.1.13",
+    "@tailwindcss/postcss": "^4.1.14",
     "@types/node": "22.13.13",
-    "@types/react": "^19.1.13",
-    "@types/react-dom": "^19.1.9",
+    "@types/react": "^19.1.17",
+    "@types/react-dom": "^19.1.11",
     "@types/react-google-recaptcha": "^2.1.9",
     "@types/sanitize-html": "^2.16.0",
     "encoding": "^0.1.13",
     "postcss": "^8.5.6",
-    "prisma": "^6.16.2",
+    "prisma": "^6.16.3",
     "tailwindcss": "4.0.15",
-    "typescript": "^5.9.2"
+    "typescript": "^5.9.3"
   },
   "packageManager": "pnpm@9.15.4+sha512.b2dc20e2fc72b3e18848459b37359a32064663e5627a51e4c74b2c29dd8e8e0491483c3abb40789cfd578bf362fb6ba8261b05f0387d76792ed6e23ea3b1b6a0",
   "trustedDependencies": [

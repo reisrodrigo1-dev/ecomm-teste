@@ -37,7 +37,7 @@ export default {
 					return { ...response };
 				}
 
-				return {};
+				return null;
 			},
 		}),
 	],
@@ -49,6 +49,8 @@ export default {
 			return token;
 		},
 		async session({ session, token, user }) {
+			if (!token.user) return session;
+
 			return {
 				...session,
 

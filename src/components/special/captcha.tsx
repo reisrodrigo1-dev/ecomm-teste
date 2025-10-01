@@ -1,10 +1,11 @@
 import { CAPTCHA_KEY } from "@/env";
+import type { Ref } from "react";
 import ReCAPTCHA from "react-google-recaptcha";
 
 interface CaptchaProps {
 	onChange?: (token: string | null) => void;
 	handleExpired: VoidFunction;
-	ref: any;
+	ref: Ref<ReCAPTCHA>;
 }
 
 const Captcha = ({ onChange, handleExpired, ref }: CaptchaProps) => {

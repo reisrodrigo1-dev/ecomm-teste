@@ -4,8 +4,11 @@ import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { Nav } from "./nav";
 import { usePathname } from "next/navigation";
+import type { Session } from "next-auth";
 
-export default function NavbarWithScroll() {
+export default function NavbarWithScroll({
+	session,
+}: { session: Session | null }) {
 	const [scrolled, setScrolled] = useState(false);
 	const pathname = usePathname();
 
@@ -34,7 +37,7 @@ export default function NavbarWithScroll() {
 						exit={{ opacity: 0 }}
 						className="relative z-30 flex w-full justify-center self-center border-b bg-background py-4 backdrop-blur-lg *:text-black dark:*:text-white"
 					>
-						<Nav />
+						<Nav session={session} />
 					</motion.header>
 				)}
 
@@ -46,7 +49,7 @@ export default function NavbarWithScroll() {
 						exit={{ opacity: 0 }}
 						className="relative z-30 flex w-full justify-center self-center border-b bg-background py-4 backdrop-blur-lg *:text-black dark:*:text-white"
 					>
-						<Nav />
+						<Nav session={session} />
 					</motion.header>
 				)}
 
@@ -58,7 +61,7 @@ export default function NavbarWithScroll() {
 						exit={{ opacity: 0 }}
 						className="fixed top-5 z-20 flex justify-center self-center rounded-full border border-popover-foreground/5 bg-popover/75 py-4 backdrop-blur-lg *:text-black dark:*:text-white"
 					>
-						<Nav />
+						<Nav session={session} />
 					</motion.header>
 				)}
 			</AnimatePresence>
