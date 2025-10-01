@@ -13,13 +13,13 @@ import {
 	FormMessage,
 } from "@/components/ui/form";
 import { PasswordInput } from "@/components/ui/password-input";
+import { RegisterError } from "@/errors/register-error";
 import { type RegisterSchemaType, registerSchema } from "@/lib/form-validation";
 import {
 	formatDateOfBirth,
 	formatDocument,
 	formatPhone,
 } from "@/lib/formatters";
-import { login } from "@/services/service-auth";
 import { signUp } from "@/services/service-register";
 
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -86,12 +86,27 @@ const RegisterForm = (props: RegisterFormProps) => {
 
 	const registerAccount = async (data: RegisterSchemaType) => {
 		try {
-			await signUp({
+			const result = await signUp({
 				...formatRequest(data),
 				Token: isVerified.token,
 			});
 
+			if (!result.success) {
+				recaptchaRef.current?.reset();
+
+				if (result.error?.includes("Invalid CPF")) {
+					return toast.error(new RegisterError("INVALID_CPF").message);
+				}
+
+				if (result.error?.includes("This user is already")) {
+					return toast.error(new RegisterError("SAME_USER").message);
+				}
+
+				return toast.error("Erro ao criar conta. Tente novamente.");
+			}
+
 			toast.success("Conta criada com sucesso!");
+
 			await signIn("credentials", {
 				email: data.Email,
 				password: data.Password,
@@ -99,7 +114,8 @@ const RegisterForm = (props: RegisterFormProps) => {
 				redirectTo: "https://meucurso.com.br",
 			});
 		} catch (e) {
-			if (e instanceof Error) toast.error(e.message);
+			recaptchaRef.current?.reset();
+			toast.error("Erro inesperado. Tente novamente.");
 		}
 	};
 
