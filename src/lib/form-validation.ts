@@ -48,7 +48,10 @@ const registerSchema = z
 		DateOfBirth,
 		MainPhone,
 		CPF,
-		Email: z.email({ message: "Insira um email válido" }),
+		Email: z
+			.string()
+			.trim()
+			.pipe(z.email({ error: "O email é obrigatório" }).toLowerCase()),
 		FullName: z.string().nonempty({ error: "O nome é obrigatório" }),
 		Password: z
 			.string()

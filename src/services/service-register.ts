@@ -8,8 +8,17 @@ interface Data extends RegisterSchemaType {
 }
 
 const signUp = async (credentials: Data) => {
+	const dataUS = credentials.DateOfBirth.replace(
+		/(\d{2})-(\d{2})-(\d{4})/,
+		"$2-$1-$3",
+	);
+
 	try {
-		const response = await api.post("/student/Create", credentials, "server");
+		const response = await api.post(
+			"/student/Create",
+			{ ...credentials, DateOfBirth: dataUS },
+			"server",
+		);
 		return { success: true, data: response };
 	} catch (e) {
 		if (e instanceof Error) {

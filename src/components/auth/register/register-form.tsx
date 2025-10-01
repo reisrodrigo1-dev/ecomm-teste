@@ -77,6 +77,8 @@ const RegisterForm = (props: RegisterFormProps) => {
 
 		return {
 			...data,
+			FullName: data.FullName.trim(),
+			Email: data.Email.trim(),
 			MainPhone: MainPhone.replace(/\D/g, ""),
 			CPF: CPF.replace(/\D/g, ""),
 			DateOfBirth: DateOfBirth.replace(/[/]/g, "-"),
