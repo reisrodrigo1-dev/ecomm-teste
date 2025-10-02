@@ -5,6 +5,7 @@ import { Spinner } from "@/components/special/spinner";
 import { Button } from "@/components/ui/button";
 import { Form } from "@/components/ui/form";
 import { toastData } from "@/constants/toast-data";
+import { useAddressId } from "@/hooks/handle-get-address";
 import { formatCEP } from "@/lib/formatters";
 import {
 	type TRegisterAddressValidation,
@@ -94,6 +95,7 @@ const AddressForm = () => {
 		onSuccess: () => {
 			toast.success(toastData.address.success);
 			handleAddressModalOpen();
+			useAddressId().refetch();
 			refresh();
 		},
 		onError: (e) => toast.error(e.message),

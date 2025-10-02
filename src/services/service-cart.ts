@@ -51,7 +51,9 @@ const getInstallments = async ({
 	coupon: string;
 }) => {
 	const address = await getAddress();
-	const addressId = address.find((item) => item.MainAddress)?.StudentAddressId;
+	const addressId = address.find(
+		(item) => item.StudentAddressId,
+	)?.StudentAddressId;
 
 	return await api.get<InstallmentFetch[]>(
 		`/BIPEStore/ListInstallments?OrderId=${orderId}&Coupon=${coupon}&PaymentOperatorId=9&PaymentMethodId=2&StudentAddressId=${addressId}`,

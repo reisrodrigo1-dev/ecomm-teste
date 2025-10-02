@@ -4,11 +4,10 @@ import { InputFormCustom } from "@/components/form/input/input-form-custom";
 import { InputInstallments } from "@/components/form/input/input-installments";
 import { InputSelectAddress } from "@/components/form/input/input-select-address";
 import { Button } from "@/components/ui/button";
+import { useAddressId } from "@/hooks/handle-get-address";
 import type { TCheckoutSchema } from "@/lib/checkout-validation";
 import { formatCardNumber, formatDate, formatDocument } from "@/lib/formatters";
-import { getAddressId } from "@/services/service-address";
 import { useModal } from "@/store/modal-store";
-import { useQuery } from "@tanstack/react-query";
 import { AnimatePresence, motion } from "motion/react";
 import type { UseFormReturn } from "react-hook-form";
 
@@ -18,10 +17,7 @@ interface CreditCardFieldsWrapperProps {
 
 const CreditCardFieldsWrapper = ({ form }: CreditCardFieldsWrapperProps) => {
 	const { handleAddressModalOpen } = useModal();
-	const { data: addressId, isLoading } = useQuery({
-		queryKey: ["get-address"],
-		queryFn: () => getAddressId(),
-	});
+	const { data: addressId, isLoading } = useAddressId();
 
 	const isCreditCard = form.watch("paymentMethod");
 
