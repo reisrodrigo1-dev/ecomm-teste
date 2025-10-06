@@ -10,12 +10,8 @@ const deleteCartItem = async ({
 }: {
 	orderId: number;
 	sku: string;
-}) => {
-	const session = await serviceSession();
-	if (!session) throw new Error("Unauthorized");
-
+}) =>
 	await api.delete(`/BIPEStore/DeleteFromCart?OrderId=${orderId}&SKU=${sku}`);
-};
 
 const addCartItemService = async (item: CartProductRequest) => {
 	const session = await serviceSession();

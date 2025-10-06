@@ -1,10 +1,9 @@
-"use client";
-import { useCallback, useState } from "react";
-import { useRouter } from "next/navigation";
-import { handleCartError } from "@/lib/cart-utils";
 import { CartError } from "@/errors";
+import { handleCartError } from "@/lib/cart-utils";
 import { useCart } from "@/store/cart-store";
 import { useModal } from "@/store/modal-store";
+import { useRouter } from "next/navigation";
+import { useCallback, useState } from "react";
 
 const useHandleAddToCart = ({ URLKey }: { URLKey: string }) => {
 	const [isLoading, setIsLoading] = useState(false);
@@ -12,11 +11,22 @@ const useHandleAddToCart = ({ URLKey }: { URLKey: string }) => {
 	const { addCartItem } = useCart();
 	const router = useRouter();
 
+	// biome-ignore lint/correctness/useExhaustiveDependencies: <explanation>
 	const handleAddToCart = useCallback(async () => {
+		if (!URLKey) {
+			console.error("URLKey is required");
+			throw new Error(
+				"Ocorreu um erro com a URLKey do produto, por favor entre em contato com o suporte.",
+			);
+		}
+
+		if (isLoading) return;
+
 		setIsLoading(true);
+
 		try {
-			const data = await addCartItem({ URLKey });
-			if (data?.redirect) router.push(data.redirect);
+			const result = await addCartItem({ URLKey });
+			if (result?.redirect) router.push(result.redirect);
 		} catch (e) {
 			handleCartError(e);
 			if (e instanceof CartError && e.errorCode === "UNAUTHORIZED")
@@ -24,7 +34,7 @@ const useHandleAddToCart = ({ URLKey }: { URLKey: string }) => {
 		} finally {
 			setIsLoading(false);
 		}
-	}, [addCartItem, router, handleLoginModalOpen, URLKey]);
+	}, [URLKey, addCartItem, router, handleLoginModalOpen]); // Removido isLoading
 
 	return { handleAddToCart, isLoading };
 };

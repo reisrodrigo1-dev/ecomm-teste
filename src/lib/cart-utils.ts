@@ -15,8 +15,10 @@ const getEffectivePrice = (product: CartProduct): number => {
 		product.ProductGroupId === productGroup.PMG &&
 		product.Children.length > 0
 	) {
-		return product.Children[0].SpecialPrice;
+		const selectedProduct = product.Children.find((item) => item.Selected);
+		return selectedProduct?.SpecialPrice ?? product.Children[0].SpecialPrice;
 	}
+
 	return product.SpecialPrice;
 };
 

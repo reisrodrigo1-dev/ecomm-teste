@@ -38,7 +38,9 @@ const useCart = create<Cart>()((set, get) => ({
 			const { isPixSelected, DiscountAmount, pixDiscountPercentage } =
 				couponState;
 
-			const newSubtotal = state.products.reduce((total, product) => {
+			const selectedProducts = state.products.filter((item) => !item.Selected);
+
+			const newSubtotal = selectedProducts.reduce((total, product) => {
 				const effectivePrice = getEffectivePrice({ ...product, qty: 1 });
 				return total + effectivePrice;
 			}, 0);
@@ -63,17 +65,19 @@ const useCart = create<Cart>()((set, get) => ({
 		if (!orderId) throw new CartError("NO_ORDER_ID");
 
 		const prev = products;
+		const updatedProducts = prev.filter((item) => item.SKU !== sku);
 
-		set({ products: prev.filter((item) => item.SKU !== sku) });
+		set({ products: updatedProducts });
+
 		try {
 			await deleteCartItem({ orderId: orderId, sku });
 			updateSubtotal();
 			toast.success("Item removido com sucesso!");
-			if (products.length <= 0) set({ orderId: null });
+
+			if (updatedProducts.length === 0) set({ orderId: null });
 		} catch (e) {
 			set({ products: prev });
 			toast.error("Erro ao remover item");
-			return;
 		}
 	},
 
@@ -98,9 +102,8 @@ const useCart = create<Cart>()((set, get) => ({
 				processProduct({ ...item, qty: 1 }),
 			);
 
-			set({ orderId: fetchedProducts.OrderId, products: processedProducts });
-
 			updateSubtotal();
+			set({ orderId: fetchedProducts.OrderId, products: processedProducts });
 		} catch (e) {
 			console.error("Erro ao buscar o carrinho:", e);
 			toast.error("Erro ao carregar o carrinho");
@@ -148,10 +151,9 @@ async function addProductToCart(
 		orderId: data?.OrderId,
 		products: [...get().products, { ...singleProduct }],
 	});
-
 	updateSubtotal();
-	toast.success(toastData.cart.success);
 
+	toast.success(toastData.cart.success);
 	return { redirect: "/carrinho" };
 }
 

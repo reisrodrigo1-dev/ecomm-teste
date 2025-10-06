@@ -26,6 +26,7 @@ const ProductTree = () => {
 	const [loading, setLoading] = useState(false);
 
 	const { addCartItem } = useCart();
+
 	const { register, watch } = useForm({});
 	const { push } = useRouter();
 
@@ -51,14 +52,14 @@ const ProductTree = () => {
 			});
 			setLoading(true);
 			try {
-				const data = await addCartItem({
+				const result = await addCartItem({
 					URLKey: updatedProduct.URLKey,
 					childProduct: updatedProduct,
 				});
 
 				setLoading(false);
 				handleTreeOpen();
-				if (data?.redirect) return push(data.redirect);
+				if (result?.redirect) push(result.redirect);
 				return;
 			} catch {
 				toast.error(toastData.generic.error);
