@@ -27,6 +27,7 @@ export default async function Home() {
 				>
 					{({ id, urlkey }) => (
 						<ProductCarouselRender
+							itemsPerView={4}
 							categoryUrlKey={urlkey}
 							category={id}
 						/>
