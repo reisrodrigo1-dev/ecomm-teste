@@ -41,7 +41,7 @@ const MobileSearchBar = (props: MobileSearchBarProps) => {
 					<div>
 						<SearchIcon
 							size={20}
-							className=""
+							className="text-muted"
 						/>
 						<span className="sr-only">Botão de pesquisar</span>
 					</div>
