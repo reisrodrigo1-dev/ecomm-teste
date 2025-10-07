@@ -36,7 +36,7 @@ const ProductCard = memo(({ product, className }: ProductCardProps) => {
 	return (
 		<Card
 			className={cn(
-				"col relative h-[400px] w-[275px] select-none overflow-hidden rounded-2xl border-accent shadow-md",
+				"col relative h-[400px] w-64 select-none overflow-hidden rounded-2xl border-accent shadow-md",
 				className,
 			)}
 		>

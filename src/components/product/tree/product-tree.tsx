@@ -77,7 +77,7 @@ const ProductTree = () => {
 		>
 			<DialogContent className="bg-background sm:max-w-2xl">
 				<DialogHeader>
-					<DialogTitle>Selecione o produto filho</DialogTitle>
+					<DialogTitle>Selecione o Produto</DialogTitle>
 					<DialogDescription>Escolha um dos produtos!</DialogDescription>
 				</DialogHeader>
 

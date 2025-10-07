@@ -65,11 +65,8 @@ const ProductCarousel = memo(
 							)}
 							key={item.ProductId}
 						>
-							<div className="h-full w-full max-w-[303px] py-2 pl-4 md:pl-7">
-								<ProductCard
-									className="w-full"
-									product={item}
-								/>
+							<div className="h-full w-full max-w-[300px] py-2 pl-4 md:pl-7">
+								<ProductCard product={item} />
 							</div>
 						</CarouselItem>
 					))}

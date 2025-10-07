@@ -107,12 +107,14 @@ const CreditCardFieldsWrapper = ({ form }: CreditCardFieldsWrapperProps) => {
 							className="col-span-2"
 						/>
 
+						<h3 className="col-span-full mt-5 font-poppins font-semibold uppercase">
+							Selecione um endereço
+						</h3>
 						<InputSelectAddress
 							name="AddressId"
 							control={form.control}
-							className="col-span-3"
+							className="col-span-3 w-full"
 						/>
-
 						<Button
 							type="button"
 							onClick={handleAddressModalOpen}
@@ -126,6 +128,10 @@ const CreditCardFieldsWrapper = ({ form }: CreditCardFieldsWrapperProps) => {
 								informe o endereço de cobrança do seu cartão de crédito.
 							</p>
 						)}
+
+						<h3 className="col-span-full mt-5 font-poppins font-semibold uppercase">
+							Selecione o número de parcelas
+						</h3>
 						<InputInstallments
 							name={"qtyInstallment"}
 							control={form.control}
