@@ -23,6 +23,7 @@ import { signUp } from "@/services/service-register";
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { signIn } from "next-auth/react";
+import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import type ReCAPTCHA from "react-google-recaptcha";
 import { useForm } from "react-hook-form";
@@ -31,6 +32,7 @@ import { toast } from "sonner";
 interface RegisterFormProps {}
 
 const RegisterForm = (props: RegisterFormProps) => {
+	const { push } = useRouter();
 	const [step, setStep] = useState<1 | 2>(1);
 	const [isVerified, setIsVerified] = useState({
 		ok: false,
@@ -137,9 +139,9 @@ const RegisterForm = (props: RegisterFormProps) => {
 			await signIn("credentials", {
 				email: data.Email,
 				password: data.Password,
-				redirect: true,
-				redirectTo: "https://meucurso.com.br",
+				redirect: false,
 			});
+			push("/");
 		} catch (e) {
 			recaptchaRef.current?.reset();
 			toast.error("Erro inesperado. Tente novamente.");

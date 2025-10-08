@@ -33,6 +33,10 @@ const ProductCarousel = memo(
 					return 3;
 				case itemsPerView === 2 && products.length >= 2:
 					return 2;
+				case itemsPerView > 3 && products.length <= 3:
+					return 3;
+				case itemsPerView > 2 && products.length <= 2:
+					return 2;
 				case products.length === 2:
 					return 2;
 			}
@@ -58,7 +62,7 @@ const ProductCarousel = memo(
 					{products.map((item) => (
 						<CarouselItem
 							className={cn(
-								"flex min-w-75 basis-1/1 justify-center",
+								"flex min-w-75 justify-center",
 								showItemsPerView === 4 && "lg:basis-1/4",
 								showItemsPerView === 3 && "lg:basis-1/3",
 								showItemsPerView === 2 && "lg:basis-1/2",
