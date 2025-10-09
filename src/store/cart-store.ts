@@ -18,6 +18,7 @@ import {
 	isProductAlreadyInCart,
 	processProduct,
 } from "@/lib/cart-utils";
+import { sendGTMEvent } from "@next/third-parties/google";
 
 const defaultState = {
 	products: [],
@@ -152,6 +153,19 @@ async function addProductToCart(
 		products: [...get().products, { ...singleProduct }],
 	});
 	updateSubtotal();
+
+	sendGTMEvent({
+		event: "addToCart",
+		ecommerce: "BRL",
+		value: singleProduct.Price,
+		items: {
+			item_id: singleProduct.ProductId,
+			item_name: singleProduct.Name,
+			item_category: singleProduct.Categories,
+			price: singleProduct.Price,
+			quantity: 1,
+		},
+	});
 
 	toast.success(toastData.cart.success);
 	return { redirect: "/carrinho" };

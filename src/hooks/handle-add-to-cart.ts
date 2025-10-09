@@ -2,6 +2,7 @@ import { CartError } from "@/errors";
 import { handleCartError } from "@/lib/cart-utils";
 import { useCart } from "@/store/cart-store";
 import { useModal } from "@/store/modal-store";
+
 import { useRouter } from "next/navigation";
 import { useCallback, useState } from "react";
 
@@ -26,6 +27,7 @@ const useHandleAddToCart = ({ URLKey }: { URLKey: string }) => {
 
 		try {
 			const result = await addCartItem({ URLKey });
+
 			if (result?.redirect) router.push(result.redirect);
 		} catch (e) {
 			handleCartError(e);

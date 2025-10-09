@@ -3,6 +3,7 @@ import { ButtonLead } from "@/components/buttons/button-lead";
 import { ProductAbout } from "@/components/product/about/product-about";
 import { ProductCardFloating } from "@/components/product/card/product-card-floating";
 import { ProductHeader } from "@/components/product/header/product-header";
+import { GtmTrigger } from "@/components/special/gtm-trigger";
 import { TeacherCarousel } from "@/components/teacher/teacher-carousel";
 import { productsInfo } from "@/constants/common/commom-products-data";
 import { getSingleProductBySlug } from "@/services/service-products";
@@ -66,6 +67,19 @@ export default async function PageProduct({
 					</section>
 				</div>
 			</div>
+			<GtmTrigger
+				event={{
+					event: "productView",
+					ecommerce: {
+						items: {
+							item_id: product.ProductId,
+							item_name: product.Name,
+							item_category: product.Categories,
+							price: product.Price,
+						},
+					},
+				}}
+			/>
 		</div>
 	);
 }
