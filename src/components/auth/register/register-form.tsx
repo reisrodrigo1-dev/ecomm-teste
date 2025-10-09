@@ -32,7 +32,7 @@ import { toast } from "sonner";
 interface RegisterFormProps {}
 
 const RegisterForm = (props: RegisterFormProps) => {
-	const { push } = useRouter();
+	const { refresh } = useRouter();
 	const [step, setStep] = useState<1 | 2>(1);
 	const [isVerified, setIsVerified] = useState({
 		ok: false,
@@ -141,7 +141,8 @@ const RegisterForm = (props: RegisterFormProps) => {
 				password: data.Password,
 				redirect: false,
 			});
-			push("/");
+
+			refresh();
 		} catch (e) {
 			recaptchaRef.current?.reset();
 			toast.error("Erro inesperado. Tente novamente.");
