@@ -9,6 +9,7 @@ import { GoogleTagManager } from "@next/third-parties/google";
 import { Header } from "../components/header/header";
 import Head from "next/head";
 import { GTMBody, GTMHead } from "@/components/gtm";
+import { EventButton } from "@/components/special/event-button";
 
 const openSans = Inter({
 	weight: ["300", "400", "500", "600", "700", "800"],
@@ -107,6 +108,7 @@ export default function RootLayout({
 						<Header />
 						<main className="col relative min-h-screen flex-1 items-center">
 							{children}
+							<EventButton type="mobile" />
 							<ToggleSwitcher />
 						</main>
 						<Footer />

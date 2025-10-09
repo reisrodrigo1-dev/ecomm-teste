@@ -8,6 +8,10 @@ const nextConfig: NextConfig = {
 		remotePatterns: [
 			{
 				protocol: "https",
+				hostname: "*"
+			},
+			{
+				protocol: "https",
 				hostname: "**meucurso.com.br*",
 			},
 			{
