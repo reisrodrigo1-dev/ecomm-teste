@@ -25,7 +25,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
 				<div
 					className={cn(
 						"flex flex-wrap justify-center gap-5 md:justify-between",
-						data.length < 4 && "justify-start",
+						data.length < 4 && "justify-start md:justify-start",
 					)}
 				>
 					<Suspense fallback="carregando...">
