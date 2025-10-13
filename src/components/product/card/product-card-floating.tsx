@@ -28,7 +28,7 @@ const ProductCardFloating = ({ product }: ProductCardFloatingProps) => {
 					<Button
 						onClick={handleAddToCart}
 						disabled={isLoading}
-						className={`text-xl hover:${buttonColor} transition-all duration-200 hover:brightness-75 ${buttonColor}`}
+						className={`text-xl hover:${buttonColor} transition-all duration-200 hover:brightness-75 ${buttonColor} text-white`}
 					>
 						{!isLoading && buyButtonText}
 						{isLoading && <SpinnerGapIcon className="animate-spin" />}
@@ -39,7 +39,7 @@ const ProductCardFloating = ({ product }: ProductCardFloatingProps) => {
 			{product.Price > 0 && (
 				<div className="col gap-5">
 					<span>
-						de <s>{priceBr(product.Price)}</s> por{" "}
+						A partir de <s>{priceBr(product.Price)}</s> por{" "}
 						{priceBr(product.SpecialPrice)}
 					</span>
 					<h4 className="text-4xl ">
@@ -48,7 +48,7 @@ const ProductCardFloating = ({ product }: ProductCardFloatingProps) => {
 					<Button
 						onClick={handleAddToCart}
 						disabled={isLoading}
-						className={`text-xl hover:${buttonColor} transition-all duration-200 hover:brightness-75 ${buttonColor}`}
+						className={`text-xl hover:${buttonColor} transition-all duration-200 hover:brightness-75 ${buttonColor} text-white`}
 					>
 						{!isLoading && buyButtonText}
 						{isLoading && <SpinnerGapIcon className="animate-spin" />}

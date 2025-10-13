@@ -1,4 +1,11 @@
 import { toastData } from "@/constants/toast-data";
+import { CartError } from "@/errors";
+import {
+	calculateDiscount,
+	getEffectivePrice,
+	isProductAlreadyInCart,
+	processProduct,
+} from "@/lib/cart-utils";
 import { isPmg } from "@/lib/utils";
 import {
 	addCartItemService,
@@ -8,17 +15,10 @@ import {
 import { getSingleProductBySlug } from "@/services/service-products";
 import serviceSession from "@/services/service-session";
 import { useProductTree } from "@/store/product-tree-store";
-import { toast } from "sonner";
-import { create, type StoreApi } from "zustand";
-import { useCoupon } from "./coupon-store";
-import { CartError } from "@/errors";
-import {
-	calculateDiscount,
-	getEffectivePrice,
-	isProductAlreadyInCart,
-	processProduct,
-} from "@/lib/cart-utils";
 import { sendGTMEvent } from "@next/third-parties/google";
+import { toast } from "sonner";
+import { type StoreApi, create } from "zustand";
+import { useCoupon } from "./coupon-store";
 
 const defaultState = {
 	products: [],
@@ -88,7 +88,7 @@ const useCart = create<Cart>()((set, get) => ({
 		const { resetCart, updateSubtotal } = get();
 
 		try {
-			const session = serviceSession();
+			const session = await serviceSession();
 			if (!session) {
 				resetCart();
 				return;
@@ -103,11 +103,10 @@ const useCart = create<Cart>()((set, get) => ({
 				processProduct({ ...item, qty: 1 }),
 			);
 
-			updateSubtotal();
 			set({ orderId: fetchedProducts.OrderId, products: processedProducts });
+			updateSubtotal();
 		} catch (e) {
 			console.error("Erro ao buscar o carrinho:", e);
-			toast.error("Erro ao carregar o carrinho");
 		}
 	},
 
@@ -150,7 +149,7 @@ async function addProductToCart(
 
 	set({
 		orderId: data?.OrderId,
-		products: [...get().products, { ...singleProduct }],
+		products: [...get().products, { ...singleProduct, qty: 1 }],
 	});
 	updateSubtotal();
 

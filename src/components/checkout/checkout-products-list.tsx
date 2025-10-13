@@ -10,9 +10,11 @@ const CheckoutProductsList = (props: CheckoutProductsListProps) => {
 	const { products } = useCart();
 	const { resetCoupon, couponName } = useCoupon();
 
+	// biome-ignore lint/correctness/useExhaustiveDependencies: <Only run on mount>
 	useEffect(() => {
 		if (couponName) resetCoupon();
-	}, [couponName, resetCoupon]);
+	}, []);
+
 	return (
 		<div className="col gap-4 text-primary">
 			{products.map((product) => (

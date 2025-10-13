@@ -35,12 +35,10 @@ const PaymentCoupon = memo(() => {
 
 	const handleEvent = () =>
 		sendGTMEvent({
-			event: "purchase",
+			event: "beginCheckout",
 			ecommerce: {
-				transaction_id: transactionId,
-				affiliation: "MeuCurso Ecommerce",
+				currency: "BRL",
 				value: subtotal,
-				coupon: couponName ?? "",
 				items: products.map((item) => ({
 					item_id: item.ProductId,
 					item_name: item.Name,

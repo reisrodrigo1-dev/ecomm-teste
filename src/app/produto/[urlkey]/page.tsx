@@ -20,8 +20,8 @@ export async function generateMetadata({
 	const product = await getSingleProductBySlug(urlkey);
 
 	return {
-		title: product.MetaTitle,
-		description: product.MetaDescription,
+		title: product.MetaTitle ?? product.Name,
+		description: product.MetaDescription ?? product.Name,
 	};
 }
 
@@ -67,6 +67,7 @@ export default async function PageProduct({
 					</section>
 				</div>
 			</div>
+
 			<GtmTrigger
 				event={{
 					event: "productView",

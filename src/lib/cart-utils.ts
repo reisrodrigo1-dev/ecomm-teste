@@ -29,9 +29,8 @@ const calculateDiscount = ({
 	subtotal,
 }: CalculateDiscountInterface): number => {
 	if (!isPixSelected) return discountAmount;
-	const pixDiscount = (pixDiscountPercentage / 100) * subtotal;
+	// const pixDiscount = (pixDiscountPercentage / 100) * subtotal;
 
-	// return discountAmount + pixDiscount;
 	return discountAmount;
 };
 

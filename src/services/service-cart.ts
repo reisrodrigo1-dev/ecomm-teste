@@ -16,8 +16,12 @@ const deleteCartItem = async ({
 const addCartItemService = async (item: CartProductRequest) => {
 	const session = await serviceSession();
 
+	if (!session) {
+		throw new Error("Sessão expirada. Por favor, faça login novamente.");
+	}
+
 	return await api.post<Order>("/BIPEStore/AddToCart", {
-		CustomerId: session?.user.CustomerId,
+		CustomerId: session.user.CustomerId,
 		Children: [item],
 	});
 };
@@ -36,7 +40,10 @@ const fetchCartItems = async (): Promise<Order | undefined> => {
 		if (res.OrderId)
 			cookiesStore.set({ name: "order-id", value: res.OrderId.toString() });
 		return res;
-	} catch (e) {}
+	} catch (e) {
+		console.error("Error fetching cart items:", e);
+		return undefined;
+	}
 };
 
 const getInstallments = async ({

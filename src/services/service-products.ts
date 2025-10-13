@@ -27,8 +27,11 @@ const getSingleProductBySlug = cache(
 const getFavouriteProduct = async () => {
 	const session = await serviceSession();
 
+	if (!session)
+		throw new Error("Sessão expirada. Por favor, faça login novamente.");
+
 	return await api.get(
-		`/Products/Favourite?CustomerId=${session?.user.CustomerId}`,
+		`/Products/Favourite?CustomerId=${session.user.CustomerId}`,
 		{ auth: "session" },
 	);
 };

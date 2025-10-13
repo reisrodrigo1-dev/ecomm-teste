@@ -1,5 +1,5 @@
 interface Cart {
-	products: Product[];
+	products: CartProduct[];
 	subtotal: number;
 	total: number;
 	orderId: number | null;

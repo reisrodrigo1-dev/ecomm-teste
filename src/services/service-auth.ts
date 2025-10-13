@@ -17,6 +17,9 @@ const signInService = async (data: APISignInSchema) => {
 		},
 	});
 
+	if (!res.ok)
+		throw new Error(`A autenticação falhou: ${res.status} ${res.statusText}`);
+
 	return await res.json();
 };
 

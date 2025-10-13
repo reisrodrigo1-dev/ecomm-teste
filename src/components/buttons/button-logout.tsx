@@ -5,6 +5,7 @@ import { useCart } from "@/store/cart-store";
 import { SignOutIcon } from "@phosphor-icons/react/dist/ssr";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { toast } from "sonner";
 
 const ButtonLogout = () => {
 	const [isLoading, setIsLoading] = useState(false);
@@ -13,10 +14,15 @@ const ButtonLogout = () => {
 
 	const logoutHandle = async () => {
 		setIsLoading(true);
-		await logout();
-		resetCart();
-		refresh();
-		setIsLoading(false);
+		try {
+			await logout();
+			resetCart();
+			refresh();
+		} catch (e) {
+			if (e instanceof Error) toast.error(e.message);
+		} finally {
+			setIsLoading(false);
+		}
 	};
 
 	return (
