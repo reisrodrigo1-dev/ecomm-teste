@@ -14,20 +14,29 @@ import { useCart } from "@/store/cart-store";
 import { useCoupon } from "@/store/coupon-store";
 import { useSuccessCheckoutModal } from "@/store/success-payment-store";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { sendGTMEvent } from "@next/third-parties/google";
 import { BarcodeIcon, CreditCardIcon } from "@phosphor-icons/react/dist/ssr";
 import { useMutation } from "@tanstack/react-query";
-import { useEffect } from "react";
+import { useEffect, useId } from "react";
 
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 
 export default function CheckoutPage() {
-	const { orderId: OrderId, products, setLoadingPayment } = useCart();
+	const { orderId: OrderId, products, setLoadingPayment, subtotal } = useCart();
+
 	const {
 		couponName,
 		handlePixDiscount,
 		isPixSelected: pixState,
 	} = useCoupon();
+
+	const prevState = {
+		products,
+		subtotal,
+		couponName,
+	};
+	const transaction_id = useId();
 	const { handleIsModalOpen } = useSuccessCheckoutModal();
 
 	const { mutateAsync: handlePayment } = useMutation({
@@ -37,6 +46,25 @@ export default function CheckoutPage() {
 		},
 
 		onSuccess: ({ data, type }) => {
+			if (type === "card" || type === "free") {
+				sendGTMEvent({
+					event: "purchase",
+					ecommerce: {
+						transaction_id,
+						affiliation: "MeuCurso Ecommerce",
+						value: prevState.subtotal,
+						coupon: prevState.couponName,
+
+						items: prevState.products.map((item) => ({
+							item_id: item.ProductId,
+							item_name: item.Name,
+							item_category: item.Categories,
+							price: item.Price,
+							quantity: 1,
+						})),
+					},
+				});
+			}
 			if (!data) return;
 			setLoadingPayment();
 			return handleIsModalOpen({

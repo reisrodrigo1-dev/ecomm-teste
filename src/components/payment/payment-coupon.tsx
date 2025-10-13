@@ -11,13 +11,12 @@ import { sendGTMEvent } from "@next/third-parties/google";
 import { useMutation } from "@tanstack/react-query";
 import { useSession } from "next-auth/react";
 import { redirect, usePathname } from "next/navigation";
-import { memo, useId } from "react";
+import { memo } from "react";
 import { toast } from "sonner";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 
 const PaymentCoupon = memo(() => {
-	const transactionId = useId();
 	const path = usePathname();
 	const session = useSession();
 	const { products, orderId, subtotal } = useCart();
