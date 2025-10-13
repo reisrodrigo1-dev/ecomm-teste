@@ -9,7 +9,7 @@ const CourseAttributes = ({
 
 	return (
 		<div className="col gap-2 text-justify">
-			{attributes.map(
+			{attributes?.map(
 				(item: { [s: string]: string }, key: string) =>
 					Object.values(item)[0] && (
 						<div
