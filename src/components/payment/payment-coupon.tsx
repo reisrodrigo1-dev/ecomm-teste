@@ -1,21 +1,23 @@
 "use client";
 import { Spinner } from "@/components/special/spinner";
+import { TimerCoupon } from "@/components/timer/timer-coupon-display";
+import { FrontendType } from "@/constants/categories-data";
+import { checkoutFree } from "@/services/service-checkout";
 import { couponService } from "@/services/service-coupon";
 import { useCart } from "@/store/cart-store";
 import { useCoupon } from "@/store/coupon-store";
+import { useSuccessCheckoutModal } from "@/store/success-payment-store";
+import { sendGTMEvent } from "@next/third-parties/google";
 import { useMutation } from "@tanstack/react-query";
 import { useSession } from "next-auth/react";
 import { redirect, usePathname } from "next/navigation";
-import { memo } from "react";
+import { memo, useId } from "react";
 import { toast } from "sonner";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
-import { TimerCoupon } from "@/components/timer/timer-coupon-display";
-import { checkoutFree } from "@/services/service-checkout";
-import { useSuccessCheckoutModal } from "@/store/success-payment-store";
-import { FrontendType } from "@/constants/categories-data";
 
 const PaymentCoupon = memo(() => {
+	const transactionId = useId();
 	const path = usePathname();
 	const session = useSession();
 	const { products, orderId, subtotal } = useCart();
@@ -31,6 +33,24 @@ const PaymentCoupon = memo(() => {
 		pauseTimer,
 	} = useCoupon();
 
+	const handleEvent = () =>
+		sendGTMEvent({
+			event: "purchase",
+			ecommerce: {
+				transaction_id: transactionId,
+				affiliation: "MeuCurso Ecommerce",
+				value: subtotal,
+				coupon: couponName ?? "",
+				items: products.map((item) => ({
+					item_id: item.ProductId,
+					item_name: item.Name,
+					item_category: item.Categories,
+					item_price: item.Price,
+					quantity: 1,
+				})),
+			},
+		});
+
 	const handleStartTimer = () => {
 		if (isTimerRunning) {
 			restartTimer(1, resetCoupon); // 1 minuto, reseta cupom quando expira
@@ -44,7 +64,9 @@ const PaymentCoupon = memo(() => {
 		const frontendType =
 			products.length === 1 ? FrontendType.VEST : FrontendType.DEFAULT;
 		try {
+			handleEvent();
 			const data = await checkoutFree({ OrderId: orderId });
+
 			return handleIsModalOpen({
 				req: { ...data, frontendType: frontendType },
 				type: "free",
@@ -84,6 +106,7 @@ const PaymentCoupon = memo(() => {
 	const handleNextStep = () => {
 		if (products.length > 0) {
 			pauseTimer();
+			handleEvent();
 			return redirect("/pagamento");
 		}
 		if (session.status === "unauthenticated") {

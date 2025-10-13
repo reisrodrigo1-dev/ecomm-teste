@@ -130,7 +130,9 @@ export default function CheckoutPage() {
 					<div className="mt-20 w-max rounded-lg border border-red-500/60 bg-accent-primary/20 p-2 font-poppins">
 						<p>
 							Clique em{" "}
-							<i className="animate-pulse font-bold text-accent-primary">Finalizar Compra</i>{" "}
+							<i className="animate-pulse font-bold text-accent-primary">
+								Finalizar Compra
+							</i>{" "}
 							para gerar seu pedido e o código PIX
 						</p>
 					</div>

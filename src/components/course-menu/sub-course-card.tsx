@@ -1,9 +1,10 @@
+import { Button } from "@/components/ui/button";
 import {
 	HoverCard,
 	HoverCardContent,
 	HoverCardTrigger,
 } from "@/components/ui/hover-card";
-import { Button } from "@/components/ui/button";
+import { sendGTMEvent } from "@next/third-parties/google";
 import { CaretRightIcon } from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
 
@@ -18,12 +19,30 @@ const SubCourseCard = ({ item, index }: SubCourseCardProps) => {
 	const href =
 		index < qtyCoursesLinks ? `${item.URL}` : `/categorias/${item.UrlKey}`;
 
+	const childItems = item.ChildCategory;
+
+	const handleSendEvent = (data: Course["ChildCategory"]) => {
+		return sendGTMEvent({
+			level: "micro",
+			item_list_id: "pos_graduacao",
+			item_list_name: "Pós-Graduação",
+			items: data.map((item) => ({
+				item_id: item.id,
+				item_name: item.text,
+				item_category: item.CategoryProducts,
+			})),
+		});
+	};
+
 	return (
 		<HoverCard
 			openDelay={1}
 			closeDelay={0}
 		>
-			<HoverCardTrigger asChild>
+			<HoverCardTrigger
+				asChild
+				onPointerEnter={() => handleSendEvent(childItems)}
+			>
 				<Button
 					asChild
 					variant={"ghost"}
@@ -31,7 +50,7 @@ const SubCourseCard = ({ item, index }: SubCourseCardProps) => {
 				>
 					<Link href={href}>
 						<h4 className="text-start">{item.text}</h4>
-						{item.ChildCategory.length > 0 && <CaretRightIcon />}
+						{childItems.length > 0 && <CaretRightIcon />}
 					</Link>
 				</Button>
 			</HoverCardTrigger>
@@ -41,7 +60,7 @@ const SubCourseCard = ({ item, index }: SubCourseCardProps) => {
 				align="start"
 				className="flex w-max flex-col justify-center p-0"
 			>
-				{item.ChildCategory.map((product) => (
+				{childItems.map((product) => (
 					<Button
 						variant={"ghost"}
 						key={product.id}
