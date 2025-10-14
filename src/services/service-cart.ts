@@ -1,4 +1,5 @@
 "use server";
+import { API_URL } from "@/env";
 import { api } from "@/lib/api";
 import { getAddress } from "@/services/service-address";
 import serviceSession from "@/services/service-session";
@@ -20,10 +21,26 @@ const addCartItemService = async (item: CartProductRequest) => {
 		throw new Error("Sessão expirada. Por favor, faça login novamente.");
 	}
 
-	return await api.post<Order>("/BIPEStore/AddToCart", {
-		CustomerId: session.user.CustomerId,
-		Children: [item],
+	const res = await fetch(`${API_URL}/BIPEStore/AddToCart`, {
+		method: "POST",
+		body: JSON.stringify({
+			CustomerId: session.user.CustomerId,
+			Children: [item],
+		}),
+		headers: {
+			Authorization: `Bearer ${session.user.Token}`,
+			"Content-Type": "application/json",
+		},
 	});
+
+	if (!res.ok)
+		return {
+			ok: false,
+			message: `[${res.status}]: ${await res.text()}`,
+			data: null,
+		};
+
+	return { ok: true, message: null, data: await res.json() };
 };
 
 const fetchCartItems = async (): Promise<Order | undefined> => {

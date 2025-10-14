@@ -140,12 +140,20 @@ async function addProductToCart(
 	set: StoreApi<Cart>["setState"],
 	get: StoreApi<Cart>["getState"],
 ): Promise<{ redirect: string }> {
-	const data = await addCartItemService({
+	const res = await addCartItemService({
 		Qty: 1,
 		Children: singleProduct.Children ?? [],
 		Selected: true,
 		SKU: singleProduct.SKU,
 	});
+
+	if (!res.ok) {
+		toast.error(res.message);
+		// biome-ignore lint/style/noNonNullAssertion: <explanation>
+		throw new Error(res.message!);
+	}
+
+	const data = res.data;
 
 	set({
 		orderId: data?.OrderId,
