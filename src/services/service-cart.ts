@@ -1,4 +1,5 @@
 "use server";
+import { signOut } from "@/auth";
 import { API_URL } from "@/env";
 import { api } from "@/lib/api";
 import { getAddress } from "@/services/service-address";
@@ -33,12 +34,26 @@ const addCartItemService = async (item: CartProductRequest) => {
 		},
 	});
 
-	if (!res.ok)
+	if (!res.ok) {
+		let message: string;
+		switch (res.status) {
+			case 401:
+				message =
+					"[401]: Erro ao auntenticar a sessão. Por favor, faça login novamente.";
+				break;
+			default:
+				message = await res.text();
+				break;
+		}
+
+		await signOut({ redirect: false });
+
 		return {
 			ok: false,
-			message: `[${res.status}]: ${await res.text()}`,
+			message: `[${res.status}]: ${message}`,
 			data: null,
 		};
+	}
 
 	return { ok: true, message: null, data: await res.json() };
 };
