@@ -1,7 +1,8 @@
+import { auth } from "@/auth";
+import { Nav } from "@/components/nav";
 import NavbarWithScroll from "@/components/nav/nav-bar";
 import { headers } from "next/headers";
 import { NavMobile } from "../nav/nav-mobile";
-import { auth } from "@/auth";
 
 const Header = async () => {
 	const header = await headers();
@@ -15,12 +16,16 @@ const Header = async () => {
 	if (isMobile) {
 		return (
 			<header className="sticky top-0 z-30 flex bg-background px-6 py-2 shadow-md transition-colors duration-300">
-				<NavMobile session={session} />
+				<NavMobile />
 			</header>
 		);
 	}
 
-	return <NavbarWithScroll session={session} />;
+	return (
+		<NavbarWithScroll>
+			<Nav />
+		</NavbarWithScroll>
+	);
 };
 
 export { Header };

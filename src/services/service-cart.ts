@@ -1,8 +1,8 @@
 "use server";
-import { signOut } from "@/auth";
 import { API_URL } from "@/env";
 import { api } from "@/lib/api";
 import { getAddress } from "@/services/service-address";
+import { logout } from "@/services/service-auth";
 import serviceSession from "@/services/service-session";
 import { cookies } from "next/headers";
 
@@ -46,7 +46,7 @@ const addCartItemService = async (item: CartProductRequest) => {
 				break;
 		}
 
-		await signOut({ redirect: false });
+		await logout();
 
 		return {
 			ok: false,

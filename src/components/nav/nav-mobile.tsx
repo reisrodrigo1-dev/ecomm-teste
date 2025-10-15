@@ -1,10 +1,8 @@
-"use client";
 import { MobileCourseSheet } from "@/components/mobile/mobile-course-sheet";
 import { MobileSearchBar } from "@/components/mobile/mobile-search-bar";
 import { Logo } from "../../../public/logo";
-import type { Session } from "next-auth";
 
-const NavMobile = ({ session }: { session: Session | null }) => {
+const NavMobile = () => {
 	return (
 		<div className="relative flex w-full flex-row-reverse items-center justify-between">
 			<div className="relative">
