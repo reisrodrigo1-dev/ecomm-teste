@@ -4,7 +4,6 @@ import {
 	HoverCardContent,
 	HoverCardTrigger,
 } from "@/components/ui/hover-card";
-import { sendGTMEvent } from "@next/third-parties/google";
 import { CaretRightIcon } from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
 
@@ -21,18 +20,21 @@ const SubCourseCard = ({ item, index }: SubCourseCardProps) => {
 
 	const childItems = item.ChildCategory;
 
-	const handleSendEvent = (data: Course["ChildCategory"]) => {
-		return sendGTMEvent({
-			level: "micro",
-			item_list_id: "pos_graduacao",
-			item_list_name: "Pós-Graduação",
-			items: data.map((item) => ({
-				item_id: item.id,
-				item_name: item.text,
-				item_category: item.CategoryProducts,
-			})),
-		});
-	};
+	// const handleSendEvent = (data: Course["ChildCategory"]) => {
+	// 	return sendGTMEvent({
+	// 		event: "categoryView",
+	// 		ecommerce: {
+	// 			level: "micro",
+	// 			item_list_id: item.id,
+	// 			item_list_name: item.text,
+	// 			items: data.map((item) => ({
+	// 				item_id: item.id,
+	// 				item_name: item.text,
+	// 				item_category: item.CategoryProducts,
+	// 			})),
+	// 		},
+	// 	});
+	// };
 
 	return (
 		<HoverCard
@@ -41,7 +43,7 @@ const SubCourseCard = ({ item, index }: SubCourseCardProps) => {
 		>
 			<HoverCardTrigger
 				asChild
-				onPointerEnter={() => handleSendEvent(childItems)}
+				// onPointerEnter={() => handleSendEvent(childItems)}
 			>
 				<Button
 					asChild

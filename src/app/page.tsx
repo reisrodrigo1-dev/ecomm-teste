@@ -1,13 +1,13 @@
 import { BannerCarouselRender } from "@/components/banner/banner-carousel-render";
-import { BannerId } from "@/constants/banners-data";
 import { Blog } from "@/components/blog/blog";
-import { categoriesHome } from "@/constants/home/home-data";
-import { CategoryTabs } from "@/components/tabs/category-tabs";
-import { motivesToBuy } from "@/constants/motives-to-buy-data";
-import { MotivesToBuyCard } from "@/components/special/motives-to-buy-card";
 import { ProductCarouselRender } from "@/components/product/carousel/product-carousel-render";
-import type { Metadata } from "next";
 import { GtmTrigger } from "@/components/special/gtm-trigger";
+import { MotivesToBuyCard } from "@/components/special/motives-to-buy-card";
+import { CategoryTabs } from "@/components/tabs/category-tabs";
+import { BannerId } from "@/constants/banners-data";
+import { categoriesHome } from "@/constants/home/home-data";
+import { motivesToBuy } from "@/constants/motives-to-buy-data";
+import type { Metadata } from "next";
 
 export const metadata: Metadata = {
 	title: "Início",
@@ -52,9 +52,7 @@ export default async function Home() {
 			<GtmTrigger
 				event={{
 					event: "homeView",
-					ecommerce: {
-						page_type: "home",
-					},
+					ecommerce: { page_type: "home" },
 				}}
 			/>
 		</div>
