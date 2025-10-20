@@ -2404,35 +2404,6 @@ export default function EspelhoPage() {
 						})}
 					</div>
 				</div>
-				{/* Informações Adicionais */}
-				<div className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-xl p-8 text-center">
-					<h2 className="text-2xl font-semibold mb-4">
-						🎓 Dicas para a 2ª Fase
-					</h2>
-					<div className="grid md:grid-cols-3 gap-6 mt-6">
-						<div>
-							<h3 className="font-medium mb-2">📝 Estrutura da Resposta</h3>
-							<p className="text-sm opacity-90">
-								Organize suas respostas de forma clara, com introdução,
-								desenvolvimento e conclusão
-							</p>
-						</div>
-						<div>
-							<h3 className="font-medium mb-2">⚖️ Fundamentação Legal</h3>
-							<p className="text-sm opacity-90">
-								Cite artigos de lei, jurisprudência e doutrina relevantes para
-								embasar seus argumentos
-							</p>
-						</div>
-						<div>
-							<h3 className="font-medium mb-2">⏰ Gestão do Tempo</h3>
-							<p className="text-sm opacity-90">
-								Distribua o tempo adequadamente entre as questões, priorizando
-								qualidade sobre quantidade
-							</p>
-						</div>
-					</div>
-				</div>
 			</div>
 		</div>
 	);
