@@ -40,6 +40,7 @@ jobs:
             NEXT_PUBLIC_NEXTAUTH_URL=${{ vars.NEXT_PUBLIC_NEXTAUTH_URL }}
             NEXT_PUBLIC_CAPTCHA_KEY=${{ vars.NEXT_PUBLIC_CAPTCHA_KEY }}
             PORT=${{vars.PORT}}
+            OPENAI_API_KEY=${{ secrets.OPENAI_API_KEY }}
           secrets: |
             "github_token=${{ secrets.GITHUB_TOKEN }}"
 
@@ -77,5 +78,6 @@ jobs:
               -e NEXT_PUBLIC_NEXTAUTH_URL=${{ vars.NEXT_PUBLIC_NEXTAUTH_URL }} \
               -e NEXT_PUBLIC_CAPTCHA_KEY=${{ vars.NEXT_PUBLIC_CAPTCHA_KEY }} \
               -e DATABASE_URL='${{ secrets.DATABASE_URL }}' \
+              -e OPENAI_API_KEY='${{ secrets.OPENAI_API_KEY }}' \
               --restart unless-stopped \
               ${{ secrets.DOCKERHUB_USERNAME }}/${{ vars.CONTAINER_NAME }}:latest
