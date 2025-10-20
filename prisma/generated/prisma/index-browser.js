@@ -123,7 +123,6 @@ exports.Prisma.TransactionIsolationLevel = makeStrictEnum({
 exports.Prisma.StripeScalarFieldEnum = {
   id: 'id',
   link: 'link',
-  image: 'image',
   campaingName: 'campaingName',
   createdBy: 'createdBy',
   createdAt: 'createdAt'

@@ -9,8 +9,8 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import {
-	stripeValidation,
 	type StripeValidation,
+	stripeValidation,
 } from "@/lib/validation/stripe-validation";
 import { insertStripe } from "@/services/service-insert-stripe";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -18,19 +18,14 @@ import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 
 interface BannerStripeFormProps {
-	image?: string;
 	link?: string;
 	campaingName?: string;
 }
 
-const BannerStripeForm = ({
-	image,
-	link,
-	campaingName,
-}: BannerStripeFormProps) => {
+const BannerStripeForm = ({ link, campaingName }: BannerStripeFormProps) => {
 	const form = useForm<StripeValidation>({
 		resolver: zodResolver(stripeValidation),
-		defaultValues: { campaingName: "", image: "", link: "" },
+		defaultValues: { campaingName: "", link: "" },
 	});
 
 	const submit = async (data: StripeValidation) => {
@@ -50,26 +45,6 @@ const BannerStripeForm = ({
 				id="stripe-banner-modal"
 				onSubmit={form.handleSubmit(submit)}
 			>
-				<FormField
-					control={form.control}
-					name="image"
-					render={({ field }) => (
-						<FormItem>
-							<FormLabel className="font-light text-lg">
-								Url da Imagem
-							</FormLabel>
-							<FormControl>
-								<Input
-									className="placeholder:font-extralight placeholder:text-neutral-400/70"
-									autoComplete="off"
-									placeholder={image ?? "https://example.com/img.png"}
-									{...field}
-								/>
-							</FormControl>
-							<FormMessage />
-						</FormItem>
-					)}
-				/>
 				<FormField
 					control={form.control}
 					name="link"

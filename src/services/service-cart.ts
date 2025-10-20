@@ -39,7 +39,7 @@ const addCartItemService = async (item: CartProductRequest) => {
 		switch (res.status) {
 			case 401:
 				message =
-					"[401]: Erro ao auntenticar a sessão. Por favor, faça login novamente.";
+					"[401]: Erro ao autenticar a sessão. Por favor, faça login novamente.";
 				break;
 			default:
 				message = await res.text();

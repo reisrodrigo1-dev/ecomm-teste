@@ -1072,7 +1072,6 @@ export namespace Prisma {
   export type StripeMinAggregateOutputType = {
     id: string | null
     link: string | null
-    image: string | null
     campaingName: string | null
     createdBy: string | null
     createdAt: Date | null
@@ -1081,7 +1080,6 @@ export namespace Prisma {
   export type StripeMaxAggregateOutputType = {
     id: string | null
     link: string | null
-    image: string | null
     campaingName: string | null
     createdBy: string | null
     createdAt: Date | null
@@ -1090,7 +1088,6 @@ export namespace Prisma {
   export type StripeCountAggregateOutputType = {
     id: number
     link: number
-    image: number
     campaingName: number
     createdBy: number
     createdAt: number
@@ -1101,7 +1098,6 @@ export namespace Prisma {
   export type StripeMinAggregateInputType = {
     id?: true
     link?: true
-    image?: true
     campaingName?: true
     createdBy?: true
     createdAt?: true
@@ -1110,7 +1106,6 @@ export namespace Prisma {
   export type StripeMaxAggregateInputType = {
     id?: true
     link?: true
-    image?: true
     campaingName?: true
     createdBy?: true
     createdAt?: true
@@ -1119,7 +1114,6 @@ export namespace Prisma {
   export type StripeCountAggregateInputType = {
     id?: true
     link?: true
-    image?: true
     campaingName?: true
     createdBy?: true
     createdAt?: true
@@ -1201,7 +1195,6 @@ export namespace Prisma {
   export type StripeGroupByOutputType = {
     id: string
     link: string
-    image: string
     campaingName: string
     createdBy: string
     createdAt: Date
@@ -1227,7 +1220,6 @@ export namespace Prisma {
   export type StripeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     link?: boolean
-    image?: boolean
     campaingName?: boolean
     createdBy?: boolean
     createdAt?: boolean
@@ -1236,7 +1228,6 @@ export namespace Prisma {
   export type StripeSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     link?: boolean
-    image?: boolean
     campaingName?: boolean
     createdBy?: boolean
     createdAt?: boolean
@@ -1245,7 +1236,6 @@ export namespace Prisma {
   export type StripeSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     link?: boolean
-    image?: boolean
     campaingName?: boolean
     createdBy?: boolean
     createdAt?: boolean
@@ -1254,13 +1244,12 @@ export namespace Prisma {
   export type StripeSelectScalar = {
     id?: boolean
     link?: boolean
-    image?: boolean
     campaingName?: boolean
     createdBy?: boolean
     createdAt?: boolean
   }
 
-  export type StripeOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "link" | "image" | "campaingName" | "createdBy" | "createdAt", ExtArgs["result"]["stripe"]>
+  export type StripeOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "link" | "campaingName" | "createdBy" | "createdAt", ExtArgs["result"]["stripe"]>
 
   export type $StripePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Stripe"
@@ -1268,7 +1257,6 @@ export namespace Prisma {
     scalars: $Extensions.GetPayloadResult<{
       id: string
       link: string
-      image: string
       campaingName: string
       createdBy: string
       createdAt: Date
@@ -1697,7 +1685,6 @@ export namespace Prisma {
   interface StripeFieldRefs {
     readonly id: FieldRef<"Stripe", 'String'>
     readonly link: FieldRef<"Stripe", 'String'>
-    readonly image: FieldRef<"Stripe", 'String'>
     readonly campaingName: FieldRef<"Stripe", 'String'>
     readonly createdBy: FieldRef<"Stripe", 'String'>
     readonly createdAt: FieldRef<"Stripe", 'DateTime'>
@@ -4035,7 +4022,6 @@ export namespace Prisma {
   export const StripeScalarFieldEnum: {
     id: 'id',
     link: 'link',
-    image: 'image',
     campaingName: 'campaingName',
     createdBy: 'createdBy',
     createdAt: 'createdAt'
@@ -4157,7 +4143,6 @@ export namespace Prisma {
     NOT?: StripeWhereInput | StripeWhereInput[]
     id?: StringFilter<"Stripe"> | string
     link?: StringFilter<"Stripe"> | string
-    image?: StringFilter<"Stripe"> | string
     campaingName?: StringFilter<"Stripe"> | string
     createdBy?: StringFilter<"Stripe"> | string
     createdAt?: DateTimeFilter<"Stripe"> | Date | string
@@ -4166,7 +4151,6 @@ export namespace Prisma {
   export type StripeOrderByWithRelationInput = {
     id?: SortOrder
     link?: SortOrder
-    image?: SortOrder
     campaingName?: SortOrder
     createdBy?: SortOrder
     createdAt?: SortOrder
@@ -4178,7 +4162,6 @@ export namespace Prisma {
     OR?: StripeWhereInput[]
     NOT?: StripeWhereInput | StripeWhereInput[]
     link?: StringFilter<"Stripe"> | string
-    image?: StringFilter<"Stripe"> | string
     campaingName?: StringFilter<"Stripe"> | string
     createdBy?: StringFilter<"Stripe"> | string
     createdAt?: DateTimeFilter<"Stripe"> | Date | string
@@ -4187,7 +4170,6 @@ export namespace Prisma {
   export type StripeOrderByWithAggregationInput = {
     id?: SortOrder
     link?: SortOrder
-    image?: SortOrder
     campaingName?: SortOrder
     createdBy?: SortOrder
     createdAt?: SortOrder
@@ -4202,7 +4184,6 @@ export namespace Prisma {
     NOT?: StripeScalarWhereWithAggregatesInput | StripeScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"Stripe"> | string
     link?: StringWithAggregatesFilter<"Stripe"> | string
-    image?: StringWithAggregatesFilter<"Stripe"> | string
     campaingName?: StringWithAggregatesFilter<"Stripe"> | string
     createdBy?: StringWithAggregatesFilter<"Stripe"> | string
     createdAt?: DateTimeWithAggregatesFilter<"Stripe"> | Date | string
@@ -4300,7 +4281,6 @@ export namespace Prisma {
   export type StripeCreateInput = {
     id?: string
     link: string
-    image: string
     campaingName: string
     createdBy: string
     createdAt?: Date | string
@@ -4309,7 +4289,6 @@ export namespace Prisma {
   export type StripeUncheckedCreateInput = {
     id?: string
     link: string
-    image: string
     campaingName: string
     createdBy: string
     createdAt?: Date | string
@@ -4318,7 +4297,6 @@ export namespace Prisma {
   export type StripeUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     link?: StringFieldUpdateOperationsInput | string
-    image?: StringFieldUpdateOperationsInput | string
     campaingName?: StringFieldUpdateOperationsInput | string
     createdBy?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -4327,7 +4305,6 @@ export namespace Prisma {
   export type StripeUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     link?: StringFieldUpdateOperationsInput | string
-    image?: StringFieldUpdateOperationsInput | string
     campaingName?: StringFieldUpdateOperationsInput | string
     createdBy?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -4336,7 +4313,6 @@ export namespace Prisma {
   export type StripeCreateManyInput = {
     id?: string
     link: string
-    image: string
     campaingName: string
     createdBy: string
     createdAt?: Date | string
@@ -4345,7 +4321,6 @@ export namespace Prisma {
   export type StripeUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
     link?: StringFieldUpdateOperationsInput | string
-    image?: StringFieldUpdateOperationsInput | string
     campaingName?: StringFieldUpdateOperationsInput | string
     createdBy?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -4354,7 +4329,6 @@ export namespace Prisma {
   export type StripeUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
     link?: StringFieldUpdateOperationsInput | string
-    image?: StringFieldUpdateOperationsInput | string
     campaingName?: StringFieldUpdateOperationsInput | string
     createdBy?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -4480,7 +4454,6 @@ export namespace Prisma {
   export type StripeCountOrderByAggregateInput = {
     id?: SortOrder
     link?: SortOrder
-    image?: SortOrder
     campaingName?: SortOrder
     createdBy?: SortOrder
     createdAt?: SortOrder
@@ -4489,7 +4462,6 @@ export namespace Prisma {
   export type StripeMaxOrderByAggregateInput = {
     id?: SortOrder
     link?: SortOrder
-    image?: SortOrder
     campaingName?: SortOrder
     createdBy?: SortOrder
     createdAt?: SortOrder
@@ -4498,7 +4470,6 @@ export namespace Prisma {
   export type StripeMinOrderByAggregateInput = {
     id?: SortOrder
     link?: SortOrder
-    image?: SortOrder
     campaingName?: SortOrder
     createdBy?: SortOrder
     createdAt?: SortOrder
