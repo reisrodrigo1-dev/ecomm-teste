@@ -16,10 +16,7 @@ export const metadata: Metadata = {
 export default async function Home() {
 	return (
 		<div className="col w-full items-center justify-center">
-			<BannerCarouselRender
-				stripe
-				id={BannerId.HOME}
-			/>
+			<BannerCarouselRender id={BannerId.HOME} />
 
 			<div className="contain col items-center justify-center gap-10 py-10">
 				<CategoryTabs
