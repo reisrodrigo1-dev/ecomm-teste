@@ -51,15 +51,14 @@ export default function CheckoutPage() {
 					event: "purchase",
 					ecommerce: {
 						transaction_id,
-						affiliation: "MeuCurso Ecommerce",
+						currency: "BRL",
 						value: prevState.subtotal,
 						coupon: prevState.couponName,
 
 						items: prevState.products.map((item) => ({
 							item_id: item.ProductId,
 							item_name: item.Name,
-							item_category: item.Categories,
-							price: item.Price,
+							price: item.SpecialPrice,
 							quantity: 1,
 						})),
 					},

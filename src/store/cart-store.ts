@@ -162,15 +162,19 @@ async function addProductToCart(
 	updateSubtotal();
 
 	sendGTMEvent({
-		event: "addToCart",
-		ecommerce: "BRL",
-		value: singleProduct.Price,
-		items: {
-			item_id: singleProduct.ProductId,
-			item_name: singleProduct.Name,
-			item_category: singleProduct.Categories,
-			price: singleProduct.Price,
-			quantity: 1,
+		event: "add_to_car",
+		ecommerce: {
+			currency: "BRL",
+			value: singleProduct.SpecialPrice,
+			items: [
+				{
+					item_id: singleProduct.ProductId,
+					item_name: singleProduct.Name,
+					item_category: singleProduct.Categories,
+					price: singleProduct.SpecialPrice,
+					quantity: 1,
+				},
+			],
 		},
 	});
 

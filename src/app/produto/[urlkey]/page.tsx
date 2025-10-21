@@ -70,14 +70,19 @@ export default async function PageProduct({
 
 			<GtmTrigger
 				event={{
-					event: "productView",
+					event: "view_item",
 					ecommerce: {
-						items: {
-							item_id: product.ProductId,
-							item_name: product.Name,
-							item_category: product.Categories,
-							price: product.Price,
-						},
+						currency: "BRL",
+						value: product.SpecialPrice,
+						items: [
+							{
+								item_id: product.ProductId,
+								item_name: product.Name,
+								item_category: product.Categories,
+								price: product.SpecialPrice,
+								quantity: 1,
+							},
+						],
 					},
 				}}
 			/>
