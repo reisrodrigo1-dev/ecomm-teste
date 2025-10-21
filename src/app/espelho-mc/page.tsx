@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 
 import React, { useState, useEffect } from "react";
+
 const espelhoPenal = {
 	pecaPraticoProfissional: {
 		titulo: "PEÇA PRÁTICO-PROFISSIONAL",
@@ -23,75 +24,111 @@ const espelhoPenal = {
 		itens: [
 			{
 				id: "enderecamento1",
-				desc: "Endereçamento: Juizado Especial Criminal",
+				desc: "Endereçamento: Juizado Especial Criminal da Comarca de Flores/CB",
 				opcoes: [0.0, 0.1],
 			},
 			{
 				id: "fundamento",
-				desc: "Fundamento legal: Art. 82 da Lei nº 9.099/1995",
+				desc: "Fundamento legal: Art. 82 da Lei 9.099/95",
 				opcoes: [0.0, 0.1],
 			},
 			{
 				id: "tempestividade",
-				desc: "Tempestividade: Prazo de 10 dias",
-				opcoes: [0.0, 0.1, 0.2],
+				desc: "Tempestividade: 10 dias",
+				opcoes: [0.0, 0.1],
+			},
+			{
+				id: "art82_par1",
+				desc: "Art. 82,§1º, Lei 9.099/95",
+				opcoes: [0.0, 0.1],
 			},
 			{
 				id: "enderecamento2",
-				desc: "Endereçamento: Turma Recursal",
+				desc: "Endereçamento: Turma Recursal do Estado de Campo Belo",
 				opcoes: [0.0, 0.1],
 			},
 			{
-				id: "preliminar",
-				desc: "Preliminar de perempção",
-				opcoes: [0.0, 0.2, 0.3, 0.35, 0.45, 0.55, 0.65],
+				id: "preliminar_extincao",
+				desc: "Preliminar: Extinção da punibilidade",
+				opcoes: [0.0, 0.3],
+			},
+			{ id: "preliminar_art107", desc: "Art. 107, IV, CP", opcoes: [0.0, 0.1] },
+			{
+				id: "preliminar_perempcao",
+				desc: "Ante a ocorrência da perempção",
+				opcoes: [0.0, 0.4],
 			},
 			{
-				id: "extincao",
-				desc: "Requerimento de extinção da punibilidade",
-				opcoes: [0.0, 0.1, 0.2],
+				id: "preliminar_ausencia",
+				desc: "Em razão da ausência de requerimento de condenação por ocasião das alegações finais formuladas pela acusação",
+				opcoes: [0.0, 0.3],
+			},
+			{ id: "preliminar_art60", desc: "art. 60, III, CPP", opcoes: [0.0, 0.1] },
+			{
+				id: "merito_absolvicao",
+				desc: "Mérito: Absolvição por atipicidade",
+				opcoes: [0.0, 0.3],
+			},
+			{ id: "merito_art386", desc: "art. 386, III, CPP", opcoes: [0.0, 0.1] },
+			{
+				id: "merito_erro_tipo",
+				desc: "Diante da ocorrência de erro de tipo permissivo OU estado de necessidade putativo OU descriminante putativa, pois Aluisio confundiu a peça decorativa com um jacaré real, e, pensando estar em risco, tratou de golpear o suposto animal.",
+				opcoes: [0.0, 0.4],
+			},
+			{ id: "merito_art20", desc: "art. 20, §1º, CP", opcoes: [0.0, 0.1] },
+			{
+				id: "merito_erro_vencivel",
+				desc: "Ainda que se cogitasse de erro vencível, a ocorrência do erro afasta o dolo e não existe o tipo penal de dano culposo",
+				opcoes: [0.0, 0.3],
+			},
+			{ id: "merito_art18", desc: "art. 18, CP", opcoes: [0.0, 0.1] },
+			{
+				id: "subsidiario_reincidencia",
+				desc: "Subsidiariamente, afastamento da reincidência, pois crimes militares próprios não induzem reincidência.",
+				opcoes: [0.0, 0.4],
 			},
 			{
-				id: "erro_tipo",
-				desc: "Erro de tipo permissivo / Descriminante putativa",
-				opcoes: [0.0, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7],
-			},
-			{
-				id: "erro_dolo",
-				desc: "Erro afasta o dolo - Crime de dano culposo",
-				opcoes: [0.0, 0.3, 0.4],
-			},
-			{
-				id: "absolvicao",
-				desc: "Pedido de absolvição por atipicidade",
-				opcoes: [0.0, 0.3, 0.4],
-			},
-			{
-				id: "agravante",
-				desc: "Afastamento da agravante da reincidência",
-				opcoes: [0.0, 0.2, 0.3, 0.35, 0.45, 0.55, 0.65],
-			},
-			{
-				id: "regime",
-				desc: "Fixação do regime inicial aberto",
-				opcoes: [0.0, 0.25, 0.35],
-			},
-			{
-				id: "substituicao",
-				desc: "Substituição da pena / Aplicação de multa",
-				opcoes: [0.0, 0.2, 0.3, 0.35, 0.45, 0.55, 0.65],
-			},
-			{
-				id: "recurso",
-				desc: "Conhecimento e provimento do recurso",
-				opcoes: [0.0, 0.1, 0.2, 0.3],
-			},
-			{ id: "data", desc: "Data: 15 de outubro de 2025", opcoes: [0.0, 0.1] },
-			{
-				id: "local_data",
-				desc: "Local, data, advogado, OAB",
+				id: "subsidiario_art64",
+				desc: "Art. 64, inciso II, do CP",
 				opcoes: [0.0, 0.1],
 			},
+			{
+				id: "subsidiario_regime",
+				desc: "Fixação de regime inicial aberto",
+				opcoes: [0.0, 0.2],
+			},
+			{
+				id: "subsidiario_art33",
+				desc: "art. 33, §2º, alínea c, CP",
+				opcoes: [0.0, 0.1],
+			},
+			{
+				id: "subsidiario_restritiva",
+				desc: "Substituição da pena privativa de liberdade por uma pena restritiva de direitos",
+				opcoes: [0.0, 0.2],
+			},
+			{
+				id: "subsidiario_art44",
+				desc: "art. 44, incisos I, II, III, e §2º, § 3º do CP",
+				opcoes: [0.0, 0.1],
+			},
+			{
+				id: "subsidiario_multa",
+				desc: "Substituição da pena privativa de liberdade por pena isolada de multa",
+				opcoes: [0.0, 0.2],
+			},
+			{
+				id: "subsidiario_art60_163",
+				desc: "Art. 60, §2º, do CP OU art. 163, CP",
+				opcoes: [0.0, 0.1],
+			},
+			{
+				id: "pedidos",
+				desc: "Conhecimento (0,10) e provimento do recurso (0,30)",
+				opcoes: [0.0, 0.1, 0.3, 0.4],
+			},
+			{ id: "prazo", desc: "Prazo: 15 de outubro de 2025", opcoes: [0.0, 0.1] },
+			{ id: "local_data", desc: "Local, data, nome e OAB", opcoes: [0.0, 0.1] },
 		],
 	},
 	questoes: [
@@ -101,13 +138,19 @@ const espelhoPenal = {
 			itens: [
 				{
 					id: "q1a",
-					desc: "A. A tese e o princípio da consunção OU da absorção (0,25) pois quando o falso se exaure no estelionato, sem mais potencialidade lesiva, é por este absorvido, havendo apenas o delito de estelionato (0,30) - Súmula 17 STJ",
+					desc: "A. A tese e o princípio da consunção OU da absorção (0,25) pois quando o falso se exaure no estelionato, sem mais potencialidade lesiva, é por este absorvido, havendo apenas o delito de estelionato (0,30)",
 					opcoes: [0.0, 0.25, 0.3, 0.55],
 				},
+				{ id: "q1a_art", desc: "Súmula 17 STJ", opcoes: [0.0, 0.1] },
 				{
 					id: "q1b",
-					desc: "B. Não, pois a prestação de serviços à comunidade deve ser por período correspondente à pena mínima reduzida de um a dois terços (0,50) - Art. 28-A, inciso III, do CPP",
-					opcoes: [0.0, 0.1, 0.5, 0.7],
+					desc: "B. Não, pois a prestação de serviços à comunidade deve ser por período correspondente à pena mínima reduzida de um a dois terços (0,50)",
+					opcoes: [0.0, 0.5],
+				},
+				{
+					id: "q1b_art",
+					desc: "Art. 28-A, inciso III, do CPP",
+					opcoes: [0.0, 0.1],
 				},
 			],
 		},
@@ -117,13 +160,24 @@ const espelhoPenal = {
 			itens: [
 				{
 					id: "q2a",
-					desc: "A. De acordo com a teoria da atividade, considera-se praticado o delito no momento da ação ou omissão (0,25), daí porque Manoela, por ser menor de 18 anos à data dos fatos, é inimputável (0,20) - art. 49, CP",
+					desc: "A. De acordo com a teoria da atividade, considera-se praticado o delito no momento da ação ou omissão (0,25), daí porque Manoela, por ser menor de 18 anos à data dos fatos, é inimputável (0,20)",
 					opcoes: [0.0, 0.2, 0.25, 0.45],
+				},
+				{ id: "q2a_art1", desc: "art. 49, CP", opcoes: [0.0, 0.1] },
+				{
+					id: "q2a_art2",
+					desc: "art. 27, CP OU art. 228, CRFB/88",
+					opcoes: [0.0, 0.1],
 				},
 				{
 					id: "q2b",
-					desc: "B. Não, pois a citação por edital somente é cabível quando o réu estiver em lugar incerto e não sabido (0,50) - art. 361, CPP OU art. 564, III, alínea e, CPP",
-					opcoes: [0.0, 0.1, 0.5, 0.8],
+					desc: "B. Não, pois a citação por edital somente é cabível quando o réu estiver em lugar incerto e não sabido (0,50)",
+					opcoes: [0.0, 0.5],
+				},
+				{
+					id: "q2b_art",
+					desc: "art. 361, CPP OU art. 564, III, alínea e, CPP",
+					opcoes: [0.0, 0.1],
 				},
 			],
 		},
@@ -133,13 +187,23 @@ const espelhoPenal = {
 			itens: [
 				{
 					id: "q3a",
-					desc: "A. Em relação à extinção da punibilidade, deve-se observar que, diante do princípio da indivisibilidade da ação penal privada (0,25), a renúncia ao direito de queixa em favor de um dos querelados a todos aproveita (0,30) - art. 49 CPP OU art. 107, V, CP",
+					desc: "A. Em relação à extinção da punibilidade, deve-se observar que, diante do princípio da indivisibilidade da ação penal privada (0,25), a renúncia ao direito de queixa em favor de um dos querelados a todos aproveita (0,30)",
 					opcoes: [0.0, 0.25, 0.3, 0.55],
 				},
 				{
+					id: "q3a_art",
+					desc: "art. 49 CPP OU art. 107, V, CP",
+					opcoes: [0.0, 0.1],
+				},
+				{
 					id: "q3b",
-					desc: "B. Atipicidade da conduta (0,20), diante da previsão contratual de autotutela, não se verificando o elementar de arbitrariedade na conduta de Karina e Daniel (0,30) OU Excludente de ilicitude (0,20), diante do exercício regular do direito de Karina e Daniel (0,30) - art. 345, CP OU art. 23, III, 2ª parte, CP",
-					opcoes: [0.0, 0.1, 0.5, 0.7],
+					desc: "B. Atipicidade da conduta (0,20), diante da previsão contratual de autotutela, não se verificando o elementar de arbitrariedade na conduta de Karina e Daniel (0,30) OU Excludente de ilicitude (0,20), diante do exercício regular do direito de Karina e Daniel (0,30)",
+					opcoes: [0.0, 0.5],
+				},
+				{
+					id: "q3b_art",
+					desc: "art. 345, CP OU art. 23, III, 2ª parte, CP",
+					opcoes: [0.0, 0.1],
 				},
 			],
 		},
@@ -149,14 +213,16 @@ const espelhoPenal = {
 			itens: [
 				{
 					id: "q4a",
-					desc: "A. A excludente de culpabilidade (0,25) em razão da coação moral irresistível, pois não é razoável exigir de Vitor conduta diversa (0,30) - art. 22, CP",
+					desc: "A. A excludente de culpabilidade (0,25) em razão da coação moral irresistível, pois não é razoável exigir de Vitor conduta diversa (0,30)",
 					opcoes: [0.0, 0.25, 0.3, 0.55],
 				},
+				{ id: "q4a_art", desc: "art. 22, CP", opcoes: [0.0, 0.1] },
 				{
 					id: "q4b",
-					desc: "B. Incidente de falsidade documental (0,50) - art. 145, CPP",
-					opcoes: [0.0, 0.1, 0.5, 0.7],
+					desc: "B. Incidente de falsidade documental (0,50)",
+					opcoes: [0.0, 0.5],
 				},
+				{ id: "q4b_art", desc: "art. 145, CPP", opcoes: [0.0, 0.1] },
 			],
 		},
 	],
@@ -169,43 +235,43 @@ const espelhoConstitucional = {
 		itens: [
 			{
 				id: "enderecamento_const",
-				desc: "Endereçamento: A petição deve ser endereçada ao Juízo Cível da Comarca Alfa (ou da Comarca Alfa) ou ao Juízo de Fazenda Pública da Comarca Alfa (ou da Comarca Alfa)",
+				desc: "A petição deve ser endereçada ao Juízo Cível da Comarca X (ou da Comarca Alfa) ou ao Juízo de Fazenda Pública da Comarca X (ou da Comarca Alfa)",
 				opcoes: [0.0, 0.1],
 			},
 			{ id: "demandante", desc: "Demandante: Maria", opcoes: [0.0, 0.1] },
 			{
 				id: "demandados",
-				desc: "Demandados: João (0,10), sociedade empresarial Delta (0,10) e Município Alfa",
+				desc: "Demandados: João (0,10), sociedade empresária Delta (0,10) e Município Alfa (0,10)",
 				opcoes: [0.0, 0.1, 0.2, 0.3],
 			},
 			{
 				id: "leg_ativa",
-				desc: "Legitimidade Ativa: Maria decorre do fato de ser cidadã (0,10), qualidade intrínseca à sua condição de eleitora (0,10)",
+				desc: "de Maria decorre do fato de ser cidadã (0,10), qualidade intrínseca à sua condição de eleitora (0,10)",
 				opcoes: [0.0, 0.1, 0.2],
 			},
 			{
 				id: "leg_ativa_art",
-				desc: "conforme dispõe o Art. 5º, inciso LXXIII, da CRFB/88 ou o Art. 1º, caput, da Lei n.º 4.717/65 (0,10)",
+				desc: "conforme dispõe o Art. 5º, inciso LXXIII, da CRFB/88 ou o Art. 1º, caput, da Lei nº 4.717/65 (0,10)",
 				opcoes: [0.0, 0.1],
 			},
 			{
 				id: "leg_passiva_joao",
-				desc: "Legitimidade Passiva: João deve ser o responsável pela confecção do edital de licitação, ainda na assinatura o contrato administrativo",
+				desc: "de João decorre do fato de ser o responsável pela confecção do edital de licitação, e ainda irá assinar o contrato administrativo",
 				opcoes: [0.0, 0.1],
 			},
 			{
 				id: "leg_passiva_joao_art",
-				desc: "nos termos do Art. 6º, caput, da Lei n.º 4.717/65",
+				desc: "nos termos da Art. 6º, caput, da Lei nº 4.717/65",
 				opcoes: [0.0, 0.1],
 			},
 			{
 				id: "leg_passiva_delta",
-				desc: "da sociedade empresarial Delta será beneficiada pelos atos praticados por seus representantes",
+				desc: "da sociedade empresária Delta será beneficiada pelos atos praticados por João",
 				opcoes: [0.0, 0.1],
 			},
 			{
 				id: "leg_passiva_delta_art",
-				desc: "nos termos do Art. 6º, caput, da Lei n.º 4.717/65",
+				desc: "nos termos da Art. 6º, caput, da Lei nº 4.717/65",
 				opcoes: [0.0, 0.1],
 			},
 			{
@@ -215,12 +281,12 @@ const espelhoConstitucional = {
 			},
 			{
 				id: "leg_passiva_municipio_art",
-				desc: "nos termos do Art. 6º, caput, da Lei n.º 4.717/65",
+				desc: "nos termos da Art. 6º, caput, da Lei nº 4.717/65 ou art. 6º, §3º, da Lei 4717/65",
 				opcoes: [0.0, 0.1],
 			},
 			{
 				id: "cabimento_moralidade",
-				desc: "Cabimento da ação: É possível o uso da ação popular por afrontar à moralidade administrativa",
+				desc: "É possível o uso da ação popular por afrontar a moralidade administrativa",
 				opcoes: [0.0, 0.15],
 			},
 			{
@@ -230,17 +296,17 @@ const espelhoConstitucional = {
 			},
 			{
 				id: "cabimento_patrimonio",
-				desc: "É possível o uso da ação popular por ser potencialmente lesivo ao patrimônio público",
+				desc: "É possível o uso da ação popular ser potencialmente lesivo ao patrimônio público",
 				opcoes: [0.0, 0.15],
 			},
 			{
 				id: "cabimento_patrimonio_art",
-				desc: "nos termos do Art. 5º, inciso LXXIII da CRFB/88 ou Art. 1º do Lei n.º 4.717/65",
+				desc: "nos termos do Art. 5º, inciso LXXIII, da CRFB/88 ou Art. 1º, caput, da Lei nº 4.717/65",
 				opcoes: [0.0, 0.1],
 			},
 			{
 				id: "merito_tratamento",
-				desc: "Fundamentação do mérito: O tratamento diferenciado, dado a uma das linhas de ônibus, com objetivo de beneficiar determinado agente econômico, afronta à moralidade administrativa",
+				desc: "o tratamento diferenciado, dado a uma das linhas de ônibus, com o objetivo de beneficiar os parentes de João, afronta a moralidade administrativa",
 				opcoes: [0.0, 0.4],
 			},
 			{
@@ -250,7 +316,7 @@ const espelhoConstitucional = {
 			},
 			{
 				id: "merito_impessoalidade",
-				desc: "Impessoalidade a algumas pessoas em detrimento das demais",
+				desc: "a organização do serviço público, visando a conferir tratamento diferenciado a algumas pessoas em detrimento das demais, afronta a impessoalidade",
 				opcoes: [0.0, 0.4],
 			},
 			{
@@ -260,42 +326,42 @@ const espelhoConstitucional = {
 			},
 			{
 				id: "merito_economicidade",
-				desc: "A fixação da subvenção a ser paga pelos cofres públicos, em valor correspondente ao dobro do devido, afronta à economicidade da despesa pública ou a moralidade administrativa, como fundamento da atuação probra do gestor público ou à eficiência administrativa, que exige o melhor uso do dinheiro público",
+				desc: "a fixação da subvenção a ser paga pelos cofres públicos, em valor correspondente ao dobro do devido, afronta a economicidade da despesa pública ou a moralidade administrativa, como fundamento da atuação proba do gestor público ou a eficiência administrativa, que exige o melhor uso do dinheiro público (basta a apresentação de 1 dos 3 argumentos indicados)",
 				opcoes: [0.0, 0.4],
 			},
 			{
 				id: "merito_economicidade_art",
-				desc: "Art. 70, caput, da CRFB/88, ou Art. 37, caput ou pelo Art. 5º, inciso LXXIII, da CRFB/88",
+				desc: "Art. 70, caput, da CRFB/88, ou Art. 37, caput, ou Art. 5º, inciso LXXIII, ambos da CRFB/88 (basta a indicação de 1 dos dispositivos indicados)",
 				opcoes: [0.0, 0.1],
 			},
 			{
 				id: "nulidade_edital",
-				desc: "Que seja declarado nulo o edital de licitação, diante da indicação de 1º de dezembro de 2025",
-				opcoes: [0.0, 0.1],
-			},
-			{
-				id: "nulidade_edital_art",
-				desc: "o edital de licitação é nulo (0,20), em razão de desvio de finalidade (0,00) (0,10) (0,20) (0,30) nos termos do Art. 2º e CCB bem como o parágrafo único; alíneas c; e; nos termos da Lei n.º 4.717/65",
+				desc: "o edital de licitação é nulo (0,20), em razão do desvio de finalidade (0,10)",
 				opcoes: [0.0, 0.1, 0.2, 0.3],
 			},
 			{
+				id: "nulidade_edital_art",
+				desc: "Art. 2º, alíneas c e e, bem como o parágrafo único, alíneas c e e, da Lei nº 4.717/1965",
+				opcoes: [0.0, 0.1],
+			},
+			{
 				id: "liminar_fumus",
-				desc: "Liminar: O fumus boni iuris decorre da flagrante ofensa aos comandos constitucionais",
+				desc: "O fumus boni iuris decorre da flagrante ofensa aos comandos constitucionais",
 				opcoes: [0.0, 0.1],
 			},
 			{
 				id: "liminar_periculum",
-				desc: "O periculum in mora decorre da iminência da celebração",
+				desc: "O periculum in mora decorre da iminência de o contrato administrativo ser celebrado",
 				opcoes: [0.0, 0.1],
 			},
 			{
 				id: "pedido_liminar",
-				desc: "Pedidos: Concessão de provimento liminar, para impedir a assinatura do contrato administrativo",
+				desc: "concessão de provimento liminar, para impedir a assinatura do contrato administrativo",
 				opcoes: [0.0, 0.3],
 			},
 			{
 				id: "pedido_nulidade",
-				desc: "Procedência, declarando-se a nulidade do edital de licitação e dos atos licitatórios praticados no procedimento licitatório (0,20), impedindo-se, portanto, a celebração do contrato administrativo (0,20)",
+				desc: "declaração de nulidade do edital de licitação e de todos os atos praticados no procedimento licitatório (0,20), impedindo-se, portanto, a celebração de contrato administrativo (0,20)",
 				opcoes: [0.0, 0.2, 0.4],
 			},
 			{
@@ -386,125 +452,129 @@ const espelhoTrabalho = {
 		itens: [
 			{
 				id: "enderecamento_trab",
-				desc: "Contestação endereçada para a 150ª Vara do Trabalho de Manaus/AM",
+				desc: "Peça no formato de Contestação endereçada para a 150ª Vara do Trabalho de Manaus/AM",
 				opcoes: [0.0, 0.1],
 			},
 			{
 				id: "partes_trab",
-				desc: "Indicação das reclamadas XYZ Ltda, Sandra Pi, Walmir Lé e reclamante Paula Soares - Art. 847 CLT",
+				desc: "Indicação das reclamadas sociedade empresária XYZ Ltda,. Sandra Pi e Walmir Lé e da reclamante Paula Soares. Art. 847 da CLT.",
 				opcoes: [0.0, 0.3],
 			},
 			{
 				id: "ileg_passiva",
-				desc: "Ilegitimidade Passiva dos sócios - desnecessária participação",
+				desc: "Ilegitimidade Passiva dos sócios, pois desnecessária suas participações no feito, vez que não há alegação de fraude ou abuso de direito ou confusão patrimonial OU porque a empresa é solvente financeiramente, o que não justifica a responsabilidade imediata dos sócios",
 				opcoes: [0.0, 0.2],
 			},
-			{ id: "ileg_passiva_art", desc: "Art. 50 do CCB", opcoes: [0.0, 0.1] },
+			{
+				id: "ileg_passiva_art",
+				desc: "Art. 50 do CCB OU art. 28, §5º, CDC",
+				opcoes: [0.0, 0.1],
+			},
 			{
 				id: "inepcao",
-				desc: "Inépcia do pedido de reenquadramento funcional - ausente causa de pedir",
+				desc: "Inépcia do pedido de reenquadramento funcional, vez que ausente a causa de pedir/fundamento.",
 				opcoes: [0.0, 0.2],
 			},
 			{
 				id: "inepcao_art",
-				desc: "Art. 330, §1º, I ou Art. 337, IV do CPC",
+				desc: "Art. 330, § 1º, I, do CPC OU Art. 337, IV, do CPC",
 				opcoes: [0.0, 0.1],
 			},
 			{
 				id: "prescricao",
-				desc: "Prescrição quinquenal - créditos anteriores a 28/04/2020",
+				desc: "Prescrição quinquenal com relação aos créditos anteriores a 28/04/2020 ou das pretensões anteriores a cinco anos do ajuizamento da ação.",
 				opcoes: [0.0, 0.2],
 			},
 			{
 				id: "prescricao_art",
-				desc: "Art. 7º, XXIX, CRFB/1988 ou Art. 11 CLT ou Súmula 308, I, TST",
+				desc: "Art. 7º, XXIX, da CRFB/1988 OU Art. 11 da CLT OU Súmula 308, I, TST",
 				opcoes: [0.0, 0.1],
 			},
 			{
 				id: "ticket_refeicao",
-				desc: "Improcedência ticket refeição - norma coletiva sem ultratividade",
+				desc: "Improcedência do pedido de ticket refeição porque a norma coletiva não tem ultratividade.",
 				opcoes: [0.0, 0.4],
 			},
 			{
 				id: "ticket_refeicao_art",
-				desc: "Art. 614, §3º, CLT",
+				desc: "Art. 614, §3º, da CLT.",
 				opcoes: [0.0, 0.1],
 			},
 			{
 				id: "horas_extras",
-				desc: "Improcedência horas extras - redução jornada só na dispensa sem justa causa",
+				desc: "Improcedência do pedido de horas extras porque a redução da jornada não ocorre no pedido de demissão ou só ocorre na dispensa sem justa causa.",
 				opcoes: [0.0, 0.4],
 			},
-			{ id: "horas_extras_art", desc: "Art. 488 da CLT", opcoes: [0.0, 0.1] },
+			{ id: "horas_extras_art", desc: "Art. 488 da CLT.", opcoes: [0.0, 0.1] },
 			{
 				id: "resp_subsidiaria",
-				desc: "Improcedência responsabilidade subsidiária - saúde financeira da empresa",
+				desc: "Improcedência do pedido de responsabilidade subsidiária dos sócios, pois embora seja tecnicamente possível desconsideração na fase de conhecimento, foi demonstrada a saúde financeira da empresa, não cabendo desconsideração de plano.",
 				opcoes: [0.0, 0.3],
 			},
 			{
 				id: "resp_subsidiaria_art",
-				desc: "Art. 28, §5º, do CDC",
+				desc: "Art. 28, §5º, do CDC.",
 				opcoes: [0.0, 0.1],
 			},
 			{
 				id: "periculosidade",
-				desc: "Improcedência periculosidade - autora não trabalhadora em motocicleta",
+				desc: "Improcedência do pedido de periculosidade porque a autora não era trabalhadora em motocicleta.",
 				opcoes: [0.0, 0.4],
 			},
 			{
 				id: "periculosidade_art",
-				desc: "Art. 193, §4º, da CLT",
+				desc: "Art. 193, §4º, da CLT.",
 				opcoes: [0.0, 0.1],
 			},
 			{
 				id: "reintegracao",
-				desc: "Improcedência reintegração - período garantia já terminou",
+				desc: "Improcedência do pedido de reintegração porque o período da garantia no emprego já terminou, inviabilizando-o.",
 				opcoes: [0.0, 0.4],
 			},
 			{
 				id: "reintegracao_art",
-				desc: "Súmula 244, II, do TST",
+				desc: "Súmula 244, II, do TST.",
 				opcoes: [0.0, 0.1],
 			},
 			{
 				id: "vale_transporte",
-				desc: "Improcedência vale transporte - não usava transporte coletivo",
+				desc: "Improcedência do pedido de vale transporte porque a autora não usava transporte coletivo para se deslocar ao trabalho e dele retornar.",
 				opcoes: [0.0, 0.4],
 			},
 			{
 				id: "vale_transporte_art",
-				desc: "Art. 1º Lei 7.418/1985 ou Art. 108 Decreto 10.854/2021",
+				desc: "Art. 1º da Lei nº 7.418/1985 OU Art. 108 do Decreto nº 10.854/2021.",
 				opcoes: [0.0, 0.1],
 			},
 			{
 				id: "honorarios",
-				desc: "Condenação da reclamante ao pagamento de honorários advocatícios",
+				desc: "Requerimento de condenação da reclamante ao pagamento de honorários advocatícios.",
 				opcoes: [0.0, 0.2],
 			},
-			{ id: "honorarios_art", desc: "Art. 791-A da CLT", opcoes: [0.0, 0.1] },
+			{ id: "honorarios_art", desc: "Art. 791-A da CLT.", opcoes: [0.0, 0.1] },
 			{
 				id: "acolhimento_prel",
-				desc: "Acolhimento das preliminares de ilegitimidade e inépcia",
+				desc: "Acolhimento das preliminares de ilegitimidade e inépcia.",
 				opcoes: [0.0, 0.1],
 			},
 			{
 				id: "pronuncia_prescr",
-				desc: "Pronúncia da prescrição quinquenal",
+				desc: "Pronúncia da prescrição quinquenal.",
 				opcoes: [0.0, 0.1],
 			},
 			{
 				id: "improcedencia",
-				desc: "Improcedência dos pedidos",
+				desc: "Improcedência dos pedidos.",
 				opcoes: [0.0, 0.1],
 			},
 			{
 				id: "protesto_provas",
-				desc: "Protesto por provas",
+				desc: "Protesto por provas.",
 				opcoes: [0.0, 0.1],
 			},
 			{
 				id: "local_data_trab",
-				desc: "Local, Data, Advogado e OAB",
+				desc: "Local, Data, Advogado e OAB.",
 				opcoes: [0.0, 0.1],
 			},
 		],
@@ -591,62 +661,62 @@ const espelhoTributario = {
 			{ id: "excepto", desc: "Excepto: Estado Beta", opcoes: [0.0, 0.1] },
 			{
 				id: "cabimento",
-				desc: "Cabível exceção de pré-executividade - matérias de ofício sem dilação probatória",
+				desc: "É cabível a exceção de pré-executividade, que é admissível na execução fiscal relativamente às matérias conhecíveis de ofício que não demandem dilação probatória sem necessidade de garantia do juízo",
 				opcoes: [0.0, 0.3],
 			},
 			{
 				id: "cabimento_art",
-				desc: "Súmula 393 STJ ou Art. 803, parágrafo único, CPC",
+				desc: "conforme Súmula 393 do STJ ou Art. 803, parágrafo único, do CPC",
 				opcoes: [0.0, 0.1],
 			},
 			{
 				id: "tempestividade",
-				desc: "Exceção não precisa obedecer prazo de 30 dias - proposta a qualquer tempo",
+				desc: "Exceção de pré-executividade não precisa obedecer à limitação de prazo de 30 dias de embargos à execução fiscal, podendo ser proposta a qualquer tempo",
 				opcoes: [0.0, 0.3],
 			},
 			{
 				id: "descricao_fatos",
-				desc: "Breve descrição dos fatos conforme enunciado",
+				desc: "Breve descrição dos fatos conforme o enunciado",
 				opcoes: [0.0, 0.1],
 			},
 			{
 				id: "inadimplemento",
-				desc: "Inadimplemento jan-jun/2024 não constitui infração para responsabilização dos sócios",
+				desc: "O mero inadimplemento do crédito tributário ocorrido entre janeiro a junho de 2024 não constitui, por si só, infração legal capaz de ensejar a responsabilização dos sócios pelas dívidas tributárias da pessoa jurídica",
 				opcoes: [0.0, 0.9],
 			},
 			{
 				id: "inadimplemento_art",
-				desc: "Súmula 430 do STJ",
+				desc: "cf. a Súmula 430 do STJ",
 				opcoes: [0.0, 0.1],
 			},
 			{
 				id: "socio_admin",
-				desc: "Mateus nunca foi sócio-administrador - não cabe redirecionamento",
+				desc: "Mateus nunca foi sócio-administrador (sócio-gerente) da empresa, razão pela qual não caberia o redirecionamento da execução fiscal contra si, que apenas admite responsabilização de diretores, gerentes ou representantes de pessoas jurídicas de direito privado, o que não é o caso de Mateus",
 				opcoes: [0.0, 0.9],
 			},
 			{
 				id: "socio_admin_art",
-				desc: "Art. 135, inciso III, do CTN",
+				desc: "cf. Art. 135, inciso III, do CTN",
 				opcoes: [0.0, 0.1],
 			},
 			{
 				id: "retirada_sociedade",
-				desc: "Mateus retirou-se em dezembro/2023 - fatos geradores posteriores",
+				desc: "Mateus já havia se retirado da sociedade desde dezembro de 2023, não ostentando mais a condição de sócio quando os fatos geradores ocorreram (janeiro a junho de 2024), não podendo ser responsabilizado pela cobrança de tributos devidos após a sua saída",
 				opcoes: [0.0, 0.8],
 			},
 			{
 				id: "intimacao_fazenda",
-				desc: "Intimação da Fazenda Estadual/Estado Beta para ciência",
+				desc: "Intimação da Fazenda Estadual/Estado Beta para ciência da exceção",
 				opcoes: [0.0, 0.1],
 			},
 			{
 				id: "acolhimento_excecao",
-				desc: "Acolhimento da exceção - exclusão de Mateus do polo passivo",
+				desc: "Acolhimento da exceção de pré-executividade, com exclusão de Mateus do polo passivo da execução fiscal",
 				opcoes: [0.0, 0.5],
 			},
 			{
 				id: "levantamento_restricao",
-				desc: "Levantamento da restrição judicial sobre automóveis",
+				desc: "Pedido de levantamento da restrição judicial sobre os automóveis",
 				opcoes: [0.0, 0.3],
 			},
 			{
@@ -736,62 +806,62 @@ const espelhoAdministrativo = {
 		itens: [
 			{
 				id: "enderecamento_adm",
-				desc: "Peça endereçada ao Juízo Federal da Seção Judiciária do Distrito Federal",
+				desc: "A peça deve ser endereçada ao Juízo Federal da Seção Judiciária do Distrito Federal.",
 				opcoes: [0.0, 0.1],
 			},
 			{
 				id: "partes_adm",
-				desc: "Fred é o autor e a União é a ré",
+				desc: "Fred é o autor (0,10) e, a União, a ré (0,10).",
 				opcoes: [0.0, 0.1, 0.2],
 			},
 			{
 				id: "justica_gratuita",
-				desc: "Requerimento de gratuidade de justiça em favor de Fred - hipossuficiência econômica",
+				desc: "Requerimento de gratuidade de justiça em favor de Fred, em razão da sua hipossuficiência econômica,",
 				opcoes: [0.0, 0.1],
 			},
 			{
 				id: "justica_gratuita_art",
-				desc: "Art. 98, caput, do Código de Processo Civil",
+				desc: "na forma do Art. 98, caput, do Código de Processo Civil.",
 				opcoes: [0.0, 0.1],
 			},
 			{
 				id: "prescricao_disciplinar",
-				desc: "Prescrição da ação disciplinar - dois anos para suspensão ou 180 dias para advertência",
+				desc: "Preliminarmente, deve ser destacada a caracterização da prescrição. A ação disciplinar prescreve em dois anos quanto às infrações puníveis com suspensão. Com efeito, como já transcorreu prazo superior a dois anos, tem-se a manifestação da prescrição ou Inexistindo justificativa para imposição de penalidade mais grave, a oposição de resistência injustificada à execução de serviço é falta disciplinar punida com advertência, estando sujeita ao prazo prescricional de cento e oitenta dias. Com efeito, como já transcorreu prazo superior a cento e oitenta dias, tem-se a manifestação da prescrição.",
 				opcoes: [0.0, 0.6],
 			},
 			{
 				id: "prescricao_disciplinar_art",
-				desc: "Art. 142, II, Lei 8.112/1990 ou Art. 129 c/c Art. 117, V e Art. 142, III, Lei 8.112/1990",
+				desc: "nos termos do Art. 142, inciso II, da Lei no 8.112/1990 ou nos termos do Art. 129, c/c Art. 117, inciso V e do Art. 142, inciso III, todos da Lei no 8.112/1990.",
 				opcoes: [0.0, 0.1],
 			},
 			{
 				id: "penalidade_inadequada",
-				desc: "Falta deveria ser punida com advertência, não suspensão - sem antecedentes e sem dano",
+				desc: "A falta disciplinar praticada por Fred, que não possui qualquer antecedente, deveria ser punida com advertência, e não com a penalidade de suspensão, até porque não houve qualquer dano ao serviço público, não havendo justificativa para a imposição de penalidade mais grave,",
 				opcoes: [0.0, 0.6],
 			},
 			{
 				id: "penalidade_inadequada_art",
-				desc: "Art. 129 c/c Art. 117, V, Lei 8.112/1990",
+				desc: "nos termos do Art. 129, c/c o Art. 117, inciso V, ambos da Lei no 8.112/1990.",
 				opcoes: [0.0, 0.1, 0.2],
 			},
 			{
 				id: "prazo_suspensao",
-				desc: "Suspensão não pode exceder 90 dias - Fred suspenso por 180 dias contraria a lei",
+				desc: "A penalidade de suspensão não pode ser fixada por prazo superior a noventa dias. Logo, a suspensão de Fred por 180 dias está em contrariedade à lei",
 				opcoes: [0.0, 0.6],
 			},
 			{
 				id: "prazo_suspensao_art",
-				desc: "Art. 130, caput, da Lei 8.112/1990",
+				desc: "nos termos do Art. 130, caput, da Lei no 8.112/1990.",
 				opcoes: [0.0, 0.1],
 			},
 			{
 				id: "competencia_carlos",
-				desc: "Carlos não tem competência para aplicar suspensão superior a 30 dias",
+				desc: "Carlos, chefe da repartição pública onde Fred atua, não tem competência para aplicar a penalidade de suspensão por mais de trinta dias,",
 				opcoes: [0.0, 0.6],
 			},
 			{
 				id: "competencia_carlos_art",
-				desc: "Art. 141, inciso III, da Lei 8.112/1990",
+				desc: "conforme o Art. 141, inciso III, da Lei nº 8.112/1990.",
 				opcoes: [0.0, 0.1],
 			},
 			{
@@ -801,23 +871,23 @@ const espelhoAdministrativo = {
 			},
 			{
 				id: "anulacao_decisao",
-				desc: "Procedência - anulação da decisão administrativa de suspensão",
+				desc: "A procedência dos pedidos para que haja a anulação da decisão administrativa que ensejou a suspensão de Fred.",
 				opcoes: [0.0, 0.4],
 			},
 			{
 				id: "ressarcimento",
-				desc: "Ressarcimento de vantagens do período de suspensão com juros e correção",
+				desc: "O ressarcimento de todas as vantagens a que Fred faz jus pelo período de suspensão, acrescido de juros de mora e de correção monetária.",
 				opcoes: [0.0, 0.4],
 			},
 			{ id: "citacao_reu", desc: "Citação do réu", opcoes: [0.0, 0.1] },
 			{
 				id: "prova_documental",
-				desc: "Produção de prova documental para comprovar os fatos",
+				desc: "A produção de prova documental para comprovar os fatos alegados.",
 				opcoes: [0.0, 0.1],
 			},
 			{
 				id: "audiencia_conciliacao",
-				desc: "Opção pela realização ou não de audiência de conciliação",
+				desc: "Opção do autor pela realização, ou não, de audiência de conciliação",
 				opcoes: [0.0, 0.1],
 			},
 			{
@@ -920,22 +990,22 @@ const espelhoCivil = {
 			},
 			{
 				id: "cabimento_agravo",
-				desc: "Cabimento: agravo de instrumento para reforma da decisão que indeferiu tutela provisória",
+				desc: "Cabimento: o recurso cabível para a reforma da decisão interlocutória que indeferiu a tutela provisória de urgência antecipada (0,10) é o agravo de instrumento (0,20).",
 				opcoes: [0.0, 0.1, 0.2, 0.3],
 			},
 			{
 				id: "cabimento_agravo_art",
-				desc: "Art. 1015, I, CPC",
+				desc: "art. 1015, I, CPC",
 				opcoes: [0.0, 0.1],
 			},
 			{
 				id: "tempestividade",
-				desc: "Tempestividade: recurso interposto no prazo de 15 dias úteis, protocolado em 12.04.2024",
+				desc: "Tempestividade: recurso é interposto tempestivamente, no prazo de 15 dias úteis (0,10), sendo protocolado em 12.04.2024 (0,20), portanto, tempestivo.",
 				opcoes: [0.0, 0.1, 0.2, 0.3],
 			},
 			{
 				id: "tempestividade_art",
-				desc: "Art. 1.003, §5º, do CPC",
+				desc: "art. 1.003, §5º, do CPC",
 				opcoes: [0.0, 0.1],
 			},
 			{
@@ -943,95 +1013,95 @@ const espelhoCivil = {
 				desc: "Agravante foi prejudicada pela decisão e possui legitimidade recursal",
 				opcoes: [0.0, 0.1, 0.2],
 			},
-			{ id: "legitimidade_art", desc: "Art. 996, CPC", opcoes: [0.0, 0.1] },
+			{ id: "legitimidade_art", desc: "art. 996, CPC", opcoes: [0.0, 0.1] },
 			{
 				id: "preparo",
-				desc: "Recurso devidamente acompanhado do preparo",
+				desc: "O recurso devidamente acompanhado do preparo",
 				opcoes: [0.0, 0.2],
 			},
 			{
 				id: "preparo_art",
-				desc: "Art. 1007, CPC e/ou Art. 1017, §1º, CPC",
+				desc: "art. 1007, CPC e/ou art. 1017, §1º, CPC",
 				opcoes: [0.0, 0.1],
 			},
 			{
 				id: "relacao_consumo",
-				desc: "Relação de consumo - Caroline consumidora, Bons Voos prestadora, solidariedade por representantes",
+				desc: "Relação de consumo. Caroline, consumidora, e Bons Voos S.A. prestadora de serviços e/ou a parte ré é legítima para compor o polo passivo da demanda, porque o fornecedor do serviço é solidariamente responsável pelos atos de seus representantes autônomos",
 				opcoes: [0.0, 0.3],
 			},
 			{
 				id: "relacao_consumo_art",
-				desc: "Art. 2º e 3º, CDC e/ou Art. 34, CDC e/ou Art. 7º, parágrafo único do CDC",
+				desc: "art. 2º e 3º, CDC e/ou art. 34, CDC e/ou art. 7º, parágrafo único do CDC",
 				opcoes: [0.0, 0.1],
 			},
 			{
 				id: "oferta_vinculante",
-				desc: "Oferta veiculada obriga o fornecedor e integra o contrato",
+				desc: "A oferta veiculada à autora obriga o fornecedor que a fizer veicular ou dela se utilizar (0,10), integrando o contrato que vier a ser celebrado (0,20)",
 				opcoes: [0.0, 0.2, 0.3],
 			},
 			{
 				id: "oferta_vinculante_art",
-				desc: "Art. 30 do CDC",
+				desc: "art. 30 do CDC",
 				opcoes: [0.0, 0.1],
 			},
 			{
 				id: "cumprimento_forcado",
-				desc: "Direito ao cumprimento forçado da obrigação nos termos da oferta",
+				desc: "Em razão do efeito vinculante da oferta de consumo, a consumidora tem o direito de, ante a recusa do fornecedor em cumprir a oferta, exigir o cumprimento forçado da obrigação, nos termos da oferta, apresentação ou publicidade",
 				opcoes: [0.0, 0.3],
 			},
 			{
 				id: "cumprimento_forcado_art",
-				desc: "Art. 35, I, CDC",
+				desc: "art. 35, I, CDC",
 				opcoes: [0.0, 0.1],
 			},
 			{
 				id: "antecipacao_tutela",
-				desc: "Probabilidade do direito e perigo de dano pela proximidade da viagem - concessão de antecipação",
+				desc: "Probabilidade do direito e perigo de dano em razão da proximidade da viagem (0,20), requer a concessão da antecipação da tutela recursal para que o relator determine a imediata emissão dos bilhetes aéreos (0,10)",
 				opcoes: [0.0, 0.1, 0.2, 0.3],
 			},
 			{
 				id: "antecipacao_tutela_art",
-				desc: "Art. 300, CPC e/ou 1.019, I e/ou 995, parágrafo único do CPC",
+				desc: "art. 300, CPC e/ou 1.019, I e/ou 995, parágrafo único do CPC",
 				opcoes: [0.0, 0.1],
 			},
 			{
 				id: "concessao_antecipacao",
-				desc: "Concessão da antecipação da tutela recursal para emissão imediata do bilhete",
+				desc: "A concessão da antecipação da tutela recursal para que o relator determine a imediata emissão do bilhete aéreo com o desconto ofertado, comunicando-se o juiz sua decisão",
 				opcoes: [0.0, 0.2],
 			},
 			{
 				id: "conhecimento_provimento",
-				desc: "Que o recurso seja conhecido e provido para reformar a decisão",
+				desc: "Que o recurso seja conhecido (0,10) e provido para reformar a decisão que indeferiu a tutela de urgência antecipada, confirmando-se a antecipação da tutela recursal (0,20)",
 				opcoes: [0.0, 0.1, 0.2, 0.3],
 			},
 			{
 				id: "endereco_advogados",
-				desc: "Indicação do nome e endereço dos advogados",
+				desc: "Indicação do nome e o endereço dos advogados",
 				opcoes: [0.0, 0.1, 0.2],
 			},
 			{
 				id: "endereco_advogados_art",
-				desc: "Art. 1016, IV, CPC",
+				desc: "art. 1016, IV, CPC",
 				opcoes: [0.0, 0.1],
 			},
 			{
 				id: "dispensa_copias",
-				desc: "Dispensa das cópias obrigatórias por autos eletrônicos ou juntada das cópias",
+				desc: "A dispensa das cópias obrigatórias por se tratar de autos eletrônicos e/ou a juntada das cópias obrigatórias",
 				opcoes: [0.0, 0.2],
 			},
 			{
 				id: "dispensa_copias_art",
-				desc: "Art. 1017, §5º e/ou 1017, I, CPC",
+				desc: "art. 1017, §5º e/ou 1017, I, CPC",
 				opcoes: [0.0, 0.1],
 			},
 			{
 				id: "intimacao_agravado",
-				desc: "Intimação do agravado para resposta no prazo de 15 dias",
+				desc: "A intimação do agravado para querendo apresentar resposta no prazo de 15 dias",
 				opcoes: [0.0, 0.2],
 			},
 			{
 				id: "intimacao_agravado_art",
-				desc: "Art. 1019, II, CPC",
+				desc: "art. 1019, II, CPC",
 				opcoes: [0.0, 0.1],
 			},
 			{
@@ -1116,78 +1186,78 @@ const espelhoEmpresarial = {
 		itens: [
 			{
 				id: "enderecamento_emp",
-				desc: "Peça apresentada ao Juízo da 2ª Vara Cível da Comarca de Rondonópolis/MT",
+				desc: "A peça deve ser apresentada ao Juízo da 2ª Vara Cível da Comarca de Rondonópolis/MT",
 				opcoes: [0.0, 0.1, 0.2],
 			},
 			{
 				id: "distribuicao_dependencia",
-				desc: "Distribuição por dependência aos autos do processo",
+				desc: "Distribuição por dependência aos autos do processo .......",
 				opcoes: [0.0, 0.2],
 			},
 			{
 				id: "partes_emp",
-				desc: "Movelaria Vila Rica Ltda (requerente) e massa falida de Lojão da Dona de Casa",
+				desc: "Nome e qualificação das partes: Movelaria Vila Rica Ltda (requerente) e massa falida de Lojão da Dona de Casa Comércio de Eletrodomésticos Ltda (requerida)",
 				opcoes: [0.0, 0.1, 0.2, 0.4],
 			},
 			{
 				id: "contrato_compra",
-				desc: "Contrato de compra e venda a prazo celebrado entre a autora e a falida",
+				desc: "contrato de compra e venda a prazo celebrado entre a autora e a falida",
 				opcoes: [0.0, 0.5],
 			},
 			{
 				id: "descricao_bens",
-				desc: "Descrição dos bens - 10 mesas simples, 5 de reunião, 20 cadeiras simples, 4 reclináveis e 3 armários",
+				desc: "descrição dos bens- dez mesas simples, cinco mesas de reunião, vinte cadeiras simples, quatro cadeiras reclináveis e três armários (Art. 87 da Lei nº 11.101/05).",
 				opcoes: [0.0, 0.35, 0.5],
 			},
 			{
 				id: "entrega_bens",
-				desc: "Bens entregues em 24/10/2022, nos 15 dias anteriores ao requerimento de falência",
+				desc: "os bens foram entregues no dia 24/10/2022, portanto, nos 15 (quinze) dias anteriores ao requerimento de falência no dia 01/11/2022.",
 				opcoes: [0.0, 0.25],
 			},
 			{
 				id: "arrecadacao_bens",
-				desc: "Bens foram arrecadados e ainda estão no acervo da massa falida",
+				desc: "os bens foram arrecadados e ainda estão no acervo da massa falida ou não foram ainda alienados pela massa.",
 				opcoes: [0.0, 0.1, 0.2],
 			},
 			{
 				id: "direito_restituicao",
-				desc: "Direito à restituição mesmo não sendo proprietário - Art. 85, parágrafo único, Lei 11.101/05",
+				desc: "mesmo não sendo proprietário, o autor/requerente tem direito à restituição, com fundamento no Art. 85, parágrafo único, da Lei nº 11.101/05.",
 				opcoes: [0.0, 0.7],
 			},
 			{
 				id: "citacao_massa",
-				desc: "Citação da massa falida",
+				desc: "citação da massa falida",
 				opcoes: [0.0, 0.2],
 			},
 			{
 				id: "procedencia_pedido",
-				desc: "Procedência do pedido para determinar a entrega dos bens arrecadados",
+				desc: "procedência do pedido para determinar a entrega dos bens arrecadados;",
 				opcoes: [0.0, 0.2],
 			},
 			{
 				id: "condenacao_custas",
-				desc: "Condenação da massa falida ao pagamento de custas",
+				desc: "condenação da massa falida ao pagamento de custas",
 				opcoes: [0.0, 0.1, 0.2],
 			},
 			{
 				id: "honorarios_emp",
-				desc: "Condenação em honorários advocatícios se contestada - Art. 88, parágrafo único, Lei 11.101/05",
+				desc: "condenação da massa falida em honorários advocatícios, se contestada a ação, de acordo com o Art. 88, parágrafo único, da Lei nº 11.101/05.",
 				opcoes: [0.0, 0.3, 0.35],
 			},
 			{
 				id: "provas_documentos",
-				desc: "Menção expressa que a petição está instruída com documentos",
+				desc: "menção expressa que a petição está instruída com os seguintes documentos",
 				opcoes: [0.0, 0.1, 0.2],
 			},
-			{ id: "prova_contrato", desc: "Contrato", opcoes: [0.0, 0.2] },
+			{ id: "prova_contrato", desc: "contrato", opcoes: [0.0, 0.2] },
 			{
 				id: "prova_recebimento",
-				desc: "Comprovante de recebimento da mercadoria",
+				desc: "comprovante de recebimento da mercadoria",
 				opcoes: [0.0, 0.1, 0.2],
 			},
 			{
 				id: "prova_arrecadacao",
-				desc: "Auto de arrecadação",
+				desc: "auto de arrecadação",
 				opcoes: [0.0, 0.1, 0.2],
 			},
 			{

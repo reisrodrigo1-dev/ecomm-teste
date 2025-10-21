@@ -3,81 +3,28 @@ import { TypeSelector } from "@/components/checkout/checkout-type-selector";
 import { BilletAddressWrapper } from "@/components/form/billet-address-wrapper";
 import { CreditCardFieldsWrapper } from "@/components/form/credit-card-fields-wrapper";
 import { Form } from "@/components/ui/form";
-import { FrontendType } from "@/constants/categories-data";
-import { toastData } from "@/constants/toast-data";
+import { usePayment } from "@/hooks/handle-payment";
 import {
 	type TCheckoutSchema,
 	checkoutSchema,
 } from "@/lib/checkout-validation";
-import { paymentService } from "@/services/service-checkout";
 import { useCart } from "@/store/cart-store";
 import { useCoupon } from "@/store/coupon-store";
-import { useSuccessCheckoutModal } from "@/store/success-payment-store";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { sendGTMEvent } from "@next/third-parties/google";
 import { BarcodeIcon, CreditCardIcon } from "@phosphor-icons/react/dist/ssr";
-import { useMutation } from "@tanstack/react-query";
-import { useEffect, useId } from "react";
+import { useEffect } from "react";
 
 import { useForm } from "react-hook-form";
-import { toast } from "sonner";
 
 export default function CheckoutPage() {
-	const { orderId: OrderId, products, setLoadingPayment, subtotal } = useCart();
+	const { orderId: OrderId, products } = useCart();
+	const { mutate: handlePayment } = usePayment();
 
 	const {
 		couponName,
 		handlePixDiscount,
 		isPixSelected: pixState,
 	} = useCoupon();
-
-	const prevState = {
-		products,
-		subtotal,
-		couponName,
-	};
-	const transaction_id = useId();
-	const { handleIsModalOpen } = useSuccessCheckoutModal();
-
-	const { mutateAsync: handlePayment } = useMutation({
-		mutationFn: async ({ data, type }: Payment) => {
-			setLoadingPayment();
-			return await paymentService({ type, data });
-		},
-
-		onSuccess: ({ data, type }) => {
-			if (type === "card" || type === "free") {
-				sendGTMEvent({
-					event: "purchase",
-					ecommerce: {
-						transaction_id,
-						currency: "BRL",
-						value: prevState.subtotal,
-						coupon: prevState.couponName,
-
-						items: prevState.products.map((item) => ({
-							item_id: item.ProductId,
-							item_name: item.Name,
-							price: item.SpecialPrice,
-							quantity: 1,
-						})),
-					},
-				});
-			}
-			if (!data) return;
-			setLoadingPayment();
-			return handleIsModalOpen({
-				req: { ...data, frontendType: FrontendType.DEFAULT },
-				type,
-			});
-		},
-
-		onError: (e) => {
-			setLoadingPayment();
-			if (e instanceof Error) return toast.error(e.message);
-			return toast.error(toastData.checkout.error);
-		},
-	});
 
 	const form = useForm<TCheckoutSchema>({
 		resolver: zodResolver(checkoutSchema),

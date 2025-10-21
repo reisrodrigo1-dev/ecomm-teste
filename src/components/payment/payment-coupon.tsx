@@ -1,8 +1,9 @@
 "use client";
 import { Spinner } from "@/components/special/spinner";
 import { TimerCoupon } from "@/components/timer/timer-coupon-display";
-import { FrontendType } from "@/constants/categories-data";
-import { checkoutFree } from "@/services/service-checkout";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { usePayment } from "@/hooks/handle-payment";
 import { couponService } from "@/services/service-coupon";
 import { useCart } from "@/store/cart-store";
 import { useCoupon } from "@/store/coupon-store";
@@ -13,8 +14,6 @@ import { useSession } from "next-auth/react";
 import { redirect, usePathname } from "next/navigation";
 import { memo } from "react";
 import { toast } from "sonner";
-import { Button } from "../ui/button";
-import { Input } from "../ui/input";
 
 const PaymentCoupon = memo(() => {
 	const path = usePathname();
@@ -31,6 +30,8 @@ const PaymentCoupon = memo(() => {
 		isTimerRunning,
 		pauseTimer,
 	} = useCoupon();
+
+	const { mutate } = usePayment();
 
 	const handleEvent = () =>
 		sendGTMEvent({
@@ -57,19 +58,8 @@ const PaymentCoupon = memo(() => {
 
 	const handlePaymentFree = async () => {
 		if (!orderId) return;
-		const frontendType =
-			products.length === 1 ? FrontendType.VEST : FrontendType.DEFAULT;
-		try {
-			handleEvent();
-			const data = await checkoutFree({ OrderId: orderId });
 
-			return handleIsModalOpen({
-				req: { ...data, frontendType: frontendType },
-				type: "free",
-			});
-		} catch {
-			toast.error("Ocorreu um erro ao finalizar o pedido");
-		}
+		mutate({ type: "free", data: { OrderId: orderId } });
 	};
 
 	const { mutateAsync: setCouponMutation, isPending } = useMutation({
