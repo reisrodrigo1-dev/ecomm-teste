@@ -318,23 +318,13 @@ const espelhoConstitucional = {
 			itens: [
 				{
 					id: "q1a_const",
-					desc: "A. Possibilidade de projetos de iniciativa popular na Lei Orgânica",
-					opcoes: [0.0, 0.55],
-				},
-				{
-					id: "q1a_const_art",
-					desc: "Art. 29, XIII, CRFB",
-					opcoes: [0.0, 0.1],
+					desc: "A. Possibilidade de projetos de iniciativa popular na Lei Orgânica - Art. 29, XIII, CRFB",
+					opcoes: [0.0, 0.55, 0.65],
 				},
 				{
 					id: "q1b_const",
-					desc: "B. Projeto de aumento remuneratório é de iniciativa do Prefeito",
-					opcoes: [0.0, 0.5],
-				},
-				{
-					id: "q1b_const_art",
-					desc: "Art. 61, §1º, II, 'a' c/c Art. 29, CRFB/88",
-					opcoes: [0.0, 0.1],
+					desc: "B. Projeto de aumento remuneratório é de iniciativa do Prefeito - Art. 61, §1º, II, 'a' c/c Art. 29, CRFB/88",
+					opcoes: [0.0, 0.5, 0.6],
 				},
 			],
 		},
@@ -344,23 +334,13 @@ const espelhoConstitucional = {
 			itens: [
 				{
 					id: "q2a_const",
-					desc: "A. Família deve ser informada do local da prisão",
-					opcoes: [0.0, 0.55],
-				},
-				{
-					id: "q2a_const_art",
-					desc: "Art. 5º, LXII, CRFB/88",
-					opcoes: [0.0, 0.1],
+					desc: "A. Família deve ser informada do local da prisão - Art. 5º, LXII, CRFB/88",
+					opcoes: [0.0, 0.55, 0.65],
 				},
 				{
 					id: "q2b_const",
-					desc: "B. Direito à identificação dos responsáveis pela prisão",
-					opcoes: [0.0, 0.5],
-				},
-				{
-					id: "q2b_const_art",
-					desc: "Art. 5º, LXIV, CRFB/88",
-					opcoes: [0.0, 0.1],
+					desc: "B. Direito à identificação dos responsáveis pela prisão - Art. 5º, LXIV, CRFB/88",
+					opcoes: [0.0, 0.5, 0.6],
 				},
 			],
 		},
@@ -370,23 +350,13 @@ const espelhoConstitucional = {
 			itens: [
 				{
 					id: "q3a_const",
-					desc: "A. Reforma da lei orgânica é promulgada pela Câmara",
-					opcoes: [0.0, 0.55],
-				},
-				{
-					id: "q3a_const_art",
-					desc: "Art. 29, caput ou Art. 60, §3º c/c Art. 29, CRFB/88",
-					opcoes: [0.0, 0.1],
+					desc: "A. Reforma da lei orgânica é promulgada pela Câmara - Art. 29, caput ou Art. 60, §3º c/c Art. 29, CRFB/88",
+					opcoes: [0.0, 0.55, 0.65],
 				},
 				{
 					id: "q3b_const",
-					desc: "B. Pode ser submetida via ADPF",
-					opcoes: [0.0, 0.5],
-				},
-				{
-					id: "q3b_const_art",
-					desc: "Art. 1º, parágrafo único, I, Lei 9.882/99 ou Art. 102, §1º, CRFB/88",
-					opcoes: [0.0, 0.1],
+					desc: "B. Pode ser submetida via ADPF - Art. 1º, parágrafo único, I, Lei 9.882/99 ou Art. 102, §1º, CRFB/88",
+					opcoes: [0.0, 0.5, 0.6],
 				},
 			],
 		},
@@ -396,23 +366,13 @@ const espelhoConstitucional = {
 			itens: [
 				{
 					id: "q4a_const",
-					desc: "A. Competência privativa da União para radiodifusão",
-					opcoes: [0.0, 0.55],
-				},
-				{
-					id: "q4a_const_art",
-					desc: "Art. 22, IV ou Art. 48, XII ou Art. 223, CRFB/88",
-					opcoes: [0.0, 0.1],
+					desc: "A. Competência privativa da União para radiodifusão - Art. 22, IV ou Art. 48, XII ou Art. 223, CRFB/88",
+					opcoes: [0.0, 0.55, 0.65],
 				},
 				{
 					id: "q4b_const",
-					desc: "B. Ordenação territorial é competência municipal",
-					opcoes: [0.0, 0.5],
-				},
-				{
-					id: "q4b_const_art",
-					desc: "Art. 30, VIII ou Art. 30, I ou Art. 182, CRFB/88",
-					opcoes: [0.0, 0.1],
+					desc: "B. Ordenação territorial é competência municipal - Art. 30, VIII ou Art. 30, I ou Art. 182, CRFB/88",
+					opcoes: [0.0, 0.5, 0.6],
 				},
 			],
 		},
@@ -556,19 +516,13 @@ const espelhoTrabalho = {
 			itens: [
 				{
 					id: "q1a_trab",
-					desc: "A. Aposentadoria por incapacidade ocasionou suspensão do contrato",
-					opcoes: [0.0, 0.5],
+					desc: "A. Aposentadoria por incapacidade ocasionou suspensão do contrato - Art. 475 da CLT",
+					opcoes: [0.0, 0.5, 0.6],
 				},
-				{ id: "q1a_trab_art", desc: "Art. 475 da CLT", opcoes: [0.0, 0.1] },
 				{
 					id: "q1b_trab",
-					desc: "B. Alteração do plano de saúde é inválida, prejudicial ao trabalhador",
-					opcoes: [0.0, 0.55],
-				},
-				{
-					id: "q1b_trab_art",
-					desc: "Art. 468 CLT ou Súmula 440 TST ou Súmula 51, I, TST",
-					opcoes: [0.0, 0.1],
+					desc: "B. Alteração do plano de saúde é inválida, prejudicial ao trabalhador - Art. 468 CLT ou Súmula 440 TST ou Súmula 51, I, TST",
+					opcoes: [0.0, 0.55, 0.65],
 				},
 			],
 		},
@@ -578,23 +532,13 @@ const espelhoTrabalho = {
 			itens: [
 				{
 					id: "q2a_trab",
-					desc: "A. Desconhecimento da gravidez não afasta direito à indenização",
-					opcoes: [0.0, 0.55],
-				},
-				{
-					id: "q2a_trab_art",
-					desc: "Súmula 244, I, TST ou Art. 10, II, 'b', ADCT",
-					opcoes: [0.0, 0.1],
+					desc: "A. Desconhecimento da gravidez não afasta direito à indenização - Súmula 244, I, TST ou Art. 10, II, 'b', ADCT",
+					opcoes: [0.0, 0.55, 0.65],
 				},
 				{
 					id: "q2b_trab",
-					desc: "B. Recurso de revista por decisão contrária à Súmula e ofensa à CF/88",
-					opcoes: [0.0, 0.5],
-				},
-				{
-					id: "q2b_trab_art",
-					desc: "Art. 896, 'a' e 'c', da CLT",
-					opcoes: [0.0, 0.1],
+					desc: "B. Recurso de revista por decisão contrária à Súmula e ofensa à CF/88 - Art. 896, 'a' e 'c', da CLT",
+					opcoes: [0.0, 0.5, 0.6],
 				},
 			],
 		},
@@ -604,23 +548,13 @@ const espelhoTrabalho = {
 			itens: [
 				{
 					id: "q3a_trab",
-					desc: "A. Perempção - Luciano deve ficar seis meses sem reclamar",
-					opcoes: [0.0, 0.55],
-				},
-				{
-					id: "q3a_trab_art",
-					desc: "Art. 731 da CLT ou Art. 732 da CLT",
-					opcoes: [0.0, 0.1],
+					desc: "A. Perempção - Luciano deve ficar seis meses sem reclamar - Art. 731 da CLT ou Art. 732 da CLT",
+					opcoes: [0.0, 0.55, 0.65],
 				},
 				{
 					id: "q3b_trab",
-					desc: "B. Condição de teletrabalhador",
-					opcoes: [0.0, 0.5],
-				},
-				{
-					id: "q3b_trab_art",
-					desc: "Art. 75-B, §3º, CLT ou Art. 62, III, CLT",
-					opcoes: [0.0, 0.1],
+					desc: "B. Condição de teletrabalhador - Art. 75-B, §3º, CLT ou Art. 62, III, CLT",
+					opcoes: [0.0, 0.5, 0.6],
 				},
 			],
 		},
@@ -630,16 +564,14 @@ const espelhoTrabalho = {
 			itens: [
 				{
 					id: "q4a_trab",
-					desc: "A. Compensação restrita à matéria trabalhista, empréstimo não tem tal natureza",
-					opcoes: [0.0, 0.5],
+					desc: "A. Compensação restrita à matéria trabalhista, empréstimo não tem tal natureza - Súmula 18 do TST",
+					opcoes: [0.0, 0.5, 0.6],
 				},
-				{ id: "q4a_trab_art", desc: "Súmula 18 do TST", opcoes: [0.0, 0.1] },
 				{
 					id: "q4b_trab",
-					desc: "B. Multa de 50% sobre verbas rescisórias",
-					opcoes: [0.0, 0.55],
+					desc: "B. Multa de 50% sobre verbas rescisórias - Art. 467 da CLT",
+					opcoes: [0.0, 0.55, 0.65],
 				},
-				{ id: "q4b_trab_art", desc: "Art. 467 da CLT", opcoes: [0.0, 0.1] },
 			],
 		},
 	],
@@ -736,23 +668,13 @@ const espelhoTributario = {
 			itens: [
 				{
 					id: "q1a_trib",
-					desc: "A. Válida - CF/88 autoriza contribuição municipal para monitoramento de segurança",
-					opcoes: [0.0, 0.55],
-				},
-				{
-					id: "q1a_trib_art",
-					desc: "Art. 149-A da CRFB/88",
-					opcoes: [0.0, 0.1],
+					desc: "A. Válida - CF/88 autoriza contribuição municipal para monitoramento de segurança - Art. 149-A da CRFB/88",
+					opcoes: [0.0, 0.55, 0.65],
 				},
 				{
 					id: "q1b_trib",
-					desc: "B. Incorretas - contribuições não abarcadas por imunidade de templos religiosos",
-					opcoes: [0.0, 0.5],
-				},
-				{
-					id: "q1b_trib_art",
-					desc: "Art. 150, VI, 'b', da CRFB/88",
-					opcoes: [0.0, 0.1],
+					desc: "B. Incorretas - contribuições não abarcadas por imunidade de templos religiosos - Art. 150, VI, 'b', da CRFB/88",
+					opcoes: [0.0, 0.5, 0.6],
 				},
 			],
 		},
@@ -762,23 +684,13 @@ const espelhoTributario = {
 			itens: [
 				{
 					id: "q2a_trib",
-					desc: "A. Não é anistia, mas remissão parcial - perdão de parte do valor",
-					opcoes: [0.0, 0.45],
-				},
-				{
-					id: "q2a_trib_art",
-					desc: "Art. 156, IV e Art. 172 CTN ou Art. 180, I, CTN",
-					opcoes: [0.0, 0.1, 0.2],
+					desc: "A. Não é anistia, mas remissão parcial - perdão de parte do valor - Art. 156, IV e Art. 172 CTN ou Art. 180, I, CTN",
+					opcoes: [0.0, 0.1, 0.2, 0.45, 0.65],
 				},
 				{
 					id: "q2b_trib",
-					desc: "B. Anistia não se aplica a atos com dolo, fraude ou simulação",
-					opcoes: [0.0, 0.5],
-				},
-				{
-					id: "q2b_trib_art",
-					desc: "Art. 180, inciso I, do CTN",
-					opcoes: [0.0, 0.1],
+					desc: "B. Anistia não se aplica a atos com dolo, fraude ou simulação - Art. 180, inciso I, do CTN",
+					opcoes: [0.0, 0.5, 0.6],
 				},
 			],
 		},
@@ -788,23 +700,13 @@ const espelhoTributario = {
 			itens: [
 				{
 					id: "q3a_trib",
-					desc: "A. Não poderia - prazo decadencial já alcançado, alteração reservada à lei complementar nacional",
-					opcoes: [0.0, 0.2, 0.4],
-				},
-				{
-					id: "q3a_trib_art",
-					desc: "Art. 173 CTN e 146, III, 'b', CRFB/88 ou Súmula Vinculante 8 STF",
-					opcoes: [0.0, 0.2],
+					desc: "A. Não poderia - prazo decadencial já alcançado, alteração reservada à lei complementar nacional - Art. 173 CTN e 146, III, 'b', CRFB/88 ou Súmula Vinculante 8 STF",
+					opcoes: [0.0, 0.2, 0.4, 0.6],
 				},
 				{
 					id: "q3b_trib",
-					desc: "B. ITBI não admite alíquotas progressivas por valor venal - inconstitucional",
-					opcoes: [0.0, 0.55],
-				},
-				{
-					id: "q3b_trib_art",
-					desc: "Súmula 656 do STF ou Art. 156, §2º, CF",
-					opcoes: [0.0, 0.1],
+					desc: "B. ITBI não admite alíquotas progressivas por valor venal - inconstitucional - Súmula 656 do STF ou Art. 156, §2º, CF",
+					opcoes: [0.0, 0.55, 0.65],
 				},
 			],
 		},
@@ -814,23 +716,13 @@ const espelhoTributario = {
 			itens: [
 				{
 					id: "q4a_trib",
-					desc: "A. Recurso cabível contra liminar cautelar fiscal é agravo de instrumento",
-					opcoes: [0.0, 0.5],
-				},
-				{
-					id: "q4a_trib_art",
-					desc: "Art. 7º, parágrafo único, Lei 8.397/1992",
-					opcoes: [0.0, 0.1],
+					desc: "A. Recurso cabível contra liminar cautelar fiscal é agravo de instrumento - Art. 7º, parágrafo único, Lei 8.397/1992",
+					opcoes: [0.0, 0.5, 0.6],
 				},
 				{
 					id: "q4b_trib",
-					desc: "B. Prazo para contestar conta-se da juntada do mandado de execução",
-					opcoes: [0.0, 0.55],
-				},
-				{
-					id: "q4b_trib_art",
-					desc: "Art. 8º, parágrafo único, 'b', Lei 8.397/1992",
-					opcoes: [0.0, 0.1],
+					desc: "B. Prazo para contestar conta-se da juntada do mandado de execução - Art. 8º, parágrafo único, 'b', Lei 8.397/1992",
+					opcoes: [0.0, 0.55, 0.65],
 				},
 			],
 		},
@@ -948,23 +840,13 @@ const espelhoAdministrativo = {
 			itens: [
 				{
 					id: "q1a_adm",
-					desc: "A. União atuou regularmente - contrato pode ser alterado unilateralmente para adequação técnica",
-					opcoes: [0.0, 0.45],
-				},
-				{
-					id: "q1a_adm_art",
-					desc: "Art. 124, I, 'a' e Art. 125 da Lei 14.133/2021",
-					opcoes: [0.0, 0.1, 0.2],
+					desc: "A. União atuou regularmente - contrato pode ser alterado unilateralmente para adequação técnica - Art. 124, I, 'a' e Art. 125 da Lei 14.133/2021",
+					opcoes: [0.0, 0.1, 0.2, 0.45, 0.65],
 				},
 				{
 					id: "q1b_adm",
-					desc: "B. Sim - materiais já adquiridos devem ser pagos pela Administração",
-					opcoes: [0.0, 0.5],
-				},
-				{
-					id: "q1b_adm_art",
-					desc: "Art. 129 da Lei 14.133/2021",
-					opcoes: [0.0, 0.1],
+					desc: "B. Sim - materiais já adquiridos devem ser pagos pela Administração - Art. 129 da Lei 14.133/2021",
+					opcoes: [0.0, 0.5, 0.6],
 				},
 			],
 		},
@@ -974,23 +856,13 @@ const espelhoAdministrativo = {
 			itens: [
 				{
 					id: "q2a_adm",
-					desc: "A. Praia marítima é de titularidade da União",
-					opcoes: [0.0, 0.5],
-				},
-				{
-					id: "q2a_adm_art",
-					desc: "Art. 20, inciso IV, da CRFB/88",
-					opcoes: [0.0, 0.1],
+					desc: "A. Praia marítima é de titularidade da União - Art. 20, inciso IV, da CRFB/88",
+					opcoes: [0.0, 0.5, 0.6],
 				},
 				{
 					id: "q2b_adm",
-					desc: "B. Não pode ser alienada - bem de uso comum do povo",
-					opcoes: [0.0, 0.45],
-				},
-				{
-					id: "q2b_adm_art",
-					desc: "Art. 99, I e Art. 100 do Código Civil",
-					opcoes: [0.0, 0.1, 0.2],
+					desc: "B. Não pode ser alienada - bem de uso comum do povo - Art. 99, I e Art. 100 do Código Civil",
+					opcoes: [0.0, 0.1, 0.2, 0.45, 0.65],
 				},
 			],
 		},
@@ -1000,23 +872,13 @@ const espelhoAdministrativo = {
 			itens: [
 				{
 					id: "q3a_adm",
-					desc: "A. Sim - terceiro que induza/concorra dolosamente pode ser responsabilizado",
-					opcoes: [0.0, 0.55],
-				},
-				{
-					id: "q3a_adm_art",
-					desc: "Art. 3º da Lei 8.429/1992 com redação da Lei 14.230/2021",
-					opcoes: [0.0, 0.1],
+					desc: "A. Sim - terceiro que induza/concorra dolosamente pode ser responsabilizado - Art. 3º da Lei 8.429/1992 com redação da Lei 14.230/2021",
+					opcoes: [0.0, 0.55, 0.65],
 				},
 				{
 					id: "q3b_adm",
-					desc: "B. Sim - sucessora responde até limite do patrimônio transferido",
-					opcoes: [0.0, 0.5],
-				},
-				{
-					id: "q3b_adm_art",
-					desc: "Art. 8º-A, parágrafo único, Lei 8.429/1992 com redação da Lei 14.230/2021",
-					opcoes: [0.0, 0.1],
+					desc: "B. Sim - sucessora responde até limite do patrimônio transferido - Art. 8º-A, parágrafo único, Lei 8.429/1992 com redação da Lei 14.230/2021",
+					opcoes: [0.0, 0.5, 0.6],
 				},
 			],
 		},
@@ -1026,23 +888,13 @@ const espelhoAdministrativo = {
 			itens: [
 				{
 					id: "q4a_adm",
-					desc: "A. Não - sanção administrativa independe da condenação criminal",
-					opcoes: [0.0, 0.5],
-				},
-				{
-					id: "q4a_adm_art",
-					desc: "Art. 6º ou Art. 7º da Lei 13.869/2019",
-					opcoes: [0.0, 0.1],
+					desc: "A. Não - sanção administrativa independe da condenação criminal - Art. 6º ou Art. 7º da Lei 13.869/2019",
+					opcoes: [0.0, 0.5, 0.6],
 				},
 				{
 					id: "q4b_adm",
-					desc: "B. Sim - sentença reconhecendo estrito cumprimento do dever faz coisa julgada administrativa",
-					opcoes: [0.0, 0.55],
-				},
-				{
-					id: "q4b_adm_art",
-					desc: "Art. 8º da Lei 13.869/2019",
-					opcoes: [0.0, 0.1],
+					desc: "B. Sim - sentença reconhecendo estrito cumprimento do dever faz coisa julgada administrativa - Art. 8º da Lei 13.869/2019",
+					opcoes: [0.0, 0.55, 0.65],
 				},
 			],
 		},
@@ -1079,7 +931,7 @@ const espelhoCivil = {
 			{
 				id: "tempestividade",
 				desc: "Tempestividade: recurso interposto no prazo de 15 dias úteis, protocolado em 12.04.2024",
-				opcoes: [0.0, 0.1, 0.2],
+				opcoes: [0.0, 0.1, 0.2, 0.3],
 			},
 			{
 				id: "tempestividade_art",
@@ -1135,7 +987,7 @@ const espelhoCivil = {
 			{
 				id: "antecipacao_tutela",
 				desc: "Probabilidade do direito e perigo de dano pela proximidade da viagem - concessão de antecipação",
-				opcoes: [0.0, 0.1, 0.2],
+				opcoes: [0.0, 0.1, 0.2, 0.3],
 			},
 			{
 				id: "antecipacao_tutela_art",
@@ -1150,12 +1002,12 @@ const espelhoCivil = {
 			{
 				id: "conhecimento_provimento",
 				desc: "Que o recurso seja conhecido e provido para reformar a decisão",
-				opcoes: [0.0, 0.1, 0.2],
+				opcoes: [0.0, 0.1, 0.2, 0.3],
 			},
 			{
 				id: "endereco_advogados",
 				desc: "Indicação do nome e endereço dos advogados",
-				opcoes: [0.0, 0.1],
+				opcoes: [0.0, 0.1, 0.2],
 			},
 			{
 				id: "endereco_advogados_art",
@@ -1196,19 +1048,13 @@ const espelhoCivil = {
 			itens: [
 				{
 					id: "q1a_civil",
-					desc: "A. Não - bem móvel por herança na constância do casamento é excluído da comunhão",
-					opcoes: [0.0, 0.5],
+					desc: "A. Não - bem móvel por herança na constância do casamento é excluído da comunhão - Art. 1.659, I, CC",
+					opcoes: [0.0, 0.5, 0.6],
 				},
-				{ id: "q1a_civil_art", desc: "Art. 1.659, I, CC", opcoes: [0.0, 0.1] },
 				{
 					id: "q1b_civil",
-					desc: "B. Sim - cônjuge tem preferência na adjudicação em igualdade de ofertas",
-					opcoes: [0.0, 0.55],
-				},
-				{
-					id: "q1b_civil_art",
-					desc: "Art. 876, §5º ou §6º, do CPC",
-					opcoes: [0.0, 0.1],
+					desc: "B. Sim - cônjuge tem preferência na adjudicação em igualdade de ofertas - Art. 876, §5º ou §6º, do CPC",
+					opcoes: [0.0, 0.55, 0.65],
 				},
 			],
 		},
@@ -1218,23 +1064,13 @@ const espelhoCivil = {
 			itens: [
 				{
 					id: "q2a_civil",
-					desc: "A. Não - Maria não deve formalizar acordo sem anuência da seguradora",
-					opcoes: [0.0, 0.55],
-				},
-				{
-					id: "q2a_civil_art",
-					desc: "Art. 787, §2º, do CC",
-					opcoes: [0.0, 0.1],
+					desc: "A. Não - Maria não deve formalizar acordo sem anuência da seguradora - Art. 787, §2º, do CC",
+					opcoes: [0.0, 0.55, 0.65],
 				},
 				{
 					id: "q2b_civil",
-					desc: "B. Sim - Maria pode denunciar a lide à seguradora",
-					opcoes: [0.0, 0.5],
-				},
-				{
-					id: "q2b_civil_art",
-					desc: "Art. 787, §3º, CC ou Art. 125, II, CPC, ou Súmula 537 STJ",
-					opcoes: [0.0, 0.1],
+					desc: "B. Sim - Maria pode denunciar a lide à seguradora - Art. 787, §3º, CC ou Art. 125, II, CPC, ou Súmula 537 STJ",
+					opcoes: [0.0, 0.5, 0.6],
 				},
 			],
 		},
@@ -1244,23 +1080,13 @@ const espelhoCivil = {
 			itens: [
 				{
 					id: "q3a_civil",
-					desc: "A. Compensação não pode ser acolhida - pressupõe dívidas líquidas, vencidas e fungíveis",
-					opcoes: [0.0, 0.5],
-				},
-				{
-					id: "q3a_civil_art",
-					desc: "Art. 369 do Código Civil",
-					opcoes: [0.0, 0.1],
+					desc: "A. Compensação não pode ser acolhida - pressupõe dívidas líquidas, vencidas e fungíveis - Art. 369 do Código Civil",
+					opcoes: [0.0, 0.5, 0.55, 0.6],
 				},
 				{
 					id: "q3b_civil",
-					desc: "B. Cabível recurso de apelação contra decisão de embargos monitórios",
-					opcoes: [0.0, 0.55],
-				},
-				{
-					id: "q3b_civil_art",
-					desc: "Art. 702, §9º, CPC e/ou Art. 1009, CPC",
-					opcoes: [0.0, 0.1],
+					desc: "B. Cabível recurso de apelação contra decisão de embargos monitórios - Art. 702, §9º, CPC e/ou Art. 1009, CPC",
+					opcoes: [0.0, 0.5, 0.55, 0.65],
 				},
 			],
 		},
@@ -1270,23 +1096,13 @@ const espelhoCivil = {
 			itens: [
 				{
 					id: "q4a_civil",
-					desc: "A. Não - Estatuto da Pessoa com Deficiência revogou incapacidades, deficiência não interfere na capacidade",
-					opcoes: [0.0, 0.5],
-				},
-				{
-					id: "q4a_civil_art",
-					desc: "Art. 6º e/ou 84 da Lei 13.146/2015 e/ou Art. 1767, CC",
-					opcoes: [0.0, 0.1],
+					desc: "A. Não - Estatuto da Pessoa com Deficiência revogou incapacidades, deficiência não interfere na capacidade - Art. 6º e/ou 84 da Lei 13.146/2015 e/ou Art. 1767, CC",
+					opcoes: [0.0, 0.5, 0.55, 0.6],
 				},
 				{
 					id: "q4b_civil",
-					desc: "B. Decisão omissa e contraditória - cabem embargos de declaração com efeito modificativo",
-					opcoes: [0.0, 0.55],
-				},
-				{
-					id: "q4b_civil_art",
-					desc: "Art. 1.022, incisos I e II, ambos do CPC",
-					opcoes: [0.0, 0.1],
+					desc: "B. Decisão omissa e contraditória - cabem embargos de declaração com efeito modificativo - Art. 1.022, incisos I e II, ambos do CPC",
+					opcoes: [0.0, 0.5, 0.55, 0.65],
 				},
 			],
 		},
@@ -1301,7 +1117,7 @@ const espelhoEmpresarial = {
 			{
 				id: "enderecamento_emp",
 				desc: "Peça apresentada ao Juízo da 2ª Vara Cível da Comarca de Rondonópolis/MT",
-				opcoes: [0.0, 0.1],
+				opcoes: [0.0, 0.1, 0.2],
 			},
 			{
 				id: "distribuicao_dependencia",
@@ -1321,7 +1137,7 @@ const espelhoEmpresarial = {
 			{
 				id: "descricao_bens",
 				desc: "Descrição dos bens - 10 mesas simples, 5 de reunião, 20 cadeiras simples, 4 reclináveis e 3 armários",
-				opcoes: [0.0, 0.35],
+				opcoes: [0.0, 0.35, 0.5],
 			},
 			{
 				id: "entrega_bens",
@@ -1331,7 +1147,7 @@ const espelhoEmpresarial = {
 			{
 				id: "arrecadacao_bens",
 				desc: "Bens foram arrecadados e ainda estão no acervo da massa falida",
-				opcoes: [0.0, 0.1],
+				opcoes: [0.0, 0.1, 0.2],
 			},
 			{
 				id: "direito_restituicao",
@@ -1351,17 +1167,17 @@ const espelhoEmpresarial = {
 			{
 				id: "condenacao_custas",
 				desc: "Condenação da massa falida ao pagamento de custas",
-				opcoes: [0.0, 0.1],
+				opcoes: [0.0, 0.1, 0.2],
 			},
 			{
 				id: "honorarios_emp",
 				desc: "Condenação em honorários advocatícios se contestada - Art. 88, parágrafo único, Lei 11.101/05",
-				opcoes: [0.0, 0.3],
+				opcoes: [0.0, 0.3, 0.35],
 			},
 			{
 				id: "provas_documentos",
 				desc: "Menção expressa que a petição está instruída com documentos",
-				opcoes: [0.0, 0.1],
+				opcoes: [0.0, 0.1, 0.2],
 			},
 			{ id: "prova_contrato", desc: "Contrato", opcoes: [0.0, 0.2] },
 			{
@@ -1372,12 +1188,12 @@ const espelhoEmpresarial = {
 			{
 				id: "prova_arrecadacao",
 				desc: "Auto de arrecadação",
-				opcoes: [0.0, 0.1],
+				opcoes: [0.0, 0.1, 0.2],
 			},
 			{
 				id: "valor_causa_emp",
 				desc: "Valor da causa: R$ 150.000,00",
-				opcoes: [0.0, 0.1],
+				opcoes: [0.0, 0.1, 0.2],
 			},
 			{
 				id: "local_data_emp",
@@ -1393,23 +1209,13 @@ const espelhoEmpresarial = {
 			itens: [
 				{
 					id: "q1a_emp",
-					desc: "A. Tipo de patente: modelo de utilidade",
-					opcoes: [0.0, 0.2, 0.4],
-				},
-				{
-					id: "q1a_emp_art",
-					desc: "Art. 9º da Lei 9.279/1996",
-					opcoes: [0.0, 0.1, 0.2],
+					desc: "A. Tipo de patente: modelo de utilidade - Art. 9º da Lei 9.279/1996",
+					opcoes: [0.0, 0.1, 0.2, 0.4, 0.6],
 				},
 				{
 					id: "q1b_emp",
-					desc: "B. Prazo de vigência: 15 anos, sem prorrogação, expiração é causa de extinção",
-					opcoes: [0.0, 0.25, 0.3],
-				},
-				{
-					id: "q1b_emp_art",
-					desc: "Art. 40 e Art. 78, I, da Lei 9.279/1996",
-					opcoes: [0.0, 0.1],
+					desc: "B. Prazo de vigência: 15 anos, sem prorrogação, expiração é causa de extinção - Art. 40 e Art. 78, I, da Lei 9.279/1996",
+					opcoes: [0.0, 0.25, 0.3, 0.55, 0.65],
 				},
 			],
 		},
@@ -1419,23 +1225,13 @@ const espelhoEmpresarial = {
 			itens: [
 				{
 					id: "q2a_emp",
-					desc: "A. Após intimação da penhora: balanço especial, oferecer ações aos acionistas, sem interesse na aquisição",
-					opcoes: [0.0, 0.3, 0.25],
-				},
-				{
-					id: "q2a_emp_art",
-					desc: "Art. 861, caput, do CPC",
-					opcoes: [0.0, 0.1],
+					desc: "A. Após intimação da penhora: balanço especial, oferecer ações aos acionistas, sem interesse na aquisição - Art. 861, caput, do CPC",
+					opcoes: [0.0, 0.25, 0.3, 0.55, 0.65],
 				},
 				{
 					id: "q2b_emp",
-					desc: "B. Se companhia fosse aberta, ações seriam adjudicadas ao exequente",
-					opcoes: [0.0, 0.2, 0.4],
-				},
-				{
-					id: "q2b_emp_art",
-					desc: "Art. 861, §2º, do CPC",
-					opcoes: [0.0, 0.2],
+					desc: "B. Se companhia fosse aberta, ações seriam adjudicadas ao exequente - Art. 861, §2º, do CPC",
+					opcoes: [0.0, 0.2, 0.4, 0.6],
 				},
 			],
 		},
@@ -1445,23 +1241,13 @@ const espelhoEmpresarial = {
 			itens: [
 				{
 					id: "q3a_emp",
-					desc: "A. Sim - associação com atividade futebolística habitual pode ser inscrita como sociedade empresária",
-					opcoes: [0.0, 0.2, 0.3],
-				},
-				{
-					id: "q3a_emp_art",
-					desc: "Art. 971, parágrafo único, CC e/ou Art. 2º, I, Lei 14.193/21",
-					opcoes: [0.0, 0.1],
+					desc: "A. Sim - associação com atividade futebolística habitual pode ser inscrita como sociedade empresária - Art. 971, parágrafo único, CC e/ou Art. 2º, I, Lei 14.193/21",
+					opcoes: [0.0, 0.2, 0.3, 0.55, 0.65],
 				},
 				{
 					id: "q3b_emp",
-					desc: "B. Não - é nula estipulação que exclua sócio de participação nos lucros",
-					opcoes: [0.0, 0.1, 0.2],
-				},
-				{
-					id: "q3b_emp_art",
-					desc: "Art. 1.008 CC e/ou Art. 109 Lei 6.404/76",
-					opcoes: [0.0, 0.1],
+					desc: "B. Não - é nula estipulação que exclua sócio de participação nos lucros - Art. 1.008 CC e/ou Art. 109 Lei 6.404/76",
+					opcoes: [0.0, 0.1, 0.2, 0.5, 0.6],
 				},
 			],
 		},
@@ -1471,23 +1257,13 @@ const espelhoEmpresarial = {
 			itens: [
 				{
 					id: "q4a_emp",
-					desc: "A. João deve requerer registro como empresário individual na Junta Comercial para direito exclusivo da firma",
-					opcoes: [0.0, 0.25, 0.3],
-				},
-				{
-					id: "q4a_emp_art",
-					desc: "Art. 1.166, CC ou Art. 33, Lei 8.934/1994 e/ou Art. 967, 1156, 1166 CC",
-					opcoes: [0.0, 0.1],
+					desc: "A. João deve requerer registro como empresário individual na Junta Comercial para direito exclusivo da firma - Art. 1.166, CC ou Art. 33, Lei 8.934/1994 e/ou Art. 967, 1156, 1166 CC",
+					opcoes: [0.0, 0.25, 0.3, 0.55, 0.65],
 				},
 				{
 					id: "q4b_emp",
-					desc: "B. Proteção se encerra quando cessar o exercício da atividade a requerimento do empresário",
-					opcoes: [0.0, 0.2, 0.3],
-				},
-				{
-					id: "q4b_emp_art",
-					desc: "Art. 1.168 CC e/ou Art. 33 Lei 8.934/94",
-					opcoes: [0.0, 0.1],
+					desc: "B. Proteção se encerra quando cessar o exercício da atividade a requerimento do empresário - Art. 1.168 CC e/ou Art. 33 Lei 8.934/94",
+					opcoes: [0.0, 0.2, 0.3, 0.5, 0.6],
 				},
 			],
 		},
