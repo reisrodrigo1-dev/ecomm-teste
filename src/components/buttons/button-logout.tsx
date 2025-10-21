@@ -19,7 +19,10 @@ const ButtonLogout = () => {
 			resetCart();
 			refresh();
 		} catch (e) {
-			if (e instanceof Error) toast.error(e.message);
+			if (e instanceof Error) {
+				if (e.message === "NEXT_REDIRECT") return;
+				toast.error(e.message);
+			}
 		} finally {
 			setIsLoading(false);
 		}

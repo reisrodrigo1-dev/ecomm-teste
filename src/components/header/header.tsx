@@ -1,4 +1,3 @@
-import { auth } from "@/auth";
 import { Nav } from "@/components/nav";
 import NavbarWithScroll from "@/components/nav/nav-bar";
 import { headers } from "next/headers";
@@ -6,7 +5,6 @@ import { NavMobile } from "../nav/nav-mobile";
 
 const Header = async () => {
 	const header = await headers();
-	const session = await auth();
 
 	const userAgent = header.get("user-agent");
 	const isMobile = userAgent?.match(
