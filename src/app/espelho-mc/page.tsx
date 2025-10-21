@@ -1,20 +1,20 @@
 "use client";
 
-import {
-	ArrowLeft,
-	Award,
-	BookOpen,
-	Building2,
+import { ArrowLeft, Award, BookOpen, Building2,CheckCircleFileTextGavelScaleUsers} from'lucide-react';
+import React{ useStateuseEffect
 	Calculator,
+	BookOpen,
+	Users,
+	ArrowLeft,
 	CheckCircle,
-	FileText,
-	Gavel,
-	Scale,
 	Target,
 	TrendingUp,
-	Users,
+	FileText,
+	Scale,
+	Award,
+	Gavel,
+	Building2,
 } from "lucide-react";
-import React, { useState, useEffect } from "react";
 
 const espelhoPenal = {
 	pecaPraticoProfissional: {
@@ -101,13 +101,13 @@ const espelhoPenal = {
 			itens: [
 				{
 					id: "q1a",
-					desc: "A. Princípio da consunção - Súmula 17 STJ",
-					opcoes: [0.0, 0.25, 0.3, 0.35, 0.4, 0.55, 0.65],
+					desc: "A. A tese e o princípio da consunção OU da absorção (0,25) pois quando o falso se exaure no estelionato, sem mais potencialidade lesiva, é por este absorvido, havendo apenas o delito de estelionato (0,30)",
+					opcoes: [0.0, 0.25, 0.3, 0.55],
 				},
 				{
 					id: "q1b",
-					desc: "B. Prestação de serviços - Art. 28-A, III, CPP",
-					opcoes: [0.0, 0.2, 0.3, 0.4, 0.5, 0.6],
+					desc: "B. Não, pois a prestação de serviços à comunidade deve ser por período correspondente à pena mínima reduzida de um a dois terços (0,50)",
+					opcoes: [0.0, 0.5],
 				},
 			],
 		},
@@ -117,13 +117,13 @@ const espelhoPenal = {
 			itens: [
 				{
 					id: "q2a",
-					desc: "A. Inimputabilidade - Teoria da Atividade",
-					opcoes: [0.0, 0.25, 0.3, 0.35, 0.4, 0.55, 0.65],
+					desc: "A. De acordo com a teoria da atividade, considera-se praticado o delito no momento da ação ou omissão (0,25), daí porque Manoela, por ser menor de 18 anos à data dos fatos, é inimputável (0,30)",
+					opcoes: [0.0, 0.2, 0.25, 0.45],
 				},
 				{
 					id: "q2b",
-					desc: "B. Citação por edital - Art. 361 CPP",
-					opcoes: [0.0, 0.5, 0.6],
+					desc: "B. Não, pois a citação por edital somente é cabível quando o réu estiver em lugar incerto e não sabido (0,50)",
+					opcoes: [0.0, 0.5],
 				},
 			],
 		},
@@ -133,13 +133,13 @@ const espelhoPenal = {
 			itens: [
 				{
 					id: "q3a",
-					desc: "A. Renúncia tácita / Princípio da indivisibilidade",
-					opcoes: [0.0, 0.2, 0.3, 0.35, 0.45, 0.55, 0.65],
+					desc: "A. Em relação à extinção da punibilidade, deve-se observar que, diante do princípio da indivisibilidade da ação penal privada (0,25), a renúncia ao direito de queixa em favor de um dos querelados a todos aproveita (0,30)",
+					opcoes: [0.0, 0.25, 0.3, 0.55],
 				},
 				{
 					id: "q3b",
-					desc: "B. Atipicidade - Ausência de arbitrariedade",
-					opcoes: [0.0, 0.3, 0.6],
+					desc: "B. Atipicidade da conduta (0,20), diante da previsão contratual de autotutela, não se verificando o elementar de arbitrariedade na conduta de Karina e Daniel (0,30)",
+					opcoes: [0.0, 0.5],
 				},
 			],
 		},
@@ -149,13 +149,13 @@ const espelhoPenal = {
 			itens: [
 				{
 					id: "q4a",
-					desc: "A. Coação Moral Irresistível - Art. 22 CP",
-					opcoes: [0.0, 0.2, 0.3, 0.35, 0.45, 0.55, 0.65],
+					desc: "A. A excludente de culpabilidade (0,25) em razão da coação moral irresistível, pois não é razoável exigir de Vitor conduta diversa (0,30)",
+					opcoes: [0.0, 0.25, 0.3, 0.55],
 				},
 				{
 					id: "q4b",
-					desc: "B. Incidente de Falsidade - Art. 145 CPP",
-					opcoes: [0.0, 0.5, 0.6],
+					desc: "B. Incidente de falsidade documental (0,50)",
+					opcoes: [0.0, 0.5],
 				},
 			],
 		},
@@ -169,138 +169,138 @@ const espelhoConstitucional = {
 		itens: [
 			{
 				id: "enderecamento_const",
-				desc: "Endereçamento: Juízo Cível da Comarca X ou Juízo de Fazenda Pública",
+				desc: "Endereçamento: A petição deve ser endereçada ao Juízo Cível da Comarca Alfa (ou da Comarca Alfa) ou ao Juízo de Fazenda Pública da Comarca Alfa (ou da Comarca Alfa)",
 				opcoes: [0.0, 0.1],
 			},
 			{ id: "demandante", desc: "Demandante: Maria", opcoes: [0.0, 0.1] },
 			{
 				id: "demandados",
-				desc: "Demandados: João, Delta e Município Alfa",
+				desc: "Demandados: João (0,10), sociedade empresarial Delta (0,10) e Município Alfa",
 				opcoes: [0.0, 0.1, 0.2, 0.3],
 			},
 			{
 				id: "leg_ativa",
-				desc: "Legitimidade Ativa: Maria cidadã eleitora",
+				desc: "Legitimidade Ativa: Maria decorre do fato de ser cidadã (0,10), qualidade intrínseca à sua condição de eleitora (0,10)",
 				opcoes: [0.0, 0.1, 0.2],
 			},
 			{
 				id: "leg_ativa_art",
-				desc: "Fundamento legitimidade ativa: Art. 5º, LXXIII, CRFB/88",
+				desc: "conforme dispõe o Art. 5º, inciso LXXIII, da CRFB/88 ou o Art. 1º, caput, da Lei n.º 4.717/65 (0,10)",
 				opcoes: [0.0, 0.1],
 			},
 			{
 				id: "leg_passiva_joao",
-				desc: "Legitimidade Passiva João: responsável pelo edital",
+				desc: "Legitimidade Passiva: João deve ser o responsável pela confecção do edital de licitação, ainda na assinatura o contrato administrativo",
 				opcoes: [0.0, 0.1],
 			},
 			{
 				id: "leg_passiva_joao_art",
-				desc: "Fundamento João: Art. 6º, Lei 4.717/65",
+				desc: "nos termos do Art. 6º, caput, da Lei n.º 4.717/65",
 				opcoes: [0.0, 0.1],
 			},
 			{
 				id: "leg_passiva_delta",
-				desc: "Legitimidade Passiva Delta: beneficiada pelos atos",
+				desc: "da sociedade empresarial Delta será beneficiada pelos atos praticados por seus representantes",
 				opcoes: [0.0, 0.1],
 			},
 			{
 				id: "leg_passiva_delta_art",
-				desc: "Fundamento Delta: Art. 6º, Lei 4.717/65",
+				desc: "nos termos do Art. 6º, caput, da Lei n.º 4.717/65",
 				opcoes: [0.0, 0.1],
 			},
 			{
 				id: "leg_passiva_municipio",
-				desc: "Legitimidade Passiva Município: impedir celebração contrato",
+				desc: "do Município Alfa por se almejar impedir a celebração do contrato administrativo",
 				opcoes: [0.0, 0.1],
 			},
 			{
 				id: "leg_passiva_municipio_art",
-				desc: "Fundamento Município: Art. 6º, Lei 4.717/65",
+				desc: "nos termos do Art. 6º, caput, da Lei n.º 4.717/65",
 				opcoes: [0.0, 0.1],
 			},
 			{
 				id: "cabimento_moralidade",
-				desc: "Cabimento: afronta à moralidade administrativa",
+				desc: "Cabimento da ação: É possível o uso da ação popular por afrontar à moralidade administrativa",
 				opcoes: [0.0, 0.15],
 			},
 			{
 				id: "cabimento_moralidade_art",
-				desc: "Fundamento moralidade: Art. 5º, LXXIII, CRFB/88",
+				desc: "nos termos do Art. 5º, inciso LXXIII, da CRFB/88",
 				opcoes: [0.0, 0.1],
 			},
 			{
 				id: "cabimento_patrimonio",
-				desc: "Cabimento: lesivo ao patrimônio público",
+				desc: "É possível o uso da ação popular por ser potencialmente lesivo ao patrimônio público",
 				opcoes: [0.0, 0.15],
 			},
 			{
 				id: "cabimento_patrimonio_art",
-				desc: "Fundamento patrimônio: Art. 5º, LXXIII ou Art. 1º, Lei 4.717/65",
+				desc: "nos termos do Art. 5º, inciso LXXIII da CRFB/88 ou Art. 1º do Lei n.º 4.717/65",
 				opcoes: [0.0, 0.1],
 			},
 			{
 				id: "merito_tratamento",
-				desc: "Mérito: tratamento diferenciado afronta moralidade",
+				desc: "Fundamentação do mérito: O tratamento diferenciado, dado a uma das linhas de ônibus, com objetivo de beneficiar determinado agente econômico, afronta à moralidade administrativa",
 				opcoes: [0.0, 0.4],
 			},
 			{
 				id: "merito_tratamento_art",
-				desc: "Fundamento tratamento: Art. 37, caput ou Art. 5º, LXXIII, CRFB/88",
+				desc: "Art. 37, caput, ou pelo Art. 5º, inciso LXXIII, ambos da CRFB/88",
 				opcoes: [0.0, 0.1],
 			},
 			{
 				id: "merito_impessoalidade",
-				desc: "Mérito: afronta à impessoalidade",
+				desc: "Impessoalidade a algumas pessoas em detrimento das demais",
 				opcoes: [0.0, 0.4],
 			},
 			{
 				id: "merito_impessoalidade_art",
-				desc: "Fundamento impessoalidade: Art. 37, caput, CRFB/88",
+				desc: "Art. 37, caput, da CRFB/88",
 				opcoes: [0.0, 0.1],
 			},
 			{
 				id: "merito_economicidade",
-				desc: "Mérito: afronta economicidade/moralidade/eficiência",
+				desc: "A fixação da subvenção a ser paga pelos cofres públicos, em valor correspondente ao dobro do devido, afronta à economicidade da despesa pública ou a moralidade administrativa, como fundamento da atuação probra do gestor público ou à eficiência administrativa, que exige o melhor uso do dinheiro público",
 				opcoes: [0.0, 0.4],
 			},
 			{
 				id: "merito_economicidade_art",
-				desc: "Fundamento: Art. 70 ou Art. 37 ou Art. 5º, LXXIII, CRFB/88",
+				desc: "Art. 70, caput, da CRFB/88, ou Art. 37, caput ou pelo Art. 5º, inciso LXXIII, da CRFB/88",
 				opcoes: [0.0, 0.1],
 			},
 			{
 				id: "nulidade_edital",
-				desc: "Nulidade do edital por desvio de finalidade",
-				opcoes: [0.0, 0.1, 0.2, 0.3],
-			},
-			{
-				id: "nulidade_edital_art",
-				desc: "Fundamento nulidade: Art. 2º, Lei 4.717/65",
+				desc: "Que seja declarado nulo o edital de licitação, diante da indicação de 1º de dezembro de 2025",
 				opcoes: [0.0, 0.1],
 			},
 			{
+				id: "nulidade_edital_art",
+				desc: "o edital de licitação é nulo (0,20), em razão de desvio de finalidade (0,00) (0,10) (0,20) (0,30) nos termos do Art. 2º e CCB bem como o parágrafo único; alíneas c; e; nos termos da Lei n.º 4.717/65",
+				opcoes: [0.0, 0.1, 0.2, 0.3],
+			},
+			{
 				id: "liminar_fumus",
-				desc: "Liminar: fumus boni iuris",
+				desc: "Liminar: O fumus boni iuris decorre da flagrante ofensa aos comandos constitucionais",
 				opcoes: [0.0, 0.1],
 			},
 			{
 				id: "liminar_periculum",
-				desc: "Liminar: periculum in mora",
+				desc: "O periculum in mora decorre da iminência da celebração",
 				opcoes: [0.0, 0.1],
 			},
 			{
 				id: "pedido_liminar",
-				desc: "Pedido liminar: impedir assinatura contrato",
+				desc: "Pedidos: Concessão de provimento liminar, para impedir a assinatura do contrato administrativo",
 				opcoes: [0.0, 0.3],
 			},
 			{
 				id: "pedido_nulidade",
-				desc: "Pedido: nulidade edital e atos licitatórios",
+				desc: "Procedência, declarando-se a nulidade do edital de licitação e dos atos licitatórios praticados no procedimento licitatório (0,20), impedindo-se, portanto, a celebração do contrato administrativo (0,20)",
 				opcoes: [0.0, 0.2, 0.4],
 			},
 			{
 				id: "titulo_eleitor",
-				desc: "Juntada título de eleitor",
+				desc: "Juntada do título de eleitor de Maria",
 				opcoes: [0.0, 0.1],
 			},
 			{ id: "valor_causa", desc: "Valor da causa", opcoes: [0.0, 0.1] },
@@ -318,13 +318,13 @@ const espelhoConstitucional = {
 			itens: [
 				{
 					id: "q1a_const",
-					desc: "A. Possibilidade de projetos de iniciativa popular na Lei Orgânica - Art. 29, XIII, CRFB",
-					opcoes: [0.0, 0.55, 0.65],
+					desc: "A. Não. A possibilidade de apresentação de projetos de lei de iniciativa popular está consignada na própria Constituição, logo, deve ser prevista na Lei Orgânica do Município",
+					opcoes: [0.0, 0.55],
 				},
 				{
 					id: "q1b_const",
-					desc: "B. Projeto de aumento remuneratório é de iniciativa do Prefeito - Art. 61, §1º, II, 'a' c/c Art. 29, CRFB/88",
-					opcoes: [0.0, 0.5, 0.6],
+					desc: "B. Não. O projeto de lei que visa a conceder aumento remuneratório aos servidores públicos é de iniciativa privativa do Prefeito",
+					opcoes: [0.0, 0.5],
 				},
 			],
 		},
@@ -334,13 +334,13 @@ const espelhoConstitucional = {
 			itens: [
 				{
 					id: "q2a_const",
-					desc: "A. Família deve ser informada do local da prisão - Art. 5º, LXII, CRFB/88",
-					opcoes: [0.0, 0.55, 0.65],
+					desc: "A. Não. A família de João deve ser informada do local onde se encontra",
+					opcoes: [0.0, 0.55],
 				},
 				{
 					id: "q2b_const",
-					desc: "B. Direito à identificação dos responsáveis pela prisão - Art. 5º, LXIV, CRFB/88",
-					opcoes: [0.0, 0.5, 0.6],
+					desc: "B. Não. Todo preso tem o direito à identificação dos responsáveis por sua prisão",
+					opcoes: [0.0, 0.5],
 				},
 			],
 		},
@@ -350,13 +350,13 @@ const espelhoConstitucional = {
 			itens: [
 				{
 					id: "q3a_const",
-					desc: "A. Reforma da lei orgânica é promulgada pela Câmara - Art. 29, caput ou Art. 60, §3º c/c Art. 29, CRFB/88",
-					opcoes: [0.0, 0.55, 0.65],
+					desc: "A. Não. A reforma da lei orgânica municipal deve ser promulgada pela Câmara Municipal, não sendo prevista a sanção do chefe do Poder Executivo",
+					opcoes: [0.0, 0.55],
 				},
 				{
 					id: "q3b_const",
-					desc: "B. Pode ser submetida via ADPF - Art. 1º, parágrafo único, I, Lei 9.882/99 ou Art. 102, §1º, CRFB/88",
-					opcoes: [0.0, 0.5, 0.6],
+					desc: "B. Sim. Pode ser submetida por meio da arguição de descumprimento de preceito fundamental",
+					opcoes: [0.0, 0.5],
 				},
 			],
 		},
@@ -366,13 +366,13 @@ const espelhoConstitucional = {
 			itens: [
 				{
 					id: "q4a_const",
-					desc: "A. Competência privativa da União para radiodifusão - Art. 22, IV ou Art. 48, XII ou Art. 223, CRFB/88",
-					opcoes: [0.0, 0.55, 0.65],
+					desc: "A. Não. Compete privativamente à União legislar sobre radiodifusão",
+					opcoes: [0.0, 0.55],
 				},
 				{
 					id: "q4b_const",
-					desc: "B. Ordenação territorial é competência municipal - Art. 30, VIII ou Art. 30, I ou Art. 182, CRFB/88",
-					opcoes: [0.0, 0.5, 0.6],
+					desc: "B. Não. A ordenação territorial é matéria de competência legislativa municipal ou interesse local",
+					opcoes: [0.0, 0.5],
 				},
 			],
 		},
