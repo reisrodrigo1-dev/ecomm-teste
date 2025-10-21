@@ -1,20 +1,20 @@
 "use client";
 
-import { ArrowLeft, Award, BookOpen, Building2,CheckCircleFileTextGavelScaleUsers} from'lucide-react';
-import React{ useStateuseEffect
-	Calculator,
-	BookOpen,
-	Users,
+import {
 	ArrowLeft,
+	Award,
+	BookOpen,
+	Building2,
+	Calculator,
 	CheckCircle,
+	FileText,
+	Gavel,
+	Scale,
 	Target,
 	TrendingUp,
-	FileText,
-	Scale,
-	Award,
-	Gavel,
-	Building2,
+	Users,
 } from "lucide-react";
+import React, { useState, useEffect } from "react";
 
 const espelhoPenal = {
 	pecaPraticoProfissional: {
