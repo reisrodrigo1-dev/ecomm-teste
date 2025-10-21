@@ -14,8 +14,8 @@ import {
 	TrendingUp,
 	Users,
 } from "lucide-react";
-import React, { useState, useEffect } from "react";
 
+import React, { useState, useEffect } from "react";
 const espelhoPenal = {
 	pecaPraticoProfissional: {
 		titulo: "PEÇA PRÁTICO-PROFISSIONAL",
@@ -101,13 +101,13 @@ const espelhoPenal = {
 			itens: [
 				{
 					id: "q1a",
-					desc: "A. A tese e o princípio da consunção OU da absorção (0,25) pois quando o falso se exaure no estelionato, sem mais potencialidade lesiva, é por este absorvido, havendo apenas o delito de estelionato (0,30)",
+					desc: "A. A tese e o princípio da consunção OU da absorção (0,25) pois quando o falso se exaure no estelionato, sem mais potencialidade lesiva, é por este absorvido, havendo apenas o delito de estelionato (0,30) - Súmula 17 STJ",
 					opcoes: [0.0, 0.25, 0.3, 0.55],
 				},
 				{
 					id: "q1b",
-					desc: "B. Não, pois a prestação de serviços à comunidade deve ser por período correspondente à pena mínima reduzida de um a dois terços (0,50)",
-					opcoes: [0.0, 0.5],
+					desc: "B. Não, pois a prestação de serviços à comunidade deve ser por período correspondente à pena mínima reduzida de um a dois terços (0,50) - Art. 28-A, inciso III, do CPP",
+					opcoes: [0.0, 0.1, 0.5, 0.7],
 				},
 			],
 		},
@@ -117,13 +117,13 @@ const espelhoPenal = {
 			itens: [
 				{
 					id: "q2a",
-					desc: "A. De acordo com a teoria da atividade, considera-se praticado o delito no momento da ação ou omissão (0,25), daí porque Manoela, por ser menor de 18 anos à data dos fatos, é inimputável (0,30)",
+					desc: "A. De acordo com a teoria da atividade, considera-se praticado o delito no momento da ação ou omissão (0,25), daí porque Manoela, por ser menor de 18 anos à data dos fatos, é inimputável (0,20) - art. 49, CP",
 					opcoes: [0.0, 0.2, 0.25, 0.45],
 				},
 				{
 					id: "q2b",
-					desc: "B. Não, pois a citação por edital somente é cabível quando o réu estiver em lugar incerto e não sabido (0,50)",
-					opcoes: [0.0, 0.5],
+					desc: "B. Não, pois a citação por edital somente é cabível quando o réu estiver em lugar incerto e não sabido (0,50) - art. 361, CPP OU art. 564, III, alínea e, CPP",
+					opcoes: [0.0, 0.1, 0.5, 0.8],
 				},
 			],
 		},
@@ -133,13 +133,13 @@ const espelhoPenal = {
 			itens: [
 				{
 					id: "q3a",
-					desc: "A. Em relação à extinção da punibilidade, deve-se observar que, diante do princípio da indivisibilidade da ação penal privada (0,25), a renúncia ao direito de queixa em favor de um dos querelados a todos aproveita (0,30)",
+					desc: "A. Em relação à extinção da punibilidade, deve-se observar que, diante do princípio da indivisibilidade da ação penal privada (0,25), a renúncia ao direito de queixa em favor de um dos querelados a todos aproveita (0,30) - art. 49 CPP OU art. 107, V, CP",
 					opcoes: [0.0, 0.25, 0.3, 0.55],
 				},
 				{
 					id: "q3b",
-					desc: "B. Atipicidade da conduta (0,20), diante da previsão contratual de autotutela, não se verificando o elementar de arbitrariedade na conduta de Karina e Daniel (0,30)",
-					opcoes: [0.0, 0.5],
+					desc: "B. Atipicidade da conduta (0,20), diante da previsão contratual de autotutela, não se verificando o elementar de arbitrariedade na conduta de Karina e Daniel (0,30) OU Excludente de ilicitude (0,20), diante do exercício regular do direito de Karina e Daniel (0,30) - art. 345, CP OU art. 23, III, 2ª parte, CP",
+					opcoes: [0.0, 0.1, 0.5, 0.7],
 				},
 			],
 		},
@@ -149,13 +149,13 @@ const espelhoPenal = {
 			itens: [
 				{
 					id: "q4a",
-					desc: "A. A excludente de culpabilidade (0,25) em razão da coação moral irresistível, pois não é razoável exigir de Vitor conduta diversa (0,30)",
+					desc: "A. A excludente de culpabilidade (0,25) em razão da coação moral irresistível, pois não é razoável exigir de Vitor conduta diversa (0,30) - art. 22, CP",
 					opcoes: [0.0, 0.25, 0.3, 0.55],
 				},
 				{
 					id: "q4b",
-					desc: "B. Incidente de falsidade documental (0,50)",
-					opcoes: [0.0, 0.5],
+					desc: "B. Incidente de falsidade documental (0,50) - art. 145, CPP",
+					opcoes: [0.0, 0.1, 0.5, 0.7],
 				},
 			],
 		},
@@ -318,13 +318,13 @@ const espelhoConstitucional = {
 			itens: [
 				{
 					id: "q1a_const",
-					desc: "A. Não. A possibilidade de apresentação de projetos de lei de iniciativa popular está consignada na própria Constituição, logo, deve ser prevista na Lei Orgânica do Município",
-					opcoes: [0.0, 0.55],
+					desc: "A. Não. A possibilidade de apresentação de projetos de lei de iniciativa popular está consignada na própria Constituição, logo, deve ser prevista na Lei Orgânica do Município - Art. 29, inciso XIII, CRFB",
+					opcoes: [0.0, 0.55, 0.65],
 				},
 				{
 					id: "q1b_const",
-					desc: "B. Não. O projeto de lei que visa a conceder aumento remuneratório aos servidores públicos é de iniciativa privativa do Prefeito",
-					opcoes: [0.0, 0.5],
+					desc: "B. Não. O projeto de lei que visa a conceder aumento remuneratório aos servidores públicos é de iniciativa privativa do Prefeito - Art. 61, §1º, inciso II, alínea c/c Art. 29, caput, ambos da CRFB/88",
+					opcoes: [0.0, 0.1, 0.5, 0.6],
 				},
 			],
 		},
@@ -334,13 +334,13 @@ const espelhoConstitucional = {
 			itens: [
 				{
 					id: "q2a_const",
-					desc: "A. Não. A família de João deve ser informada do local onde se encontra",
-					opcoes: [0.0, 0.55],
+					desc: "A. Não. A família de João deve ser informada do local onde se encontra - Art. 5º, inciso LXII, da CRFB/88",
+					opcoes: [0.0, 0.1, 0.55, 0.65],
 				},
 				{
 					id: "q2b_const",
-					desc: "B. Não. Todo preso tem o direito à identificação dos responsáveis por sua prisão",
-					opcoes: [0.0, 0.5],
+					desc: "B. Não. Todo preso tem o direito à identificação dos responsáveis por sua prisão - Art. 5º, inciso LXIV, da CRFB/88",
+					opcoes: [0.0, 0.5, 0.6],
 				},
 			],
 		},
@@ -350,13 +350,13 @@ const espelhoConstitucional = {
 			itens: [
 				{
 					id: "q3a_const",
-					desc: "A. Não. A reforma da lei orgânica municipal deve ser promulgada pela Câmara Municipal, não sendo prevista a sanção do chefe do Poder Executivo",
-					opcoes: [0.0, 0.55],
+					desc: "A. Não. A reforma da lei orgânica municipal deve ser promulgada pela Câmara Municipal, não sendo prevista a sanção do chefe do Poder Executivo - Art. 29, caput, ou Art. 60, §3º c/c Art. 29, caput, todos da CRFB/88",
+					opcoes: [0.0, 0.1, 0.55, 0.65],
 				},
 				{
 					id: "q3b_const",
-					desc: "B. Sim. Pode ser submetida por meio da arguição de descumprimento de preceito fundamental",
-					opcoes: [0.0, 0.5],
+					desc: "B. Sim. Pode ser submetida por meio da arguição de descumprimento de preceito fundamental - Art. 1º, parágrafo único, inciso I, da Lei nº 9.882/99 ou do Art. 102, §1º, da CRFB/88",
+					opcoes: [0.0, 0.5, 0.6],
 				},
 			],
 		},
@@ -366,13 +366,13 @@ const espelhoConstitucional = {
 			itens: [
 				{
 					id: "q4a_const",
-					desc: "A. Não. Compete privativamente à União legislar sobre radiodifusão",
-					opcoes: [0.0, 0.55],
+					desc: "A. Não. Compete privativamente à União legislar sobre radiodifusão - Art. 22, inciso IV, ou CRFB/88 ou art. 48, inciso XII, ou art. 223 da CRFB/88",
+					opcoes: [0.0, 0.1, 0.55, 0.65],
 				},
 				{
 					id: "q4b_const",
-					desc: "B. Não. A ordenação territorial é matéria de competência legislativa municipal ou interesse local",
-					opcoes: [0.0, 0.5],
+					desc: "B. Não. A ordenação territorial é matéria de competência legislativa municipal ou interesse local - Art. 30, inciso VIII, ou Art. 30, inciso I da CRFB/88 ou art. 182 da CRFB/88",
+					opcoes: [0.0, 0.5, 0.6],
 				},
 			],
 		},
