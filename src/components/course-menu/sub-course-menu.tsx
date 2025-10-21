@@ -1,37 +1,21 @@
 "use client";
 import { SubCourseCard } from "@/components/course-menu/sub-course-card";
-import { getCourseInfos } from "@/services/service-categories";
 import { SpinnerGapIcon } from "@phosphor-icons/react/dist/ssr";
-import { useQuery } from "@tanstack/react-query";
 
-const SubCourseMenu = () => {
-	const {
-		data: courses,
-		isLoading,
-		isError,
-		error,
-	} = useQuery({
-		queryKey: ["course-info"],
-		queryFn: async () => {
-			return await getCourseInfos();
-			// sendGTMEvent({
-			// 	event: "categoryView",
-			// 	ecommerce: {
-			// 		level: "macro",
-			// 		item_list_id: "cursos",
-			// 		item_list_name: "Todas as Categorias",
-			// 		items: data.map((item) => ({
-			// 			item_id: item.id,
-			// 			item_name: item.text,
-			// 		})),
-			// 	},
-			// });
-		},
-	});
-
+const SubCourseMenu = ({
+	isError,
+	courses,
+	error,
+	isLoading,
+}: {
+	isError: boolean;
+	error: Error | null;
+	isLoading: boolean;
+	courses: Course[] | undefined;
+}) => {
 	return (
 		<div>
-			{isError && error.message}
+			{isError && error?.message}
 			{isLoading && (
 				<SpinnerGapIcon
 					className="animate-spin"

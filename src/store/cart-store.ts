@@ -162,7 +162,7 @@ async function addProductToCart(
 	updateSubtotal();
 
 	sendGTMEvent({
-		event: "add_to_car",
+		event: "add_to_cart",
 		ecommerce: {
 			currency: "BRL",
 			value: singleProduct.SpecialPrice,
