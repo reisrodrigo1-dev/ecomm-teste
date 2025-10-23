@@ -5,20 +5,15 @@ import { Spinner } from "@/components/special/spinner";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { Skeleton } from "@/components/ui/skeleton";
 import { buyButtonText, colorMap } from "@/constants/products-data";
-import { toastData } from "@/constants/toast-data";
 import { cn } from "@/lib/utils";
-import serviceSession from "@/services/service-session";
-import { useCart } from "@/store/cart-store";
 import { HeartStraightIcon } from "@phosphor-icons/react/dist/ssr";
 import Image from "next/image";
 import Link from "next/link";
-import { memo, useState } from "react";
-import { toast } from "sonner";
+import { memo } from "react";
 import { Button } from "../../ui/button";
 import { Card, CardContent, CardFooter, CardHeader } from "../../ui/card";
 import { ProductLabel } from "./product-label";
-import { useRouter } from "next/navigation";
-import { useModal } from "@/store/modal-store";
+import { useHandleAddToCart } from "@/hooks/handle-add-to-cart";
 
 interface ProductCardProps {
 	product: ProductList;
@@ -26,32 +21,14 @@ interface ProductCardProps {
 }
 
 const ProductCard = memo(({ product, className }: ProductCardProps) => {
-	const [isLoading, setIsLoading] = useState(false);
-	const { handleLoginModalOpen } = useModal();
-	const { addCartItem } = useCart();
-	const { push } = useRouter();
+	const { handleAddToCart, isLoading } = useHandleAddToCart({
+		URLKey: product.URLKey,
+	});
 
 	// const routePrefix =
 	// 	categoryUrlKeysMap[product.ApiEcommerceFrontEndTypes] || "default";
 
 	const route = `/produto/${product.URLKey}`;
-
-	const handleAddToCart = async () => {
-		setIsLoading(true);
-
-		try {
-			const data = await addCartItem({ URLKey: product.URLKey });
-			setIsLoading(false);
-			if (data?.redirect) return push(data.redirect);
-			return;
-		} catch {
-			toast.error(toastData.cart.error.duplicateItem);
-		}
-
-		setIsLoading(false);
-
-		return;
-	};
 
 	const buttonColor =
 		colorMap[product.ApiEcommerceFrontEndTypes]?.color ?? "bg-green-500";
@@ -59,7 +36,7 @@ const ProductCard = memo(({ product, className }: ProductCardProps) => {
 	return (
 		<Card
 			className={cn(
-				"col relative h-[400px] w-[275px] select-none overflow-hidden rounded-2xl border-accent shadow-md",
+				"col relative h-[400px] w-64 select-none overflow-hidden rounded-2xl border-accent shadow-md",
 				className,
 			)}
 		>
@@ -116,10 +93,7 @@ const ProductCard = memo(({ product, className }: ProductCardProps) => {
 					{!isLoading && buyButtonText}
 				</Button>
 				{false && (
-					<Button
-						variant={"ghost"}
-						className=""
-					>
+					<Button variant={"ghost"}>
 						<HeartStraightIcon />
 					</Button>
 				)}

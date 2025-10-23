@@ -27,8 +27,11 @@ const getSingleProductBySlug = cache(
 const getFavouriteProduct = async () => {
 	const session = await serviceSession();
 
+	if (!session)
+		throw new Error("Sessão expirada. Por favor, faça login novamente.");
+
 	return await api.get(
-		`/Products/Favourite?CustomerId=${session?.user.CustomerId}`,
+		`/Products/Favourite?CustomerId=${session.user.CustomerId}`,
 		{ auth: "session" },
 	);
 };
@@ -54,13 +57,16 @@ const registerSearch = async ({ search }: { search: string }) => {
 const getSearchProductList = async ({ search }: { search: string }) => {
 	await registerSearch({ search });
 
-	return await api.get<ProductList[]>(
+	const data = await api.get<ProductList[]>(
 		`/Products/List?Name=${encodeURIComponent(search)}`,
 		{
 			cacheable: "force-cache",
 			revalidate: 3600, // 1 Hour
 		},
 	);
+
+	// exclui produtos com id duplicado
+	return [...new Map(data.map((item) => [item.ProductId, item])).values()];
 };
 
 const getProductsAdvDoFuturo = async ({

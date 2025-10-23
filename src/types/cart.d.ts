@@ -1,9 +1,10 @@
 interface Cart {
-	products: Product[];
+	products: CartProduct[];
 	subtotal: number;
 	total: number;
 	orderId: number | null;
 	isLoadingPayment: boolean;
+	isFetchLoading: boolean;
 	setLoadingPayment: VoidFunction;
 
 	updateSubtotal: () => void;
@@ -13,7 +14,10 @@ interface Cart {
 	addCartItem: ({
 		URLKey,
 		childProduct,
-	}: { URLKey: string; childProduct?: Product }) => Promise<{
-		redirect?: string;
-	} | undefined>;
+	}: { URLKey: string; childProduct?: Product }) => Promise<
+		| {
+				redirect?: string;
+		  }
+		| undefined
+	>;
 }

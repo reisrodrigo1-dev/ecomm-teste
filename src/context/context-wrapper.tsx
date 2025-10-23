@@ -7,11 +7,11 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { SessionProvider } from "next-auth/react";
 import { ThemeProvider } from "next-themes";
 import NextTopLoader from "nextjs-toploader";
-import type { ReactNode } from "react";
+import { useMemo, type ReactNode } from "react";
 import { Toaster } from "sonner";
 
 const ContextWrapper = ({ children }: { children: ReactNode }) => {
-	const queryClient = new QueryClient();
+	const queryClient = useMemo(() => new QueryClient(), []);
 
 	return (
 		<ThemeProvider

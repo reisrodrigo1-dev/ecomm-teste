@@ -3,54 +3,28 @@ import { TypeSelector } from "@/components/checkout/checkout-type-selector";
 import { BilletAddressWrapper } from "@/components/form/billet-address-wrapper";
 import { CreditCardFieldsWrapper } from "@/components/form/credit-card-fields-wrapper";
 import { Form } from "@/components/ui/form";
-import { FrontendType } from "@/constants/categories-data";
-import { toastData } from "@/constants/toast-data";
+import { usePayment } from "@/hooks/handle-payment";
 import {
 	type TCheckoutSchema,
 	checkoutSchema,
 } from "@/lib/checkout-validation";
-import { paymentService } from "@/services/service-checkout";
 import { useCart } from "@/store/cart-store";
 import { useCoupon } from "@/store/coupon-store";
-import { useSuccessCheckoutModal } from "@/store/success-payment-store";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { BarcodeIcon, CreditCardIcon } from "@phosphor-icons/react/dist/ssr";
-import { useMutation } from "@tanstack/react-query";
 import { useEffect } from "react";
 
 import { useForm } from "react-hook-form";
-import { toast } from "sonner";
 
 export default function CheckoutPage() {
-	const { orderId: OrderId, products, setLoadingPayment } = useCart();
+	const { orderId: OrderId, products } = useCart();
+	const { mutate: handlePayment } = usePayment();
+
 	const {
 		couponName,
 		handlePixDiscount,
 		isPixSelected: pixState,
 	} = useCoupon();
-	const { handleIsModalOpen } = useSuccessCheckoutModal();
-
-	const { mutateAsync: handlePayment } = useMutation({
-		mutationFn: async ({ data, type }: Payment) => {
-			setLoadingPayment();
-			return await paymentService({ type, data });
-		},
-
-		onSuccess: ({ data, type }) => {
-			if (!data) return;
-			setLoadingPayment();
-			return handleIsModalOpen({
-				req: { ...data, frontendType: FrontendType.DEFAULT },
-				type,
-			});
-		},
-
-		onError: (e) => {
-			setLoadingPayment();
-			if (e instanceof Error) return toast.error(e.message);
-			return toast.error(toastData.checkout.error);
-		},
-	});
 
 	const form = useForm<TCheckoutSchema>({
 		resolver: zodResolver(checkoutSchema),
@@ -126,6 +100,17 @@ export default function CheckoutPage() {
 						img={{ name: "Icone pix", src: "/icons/pix.svg" }}
 					/>
 				</div>
+				{form.watch("paymentMethod") === "pix" && (
+					<div className="mt-20 w-max rounded-lg border border-red-500/60 bg-accent-primary/20 p-2 font-poppins">
+						<p>
+							Clique em{" "}
+							<i className="animate-pulse font-bold text-accent-primary">
+								Finalizar Compra
+							</i>{" "}
+							para gerar seu pedido e o código PIX
+						</p>
+					</div>
+				)}
 				<CreditCardFieldsWrapper form={form} />
 				<BilletAddressWrapper form={form} />
 			</form>

@@ -15,6 +15,7 @@ enum CategoryIds {
 	OAB_EXAME_43 = 279,
 	OAB_EXAME_44 = 295,
 	OAB_EXAME_45 = 317,
+	OAB_EXAME_46 = 332,
 
 	// PUBLIC CONTEST
 	CONT = 275,
@@ -34,10 +35,12 @@ enum CategoryIds {
 
 	// POS
 	POS = 3,
+	POS_CURSOS = 330,
 	POS_EVENTS = 304,
+	POS_MODULES = 329,
+	POS_EVENTS_2 = 321,
 
 	// Misc
-
 	ASS = 288,
 	EBOOK = 220,
 	LIBR = 13,
@@ -46,6 +49,7 @@ enum CategoryIds {
 	DESTAQUES = 296,
 	RETA_FINAL = 327,
 	RESOL_QUEST = 311,
+	EVENTOS_PRIMEIRA_FASE = 333,
 
 	// ADV DO FUTURO
 	POS_ADV_FUTURO = 248,
@@ -152,7 +156,7 @@ const categories: Categories = {
 		categoryUrlKey: "assinatura",
 		frontendType: FrontendType.ASS,
 		urlKey: "assinatura",
-		color: "bg-black",
+		color: "bg-accent-primary",
 		courseUrl: "/cursos/cursos-oab-1fase",
 		gradient: "bg-linear-to-r from-black to-red-500",
 	},

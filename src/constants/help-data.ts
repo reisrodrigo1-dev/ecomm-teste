@@ -1,11 +1,11 @@
 const attendants = {
 	presencial: {
-		dia_util: "Segunda a Sexta: 08:00 às 20:00",
+		dia_util: "Segunda a Sexta: 09:00 às 20:00",
 		other: "Sábado: 08:00 às 13:00",
 	},
 	online: {
-		dia_util: "Segunda a Sexta: 08:00 às 20:00",
-		other: "Sábado: 08:00 às 13:00",
+		dia_util: "Segunda a Sexta: 09:00 às 20:00",
+		other: "Sábado: 09:00 às 13:00",
 	},
 };
 

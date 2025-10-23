@@ -18,7 +18,6 @@ datasource db {
 model Stripe {
   id           String   @id @default(cuid())
   link         String
-  image        String
   campaingName String
   createdBy    String
   createdAt    DateTime @default(now())

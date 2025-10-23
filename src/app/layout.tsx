@@ -1,14 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Poppins, Sora, Noto_Serif } from "next/font/google";
+import { Inter, Noto_Serif, Poppins, Sora } from "next/font/google";
 import "./globals.css";
 import { Footer } from "@/components/footer/footer";
 import { MobileFooter } from "@/components/mobile/mobile-footer";
+import { EventButton } from "@/components/special/event-button";
 import { ToggleSwitcher } from "@/components/ui/toggle-switcher";
 import { ContextWrapper } from "@/context/context-wrapper";
 import { GoogleTagManager } from "@next/third-parties/google";
 import { Header } from "../components/header/header";
-import Head from "next/head";
-import { GTMBody, GTMHead } from "@/components/gtm";
 
 const openSans = Inter({
 	weight: ["300", "400", "500", "600", "700", "800"],
@@ -96,9 +95,6 @@ export default function RootLayout({
 			lang="pt-BR"
 			suppressHydrationWarning
 		>
-			<Head>
-				<GTMHead />
-			</Head>
 			<body
 				className={`${notoSerif.variable} ${openSans.variable} ${sora.variable} ${poppins.variable} font-open-sans antialiased transition-all`}
 			>
@@ -107,12 +103,12 @@ export default function RootLayout({
 						<Header />
 						<main className="col relative min-h-screen flex-1 items-center">
 							{children}
+							<EventButton type="mobile" />
 							<ToggleSwitcher />
 						</main>
 						<Footer />
 						<MobileFooter />
-						<GTMBody />
-						<GoogleTagManager gtmId={"GTM-KC3Q8PT"} />
+						<GoogleTagManager gtmId={"GTM-5FH2PFTH"} />
 					</div>
 				</ContextWrapper>
 			</body>

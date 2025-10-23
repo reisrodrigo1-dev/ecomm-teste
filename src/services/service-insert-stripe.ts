@@ -12,7 +12,6 @@ const insertStripe = async (data: StripeValidation) => {
 		await db.stripe.create({
 			data: {
 				...data,
-				image: `https://campanhas.meucurso.com.br/tripa/${data.image}`,
 				createdBy: session.email,
 			},
 		});

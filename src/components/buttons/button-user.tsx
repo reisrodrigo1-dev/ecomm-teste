@@ -1,4 +1,3 @@
-'use client'
 import { ButtonConfig } from "@/components/buttons/button-config";
 import { ButtonLogout } from "@/components/buttons/button-logout";
 import { ButtonOrders } from "@/components/buttons/button-orders";
@@ -8,17 +7,16 @@ import {
 	PopoverContent,
 	PopoverTrigger,
 } from "@/components/ui/popover";
+import serviceSession from "@/services/service-session";
 import { PopoverArrow, PopoverPortal } from "@radix-ui/react-popover";
-import { useSession } from "next-auth/react";
 
-const ButtonUser = () => {
-	const { data: session } = useSession();
-
+const ButtonUser = async () => {
+	const session = await serviceSession();
 	return (
 		<Popover>
 			<PopoverTrigger asChild>
 				<Button variant={"secondary"}>
-					<span>{session?.user.Name[0]}</span>
+					<span>{session?.user?.Name?.[0]}</span>
 				</Button>
 			</PopoverTrigger>
 			<PopoverPortal>

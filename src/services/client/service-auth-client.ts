@@ -12,15 +12,14 @@ const useLogin = () =>
 			}),
 		onError: (e) => {
 			if (e instanceof Error) {
-				const { type, cause } = e as AuthError;
-
-				switch (type) {
+				const { name } = e as AuthError;
+				switch (name) {
 					case "CredentialsSignin":
 						return toast.error("Credenciais invalidas", { duration: 3000 });
 					case "CallbackRouteError":
-						break;
+						return toast.error("Credenciais invalidas", { duration: 3000 });
 					default:
-						return toast.error(`${cause?.err?.message} ${type}`, {
+						return toast.error("Ocorreu um erro ao fazer login", {
 							duration: 3000,
 						});
 				}

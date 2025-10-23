@@ -38,7 +38,7 @@ const BlogCard = ({
 		>
 			<picture
 				className={cn(
-					"relative h-[200px] overflow-hidden rounded-xl bg-neutral-300 shadow-black/20 shadow-md ",
+					"relative h-[200px] overflow-hidden rounded-xl bg-neutral-300 shadow-black/20 shadow-md",
 					type === "first" && "w-full",
 					type === "second" && "w-full self-center 2xl:max-w-[600px]",
 				)}
@@ -47,6 +47,7 @@ const BlogCard = ({
 					alt={title}
 					src={image ?? FALLBACK_IMAGE}
 					fill
+					className={cn(type === "second" && "object-cover object-center")}
 					loading="lazy"
 					priority={false}
 				/>

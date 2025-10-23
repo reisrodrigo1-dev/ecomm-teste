@@ -26,6 +26,7 @@ const ProductTree = () => {
 	const [loading, setLoading] = useState(false);
 
 	const { addCartItem } = useCart();
+
 	const { register, watch } = useForm({});
 	const { push } = useRouter();
 
@@ -50,20 +51,15 @@ const ProductTree = () => {
 				selectedSku,
 			});
 			setLoading(true);
-			try {
-				const data = await addCartItem({
-					URLKey: updatedProduct.URLKey,
-					childProduct: updatedProduct,
-				});
+			const result = await addCartItem({
+				URLKey: updatedProduct.URLKey,
+				childProduct: updatedProduct,
+			});
 
-				setLoading(false);
-				handleTreeOpen();
-				if (data?.redirect) return push(data.redirect);
-				return;
-			} catch {
-				toast.error(toastData.generic.error);
-				return setLoading(false);
-			}
+			setLoading(false);
+			handleTreeOpen();
+			if (result?.redirect) push(result.redirect);
+			return;
 		}
 
 		return toast.error(toastData.generic.error);
@@ -76,7 +72,7 @@ const ProductTree = () => {
 		>
 			<DialogContent className="bg-background sm:max-w-2xl">
 				<DialogHeader>
-					<DialogTitle>Selecione o produto filho</DialogTitle>
+					<DialogTitle>Selecione o Produto</DialogTitle>
 					<DialogDescription>Escolha um dos produtos!</DialogDescription>
 				</DialogHeader>
 

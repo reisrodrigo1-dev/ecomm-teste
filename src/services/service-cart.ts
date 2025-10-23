@@ -1,6 +1,8 @@
 "use server";
+import { API_URL } from "@/env";
 import { api } from "@/lib/api";
 import { getAddress } from "@/services/service-address";
+import { logout } from "@/services/service-auth";
 import serviceSession from "@/services/service-session";
 import { cookies } from "next/headers";
 
@@ -10,25 +12,50 @@ const deleteCartItem = async ({
 }: {
 	orderId: number;
 	sku: string;
-}) => {
-	const session = await serviceSession();
-
-	if (!session) throw new Error("Unauthorized");
-
+}) =>
 	await api.delete(`/BIPEStore/DeleteFromCart?OrderId=${orderId}&SKU=${sku}`);
-};
 
 const addCartItemService = async (item: CartProductRequest) => {
 	const session = await serviceSession();
 
-	try {
-		return await api.post<Order>("/BIPEStore/AddToCart", {
-			CustomerId: session?.user.CustomerId,
-			Children: [item],
-		});
-	} catch (e) {
-		console.error(e);
+	if (!session) {
+		throw new Error("Sessão expirada. Por favor, faça login novamente.");
 	}
+
+	const res = await fetch(`${API_URL}/BIPEStore/AddToCart`, {
+		method: "POST",
+		body: JSON.stringify({
+			CustomerId: session.user.CustomerId,
+			Children: [item],
+		}),
+		headers: {
+			Authorization: `Bearer ${session.user.Token}`,
+			"Content-Type": "application/json",
+		},
+	});
+
+	if (!res.ok) {
+		let message: string;
+		switch (res.status) {
+			case 401:
+				message =
+					"[401]: Erro ao autenticar a sessão. Por favor, faça login novamente.";
+				break;
+			default:
+				message = await res.text();
+				break;
+		}
+
+		await logout();
+
+		return {
+			ok: false,
+			message: `[${res.status}]: ${message}`,
+			data: null,
+		};
+	}
+
+	return { ok: true, message: null, data: await res.json() };
 };
 
 const fetchCartItems = async (): Promise<Order | undefined> => {
@@ -45,7 +72,10 @@ const fetchCartItems = async (): Promise<Order | undefined> => {
 		if (res.OrderId)
 			cookiesStore.set({ name: "order-id", value: res.OrderId.toString() });
 		return res;
-	} catch (e) {}
+	} catch (e) {
+		console.error("Error fetching cart items:", e);
+		return undefined;
+	}
 };
 
 const getInstallments = async ({
@@ -56,7 +86,9 @@ const getInstallments = async ({
 	coupon: string;
 }) => {
 	const address = await getAddress();
-	const addressId = address.find((item) => item.MainAddress)?.StudentAddressId;
+	const addressId = address.find(
+		(item) => item.StudentAddressId,
+	)?.StudentAddressId;
 
 	return await api.get<InstallmentFetch[]>(
 		`/BIPEStore/ListInstallments?OrderId=${orderId}&Coupon=${coupon}&PaymentOperatorId=9&PaymentMethodId=2&StudentAddressId=${addressId}`,

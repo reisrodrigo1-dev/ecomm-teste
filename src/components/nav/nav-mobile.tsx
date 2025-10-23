@@ -1,4 +1,3 @@
-"use client";
 import { MobileCourseSheet } from "@/components/mobile/mobile-course-sheet";
 import { MobileSearchBar } from "@/components/mobile/mobile-search-bar";
 import { Logo } from "../../../public/logo";

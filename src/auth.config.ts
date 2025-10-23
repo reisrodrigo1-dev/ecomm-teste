@@ -1,8 +1,8 @@
 import type { NextAuthConfig } from "next-auth";
-import Credentials from "next-auth/providers/credentials";
-import { signInService } from "./services/service-auth";
 // biome-ignore lint/correctness/noUnusedImports: <explanation>
 import { JWT } from "next-auth/jwt";
+import Credentials from "next-auth/providers/credentials";
+import { signInService } from "./services/service-auth";
 
 declare module "next-auth/jwt" {
 	/** Returned by the `jwt` callback and `getToken`, when using JWT sessions */
@@ -37,7 +37,7 @@ export default {
 					return { ...response };
 				}
 
-				return {};
+				return null;
 			},
 		}),
 	],
@@ -49,6 +49,8 @@ export default {
 			return token;
 		},
 		async session({ session, token, user }) {
+			if (!token.user) return session;
+
 			return {
 				...session,
 

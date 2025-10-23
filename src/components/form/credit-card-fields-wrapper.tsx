@@ -4,6 +4,7 @@ import { InputFormCustom } from "@/components/form/input/input-form-custom";
 import { InputInstallments } from "@/components/form/input/input-installments";
 import { InputSelectAddress } from "@/components/form/input/input-select-address";
 import { Button } from "@/components/ui/button";
+import { useAddressId } from "@/hooks/handle-get-address";
 import type { TCheckoutSchema } from "@/lib/checkout-validation";
 import { formatCardNumber, formatDate, formatDocument } from "@/lib/formatters";
 import { useModal } from "@/store/modal-store";
@@ -16,6 +17,7 @@ interface CreditCardFieldsWrapperProps {
 
 const CreditCardFieldsWrapper = ({ form }: CreditCardFieldsWrapperProps) => {
 	const { handleAddressModalOpen } = useModal();
+	const { data: addressId, isLoading } = useAddressId();
 
 	const isCreditCard = form.watch("paymentMethod");
 
@@ -104,19 +106,15 @@ const CreditCardFieldsWrapper = ({ form }: CreditCardFieldsWrapperProps) => {
 							maxLength={14}
 							className="col-span-2"
 						/>
-						<InputInstallments
-							name={"qtyInstallment"}
-							control={form.control}
-							placeholder="Parcelas"
-							className="col-span-5"
-						/>
 
+						<h3 className="col-span-full mt-5 font-poppins font-semibold uppercase">
+							Selecione um endereço
+						</h3>
 						<InputSelectAddress
 							name="AddressId"
 							control={form.control}
-							className="col-span-3"
+							className="col-span-3 w-full"
 						/>
-
 						<Button
 							type="button"
 							onClick={handleAddressModalOpen}
@@ -124,6 +122,22 @@ const CreditCardFieldsWrapper = ({ form }: CreditCardFieldsWrapperProps) => {
 						>
 							Adicionar outro endereço
 						</Button>
+						{!addressId && !isLoading && (
+							<p className="col-span-full font-light text-red-800 text-xs">
+								Para selecionar o número de parcelas e concluir sua compra,
+								informe o endereço de cobrança do seu cartão de crédito.
+							</p>
+						)}
+
+						<h3 className="col-span-full mt-5 font-poppins font-semibold uppercase">
+							Selecione o número de parcelas
+						</h3>
+						<InputInstallments
+							name={"qtyInstallment"}
+							control={form.control}
+							placeholder="Parcelas"
+							className="col-span-5"
+						/>
 					</div>
 				</motion.div>
 			)}

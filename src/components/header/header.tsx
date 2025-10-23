@@ -1,9 +1,11 @@
+import { Nav } from "@/components/nav";
 import NavbarWithScroll from "@/components/nav/nav-bar";
 import { headers } from "next/headers";
 import { NavMobile } from "../nav/nav-mobile";
 
 const Header = async () => {
 	const header = await headers();
+
 	const userAgent = header.get("user-agent");
 	const isMobile = userAgent?.match(
 		/Android|BlackBerry|iPhone|iPad|iPod|Opera Mini|IEMobile|WPDesktop/i,
@@ -17,7 +19,11 @@ const Header = async () => {
 		);
 	}
 
-	return <NavbarWithScroll />;
+	return (
+		<NavbarWithScroll>
+			<Nav />
+		</NavbarWithScroll>
+	);
 };
 
 export { Header };

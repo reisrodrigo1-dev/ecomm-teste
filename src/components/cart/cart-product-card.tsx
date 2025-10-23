@@ -1,6 +1,5 @@
 "use client";
 import { SheetClose } from "@/components/ui/sheet";
-import { categoryUrlKeysMap } from "@/constants/categories-data";
 import { productGroup } from "@/constants/products-data";
 import { isPmg, priceBr } from "@/lib/utils";
 import { useCart } from "@/store/cart-store";
@@ -11,7 +10,8 @@ import Link from "next/link";
 const CartProductCard = ({ product }: { product: Product }) => {
 	const { Name, SpecialPrice, SmallImageUrl: img, SKU, URLKey } = product;
 	const { deleteCartItems } = useCart();
-	const handleDeleteItem = () => deleteCartItems(SKU);
+
+	const handleDeleteItem = async () => await deleteCartItems(SKU);
 
 	const productPmg =
 		isPmg(product) &&
@@ -19,16 +19,13 @@ const CartProductCard = ({ product }: { product: Product }) => {
 			(item) => item.Selected && item.ProductGroupId !== productGroup.PMG,
 		);
 
-	const route =
-		categoryUrlKeysMap[product.ApiEcommerceFrontEndTypes] || "default";
-
 	const price = productPmg ? productPmg.SpecialPrice : SpecialPrice;
 
 	return (
 		<div className="flex w-full items-start rounded-xl bg-accent p-4">
 			<SheetClose asChild>
 				<Link
-					href={`/produto/${route}/${URLKey}`}
+					href={`/produto/${URLKey}`}
 					className="flex w-full items-start gap-5 first:pt-0 last:pb-0"
 				>
 					<Image

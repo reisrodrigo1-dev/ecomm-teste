@@ -3,11 +3,12 @@ import { ButtonLead } from "@/components/buttons/button-lead";
 import { ProductAbout } from "@/components/product/about/product-about";
 import { ProductCardFloating } from "@/components/product/card/product-card-floating";
 import { ProductHeader } from "@/components/product/header/product-header";
+import { GtmTrigger } from "@/components/special/gtm-trigger";
 import { TeacherCarousel } from "@/components/teacher/teacher-carousel";
 import { productsInfo } from "@/constants/common/commom-products-data";
 import { getSingleProductBySlug } from "@/services/service-products";
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { redirect } from "next/navigation";
 
 export async function generateMetadata({
 	params,
@@ -19,8 +20,8 @@ export async function generateMetadata({
 	const product = await getSingleProductBySlug(urlkey);
 
 	return {
-		title: product.MetaTitle,
-		description: product.MetaDescription,
+		title: product.MetaTitle ?? product.Name,
+		description: product.MetaDescription ?? product.Name,
 	};
 }
 
@@ -31,7 +32,7 @@ export default async function PageProduct({
 
 	const product = await getSingleProductBySlug(urlkey);
 
-	if (!product) return notFound();
+	if (!product) return redirect("/");
 
 	return (
 		<div className="col w-full items-center">
@@ -66,6 +67,25 @@ export default async function PageProduct({
 					</section>
 				</div>
 			</div>
+
+			<GtmTrigger
+				event={{
+					event: "view_item",
+					ecommerce: {
+						currency: "BRL",
+						value: product.SpecialPrice,
+						items: [
+							{
+								item_id: product.ProductId,
+								item_name: product.Name,
+								item_category: product.Categories,
+								price: product.SpecialPrice,
+								quantity: 1,
+							},
+						],
+					},
+				}}
+			/>
 		</div>
 	);
 }

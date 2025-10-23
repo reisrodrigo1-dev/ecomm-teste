@@ -45,6 +45,8 @@ const query = cache(
 		switch (auth) {
 			case "session": {
 				const session = await serviceSession();
+				if (!session)
+					throw new Error("Sessão expirada. Por favor, faça login novamente.");
 				token = session?.user.Token ?? null;
 				break;
 			}
@@ -120,3 +122,5 @@ export const api = {
 	put: makeRequest("PUT"),
 	patch: makeRequest("PATCH"),
 };
+
+export { getToken };

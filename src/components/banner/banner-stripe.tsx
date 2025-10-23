@@ -1,25 +1,20 @@
 import { AspectRatio } from "@/components/ui/aspect-ratio";
-import db from "@/lib/prisma";
 import Image from "next/image";
 import Link from "next/link";
 
 const BannerStripe = async () => {
-	const stripeBanner = await db.stripe.findFirst({
-		orderBy: { createdAt: "desc" },
-	});
-
-	if (!stripeBanner) return;
+	const url = "https://conteudo.meucurso.com.br/oab2fase-44";
 
 	return (
 		<Link
-			href={stripeBanner.link}
+			href={url}
 			target="_blank"
 			className="relative flex h-max w-full max-w-[450px] md:max-w-[1840px]"
 		>
 			<AspectRatio ratio={10}>
 				<Image
-					alt={stripeBanner.campaingName}
-					src={stripeBanner.image}
+					alt={"campanha"}
+					src={"/tripa/tripa.png"}
 					fill
 				/>
 			</AspectRatio>
