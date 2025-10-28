@@ -28,7 +28,7 @@ const EventButton = ({ type = "normal" }: EventButtonProps) => {
 					alt="icon"
 					width={150}
 					height={50}
-					className="hidden rounded-lg border border-white/30 sm:block"
+					className="hidden max-h-12 max-w-37 rounded-lg border border-white/30 sm:block"
 					src={data[0].BannerLargeURL ?? ""}
 				/>
 			</Link>
