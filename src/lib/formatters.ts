@@ -78,5 +78,5 @@ export {
 	formatDocument,
 	formatCEP,
 	formatDateOfBirth,
-	formatPhone
+	formatPhone,
 };

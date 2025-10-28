@@ -33,6 +33,10 @@ const categoriesPos: Categories = {
 	},
 } as const;
 
-const categoryEnumPOS = [categoriesPos.POS, categoriesPos.MODULAR, categoriesPos.EVENTS];
+const categoryEnumPOS = [
+	categoriesPos.POS,
+	categoriesPos.MODULAR,
+	categoriesPos.EVENTS,
+];
 
 export { categoryEnumPOS };

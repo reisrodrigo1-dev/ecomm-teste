@@ -21,7 +21,7 @@ const dataDefault: DataRequest = {
 	ExpiresDate: "",
 	PaymentLink: "",
 	QrCodeImage: "",
-    frontendType: FrontendType.DEFAULT
+	frontendType: FrontendType.DEFAULT,
 };
 
 const useSuccessCheckoutModal = create<SuccessPaymentInterface>()(

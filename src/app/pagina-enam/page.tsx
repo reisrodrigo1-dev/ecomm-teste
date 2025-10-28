@@ -1,4 +1,4 @@
- import { AccordionMarkdown } from "@/components/accordion/accordion-markdown";
+import { AccordionMarkdown } from "@/components/accordion/accordion-markdown";
 import { Blog } from "@/components/blog/blog";
 import { ProductCarouselRender } from "@/components/product/carousel/product-carousel-render";
 import { Button } from "@/components/ui/button";

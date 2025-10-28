@@ -2,12 +2,12 @@ name: Docker publish
 
 on:
   push:
-    branches: [production, hml]
+    branches: [production, main]
 
 jobs:
   Build:
-    if: github.ref_name == 'production' || github.ref_name == 'hml'
-    environment: ${{ github.ref_name == 'production' && 'Production' || 'HML' }}
+    if: github.ref_name == 'production' || github.ref_name == 'main'
+    environment: ${{ github.ref_name == 'main' && 'HML' }}
     name: Build Image
     runs-on: ubuntu-latest
     steps:
@@ -47,8 +47,8 @@ jobs:
   Deploy:
     name: Deploy to VM
     needs: Build
-    if: github.ref_name == 'production' || github.ref_name == 'hml'
-    environment: ${{ github.ref_name == 'production' && 'Production' || 'HML' }}
+    if: github.ref_name == 'production' || github.ref_name == 'main'
+    environment: ${{ github.ref_name == 'main' && 'HML' }}
     runs-on: ubuntu-latest
     steps:
       - name: Deploy to VM via SSH
