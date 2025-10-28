@@ -4,7 +4,7 @@ const categoriesOab: Categories = {
 	EXAME45: {
 		id: CategoryIds.OAB_EXAME_45,
 		name: "EXAME - 45",
-		categoryUrlKey: "OAB-1-fase-Destaques-45",
+		categoryUrlKey: "OAB-1-Fase-45-Exame",
 		frontendType: FrontendType.OAB,
 		urlKey: "OAB",
 		color: "bg-course-oab-primary",
@@ -12,6 +12,18 @@ const categoriesOab: Categories = {
 		active: true,
 		itemsPerView: 4,
 	},
+	Exame45: {
+		id: CategoryIds.OAB_EXAME_46,
+		name: "EXAME - 46",
+		categoryUrlKey: "OAB-1-Fase-46-Exame",
+		frontendType: FrontendType.OAB,
+		urlKey: "OAB",
+		color: "bg-course-oab-primary",
+		title: "COMECE SEUS ESTUDOS AGORA!",
+		active: true,
+		itemsPerView: 4,
+	},
+
 	EVENTOS: {
 		id: CategoryIds.OAB_EVENT,
 		name: "EVENTOS",
@@ -34,6 +46,20 @@ const categoriesOab: Categories = {
 	},
 } as const;
 
+const events: Categories = {
+	events: {
+		id: CategoryIds.EVENTOS_PRIMEIRA_FASE,
+		name: "EVENTOS",
+		categoryUrlKey: "eventos",
+		frontendType: FrontendType.OAB,
+		urlKey: "",
+		color: "bg-course-oab-primary",
+		title: "EVENTOS",
+		active: true,
+	},
+} as const;
+
+const categoryEnumEvents = Object.values(events).filter((item) => item.active);
 const categoryEnumOAB = Object.values(categoriesOab).filter(
 	(item) => item.active,
 );
@@ -80,19 +106,20 @@ const calendarOab: Record<"exame" | "cronograma", Calendar[]> = {
 	cronograma: [
 		{
 			content: "Intensivo Semanal - Presencial ou Online",
-			day: "18",
+			day: "06",
+			month: "Out",
 			id: 1,
-			month: "Ago",
 		},
 		{
 			content: "Regular Final de Semana - Presencial ou Online",
-			day: "23",
+			day: "04",
+			month: "Out",
 			id: 2,
-			month: "Ago",
 		},
 		{
-			content: "Extensivo OAB Online",
-			day: "Inicio Imediato",
+			content: "Top 10",
+			day: "20",
+			month: "Out",
 			id: 3,
 		},
 	],
@@ -116,4 +143,11 @@ const oabVideos = [
 	},
 ];
 
-export { categoryEnumOAB, categoriesOab, oabVideos, calendarOab };
+export {
+	categoryEnumOAB,
+	categoriesOab,
+	events,
+	oabVideos,
+	calendarOab,
+	categoryEnumEvents,
+};

@@ -2,7 +2,7 @@ import { CategoryIds, FrontendType } from "@/constants/categories-data";
 
 const categoriesOab2: Categories = {
 	CURSOS: {
-		id: CategoryIds.OAB_2,
+		id: CategoryIds.OAB_2_PAGE,
 		name: "CURSOS",
 		categoryUrlKey: "oab-2-fase",
 		frontendType: FrontendType.OAB_2,
@@ -11,12 +11,21 @@ const categoriesOab2: Categories = {
 		color: "bg-course-oab-primary",
 		itemsPerView: 4,
 	},
-	MENTORIAS: {
-		id: CategoryIds.OAB_2_MENTOR,
-		name: "Mentorias",
-		categoryUrlKey: "oab-2-fase-mentorias",
+	RETA: {
+		id: CategoryIds.RETA_FINAL,
+		name: "Reta Final",
+		categoryUrlKey: "oab-2-fase-reta-final",
 		frontendType: FrontendType.OAB_2,
 		urlKey: "OAB2",
+		color: "bg-course-oab-primary",
+		title: "COMECE SEUS ESTUDOS AGORA!",
+	},
+	RESOL_QUEST: {
+		id: CategoryIds.RESOL_QUEST,
+		name: "Resolução de Questões",
+		urlKey: "",
+		categoryUrlKey: "",
+		frontendType: 0,
 		color: "bg-course-oab-primary",
 		title: "COMECE SEUS ESTUDOS AGORA!",
 	},
@@ -28,6 +37,15 @@ const categoriesOab2: Categories = {
 		urlKey: "OAB2",
 		color: "bg-course-oab-primary",
 		title: "COMECE SEUS ESTUDOS AGORA!",
+	},
+	MENTORIAS: {
+		id: CategoryIds.OAB_2_MENTOR,
+		name: "Mentorias",
+		urlKey: "",
+		categoryUrlKey: "",
+		color: "bg-course-oab-primary",
+		title: "COMECE SEUS ESTUDOS AGORA!",
+		frontendType: FrontendType.OAB_2,
 	},
 } as const;
 
@@ -157,6 +175,132 @@ const calendarOab2: Calendar[] = [
 	},
 ];
 
-const categoryEnumOAB2 = [categoriesOab2.CURSOS, categoriesOab2.SIMULADOS];
+const recommendedCards = [
+	{
+		id: 1,
+		courseName: "curso 2ª fase",
+		title: "regular essencial",
+		subtitle: "Indicado para quem já prestou e deseja focar no conteúdo",
+		recommended: false,
+		content: [
+			{ emoji: "✅", text: "Aulas ao vivo e gravadas" },
+			{ emoji: "✅", text: "8 simulados (correção por vídeos)" },
+			{ emoji: "✅", text: "6 provas simuladas" },
+			{ emoji: "✅", text: "15 provas anteriores corrigidas" },
+			{ emoji: "✅", text: "3 Ebook exclusivos" },
+			{ emoji: "✅", text: "Laboratórios de peças e questões" },
+			{ emoji: "✅", text: "Técnicas de provas, marcação de VADE" },
+			{ emoji: "✅", text: "Semana de revisão" },
+			{ emoji: "✅", text: "Experiência MeuCurso" },
+			{
+				emoji: "✅",
+				text: "Mentorias estratégicas (como estudar na 2ª fase, gestão das emoções)",
+			},
+		],
+	},
+	{
+		id: 2,
+		courseName: "curso 2ª fase",
+		title: "regular avançado",
+		subtitle: "Indicado para quem deseja uma preparação na medida",
+		recommended: true,
+		content: [
+			{ emoji: "✅", text: "Aulas ao vivo e gravadas" },
+			{ emoji: "✅", text: "8 simulados (5 com correção individual)" },
+			{ emoji: "✅", text: "6 provas simuladas" },
+			{ emoji: "✅", text: "15 provas anteriores corrigidas" },
+			{ emoji: "✅", text: "3 Ebook exclusivos" },
+			{
+				emoji: "✅",
+				text: "Laboratórios de peças e questões + plantão de dúvidas",
+			},
+			{ emoji: "✅", text: "Técnicas de provas, marcação de VADE" },
+			{ emoji: "✅", text: "Semana de revisão" },
+			{ emoji: "✅", text: "Experiência MeuCurso" },
+			{
+				emoji: "✅",
+				text: "Mentorias estratégicas (como estudar na 2ª fase, gestão das emoções)",
+			},
+		],
+	},
+	{
+		id: 3,
+		courseName: "curso 2ª fase",
+		title: "regular imersivo",
+		subtitle:
+			"Indicado para quem deseja uma preparação intensa com muito treino",
+		recommended: false,
+		content: [
+			{ emoji: "✅", text: "Aulas ao vivo e gravadas" },
+			{ emoji: "✅", text: "8 simulados (8 com correção individual)" },
+			{ emoji: "✅", text: "6 provas simuladas" },
+			{ emoji: "✅", text: "15 provas anteriores corrigidas" },
+			{ emoji: "✅", text: "3 Ebook exclusivos" },
+			{
+				emoji: "✅",
+				text: "Laboratórios de peças e questões",
+			},
+			{ emoji: "✅", text: "Técnicas de provas, marcação de VADE" },
+			{ emoji: "✅", text: "Semana de revisão" },
+			{ emoji: "✅", text: "Experiência MeuCurso" },
+			{
+				emoji: "✅",
+				text: "Mentorias estratégicas (como estudar na 2ª fase, gestão das emoções)",
+			},
+			{
+				emoji: "✅",
+				text: "Curso Treino avançado de provas (+ 10 aulas)",
+			},
+		],
+	},
+	{
+		id: 4,
+		courseName: "Mentoria Personalizada",
+		title: "+ CURSO 2ª FASE",
+		subtitle:
+			"Indicado para quem deseja um acompanhamento individualizado com professor.",
+		recommended: false,
+		content: [
+			{ emoji: "✅", text: "Tudo que tem no IMERSIVO." },
+			{
+				emoji: "✅",
+				text: "Até 6* sessões em grupo com Mentor e mentoreados.",
+			},
+			{
+				emoji: "✅",
+				text: "Até 4* sessões INDIVIDUAIS com professor.",
+				hightlighted: true,
+			},
+			{ emoji: "✅", text: "Grupo exclusivo da mentoria no WhatsApp." },
+			{ emoji: "✅", text: "Acesso contínuo ao professor pelo WhatsApp." },
+			{
+				emoji: "✅",
+				text: "Auxílio no planejamento estratégico de estudos individualizados.",
+			},
+			{
+				emoji: "✅",
+				text: "Feedback diretamente pelo professor de simulados realizados.",
+			},
+			{
+				emoji: "✅",
+				text: "Se necessário, auxílio para elaboração de recurso contra resultado preliminar de 2ª fase.",
+			},
+		],
+	},
+];
 
-export { categoryEnumOAB2, oab2Slides, categoriesOab2, calendarOab2 };
+const categoryEnumOAB2 = [
+	categoriesOab2.CURSOS,
+	categoriesOab2.RETA,
+	categoriesOab2.RESOL_QUEST,
+	categoriesOab2.SIMULADOS,
+	categoriesOab2.MENTORIAS,
+];
+
+export {
+	categoryEnumOAB2,
+	oab2Slides,
+	categoriesOab2,
+	calendarOab2,
+	recommendedCards,
+};

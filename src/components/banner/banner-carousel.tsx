@@ -8,14 +8,12 @@ import {
 	CarouselItem,
 } from "../ui/carousel";
 import { Banner } from "./banner";
-import { BannerStripe } from "./banner-stripe";
 
 interface BannerCarouselProps {
 	banners?: Banner[];
-	stripe?: { imageURL: string; redirectTo: string };
 }
 
-const BannerCarousel = ({ banners, stripe }: BannerCarouselProps) => {
+const BannerCarousel = ({ banners }: BannerCarouselProps) => {
 	const { width } = useWindowSize();
 
 	const autoplay = Autoplay({
@@ -59,13 +57,6 @@ const BannerCarousel = ({ banners, stripe }: BannerCarouselProps) => {
 					<CarouselDotsButtons multiple />
 				</div>
 			</Carousel>
-			{stripe && (
-				<BannerStripe
-					name="Imersão 42"
-					imageURL={stripe.imageURL}
-					redirectTo={stripe.redirectTo}
-				/>
-			)}
 		</div>
 	);
 };

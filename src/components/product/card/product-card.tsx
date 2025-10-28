@@ -4,20 +4,16 @@ import { Price } from "@/components/price/price";
 import { Spinner } from "@/components/special/spinner";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { Skeleton } from "@/components/ui/skeleton";
-import { categoryUrlKeysMap } from "@/constants/categories-data";
 import { buyButtonText, colorMap } from "@/constants/products-data";
-import { toastData } from "@/constants/toast-data";
 import { cn } from "@/lib/utils";
-import serviceSession from "@/services/service-session";
-import { useCart } from "@/store/cart-store";
 import { HeartStraightIcon } from "@phosphor-icons/react/dist/ssr";
 import Image from "next/image";
 import Link from "next/link";
-import { memo, useState } from "react";
-import { toast } from "sonner";
+import { memo } from "react";
 import { Button } from "../../ui/button";
 import { Card, CardContent, CardFooter, CardHeader } from "../../ui/card";
 import { ProductLabel } from "./product-label";
+import { useHandleAddToCart } from "@/hooks/handle-add-to-cart";
 
 interface ProductCardProps {
 	product: ProductList;
@@ -25,33 +21,14 @@ interface ProductCardProps {
 }
 
 const ProductCard = memo(({ product, className }: ProductCardProps) => {
-	const [isLoading, setIsLoading] = useState(false);
-	const { addCartItem } = useCart();
+	const { handleAddToCart, isLoading } = useHandleAddToCart({
+		URLKey: product.URLKey,
+	});
 
-	const routePrefix =
-		categoryUrlKeysMap[product.ApiEcommerceFrontEndTypes] || "default";
+	// const routePrefix =
+	// 	categoryUrlKeysMap[product.ApiEcommerceFrontEndTypes] || "default";
 
-	const route = `/produto/${routePrefix}/${product.URLKey}`;
-
-	const handleAddToCart = async () => {
-		const session = await serviceSession();
-
-		if (session) {
-			setIsLoading(true);
-
-			try {
-				await addCartItem({ URLKey: product.URLKey });
-				setIsLoading(false);
-			} catch {
-				toast.error(toastData.cart.error.duplicateItem);
-			}
-
-			setIsLoading(false);
-			return;
-		}
-
-		return toast.error(toastData.cart.error.unlogged);
-	};
+	const route = `/produto/${product.URLKey}`;
 
 	const buttonColor =
 		colorMap[product.ApiEcommerceFrontEndTypes]?.color ?? "bg-green-500";
@@ -59,7 +36,7 @@ const ProductCard = memo(({ product, className }: ProductCardProps) => {
 	return (
 		<Card
 			className={cn(
-				"col relative h-[400px] w-[275px] select-none overflow-hidden rounded-2xl border-accent shadow-md",
+				"col relative h-[400px] w-64 select-none overflow-hidden rounded-2xl border-accent shadow-md",
 				className,
 			)}
 		>
@@ -116,10 +93,7 @@ const ProductCard = memo(({ product, className }: ProductCardProps) => {
 					{!isLoading && buyButtonText}
 				</Button>
 				{false && (
-					<Button
-						variant={"ghost"}
-						className=""
-					>
+					<Button variant={"ghost"}>
 						<HeartStraightIcon />
 					</Button>
 				)}

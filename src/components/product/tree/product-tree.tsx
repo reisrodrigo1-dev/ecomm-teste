@@ -4,7 +4,6 @@ import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { Button } from "@/components/ui/button";
 import {
 	Dialog,
-	DialogClose,
 	DialogContent,
 	DialogDescription,
 	DialogHeader,
@@ -17,26 +16,27 @@ import { toastData } from "@/constants/toast-data";
 import { priceBr, selectPmg } from "@/lib/utils";
 import { useCart } from "@/store/cart-store";
 import { useProductTree } from "@/store/product-tree-store";
-import { useSession } from "next-auth/react";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import { type FormEvent, useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 
 const ProductTree = () => {
 	const [loading, setLoading] = useState(false);
-	const { fetchCart, addCartItem } = useCart();
-	const { register, watch } = useForm({});
 
-	const session = useSession();
+	const { addCartItem } = useCart();
+
+	const { register, watch } = useForm({});
+	const { push } = useRouter();
 
 	const { isOpen, product, handleTreeOpen } = useProductTree();
 
 	const selectedSku = watch("sku") ?? product?.Children[0].ProductChildSku;
 
-	const selectedProduct = product?.Children.find(
-		(item) => item.ProductChildSku === selectedSku,
-	);
+	const selectedProduct =
+		product?.Children.find((item) => item.ProductChildSku === selectedSku) ??
+		product?.Children[0];
 
 	const isDeepPmg = product?.Children.find(
 		(item) => item.ProductGroupId === productGroup.PMG,
@@ -51,18 +51,15 @@ const ProductTree = () => {
 				selectedSku,
 			});
 			setLoading(true);
-			try {
-				await addCartItem({
-					URLKey: updatedProduct.URLKey,
-					childProduct: updatedProduct,
-				});
+			const result = await addCartItem({
+				URLKey: updatedProduct.URLKey,
+				childProduct: updatedProduct,
+			});
 
-				setLoading(false);
-				return handleTreeOpen();
-			} catch {
-				toast.error(toastData.generic.error);
-				return setLoading(false);
-			}
+			setLoading(false);
+			handleTreeOpen();
+			if (result?.redirect) push(result.redirect);
+			return;
 		}
 
 		return toast.error(toastData.generic.error);
@@ -75,7 +72,7 @@ const ProductTree = () => {
 		>
 			<DialogContent className="bg-background sm:max-w-2xl">
 				<DialogHeader>
-					<DialogTitle>Selecione o produto filho</DialogTitle>
+					<DialogTitle>Selecione o Produto</DialogTitle>
 					<DialogDescription>Escolha um dos produtos!</DialogDescription>
 				</DialogHeader>
 
@@ -95,7 +92,7 @@ const ProductTree = () => {
 									src={product.SmallImageUrl}
 								/>
 							</AspectRatio>
-							{selectedProduct && (
+							{selectedProduct?.SpecialPrice && (
 								<p className="col text-end text-muted-foreground text-sm">
 									<span>{priceBr(selectedProduct.SpecialPrice)}</span>
 									<span>
@@ -159,19 +156,17 @@ const ProductTree = () => {
 										</div>
 									))}
 							</div>
-							<div className="flex justify-between">
+							<div className="flex justify-end">
 								<Button
+									className="text-white"
 									form="tree-form"
-									variant={"outline"}
+									variant={"mc"}
 									type="submit"
 									disabled={loading}
 								>
 									{loading && <Spinner />}
 									{!loading && "Selecionar item"}
 								</Button>
-								<DialogClose asChild>
-									<Button variant={"mc"}>Fechar</Button>
-								</DialogClose>
 							</div>
 						</form>
 					</section>

@@ -1,7 +1,5 @@
-"use client";
 import { MobileCourseSheet } from "@/components/mobile/mobile-course-sheet";
 import { MobileSearchBar } from "@/components/mobile/mobile-search-bar";
-import Link from "next/link";
 import { Logo } from "../../../public/logo";
 
 const NavMobile = () => {
@@ -10,14 +8,10 @@ const NavMobile = () => {
 			<div className="relative">
 				<MobileSearchBar />
 			</div>
-			<Link
-				href="/"
-				className="z-10"
-			>
-				<picture className="flex w-[175px] items-center justify-center overflow-hidden dark:grayscale dark:invert">
-					<Logo />
-				</picture>
-			</Link>
+
+			<picture className="flex w-[175px] items-center justify-center overflow-hidden dark:grayscale dark:invert">
+				<Logo />
+			</picture>
 			<MobileCourseSheet />
 		</div>
 	);

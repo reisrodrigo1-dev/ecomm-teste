@@ -1,21 +1,25 @@
 "use client";
 import { Spinner } from "@/components/special/spinner";
+import { TimerCoupon } from "@/components/timer/timer-coupon-display";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { usePayment } from "@/hooks/handle-payment";
 import { couponService } from "@/services/service-coupon";
 import { useCart } from "@/store/cart-store";
 import { useCoupon } from "@/store/coupon-store";
+import { useSuccessCheckoutModal } from "@/store/success-payment-store";
+import { sendGTMEvent } from "@next/third-parties/google";
 import { useMutation } from "@tanstack/react-query";
 import { useSession } from "next-auth/react";
 import { redirect, usePathname } from "next/navigation";
 import { memo } from "react";
 import { toast } from "sonner";
-import { Button } from "../ui/button";
-import { Input } from "../ui/input";
-import { TimerCoupon } from "@/components/timer/timer-coupon-display";
 
 const PaymentCoupon = memo(() => {
 	const path = usePathname();
 	const session = useSession();
-	const { products, orderId } = useCart();
+	const { products, orderId, subtotal } = useCart();
+	const { handleIsModalOpen } = useSuccessCheckoutModal();
 	const {
 		setCoupon,
 		resetCoupon,
@@ -24,7 +28,25 @@ const PaymentCoupon = memo(() => {
 		startTimer,
 		restartTimer,
 		isTimerRunning,
+		pauseTimer,
 	} = useCoupon();
+
+	const { mutate } = usePayment();
+
+	const handleEvent = () =>
+		sendGTMEvent({
+			event: "begin_checkout",
+			ecommerce: {
+				currency: "BRL",
+				value: subtotal,
+				items: products.map((item) => ({
+					item_id: item.ProductId,
+					item_name: item.Name,
+					price: item.SpecialPrice,
+					quantity: 1,
+				})),
+			},
+		});
 
 	const handleStartTimer = () => {
 		if (isTimerRunning) {
@@ -34,13 +56,22 @@ const PaymentCoupon = memo(() => {
 		}
 	};
 
+	const handlePaymentFree = async () => {
+		if (!orderId) return;
+
+		mutate({ type: "free", data: { OrderId: orderId } });
+	};
+
 	const { mutateAsync: setCouponMutation, isPending } = useMutation({
 		mutationKey: ["set-coupon"],
-		mutationFn: async () =>
-			await couponService({
+		mutationFn: async () => {
+			const coupon = await couponService({
 				orderId: orderId ?? 0,
 				coupon: couponName,
-			}),
+			});
+
+			return coupon;
+		},
 		onSuccess: (discount: number) => {
 			setCoupon({ DiscountAmount: discount, couponName });
 			handleStartTimer(); // Inicia o timer automaticamente
@@ -60,6 +91,8 @@ const PaymentCoupon = memo(() => {
 
 	const handleNextStep = () => {
 		if (products.length > 0) {
+			pauseTimer();
+			handleEvent();
 			return redirect("/pagamento");
 		}
 		if (session.status === "unauthenticated") {
@@ -92,13 +125,24 @@ const PaymentCoupon = memo(() => {
 					{isPending && <Spinner />}
 					Inserir cupom
 				</Button>
-				<Button
-					className="w-full bg-accent-primary hover:bg-accent-primary/85"
-					onClick={handleNextStep}
-					disabled={isPending}
-				>
-					Prosseguir com a compra
-				</Button>
+				{subtotal <= 0 && products.length >= 1 && (
+					<Button
+						variant={"mc"}
+						onClick={handlePaymentFree}
+						disabled={isPending}
+					>
+						Finalizar compra
+					</Button>
+				)}
+				{subtotal > 0 && (
+					<Button
+						className="w-full bg-accent-primary hover:bg-accent-primary/85"
+						onClick={handleNextStep}
+						disabled={isPending}
+					>
+						Prosseguir com a compra
+					</Button>
+				)}
 			</div>
 		);
 	return null;

@@ -4,12 +4,12 @@ import { cache } from "react";
 
 const getProductsCategoriesByUrlKey = async (urlkey: string) =>
 	await api.get<CategoryPage[]>(`/ProductCategories/List?UrlKey=${urlkey}`, {
-		cacheable: true,
+		cacheable: "force-cache",
 	});
 
 const getCourseInfos = cache(async () => {
 	const data = await api.get<Course[]>("/ProductCategories/List", {
-		cacheable: true,
+		cacheable: "force-cache",
 		revalidate: 18000,
 	});
 

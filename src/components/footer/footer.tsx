@@ -36,7 +36,7 @@ const Footer = () => {
 						<FooterInfoColumn
 							infos={presencialAttendantArray}
 							title="Atendimento Presencial"
-							className="gap-1 [&_h]"
+							className="gap-1 whitespace-pre-wrap [&_h]"
 						/>
 						<FooterInfoColumn
 							infos={onlineAttendantArray}

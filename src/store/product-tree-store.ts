@@ -23,7 +23,7 @@ const useProductTree = create<ProductTree>()((set) => ({
 			return;
 		}
 
-		set({ product, isOpen: true });
+		return set({ product, isOpen: true });
 	},
 
 	handleTreeOpen: () => {

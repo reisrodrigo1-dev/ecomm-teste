@@ -1,23 +1,25 @@
+import { BannerStripe } from "@/components/banner/banner-stripe";
 import type { BannerId } from "@/constants/banners-data";
 import { getBanners } from "@/services/service-banners";
 import { BannerCarousel } from "./banner-carousel";
 
 interface BannerCarouselRenderProps {
 	id: BannerId;
-	stripe?: { imageURL: string; redirectTo: string };
+	stripe?: boolean;
 }
 
 const BannerCarouselRender = async ({
 	id,
-	stripe,
+	stripe = false,
 }: BannerCarouselRenderProps) => {
 	const banners = await getBanners(id);
 
 	return (
-		<BannerCarousel
-			stripe={stripe}
-			banners={banners}
-		/>
+		<div className="relative">
+			<BannerCarousel banners={banners} />
+			{stripe && <BannerStripe />}
+			{/* {isAccessible.ok && stripe && <BannerStripeModal />} */}
+		</div>
 	);
 };
 

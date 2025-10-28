@@ -1,48 +1,49 @@
 {
-  "$schema": "https://biomejs.dev/schemas/1.9.4/schema.json",
-  "vcs": {
-    "enabled": false,
-    "clientKind": "git",
-    "useIgnoreFile": false
-  },
-  "files": {
-    "ignoreUnknown": false,
-    "ignore": [
-      "./.next",
-      "./node_modules",
-      "./public",
-      "./src/lib/tailwindcss-animate.css",
-      "./src/types",
-      "./src/components/ui"
-    ]
-  },
-  "formatter": {
-    "enabled": true,
-    "indentStyle": "tab",
-    "attributePosition": "multiline"
-  },
-  "organizeImports": {
-    "enabled": true
-  },
-  "linter": {
-    "enabled": true,
+	"$schema": "https://biomejs.dev/schemas/1.9.4/schema.json",
+	"vcs": {
+		"enabled": false,
+		"clientKind": "git",
+		"useIgnoreFile": false
+	},
+	"files": {
+		"ignoreUnknown": false,
+		"ignore": [
+			"./.next",
+			"./node_modules",
+			"./public",
+			"./src/lib/tailwindcss-animate.css",
+			"./src/types",
+			"./src/components/ui"
+		]
+	},
+	"formatter": {
+		"enabled": true,
+		"indentStyle": "tab",
+		"attributePosition": "multiline"
+	},
+	"organizeImports": {
+		"enabled": true
+	},
+	"linter": {
+		"enabled": true,
 
-    "rules": {
-      "recommended": true,
-      "suspicious": {
-        "noEmptyInterface": "off"
-      },
-      "nursery": {
-        "useSortedClasses": "info"
-      },
-      "correctness": {
-        "noUnusedImports": "error"
-      }
-    }
-  },
-  "javascript": {
-    "formatter": {
-      "quoteStyle": "double"
-    }
-  }
+		"rules": {
+			"recommended": true,
+			"suspicious": {
+				"noEmptyInterface": "off"
+			},
+			"nursery": {
+				"useSortedClasses": "info"
+			},
+			"correctness": {
+				"noUnusedImports": "error",
+				"noUnknownProperty": "info"
+			}
+		}
+	},
+	"javascript": {
+		"formatter": {
+			"quoteStyle": "double"
+		}
+	}
 }

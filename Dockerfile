@@ -7,12 +7,14 @@ ARG AUTH_SECRET
 ARG NEXT_PUBLIC_NEXTAUTH_URL
 ARG NEXT_PUBLIC_CAPTCHA_KEY
 ARG PORT
+ARG DATABASE_URL
 
 # Set Env
 ENV API_ECOMM_PREFIX=$API_ECOMM_PREFIX
 ENV NEXT_PUBLIC_NEXTAUTH_URL=$NEXT_PUBLIC_NEXTAUTH_URL
 ENV NEXT_PUBLIC_CAPTCHA_KEY=$NEXT_PUBLIC_CAPTCHA_KEY
 ENV PORT=$PORT
+ENV DATABASE_URL=$DATABASE_URL
 
 # Install dependencies only when needed
 FROM base AS deps
@@ -42,11 +44,14 @@ WORKDIR /app
 
 COPY --from=deps /app/node_modules ./node_modules
 
+COPY --from=deps /app/prisma ./prisma
+
 COPY . .
 
 # Next.js collects completely anonymous telemetry data about general usage.
 # Learn more here: https://nextjs.org/telemetry
 # Uncomment the following line in case you want to disable telemetry during the build.
+
 
 RUN pnpm build
 
@@ -62,6 +67,8 @@ ENV NEXT_TELEMETRY_DISABLED=1
 RUN addgroup --system --gid 1001 nodejs
 
 RUN adduser --system --uid 1001 nextjs
+
+COPY --from=builder /app/prisma ./prisma
 
 COPY --from=builder /app/public ./public
 

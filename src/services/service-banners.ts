@@ -6,7 +6,7 @@ const getBanners = async (id: BannerId): Promise<Banner[]> => {
 	const response = await api.get<Banner[]>(
 		`/Banners/List?bannerCategoryId=${id}`,
 		{
-			cacheable: true,
+			cacheable: "force-cache",
 			revalidate: 60 * 15, // 15 min
 		},
 	);

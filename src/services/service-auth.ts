@@ -17,6 +17,9 @@ const signInService = async (data: APISignInSchema) => {
 		},
 	});
 
+	if (!res.ok)
+		throw new Error(`A autenticação falhou: ${res.status} ${res.statusText}`);
+
 	return await res.json();
 };
 
@@ -28,7 +31,7 @@ const login = async (value: APISignInSchema) =>
 	});
 
 const logout = async () => {
-	await signOut({ redirect: false });
+	await signOut({ redirectTo: "https://meucurso.com.br", redirect: true });
 };
 
 export { signInService, login, logout };

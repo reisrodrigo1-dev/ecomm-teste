@@ -7,47 +7,55 @@ const CategoryNames = {
 	PRACT: "PRÁTICA NA ADVOCACIA",
 } as const;
 
-const CategoryIds = {
+enum CategoryIds {
 	// OAB
-	OAB: 203,
-	OAB_ASS: 133,
-	OAB_EVENT: 134,
-	OAB_EXAME_43: 279,
-	OAB_EXAME_44: 295,
-  OAB_EXAME_45: 317,
+	OAB = 203,
+	OAB_ASS = 133,
+	OAB_EVENT = 134,
+	OAB_EXAME_43 = 279,
+	OAB_EXAME_44 = 295,
+	OAB_EXAME_45 = 317,
+	OAB_EXAME_46 = 332,
 
 	// PUBLIC CONTEST
-	CONT: 275,
-	CONT_TRIB: 139,
-	CONT_PROC: 140,
-	CONT_ENAM: 193,
-	CONT_ASS: 141,
+	CONT = 275,
+	CONT_TRIB = 139,
+	CONT_PROC = 140,
+	CONT_ENAM = 193,
+	CONT_ASS = 141,
 
 	// DEFENSORIAS PUBLICAS
-	DEFENSORIA: 294,
+	DEFENSORIA = 294,
 
 	// OAB 2
-	OAB_2: 161,
-	OAB_2_MENTOR: 157,
-	OAB_2_SIM: 159,
+	OAB_2 = 328,
+	OAB_2_PAGE = 161,
+	OAB_2_MENTOR = 157,
+	OAB_2_SIM = 159,
 
 	// POS
-	POS: 3,
-	POS_EVENTS: 304,
+	POS = 3,
+	POS_CURSOS = 330,
+	POS_EVENTS = 304,
+	POS_MODULES = 329,
+	POS_EVENTS_2 = 321,
 
 	// Misc
-
-	ASS: 288,
-	EBOOK: 220,
-	LIBR: 13,
-	PRACT: 12,
-	SIM: 159,
+	ASS = 288,
+	EBOOK = 220,
+	LIBR = 13,
+	PRACT = 12,
+	SIM = 159,
+	DESTAQUES = 296,
+	RETA_FINAL = 327,
+	RESOL_QUEST = 311,
+	EVENTOS_PRIMEIRA_FASE = 333,
 
 	// ADV DO FUTURO
-	POS_ADV_FUTURO: 248,
-	PRACT_ADV_FUTURO: 258,
-	FIRST_STEPS_ADV_FUTURO: 238,
-} as const;
+	POS_ADV_FUTURO = 248,
+	PRACT_ADV_FUTURO = 258,
+	FIRST_STEPS_ADV_FUTURO = 238,
+}
 
 type CategoryUrlKey =
 	| "oab"
@@ -64,6 +72,7 @@ enum FrontendType {
 	NEW_POS = 8,
 	PRACT = 9,
 	ASS = 10,
+	VEST = 11,
 	DEFAULT = 0,
 }
 
@@ -75,10 +84,9 @@ const categories: Categories = {
 		frontendType: FrontendType.OAB, // Frontend Type
 		categoryUrlKey: "oab-1-fase-destaques", // Url who is used in 'ver mais' in product carousels
 		color: "bg-course-oab-primary",
-		courseUrl: "/cursos/oab-1-fase",
+		courseUrl: "/cursos/cursos-oab-1fase",
 		gradient: "gradient-oab",
 	},
-
 	OAB2: {
 		id: CategoryIds.OAB_2,
 		name: "OAB 2ª FASE",
@@ -86,7 +94,7 @@ const categories: Categories = {
 		frontendType: FrontendType.OAB_2,
 		categoryUrlKey: "oab-2-fase-todas-as-areas",
 		color: "bg-course-oab-primary",
-		courseUrl: "/cursos/oab-2-fase",
+		courseUrl: "/cursos/cursos-oab-2fase",
 		gradient: "gradient-oab",
 	},
 	POS: {
@@ -148,9 +156,17 @@ const categories: Categories = {
 		categoryUrlKey: "assinatura",
 		frontendType: FrontendType.ASS,
 		urlKey: "assinatura",
-		color: "bg-black",
-		courseUrl: "/cursos/oab-1-fase",
+		color: "bg-accent-primary",
+		courseUrl: "/cursos/cursos-oab-1fase",
 		gradient: "bg-linear-to-r from-black to-red-500",
+	},
+	DESTAQUES: {
+		id: CategoryIds.DESTAQUES,
+		name: "Destaques",
+		urlKey: "destaques-HOME",
+		categoryUrlKey: "destaques-HOME",
+		color: "bg-course-oab-primary",
+		frontendType: 0,
 	},
 } as const;
 

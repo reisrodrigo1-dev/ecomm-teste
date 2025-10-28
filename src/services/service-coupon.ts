@@ -8,9 +8,11 @@ const couponService = async ({
 	orderId: number;
 	coupon: string;
 }): Promise<Coupon["checkoutDetails"]["DiscountAmount"]> => {
+	const encodedCoupon = encodeURIComponent(coupon.trim());
+
 	const { DiscountAmount } = await api.get<Coupon["checkoutDetails"]>(
-		`/Coupons/ValidCoupon?OrderId=${orderId}&CouponName=${coupon}`,
-		{ auth: "session" },
+		`/Coupons/ValidCoupon?OrderId=${orderId}&CouponName=${encodedCoupon}`,
+		{ auth: "session", cacheable: "no-cache", revalidate: false },
 	);
 
 	return DiscountAmount;

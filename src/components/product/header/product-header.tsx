@@ -25,7 +25,10 @@ const ProductHeader = ({
 	const headerColor =
 		colorMap[items.ApiEcommerceFrontEndTypes]?.gradient || null;
 
-	const category = categoryTitle[items.ApiEcommerceFrontEndTypes] || "Maratona";
+	const typeofProduct = items.Name.split(" ")[0];
+
+	const category =
+		categoryTitle[items.ApiEcommerceFrontEndTypes] ?? typeofProduct;
 	const categoryUrlkey =
 		categoryCourseUrl[items.ApiEcommerceFrontEndTypes] || "/";
 
@@ -38,14 +41,18 @@ const ProductHeader = ({
 			)}
 			{...props}
 		>
-			<div className="contain col wrapper gap-10 px-20 pb-7">
+			<div className="contain col wrapper gap-10 pb-7 md:px-20">
 				<BreadcrumbsProduct
 					urlkey={categoryUrlkey}
 					productName={items?.Name}
 					cateogoryTitle={category}
 				/>
 
-				<h1 className={cn("max-w-4xl font-bold text-6xl leading-18")}>
+				<h1
+					className={cn(
+						"max-w-4xl font-bold text-3xl md:text-6xl md:leading-18",
+					)}
+				>
 					{items?.Name}
 				</h1>
 			</div>

@@ -2,26 +2,71 @@
 import { RegisterSteps } from "@/components/auth/register/register-steps";
 import { InputFormCustom } from "@/components/form/input/input-form-custom";
 import { Captcha } from "@/components/special/captcha";
+import { Spinner } from "@/components/special/spinner";
 import { Button } from "@/components/ui/button";
-import { Form } from "@/components/ui/form";
+import {
+	Form,
+	FormControl,
+	FormField,
+	FormItem,
+	FormLabel,
+	FormMessage,
+} from "@/components/ui/form";
+import { PasswordInput } from "@/components/ui/password-input";
 import { type RegisterSchemaType, registerSchema } from "@/lib/form-validation";
+import {
+	formatDateOfBirth,
+	formatDocument,
+	formatPhone,
+} from "@/lib/formatters";
+import { signUp } from "@/services/service-register";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useState } from "react";
+import { signIn } from "next-auth/react";
+import { useRouter } from "next/navigation";
+import { useRef, useState } from "react";
+import type ReCAPTCHA from "react-google-recaptcha";
 import { useForm } from "react-hook-form";
+import { toast } from "sonner";
 
 interface RegisterFormProps {}
 
 const RegisterForm = (props: RegisterFormProps) => {
+	const { refresh } = useRouter();
 	const [step, setStep] = useState<1 | 2>(1);
+	const [isVerified, setIsVerified] = useState({
+		ok: false,
+		token: "",
+	});
+	const recaptchaRef = useRef<ReCAPTCHA>(null);
+
 	const form = useForm<RegisterSchemaType>({
 		resolver: zodResolver(registerSchema),
+		defaultValues: {
+			RePassword: "",
+			DateOfBirth: "",
+			CPF: "",
+			Email: "",
+			FullName: "",
+			Password: "",
+			MainPhone: "",
+		},
 	});
 
-	const handleStep = (type: "next" | "prev") => {
+	const handleStep = async (type: "next" | "prev") => {
 		switch (true) {
-			case step === 1 && type === "next":
+			case step === 1 && type === "next": {
+				const res = await form.trigger([
+					"FullName",
+					"CPF",
+					"DateOfBirth",
+					"MainPhone",
+				]);
+
+				if (!res) return;
+
 				return setStep(2);
+			}
 			case step === 2 && type === "prev":
 				return setStep(1);
 			default:
@@ -29,10 +74,85 @@ const RegisterForm = (props: RegisterFormProps) => {
 		}
 	};
 
+	const formatRequest = (data: RegisterSchemaType): RegisterSchemaType => {
+		const { DateOfBirth, MainPhone, CPF } = data;
+
+		return {
+			...data,
+			FullName: data.FullName.trim(),
+			Email: data.Email.trim(),
+			MainPhone: MainPhone.replace(/\D/g, ""),
+			CPF: CPF.replace(/\D/g, ""),
+			DateOfBirth: DateOfBirth.replace(/[/]/g, "-"),
+		};
+	};
+
+	const handleDateOfBirthNumberChange = (
+		e: React.ChangeEvent<HTMLInputElement>,
+	) => {
+		const formatted = formatDateOfBirth(e.target.value);
+		form.setValue("DateOfBirth", formatted);
+	};
+
+	const handleDocumentChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+		const formatted = formatDocument(e.target.value);
+		form.setValue("CPF", formatted);
+	};
+
+	const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+		const formatted = formatPhone(e.target.value);
+		form.setValue("MainPhone", formatted);
+	};
+
+	async function handleCaptchaSubmission(token: string | null) {
+		try {
+			if (token) {
+				setIsVerified({ ok: true, token });
+			}
+		} catch (e) {
+			setIsVerified({ ok: false, token: "" });
+		}
+	}
+
+	const handleChangeCaptcha = (token: string | null) => {
+		handleCaptchaSubmission(token);
+	};
+
+	function handleExpired() {
+		setIsVerified({ ok: false, token: "" });
+	}
+
+	const registerAccount = async (data: RegisterSchemaType) => {
+		try {
+			const result = await signUp({
+				...formatRequest(data),
+				Token: isVerified.token,
+			});
+
+			if (!result.success) {
+				recaptchaRef.current?.reset();
+				return toast.error(result.error);
+			}
+
+			toast.success("Conta criada com sucesso!");
+
+			await signIn("credentials", {
+				email: data.Email,
+				password: data.Password,
+				redirect: false,
+			});
+
+			refresh();
+		} catch (e) {
+			recaptchaRef.current?.reset();
+			toast.error("Erro inesperado. Tente novamente.");
+		}
+	};
+
 	return (
 		<Form {...form}>
 			<form
-				action=""
+				onSubmit={form.handleSubmit(registerAccount)}
 				className="col w-full"
 			>
 				<div className="py-5">
@@ -41,29 +161,34 @@ const RegisterForm = (props: RegisterFormProps) => {
 				{step === 1 && (
 					<div className="col w-full gap-4">
 						<InputFormCustom<RegisterSchemaType>
-							name={"name"}
+							name={"FullName"}
 							control={form.control}
 							placeholder="Seu nome"
 							className="col-span-2 md:col-span-3"
 						/>
 						<InputFormCustom<RegisterSchemaType>
-							name={"document"}
+							name={"CPF"}
 							control={form.control}
 							placeholder="CPF"
+							onChange={handleDocumentChange}
+							maxLength={14}
 							inputMode="numeric"
 							className="col-span-2 md:col-span-3"
 						/>
 						<InputFormCustom<RegisterSchemaType>
-							name={"phone"}
+							name={"MainPhone"}
 							control={form.control}
 							placeholder="Telefone para contato"
 							inputMode="tel"
+							onChange={handlePhoneChange}
 							className="col-span-2 md:col-span-3"
 						/>
 						<InputFormCustom<RegisterSchemaType>
-							name={"dateOfBirth"}
+							name={"DateOfBirth"}
 							control={form.control}
+							onChange={handleDateOfBirthNumberChange}
 							placeholder="Data de nascimento"
+							max={10}
 							className="col-span-2 md:col-span-3"
 						/>
 						<Button
@@ -78,32 +203,60 @@ const RegisterForm = (props: RegisterFormProps) => {
 				{step === 2 && (
 					<div className="col w-full gap-4">
 						<InputFormCustom<RegisterSchemaType>
-							name={"email"}
+							name={"Email"}
 							control={form.control}
 							placeholder="Email"
 							inputMode="email"
 							className="col-span-2 md:col-span-3"
 						/>
-						<InputFormCustom<RegisterSchemaType>
-							name={"password"}
+						<FormField
 							control={form.control}
-							placeholder="Senha"
-							className="col-span-2 md:col-span-3"
-						/>
-						<InputFormCustom<RegisterSchemaType>
-							name={"confirmPassword"}
+							name="Password"
+							render={({ field }) => (
+								<FormItem>
+									<FormLabel>Senha</FormLabel>
+									<FormControl>
+										<PasswordInput {...field} />
+									</FormControl>
+									<FormMessage />
+								</FormItem>
+							)}
+						/>{" "}
+						<FormField
 							control={form.control}
-							placeholder="Confirme a senha"
-							className="col-span-2 md:col-span-3"
+							name="RePassword"
+							render={({ field }) => (
+								<FormItem>
+									<FormLabel>Confirmar a senha</FormLabel>
+									<FormControl>
+										<PasswordInput {...field} />
+									</FormControl>
+									<FormMessage />
+								</FormItem>
+							)}
 						/>
-						<Captcha />
-						<Button
-							onClick={() => handleStep("prev")}
-							variant={"mc"}
-							className="mt-15 w-max"
-						>
-							Voltar
-						</Button>
+						<Captcha
+							handleExpired={handleExpired}
+							ref={recaptchaRef}
+							onChange={handleChangeCaptcha}
+						/>
+						<div className="flex justify-between">
+							<Button
+								onClick={() => handleStep("prev")}
+								variant={"outline"}
+								className="mt-15 w-max"
+							>
+								Voltar
+							</Button>
+							<Button
+								type="submit"
+								variant={"mc"}
+								className="mt-15 w-max"
+								disabled={form.formState.isSubmitting || !isVerified}
+							>
+								{form.formState.isSubmitting ? <Spinner /> : "Criar conta"}
+							</Button>
+						</div>
 					</div>
 				)}
 			</form>

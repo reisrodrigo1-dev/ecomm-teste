@@ -3,8 +3,8 @@ import { CategoryIds, FrontendType } from "@/constants/categories-data";
 const categoriesCont: Categories = {
 	TRIBUNAIS: {
 		id: CategoryIds.CONT_TRIB,
-		name: "TRIBUNAIS",
-		categoryUrlKey: "OAB-1-fase-43-Exame",
+		name: "TRIBUNAIS E MP",
+		categoryUrlKey: "concursos-publicos-tribunais---mp",
 		frontendType: FrontendType.CONT,
 		urlKey: "",
 		color: "bg-course-contests-primary",
@@ -14,7 +14,7 @@ const categoriesCont: Categories = {
 	PROCURADORIAS: {
 		id: CategoryIds.CONT_PROC,
 		name: "PROCURADORIAS",
-		categoryUrlKey: "OAB-1-fase-Destaques-44",
+		categoryUrlKey: "concursos-publicos-procuradorias",
 		frontendType: FrontendType.CONT,
 		urlKey: "",
 		color: "bg-course-contests-primary",
@@ -23,7 +23,7 @@ const categoriesCont: Categories = {
 	ENAM: {
 		id: CategoryIds.CONT_ENAM,
 		name: "ENAM",
-		categoryUrlKey: "oab-1-fase-eventos",
+		categoryUrlKey: "enam",
 		frontendType: FrontendType.CONT,
 		urlKey: "",
 		color: "bg-course-contests-primary",
@@ -32,7 +32,7 @@ const categoriesCont: Categories = {
 	ASSINATURAS: {
 		id: CategoryIds.CONT_ASS,
 		name: "PLANOS DE ASSINATURA",
-		categoryUrlKey: "oab-1-fase-planos-de-assinatura",
+		categoryUrlKey: "concursos-publicos-planos-de-assinatura",
 		frontendType: FrontendType.CONT,
 		urlKey: "",
 		color: "bg-course-contests-primary",
@@ -81,7 +81,7 @@ const contestCards: CourseCards[] = [
 	{
 		id: 3,
 		name: "Concursos Tribunais",
-		url: "/categorias/concursos-publicos-tribunais---mp",
+		url: "/categorias/concursos-publicos-tribunais-e-mp",
 		image: "/courses/contest/capa_TRIBUNAIS.png",
 		imageMobile: "/courses/contest/mobile/capa_TRIBUNAIS.png",
 	},

@@ -29,7 +29,7 @@ const TeacherCarousel = ({ teachers }: TeacherCarouselProps) => {
 		<Carousel
 			orientation="vertical"
 			opts={{ align: "start", active: true, skipSnaps: true }}
-			className="h-max"
+			className="h-max "
 		>
 			<CarouselContent
 				data-open={!!openOverView}

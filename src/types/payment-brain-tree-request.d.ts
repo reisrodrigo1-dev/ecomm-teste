@@ -1,6 +1,6 @@
 interface PaymentBrainTreeRequest {
 	OrderId: number;
-	couponName?: string | null;
+	Coupon?: string | null;
 	BillingAddressId?: number;
 	Card: Card;
 	ShippingAddressId?: number;

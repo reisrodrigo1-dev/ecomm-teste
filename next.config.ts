@@ -3,13 +3,6 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
 	reactStrictMode: process.env.NODE_ENV === "development",
 	output: "standalone",
-	logging: {
-		incomingRequests: true,
-		fetches: {
-			fullUrl: true,
-		},
-	},
-
 	images: {
 		qualities: [25, 50, 75, 100],
 		remotePatterns: [

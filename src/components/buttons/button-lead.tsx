@@ -36,7 +36,7 @@ const ButtonLead = ({ captureLead, item }: ButtonLeadProps) => {
 			onClick={handleLead}
 			className={cn(
 				"w-max hover:opacity-90",
-				`hover:${buttonColor} ${buttonColor}`,
+				`hover:${buttonColor} ${buttonColor} text-white`,
 			)}
 		>
 			Baixe aqui o descritivo!

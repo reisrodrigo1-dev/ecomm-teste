@@ -1,6 +1,10 @@
 import { AboutCard } from "@/components/about/about-card";
+import { PhotosModal } from "@/components/special/photos-modal";
+import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { about } from "@/constants/sobre";
 import Image from "next/image";
+
+export const dynamic = "force-static";
 
 export default function SobrePage() {
 	const paragraphs = about.whois.text.split("\n");
@@ -38,12 +42,23 @@ export default function SobrePage() {
 								/>
 							</figure>
 						</div>
-						<section className="relative h-45 object-cover">
-							<Image
-								alt="Prédio"
-								fill
-								src={"/sede.webp"}
-							/>
+						<section className="col gap-10 object-cover sm:flex-row md:max-h-60">
+							{about.photos.building.map((item) => (
+								<AspectRatio
+									ratio={16 / 9}
+									key={item.id}
+									className="relative max-h-60 cursor-pointer overflow-hidden rounded-2xl"
+								>
+									<PhotosModal {...item}>
+										<Image
+											alt={item.alt}
+											title={item.alt}
+											fill
+											src={item.path}
+										/>
+									</PhotosModal>
+								</AspectRatio>
+							))}
 						</section>
 					</div>
 				</section>

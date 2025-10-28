@@ -14,16 +14,30 @@ export async function generateMetadata({
 
 	const category = await getProductsCategoriesByUrlKey(urlkey);
 
+	const text =
+		category.length <= 0 ? "Produto não encontrado" : category[0].text;
+
 	return {
-		title: category[0].text,
-		description: category[0].text,
+		title: text,
+		description: text,
 	};
 }
 
 export default async function CategoryPage({ params }: CategoryPageProps) {
 	const { urlkey } = await params;
-
 	const category = await getProductsCategoriesByUrlKey(urlkey);
+
+	if (category.length <= 0) {
+		return (
+			<div className="wrapper my-10 flex justify-center">
+				<div className="col contain gap-10">
+					<div className="card w-full border shadow-none">
+						<h1 className="font-semibold">Produtos não encontrados</h1>
+					</div>
+				</div>
+			</div>
+		);
+	}
 
 	try {
 		const data = await getProducts(category[0].id);

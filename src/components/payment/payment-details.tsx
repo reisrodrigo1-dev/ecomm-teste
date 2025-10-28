@@ -18,23 +18,28 @@ const PaymentDetails = (_props: PaymentCardProps) => {
 
 	if (!products) return null;
 
-	const discount = isPixSelected
-		? DiscountAmount + (pixDiscountPercentage / 100) * total
-		: DiscountAmount;
+	// Logic pix
+
+	// const discount = isPixSelected
+	// 	? DiscountAmount + (pixDiscountPercentage / 100) * total
+	// 	: DiscountAmount;
+
+	const discount = DiscountAmount;
 
 	return (
 		<div className="col gap-4 [&>div]:flex [&>div]:gap-4 [&_div_p]:flex-1 [&_div_p]:text-gray-400">
-			<div>
+			{/* <div>
 				<h3 className="text-green-600/60 text-xs">
 					Pagando no pix você ganha 3% de desconto!
 				</h3>
-			</div>
+			</div> */}
 			<div>
 				<p>Subtotal:</p>
-				{DiscountAmount <= 0 && !isPixSelected && <h3>{priceBr(subtotal)}</h3>}
+				<h3>{priceBr(subtotal)}</h3>
+				{/* {DiscountAmount <= 0 && !isPixSelected && <h3>{priceBr(subtotal)}</h3>}
 				{(DiscountAmount > 0 || isPixSelected) && (
 					<s className="text-red-800">{priceBr(subtotal)}</s>
-				)}
+				)} */}
 			</div>
 			<div>
 				<p>Cupom:</p>

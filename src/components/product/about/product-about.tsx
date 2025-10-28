@@ -8,15 +8,15 @@ const ProductAbout = async ({ description }: ProductAboutProps) => {
 	const sanitized = sanitize(description);
 
 	return (
-		<article className="col max-w-[650px] gap-10">
-			<h2 className="font-extrabold text-3xl text-muted-foreground">
+		<article className="col gap-10 text-wrap md:max-w-[650px]">
+			<h2 className="text-center font-extrabold text-3xl text-muted-foreground md:text-start">
 				Sobre o curso
 			</h2>
-			<p
+			<div
 				// biome-ignore lint/security/noDangerouslySetInnerHtml: <explanation>
 				dangerouslySetInnerHTML={{ __html: sanitized }}
 				suppressHydrationWarning
-				className="max-w-4xl [&_a]:text-blue-800 [&_a]:underline [&_a]:hover:text-blue-950"
+				className="[&_a]:text-blue-800 [&_a]:underline [&_a]:hover:text-blue-950"
 			/>
 		</article>
 	);

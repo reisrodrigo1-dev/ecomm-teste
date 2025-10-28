@@ -1,4 +1,4 @@
-import { AccordionMarkdown } from "@/components/accordion/accordion-markdown";
+ import { AccordionMarkdown } from "@/components/accordion/accordion-markdown";
 import { Blog } from "@/components/blog/blog";
 import { ProductCarouselRender } from "@/components/product/carousel/product-carousel-render";
 import { Button } from "@/components/ui/button";
@@ -25,7 +25,7 @@ export default function EnamPage() {
 				height={465}
 			/>
 			<div className="wrapper col max-w-7xl items-center gap-20 p-5 ">
-				<section className="flex justify-center gap-10">
+				<section className="col justify-center gap-10 md:flex-row">
 					<div className="flex-1">
 						<p className="text-justify font-poppins text-white text-xl">
 							Desenvolvido especialmente para bacharéis em Direito que almejam a
@@ -35,7 +35,7 @@ export default function EnamPage() {
 							você terá tudo o que precisa para dominar as disciplinas e
 							garantir sua aprovação.
 						</p>
-						<div className="mt-5 flex gap-5">
+						<div className="col mt-5 flex gap-5 md:flex-row">
 							{enamData.buttons.map((item) => (
 								<Button
 									key={item.link}
@@ -52,14 +52,14 @@ export default function EnamPage() {
 						</div>
 					</div>
 					<iframe
-						className="aspect-video flex-1"
+						className="aspect-video max-w-150 flex-1 rounded-lg"
 						height="auto"
 						src="https://www.youtube.com/embed/rn5Q82pWTqA?si=SvThW9_55hm_nJdJ"
 						title="YouTube video player"
 						allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
 					/>
 				</section>
-				<div className="flex items-center justify-evenly rounded-2xl border-2 border-course-enam-secondary p-20 text-course-enam-secondary">
+				<div className="col items-center justify-evenly gap-10 rounded-2xl border-2 border-course-enam-secondary p-20 text-center text-course-enam-secondary md:flex-row">
 					{enamData.infos.map((item) => (
 						<div
 							key={item.id}

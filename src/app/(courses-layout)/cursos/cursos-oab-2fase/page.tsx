@@ -2,9 +2,14 @@ import { BannerCarouselRender } from "@/components/banner/banner-carousel-render
 import { Calendar } from "@/components/calendar/calendar";
 import { CourseCta } from "@/components/courses/course-cta";
 import { ProductCarouselRender } from "@/components/product/carousel/product-carousel-render";
+import { RecomendationCard } from "@/components/recomendation/recomendation-card";
 import { CategoryTabs } from "@/components/tabs/category-tabs";
 import { BannerId } from "@/constants/banners-data";
-import { calendarOab2, categoryEnumOAB2 } from "@/constants/oab2/oab2-data";
+import {
+	calendarOab2,
+	categoryEnumOAB2,
+	recommendedCards,
+} from "@/constants/oab2/oab2-data";
 import { segundaFaseData } from "@/constants/pages";
 import type { Metadata } from "next";
 import { Suspense } from "react";
@@ -31,7 +36,7 @@ export default function CourseOab2Page() {
 						}}
 					/>
 				</section>
-				<section>
+				<section className="center flex">
 					<Calendar
 						title="Cronograma MeuCurso - 45º Exame de Ordem (Cursos)"
 						calendar={calendarOab2}
@@ -45,12 +50,23 @@ export default function CourseOab2Page() {
 						{({ id, urlkey }) => (
 							<Suspense fallback={"Carregando..."}>
 								<ProductCarouselRender
+									itemsPerView={4}
 									categoryUrlKey={urlkey}
 									category={id}
 								/>
 							</Suspense>
 						)}
 					</CategoryTabs>
+				</section>
+				<section>
+					<div className="col h-full justify-between gap-5 pb-10 sm:flex-row ">
+						{recommendedCards.map((item) => (
+							<RecomendationCard
+								key={item.id}
+								{...item}
+							/>
+						))}
+					</div>
 				</section>
 			</div>
 		</div>

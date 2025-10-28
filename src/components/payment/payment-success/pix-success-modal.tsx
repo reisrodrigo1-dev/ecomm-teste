@@ -7,41 +7,29 @@ import {
 	DialogHeader,
 	DialogTitle,
 } from "@/components/ui/dialog";
-import { useCart } from "@/store/cart-store";
+import type { FrontendType } from "@/constants/categories-data";
 import { ArrowLeft, CheckCircle } from "@phosphor-icons/react/dist/ssr";
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+
+type DataRequest = OpenPixResponse & { frontendType: FrontendType };
 
 interface PixModalProps {
 	open: boolean;
 	handleOpen: () => void;
-	info: OpenPixResponse;
+	info: DataRequest;
 }
 
 const PixSuccessModal = ({ info, open, handleOpen }: PixModalProps) => {
 	if (!info.ExpiresDate || !info.PaymentLink || !info.QrCodeImage) return;
 
-	const { push } = useRouter();
-	const { resetCart } = useCart();
-
 	if (info) {
 		const { ExpiresDate, OrderId, PaymentLink, QrCodeImage } = info;
 		const date = new Date(ExpiresDate).toLocaleString("pt-Br");
 
-		const handleOpenModal = () => {
-			if (open) {
-				handleOpen();
-				resetCart();
-				push("/");
-				return;
-			}
-			handleOpen();
-		};
-
 		return (
 			<Dialog
-				onOpenChange={handleOpenModal}
+				onOpenChange={handleOpen}
 				open={open}
 			>
 				<DialogContent className="col items-center justify-center">

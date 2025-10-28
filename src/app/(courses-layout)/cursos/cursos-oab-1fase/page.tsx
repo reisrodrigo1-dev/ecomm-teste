@@ -7,6 +7,7 @@ import { CategoryTabs } from "@/components/tabs/category-tabs";
 import { BannerId } from "@/constants/banners-data";
 import {
 	calendarOab,
+	categoryEnumEvents,
 	categoryEnumOAB,
 	oabVideos,
 } from "@/constants/oab/oab-data";
@@ -48,10 +49,22 @@ export default function CourseOab1Page() {
 						calendar={calendarOab.exame}
 					/>
 				</section>
-				<section>
+				<section className="col">
 					<CategoryTabs
 						mapItems={categoryEnumOAB}
 						defaultValue={categoryEnumOAB[0].id}
+					>
+						{({ id, urlkey, itemsPerView }) => (
+							<ProductCarouselRender
+								itemsPerView={itemsPerView}
+								categoryUrlKey={urlkey}
+								category={id}
+							/>
+						)}
+					</CategoryTabs>
+					<CategoryTabs
+						mapItems={categoryEnumEvents}
+						defaultValue={categoryEnumEvents[0].id}
 					>
 						{({ id, urlkey, itemsPerView }) => (
 							<ProductCarouselRender

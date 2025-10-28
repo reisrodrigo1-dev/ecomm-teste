@@ -25,7 +25,7 @@ const RegisterModal = ({ children }: RegisterModalProps) => {
 			onOpenChange={handleRegisterModalOpen}
 		>
 			<DialogPortal>
-				<DialogContent>
+				<DialogContent className="overflow-visible">
 					<DialogHeader>
 						<DialogTitle>Bem vindo ao MeuCurso</DialogTitle>
 						<DialogDescription>Entre com sua conta!</DialogDescription>

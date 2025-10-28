@@ -1,12 +1,12 @@
 import { BannerCarouselRender } from "@/components/banner/banner-carousel-render";
-import { BannerId } from "@/constants/banners-data";
 import { Blog } from "@/components/blog/blog";
-import { categoriesHome } from "@/constants/home/home-data";
-import { CategoryIds } from "@/constants/categories-data";
-import { CategoryTabs } from "@/components/tabs/category-tabs";
-import { motivesToBuy } from "@/constants/motives-to-buy-data";
-import { MotivesToBuyCard } from "@/components/special/motives-to-buy-card";
 import { ProductCarouselRender } from "@/components/product/carousel/product-carousel-render";
+import { GtmTrigger } from "@/components/special/gtm-trigger";
+import { MotivesToBuyCard } from "@/components/special/motives-to-buy-card";
+import { CategoryTabs } from "@/components/tabs/category-tabs";
+import { BannerId } from "@/constants/banners-data";
+import { categoriesHome } from "@/constants/home/home-data";
+import { motivesToBuy } from "@/constants/motives-to-buy-data";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -14,22 +14,21 @@ export const metadata: Metadata = {
 };
 
 export default async function Home() {
-	const BANNER_STRIPE_URL = "/banners/stripe.webp";
-
 	return (
 		<div className="col w-full items-center justify-center">
 			<BannerCarouselRender
-				stripe={{ imageURL: BANNER_STRIPE_URL, redirectTo: "raio-x-oab" }}
+				stripe
 				id={BannerId.HOME}
 			/>
 
 			<div className="contain col items-center justify-center gap-10 py-10">
 				<CategoryTabs
 					mapItems={categoriesHome}
-					defaultValue={CategoryIds.OAB.toString()}
+					defaultValue={categoriesHome[0].id.toString()}
 				>
 					{({ id, urlkey }) => (
 						<ProductCarouselRender
+							itemsPerView={4}
 							categoryUrlKey={urlkey}
 							category={id}
 						/>
@@ -50,6 +49,12 @@ export default async function Home() {
 				</div>
 				<Blog />
 			</div>
+			<GtmTrigger
+				event={{
+					event: "homeView",
+					ecommerce: { page_type: "home" },
+				}}
+			/>
 		</div>
 	);
 }

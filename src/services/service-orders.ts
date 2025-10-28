@@ -6,9 +6,12 @@ import { cache } from "react";
 const getOrderDetail = cache(async () => {
 	const session = await serviceSession();
 
+	if (!session)
+		throw new Error("Sessão expirada. Por favor, faça login novamente.");
+
 	return await api.get<OrderDetails[]>(
-		`/BIPEStore/OrdersHistory?studentId=${session?.user.StudentId}`,
-		{ auth: "session", cacheable: true, revalidate: 3600 },
+		`/BIPEStore/OrdersHistory?studentId=${session.user.StudentId}`,
+		{ auth: "session", cacheable: "force-cache", revalidate: 3600 },
 	);
 });
 

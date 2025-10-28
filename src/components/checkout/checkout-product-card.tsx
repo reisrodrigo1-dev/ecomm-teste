@@ -12,10 +12,9 @@ interface CheckoutProductCardProps {
 
 const CheckoutProductCard = ({ product }: CheckoutProductCardProps) => {
 	const { SmallImageUrl, Name, SpecialPrice, SKU } = product;
-
 	const { deleteCartItems } = useCart();
 
-	const handleDeleteItem = () => deleteCartItems(SKU);
+	const handleDeleteItem = async () => await deleteCartItems(SKU);
 
 	const productPmg =
 		isPmg(product) &&

@@ -22,7 +22,7 @@ const ProductCarouselRender = async ({
 			<ProductCarousel
 				categoryName={categoryName}
 				categoryUrl={categoryUrlKey}
-				itemsPerView={itemsPerView}
+				itemsPerView={itemsPerView ?? 3}
 				products={products}
 			/>
 		);

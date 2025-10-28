@@ -9,6 +9,8 @@ import { Envelope, Phone, Voicemail } from "@phosphor-icons/react/dist/ssr";
 import type { Metadata } from "next";
 import Link from "next/link";
 
+export const dynamic = "force-static";
+
 export const metadata: Metadata = {
 	title: "Central de Ajuda",
 	description: "Central de ajuda MeuCurso, encontre tudo o que precisa aqui!",

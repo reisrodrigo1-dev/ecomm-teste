@@ -1,11 +1,11 @@
 const attendants = {
 	presencial: {
-		dia_util: "Segunda a Sexta: 08:00 às 20:00",
+		dia_util: "Segunda a Sexta: 09:00 às 20:00",
 		other: "Sábado: 08:00 às 13:00",
 	},
 	online: {
-		dia_util: "Segunda a Sexta: 08:00 às 20:00",
-		other: "Sábado: 08:00 às 14:00",
+		dia_util: "Segunda a Sexta: 09:00 às 20:00",
+		other: "Sábado: 09:00 às 13:00",
 	},
 };
 
@@ -20,13 +20,25 @@ const contacts = {
 };
 
 const aboutHelp: InfoChild[] = [
-	{ infoTitle: "Blog", infoLink: "/" },
-	{ infoTitle: "Canal no Youtube", infoLink: "/" },
+	{
+		infoTitle: "Blog",
+		infoLink: "https://blog.meucurso.com.br",
+		openNewTab: true,
+	},
+	{
+		infoTitle: "Canal no Youtube",
+		infoLink: "https://www.youtube.com/@MeuCursooficial",
+		openNewTab: true,
+	},
 	{ infoTitle: "Depoimentos", infoLink: "/" },
 	{ infoTitle: "Embaixadores", infoLink: "/Ambassors" },
-	{ infoTitle: "Livraria", infoLink: "/" },
+	{ infoTitle: "Livraria", infoLink: "/livraria" },
 	{ infoTitle: "Parceiros", infoLink: "/" },
-	{ infoTitle: "Trabalhe Conosco", infoLink: "/" },
+	{
+		infoTitle: "Trabalhe Conosco",
+		infoLink: "https://meucurso.solides.jobs",
+		openNewTab: true,
+	},
 	{ infoTitle: "/Professor", infoLink: "/Professor" },
 ];
 
@@ -37,6 +49,10 @@ const presencialAttendantArray: InfoChild[] = [
 	{
 		infoTitle: attendants.presencial.other,
 	},
+	{
+		infoTitle:
+			"Rua Luis Coelho, 340 - Loja Terrea\nCONJ 31 A 42 6 - CEP 01.309-000\nSão Paulo - SP",
+	},
 ];
 
 const onlineAttendantArray: InfoChild[] = [
@@ -45,6 +61,11 @@ const onlineAttendantArray: InfoChild[] = [
 	},
 	{
 		infoTitle: attendants.online.other,
+	},
+	{
+		infoTitle: "WhatsApp: +55 (11) 99188-4370",
+		infoLink: "https://api.whatsapp.com/send?phone=5511991884370",
+		openNewTab: true,
 	},
 ];
 

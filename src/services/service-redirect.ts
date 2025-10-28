@@ -6,7 +6,7 @@ import { cache } from "react";
 const getRedirect = cache(
 	async () =>
 		await api.get<Redirect[]>("/RedirectionUrl/ListRedirections", {
-			cacheable: true,
+			cacheable: "force-cache",
 			revalidate: 18000,
 		}),
 );

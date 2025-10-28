@@ -5,6 +5,7 @@ import { Spinner } from "@/components/special/spinner";
 import { Button } from "@/components/ui/button";
 import { Form } from "@/components/ui/form";
 import { toastData } from "@/constants/toast-data";
+import { useAddressId } from "@/hooks/handle-get-address";
 import { formatCEP } from "@/lib/formatters";
 import {
 	type TRegisterAddressValidation,
@@ -17,11 +18,13 @@ import {
 import { useModal } from "@/store/modal-store";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQuery } from "@tanstack/react-query";
+import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 
 const AddressForm = () => {
 	const { handleAddressModalOpen } = useModal();
+	const { refresh } = useRouter();
 	const form = useForm<TRegisterAddressValidation>({
 		resolver: zodResolver(registerAddressValidation),
 		defaultValues: {
@@ -92,6 +95,8 @@ const AddressForm = () => {
 		onSuccess: () => {
 			toast.success(toastData.address.success);
 			handleAddressModalOpen();
+			useAddressId().refetch();
+			refresh();
 		},
 		onError: (e) => toast.error(e.message),
 	});

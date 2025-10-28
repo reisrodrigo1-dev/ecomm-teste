@@ -18,8 +18,15 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
+import { toast } from "sonner";
 
-const LoginForm = () => {
+const LoginForm = ({
+	onLoginStart,
+	onLoginEnd,
+}: {
+	onLoginStart?: () => void;
+	onLoginEnd?: () => void;
+}) => {
 	const form = useForm<LoginSchemaType>({
 		resolver: zodResolver(loginSchema),
 		defaultValues: {
@@ -38,16 +45,20 @@ const LoginForm = () => {
 
 		if (success) {
 			try {
+				onLoginStart?.();
 				await login({
 					email: credentials.email,
 					password: credentials.password,
 				});
+				await update();
+				await fetchCart();
 				refresh();
 				handleLoginModalOpen();
-				await fetchCart();
-			} catch {
+			} catch (error) {
+				if (error instanceof Error) toast.error(error.message);
+				console.error("Login error:", error);
 			} finally {
-				await update();
+				onLoginEnd?.();
 			}
 		}
 	};

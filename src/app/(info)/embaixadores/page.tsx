@@ -3,6 +3,8 @@ import { ambassorList, regions } from "@/constants/ambassors-data";
 import type { Metadata } from "next";
 import Image from "next/image";
 
+export const dynamic = "force-static";
+
 export const metadata: Metadata = {
 	title: "Embaixadores",
 	description:

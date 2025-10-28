@@ -22,7 +22,7 @@ const BreadcrumbsProduct = ({
 		<Breadcrumb className="font-semibold">
 			<BreadcrumbList className="">
 				<BreadcrumbItem>
-					<BreadcrumbLink href="/">Ínicio</BreadcrumbLink>
+					<BreadcrumbLink href="/">Início</BreadcrumbLink>
 				</BreadcrumbItem>
 				<BreadcrumbSeparator />
 				<BreadcrumbItem>
