@@ -34,14 +34,14 @@ const MobileSearchBar = (props: MobileSearchBarProps) => {
 				<Button
 					type="submit"
 					disabled={!query}
-					variant={"ghost"}
+					variant={"outline"}
 					className="flex w-full items-center rounded-full"
 					asChild
 				>
 					<div>
 						<SearchIcon
 							size={20}
-							className="text-muted"
+							className="text-black"
 						/>
 						<span className="sr-only">Botão de pesquisar</span>
 					</div>
