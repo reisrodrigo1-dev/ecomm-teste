@@ -3,4 +3,5 @@ type RegisterErrors =
 	| "SAME_EMAIL"
 	| "INVALID_CPF"
 	| "SAME_USER"
-	| "DEFAULT";
+	| "DEFAULT"
+	| "CAPTCHA";

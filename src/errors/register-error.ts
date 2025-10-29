@@ -1,5 +1,6 @@
 const errorMessages: Record<RegisterErrors, string> = {
 	INVALID_CPF: "O CPF é inválido.",
+	CAPTCHA: "O captcha fornecido é invalido, tente faze-lo novamente.",
 	SAME_CPF: "O CPF já foi usado por uma conta anteriormente.",
 	SAME_EMAIL: "Esse email já está em uso.",
 	SAME_USER: "O usuário já foi cadastrado.",

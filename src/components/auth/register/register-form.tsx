@@ -13,21 +13,19 @@ import {
 	FormMessage,
 } from "@/components/ui/form";
 import { PasswordInput } from "@/components/ui/password-input";
+import { handleSignUp } from "@/hooks/handle-signup";
 import { type RegisterSchemaType, registerSchema } from "@/lib/form-validation";
 import {
 	formatDateOfBirth,
 	formatDocument,
 	formatPhone,
 } from "@/lib/formatters";
-import { signUp } from "@/services/service-register";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import type ReCAPTCHA from "react-google-recaptcha";
 import { useForm } from "react-hook-form";
-import { toast } from "sonner";
 
 interface RegisterFormProps {}
 
@@ -38,7 +36,9 @@ const RegisterForm = (props: RegisterFormProps) => {
 		ok: false,
 		token: "",
 	});
+
 	const recaptchaRef = useRef<ReCAPTCHA>(null);
+	const { mutateAsync: signUp, isPending } = handleSignUp(recaptchaRef);
 
 	const form = useForm<RegisterSchemaType>({
 		resolver: zodResolver(registerSchema),
@@ -72,19 +72,6 @@ const RegisterForm = (props: RegisterFormProps) => {
 			default:
 				return;
 		}
-	};
-
-	const formatRequest = (data: RegisterSchemaType): RegisterSchemaType => {
-		const { DateOfBirth, MainPhone, CPF } = data;
-
-		return {
-			...data,
-			FullName: data.FullName.trim(),
-			Email: data.Email.trim(),
-			MainPhone: MainPhone.replace(/\D/g, ""),
-			CPF: CPF.replace(/\D/g, ""),
-			DateOfBirth: DateOfBirth.replace(/[/]/g, "-"),
-		};
 	};
 
 	const handleDateOfBirthNumberChange = (
@@ -123,30 +110,9 @@ const RegisterForm = (props: RegisterFormProps) => {
 	}
 
 	const registerAccount = async (data: RegisterSchemaType) => {
-		try {
-			const result = await signUp({
-				...formatRequest(data),
-				Token: isVerified.token,
-			});
+		await signUp({ data, token: isVerified.token });
 
-			if (!result.success) {
-				recaptchaRef.current?.reset();
-				return toast.error(result.error);
-			}
-
-			toast.success("Conta criada com sucesso!");
-
-			await signIn("credentials", {
-				email: data.Email,
-				password: data.Password,
-				redirect: false,
-			});
-
-			refresh();
-		} catch (e) {
-			recaptchaRef.current?.reset();
-			toast.error("Erro inesperado. Tente novamente.");
-		}
+		refresh();
 	};
 
 	return (
@@ -252,9 +218,9 @@ const RegisterForm = (props: RegisterFormProps) => {
 								type="submit"
 								variant={"mc"}
 								className="mt-15 w-max"
-								disabled={form.formState.isSubmitting || !isVerified}
+								disabled={isPending || !isVerified}
 							>
-								{form.formState.isSubmitting ? <Spinner /> : "Criar conta"}
+								{isPending ? <Spinner /> : "Criar conta"}
 							</Button>
 						</div>
 					</div>

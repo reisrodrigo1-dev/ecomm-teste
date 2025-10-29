@@ -1,6 +1,6 @@
 "use server";
-import { RegisterError } from "@/errors/register-error";
-import { api } from "@/lib/api";
+import { API_URL } from "@/env";
+import { getToken } from "@/lib/api";
 import type { RegisterSchemaType } from "@/lib/form-validation";
 
 interface Data extends RegisterSchemaType {
@@ -13,45 +13,19 @@ const signUp = async (credentials: Data) => {
 		"$2-$1-$3",
 	);
 
-	try {
-		const response = await api.post(
-			"/student/Create",
-			{ ...credentials, DateOfBirth: dataUS },
-			"server",
-		);
-		return { success: true, data: response };
-	} catch (e) {
-		if (e instanceof Error) {
-			let errorCode: RegisterErrors | null = null;
+	const res = await fetch(`${API_URL}/student/Create`, {
+		body: JSON.stringify({ ...credentials, DateOfBirth: dataUS }),
+		method: "POST",
+		headers: {
+			Authorization: `Bearer ${await getToken()}`,
+			"Content-Type": "application/json",
+		},
+	});
 
-			switch (true) {
-				case e.message.includes("Invalid CPF"):
-					errorCode = "INVALID_CPF";
-					break;
-				case e.message.includes("This user is already"):
-					errorCode = "SAME_USER";
-					break;
-				case e.message.includes("CPF já foi usado"):
-					errorCode = "SAME_CPF";
-					break;
-				case e.message.includes("email já está em uso"):
-					errorCode = "SAME_EMAIL";
-					break;
-				default:
-					errorCode = "DEFAULT";
-			}
-			return {
-				success: false,
-				error: new RegisterError(errorCode).message,
-				data: null,
-			};
-		}
-		return {
-			success: false,
-			error: new RegisterError("DEFAULT").message,
-			data: null,
-		};
-	}
+	if (!res.ok)
+		return { ok: res.ok, data: `[${res.status}]: ${await res.text()}` };
+
+	return { ok: res.ok, data: null };
 };
 
 export { signUp };
