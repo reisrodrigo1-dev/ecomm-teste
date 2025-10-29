@@ -15,7 +15,7 @@ const BannerCarouselRender = async ({
 	const banners = await getBanners(id);
 
 	return (
-		<div className="relative">
+		<div>
 			<BannerCarousel banners={banners} />
 			{stripe && <BannerStripe />}
 			{/* {isAccessible.ok && stripe && <BannerStripeModal />} */}
