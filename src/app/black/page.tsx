@@ -41,29 +41,29 @@ function getNovemberProgress() {
 	let weekDays = 0;
 	let progressPercentage = 0;
 
-	if (dayOfMonth >= 1 && dayOfMonth <= 8) {
-		// Semana 1: Dias 1-8 (Diamante)
+	if (dayOfMonth >= 1 && dayOfMonth <= 7) {
+		// Semana DIAMANTE: Dias 1-7 (01 à 07/11)
 		weekNumber = 0;
 		dayInCurrentWeek = dayOfMonth;
-		weekDays = 8;
+		weekDays = 7;
 		progressPercentage = (dayOfMonth / 30) * 100;
-	} else if (dayOfMonth >= 9 && dayOfMonth <= 15) {
-		// Semana 2: Dias 9-15 (Ouro)
+	} else if (dayOfMonth >= 8 && dayOfMonth <= 14) {
+		// Semana OURO: Dias 8-14 (08 à 14/11)
 		weekNumber = 1;
-		dayInCurrentWeek = dayOfMonth - 8;
+		dayInCurrentWeek = dayOfMonth - 7;
 		weekDays = 7;
 		progressPercentage = (dayOfMonth / 30) * 100;
-	} else if (dayOfMonth >= 16 && dayOfMonth <= 22) {
-		// Semana 3: Dias 16-22 (Prata)
+	} else if (dayOfMonth >= 15 && dayOfMonth <= 21) {
+		// Semana PRATA: Dias 15-21 (15 à 21/11)
 		weekNumber = 2;
-		dayInCurrentWeek = dayOfMonth - 15;
+		dayInCurrentWeek = dayOfMonth - 14;
 		weekDays = 7;
 		progressPercentage = (dayOfMonth / 30) * 100;
-	} else if (dayOfMonth >= 23 && dayOfMonth <= 30) {
-		// Semana 4: Dias 23-30 (Bronze)
+	} else if (dayOfMonth >= 22 && dayOfMonth <= 30) {
+		// Semana BRONZE: Dias 22-30 (22 à 30/11)
 		weekNumber = 3;
-		dayInCurrentWeek = dayOfMonth - 22;
-		weekDays = 8;
+		dayInCurrentWeek = dayOfMonth - 21;
+		weekDays = 9;
 		progressPercentage = (dayOfMonth / 30) * 100;
 	}
 
@@ -79,24 +79,28 @@ function getNovemberProgress() {
 			color: "from-cyan-400 to-blue-500",
 			bgColor: "bg-cyan-500",
 			icon: "💎",
+			image: "/icons/diamante.png",
 		},
 		{
 			name: "Ouro",
 			color: "from-yellow-400 to-orange-500",
 			bgColor: "bg-yellow-500",
 			icon: "🥇",
+			image: "/icons/ouro.png",
 		},
 		{
 			name: "Prata",
 			color: "from-gray-300 to-gray-500",
 			bgColor: "bg-gray-400",
 			icon: "🥈",
+			image: "/icons/prata.png",
 		},
 		{
 			name: "Bronze",
 			color: "from-orange-400 to-red-600",
 			bgColor: "bg-orange-600",
 			icon: "🥉",
+			image: "/icons/bron.png",
 		},
 	];
 
@@ -124,6 +128,11 @@ const categories = [
 		name: "Concursos Públicos",
 		urlKey: "Concursos-Publicos",
 		categoryId: CategoryIds.CONT,
+	},
+	{
+		name: "Atualizações e Práticas",
+		urlKey: "atualizacao-e-pratica",
+		categoryId: CategoryIds.PRACT,
 	},
 ];
 
@@ -158,12 +167,12 @@ export default function BlackFridayPage() {
 		accordion: [
 			{
 				title: "Como Funcionam as Promoções de Novembro?",
-				content: `Durante todo o mês de novembro, oferecemos promoções especiais organizadas em categorias: Diamante, Ouro, Prata e Bronze. Cada categoria representa diferentes níveis de ofertas que diminuem semanalmente. Atualmente você está na categoria ${progressData.tierName}!`,
+				content: `Durante o mês de novembro, os preços mudam semanalmente. Quem chega primeiro garante a melhor condição! Atualmente você está na categoria ${progressData.tierName}.`,
 			},
 			{
 				title: "Como Funcionam as Categorias?",
 				content:
-					"As categorias seguem a seguinte ordem: Diamante (semana 1) oferece os maiores descontos, seguido por Ouro (semana 2), Prata (semana 3) e Bronze (semana 4). Aproveite enquanto está nas categorias superiores!",
+					"Semana DIAMANTE (01-07/11): Os descontos máximos acontecem nessa semana! Semana OURO (08-14/11): Ainda tem descontos muito expressivos. Semana PRATA (15-21/11): Você ainda tem bons descontos. Semana BRONZE (22-30/11): Sua última chance com descontos!",
 			},
 			{
 				title: "Posso Combinar Descontos?",
@@ -171,9 +180,9 @@ export default function BlackFridayPage() {
 					"Sim, você pode combinar as ofertas de novembro com outros benefícios, como cupons de desconto e programas de fidelidade.",
 			},
 			{
-				title: "Qual é o Prazo de Validade?",
+				title: "O que acontece em Dezembro?",
 				content:
-					"As ofertas são válidas durante todo o mês de novembro. Cada categoria tem ofertas específicas que mudam semanalmente.",
+					"No mês de dezembro, os preços voltam ao normal. Não perca as oportunidades de novembro!",
 			},
 		],
 	};
@@ -217,7 +226,7 @@ export default function BlackFridayPage() {
 					</a>
 				</Button>
 
-				<Button className="bg-gradient-to-r from-green-600 to-green-800 hover:from-green-700 hover:to-green-900 text-white font-bold py-4 px-8 rounded-full text-lg shadow-lg transform hover:scale-105 transition-all min-w-[280px]">
+				<Button className="bg-gradient-to-r from-red-700 to-red-900 hover:from-red-800 hover:to-red-950 text-white font-bold py-4 px-8 rounded-full text-lg shadow-lg transform hover:scale-105 transition-all min-w-[280px]">
 					<a
 						href="#produtos"
 						className="text-white flex items-center gap-2"
@@ -232,37 +241,87 @@ export default function BlackFridayPage() {
 				<section className="flex justify-center gap-10 relative">
 					<div className="flex-1 text-center">
 						<h2 className="text-4xl md:text-5xl font-bold text-white mb-6 leading-tight">
-							🚨 <span className="text-red-500">ÚLTIMA CHANCE:</span> CATEGORIA{" "}
-							{progressData.tierName.toUpperCase()} ACABA EM BREVE! 🚨
+							<span className="text-red-500">Quem chega primeiro</span>
+							<br />
+							<span className="text-white">garante a melhor condição.</span>
+							<br />
+							<span className="text-red-400">Matricule-se!</span>
 						</h2>
 
-						<p className="text-xl md:text-2xl text-yellow-400 mb-6 font-semibold">
-							Não perca a oportunidade de estudar com os{" "}
-							<span className="text-red-400 font-bold">MAIORES descontos</span>{" "}
-							do ano!
-							<br />
-							<span className="text-white">
-								Milhares de aprovados começaram aqui. Seja o próximo! 🏆
-							</span>
+						<p className="text-xl md:text-2xl text-white mb-8 font-medium leading-relaxed">
+							Durante o mês de novembro, os preços mudam — e só quem age primeiro garante o melhor valor!
 						</p>
 
-						<div className="p-6 mb-8">
-							<p className="text-white text-lg md:text-xl font-medium leading-relaxed">
-								⏰ <span className="text-yellow-300 font-bold">ATENÇÃO:</span>{" "}
-								As ofertas da categoria{" "}
-								<span className="text-cyan-400 font-bold">
-									{progressData.tierName}
-								</span>{" "}
-								são <span className="text-red-400 font-bold">LIMITADAS</span>!
-								<br />
-								Prepare-se para OAB, Pós-Graduação e Concursos Públicos com
-								materiais de{" "}
-								<span className="text-green-400 font-bold">ALTA QUALIDADE</span>
-								e suporte completo por preços que você{" "}
-								<span className="text-yellow-400 font-bold">
-									NUNCA MAIS VERÁ
-								</span>
-								!
+						{/* Informações das Semanas */}
+						<div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+							{/* Semana Diamante */}
+							<div className="bg-cyan-900/30 border border-cyan-500/50 rounded-lg p-4 text-center">
+								<div className="flex items-center justify-center gap-3 mb-2">
+									<Image
+										src="/icons/diamante.png"
+										alt="Diamante"
+										width={32}
+										height={32}
+										className="w-8 h-8"
+									/>
+									<h3 className="text-cyan-400 font-bold text-lg">Semana DIAMANTE</h3>
+								</div>
+								<p className="text-cyan-300 font-semibold mb-2">01 à 07/11</p>
+								<p className="text-white text-sm">Os descontos máximos acontecem nessa semana!</p>
+							</div>
+
+							{/* Semana Ouro */}
+							<div className="bg-yellow-900/30 border border-yellow-500/50 rounded-lg p-4 text-center">
+								<div className="flex items-center justify-center gap-3 mb-2">
+									<Image
+										src="/icons/ouro.png"
+										alt="Ouro"
+										width={32}
+										height={32}
+										className="w-8 h-8"
+									/>
+									<h3 className="text-yellow-400 font-bold text-lg">Semana OURO</h3>
+								</div>
+								<p className="text-yellow-300 font-semibold mb-2">08 à 14/11</p>
+								<p className="text-white text-sm">Ainda tem descontos muito expressivos nessa semana</p>
+							</div>
+
+							{/* Semana Prata */}
+							<div className="bg-gray-700/30 border border-gray-400/50 rounded-lg p-4 text-center">
+								<div className="flex items-center justify-center gap-3 mb-2">
+									<Image
+										src="/icons/prata.png"
+										alt="Prata"
+										width={32}
+										height={32}
+										className="w-8 h-8"
+									/>
+									<h3 className="text-gray-300 font-bold text-lg">Semana PRATA</h3>
+								</div>
+								<p className="text-gray-200 font-semibold mb-2">15 à 21/11</p>
+								<p className="text-white text-sm">Você está na terceira semana ainda tem bons descontos</p>
+							</div>
+
+							{/* Semana Bronze */}
+							<div className="bg-orange-900/30 border border-orange-500/50 rounded-lg p-4 text-center">
+								<div className="flex items-center justify-center gap-3 mb-2">
+									<Image
+										src="/icons/bron.png"
+										alt="Bronze"
+										width={32}
+										height={32}
+										className="w-8 h-8"
+									/>
+									<h3 className="text-orange-400 font-bold text-lg">Semana BRONZE</h3>
+								</div>
+								<p className="text-orange-300 font-semibold mb-2">22 à 30/11</p>
+								<p className="text-white text-sm">Mesmo que menor do que as semanas anterior, você tem uma última chance!</p>
+							</div>
+						</div>
+
+						<div className="bg-red-900/30 border border-red-500/50 rounded-lg p-6">
+							<p className="text-red-300 font-bold text-lg">
+								No mês de dezembro, os preços voltam ao normal, não perca as oportunidades!
 							</p>
 						</div>
 					</div>
@@ -289,38 +348,18 @@ export default function BlackFridayPage() {
 						</h3>
 
 						<div className="flex justify-center items-center mb-6">
-							<div
-								className={`text-6xl ${progressData.currentTier?.bgColor || "bg-cyan-500"} rounded-full p-4 shadow-lg`}
-							>
-								{progressData.currentTier?.icon || "💎"}
+							<div className="flex items-center justify-center w-24 h-24">
+								<Image
+									src={progressData.currentTier?.image || "/icons/diamante.png"}
+									alt={progressData.currentTier?.name || "Diamante"}
+									width={64}
+									height={64}
+									className="w-16 h-16"
+								/>
 							</div>
 						</div>
 
 						<div className="w-full bg-gray-700 rounded-full h-6 mb-4 relative overflow-hidden">
-							{/* Pontos indicadores das semanas */}
-							<div className="absolute inset-0 flex justify-between items-center px-2">
-								{[1, 2, 3, 4].map((week) => {
-									const isCompleted = week < progressData.tierIndex + 1; // Semanas anteriores completas
-									const isCurrent = week === progressData.tierIndex + 1; // Semana atual
-									const isCurrentWithProgress =
-										isCurrent && progressData.weekProgress > 0;
-
-									return (
-										<div
-											key={week}
-											className={`w-3 h-3 rounded-full border-2 z-10 transition-all duration-300 ${
-												isCompleted
-													? "bg-white border-white"
-													: isCurrentWithProgress
-														? "bg-yellow-400 border-yellow-400"
-														: "bg-transparent border-gray-400"
-											}`}
-											style={{ left: `${(week - 1) * 25 + 12.5}%` }}
-										/>
-									);
-								})}
-							</div>
-
 							<div
 								className={`h-6 rounded-full transition-all duration-[5000ms] ease-out bg-gradient-to-r ${progressData.currentTier?.color || "from-cyan-400 to-blue-500"} relative animate-pulse`}
 								style={{
@@ -337,13 +376,21 @@ export default function BlackFridayPage() {
 									key={tier.name}
 									className={`text-center p-2 rounded transition-all duration-500 transform ${
 										index === progressData.tierIndex
-											? "bg-white/10 text-white font-bold scale-105"
+											? "bg-red-600/30 text-red-300 font-bold scale-105"
 											: index < progressData.tierIndex
-												? "bg-green-900/30 text-green-300"
+												? "bg-red-900/30 text-red-400"
 												: "text-gray-400"
 									}`}
 								>
-									<div className="text-lg mb-1">{tier.icon}</div>
+									<div className="flex justify-center mb-1">
+										<Image
+											src={tier.image || "/icons/diamante.png"}
+											alt={tier.name}
+											width={24}
+											height={24}
+											className="w-6 h-6"
+										/>
+									</div>
 									<div className="text-xs">{tier.name}</div>
 								</div>
 							))}
