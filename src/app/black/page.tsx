@@ -254,68 +254,44 @@ export default function BlackFridayPage() {
 
 						{/* Informações das Semanas */}
 						<div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-							{/* Semana Diamante */}
-							<div className="bg-cyan-900/30 border border-cyan-500/50 rounded-lg p-4 text-center">
-								<div className="flex items-center justify-center gap-3 mb-2">
-									<Image
-										src="/icons/diamante.png"
-										alt="Diamante"
-										width={32}
-										height={32}
-										className="w-8 h-8"
-									/>
-									<h3 className="text-cyan-400 font-bold text-lg">Semana DIAMANTE</h3>
-								</div>
-								<p className="text-cyan-300 font-semibold mb-2">01 à 07/11</p>
-								<p className="text-white text-sm">Os descontos máximos acontecem nessa semana!</p>
+							<div className="bg-cyan-900/30 border border-cyan-500/50 rounded-lg p-4 flex justify-center items-center">
+								<Image
+									src="/DIAMANTE.svg"
+									alt="Descontos máximos da Semana Diamante"
+									width={200}
+									height={100}
+									className="w-full h-auto rounded-md"
+								/>
 							</div>
 
-							{/* Semana Ouro */}
-							<div className="bg-yellow-900/30 border border-yellow-500/50 rounded-lg p-4 text-center">
-								<div className="flex items-center justify-center gap-3 mb-2">
-									<Image
-										src="/icons/ouro.png"
-										alt="Ouro"
-										width={32}
-										height={32}
-										className="w-8 h-8"
-									/>
-									<h3 className="text-yellow-400 font-bold text-lg">Semana OURO</h3>
-								</div>
-								<p className="text-yellow-300 font-semibold mb-2">08 à 14/11</p>
-								<p className="text-white text-sm">Ainda tem descontos muito expressivos nessa semana</p>
+							<div className="bg-yellow-900/30 border border-yellow-500/50 rounded-lg p-4 flex justify-center items-center">
+								<Image
+									src="/OURO.svg"
+									alt="Descontos expressivos da Semana Ouro"
+									width={200}
+									height={100}
+									className="w-full h-auto rounded-md"
+								/>
 							</div>
 
-							{/* Semana Prata */}
-							<div className="bg-gray-700/30 border border-gray-400/50 rounded-lg p-4 text-center">
-								<div className="flex items-center justify-center gap-3 mb-2">
-									<Image
-										src="/icons/prata.png"
-										alt="Prata"
-										width={32}
-										height={32}
-										className="w-8 h-8"
-									/>
-									<h3 className="text-gray-300 font-bold text-lg">Semana PRATA</h3>
-								</div>
-								<p className="text-gray-200 font-semibold mb-2">15 à 21/11</p>
-								<p className="text-white text-sm">Você está na terceira semana ainda tem bons descontos</p>
+							<div className="bg-gray-700/30 border border-gray-400/50 rounded-lg p-4 flex justify-center items-center">
+								<Image
+									src="/PRATA.svg"
+									alt="Bons descontos da Semana Prata"
+									width={200}
+									height={100}
+									className="w-full h-auto rounded-md"
+								/>
 							</div>
 
-							{/* Semana Bronze */}
-							<div className="bg-orange-900/30 border border-orange-500/50 rounded-lg p-4 text-center">
-								<div className="flex items-center justify-center gap-3 mb-2">
-									<Image
-										src="/icons/bron.png"
-										alt="Bronze"
-										width={32}
-										height={32}
-										className="w-8 h-8"
-									/>
-									<h3 className="text-orange-400 font-bold text-lg">Semana BRONZE</h3>
-								</div>
-								<p className="text-orange-300 font-semibold mb-2">22 à 30/11</p>
-								<p className="text-white text-sm">Mesmo que menor do que as semanas anterior, você tem uma última chance!</p>
+							<div className="bg-orange-900/30 border border-orange-500/50 rounded-lg p-4 flex justify-center items-center">
+								<Image
+									src="/BRONZE.svg"
+									alt="Última chance de descontos da Semana Bronze"
+									width={200}
+									height={100}
+									className="w-full h-auto rounded-md"
+								/>
 							</div>
 						</div>
 
