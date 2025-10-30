@@ -260,7 +260,7 @@ export default function BlackFridayPage() {
 									alt="Descontos máximos da Semana Diamante"
 									width={200}
 									height={100}
-									className="w-full h-auto rounded-md"
+									className="w-150 h-80 rounded-md"
 								/>
 							</div>
 
@@ -268,9 +268,9 @@ export default function BlackFridayPage() {
 								<Image
 									src="/OURO.svg"
 									alt="Descontos expressivos da Semana Ouro"
-									width={200}
-									height={100}
-									className="w-full h-auto rounded-md"
+									width={180}
+									height={90}
+									className="w-115 h-80 rounded-md"
 								/>
 							</div>
 
@@ -280,7 +280,7 @@ export default function BlackFridayPage() {
 									alt="Bons descontos da Semana Prata"
 									width={200}
 									height={100}
-									className="w-full h-auto rounded-md"
+									className="w-125 h-80 rounded-md"
 								/>
 							</div>
 
@@ -290,7 +290,7 @@ export default function BlackFridayPage() {
 									alt="Última chance de descontos da Semana Bronze"
 									width={200}
 									height={100}
-									className="w-full h-auto rounded-md"
+									className="w-150 h-80 rounded-md"
 								/>
 							</div>
 						</div>
