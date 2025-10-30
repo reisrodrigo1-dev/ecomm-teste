@@ -4,7 +4,7 @@ import Link from "next/link";
 
 const BannerStripe = async () => {
 	const url = "https://conteudo.meucurso.com.br/oab2fase-44";
-
+	const image = "https://conteudo.meucurso.com.br/tripa/TRIPA.png":
 	return (
 		<Link
 			href={url}
@@ -14,7 +14,7 @@ const BannerStripe = async () => {
 			<AspectRatio ratio={10}>
 				<Image
 					alt={"campanha"}
-					src={"/tripa/tripa.png"}
+					src={image}
 					fill
 				/>
 			</AspectRatio>
