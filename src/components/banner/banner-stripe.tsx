@@ -4,7 +4,7 @@ import Link from "next/link";
 
 const BannerStripe = async () => {
 	const url = "https://conteudo.meucurso.com.br/oab2fase-44";
-	const image = "https://conteudo.meucurso.com.br/tripa/TRIPA.png";
+	const image = "https://campanhas.meucurso.com.br/tripa/TRIPA.png";
 	return (
 		<Link
 			href={url}
