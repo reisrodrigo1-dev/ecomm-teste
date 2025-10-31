@@ -105,23 +105,18 @@ const calendarOab: Record<"exame" | "cronograma", Calendar[]> = {
 	],
 	cronograma: [
 		{
-			content: "Intensivo Semanal - Presencial ou Online",
-			day: "06",
-			month: "Out",
+			content: "TOP 10- Presencial ou Online",
+			day: "03",
+			month: "Nov",
 			id: 1,
 		},
 		{
-			content: "Regular Final de Semana - Presencial ou Online",
-			day: "04",
+			content: "Intensivo OAB 1ª Fase 45º",
+			day: "27",
 			month: "Out",
 			id: 2,
 		},
-		{
-			content: "Top 10",
-			day: "20",
-			month: "Out",
-			id: 3,
-		},
+
 	],
 } as const;
 
