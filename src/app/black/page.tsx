@@ -189,7 +189,11 @@ export default function BlackFridayPage() {
 	return (
 		<div
 			className="col w-full items-center relative"
-			style={{ backgroundColor: "#121212", scrollBehavior: "smooth" }}
+			style={{ 
+				backgroundColor: "#121212", 
+				scrollBehavior: "smooth",
+				scrollPaddingTop: "100px" // Compensa header mobile
+			}}
 		>
 			<h1 className="sr-only">
 				Promoções de Novembro - Ofertas Especiais em Cursos Jurídicos
@@ -207,16 +211,17 @@ export default function BlackFridayPage() {
 			</div>
 
 			{/* Logo Black Friday */}
-			<div className="flex justify-center py-8">
+			<div className="flex justify-center py-4 md:py-8 px-4">
 				<Image
 					alt="Black Friday 2025 - MeuCurso"
 					src="/logos/BLACK-FRIDAY-2025-3-600x419.png"
 					width={600}
 					height={419}
-					className="max-w-md w-full h-auto"
+					className="max-w-xs md:max-w-md w-full h-auto"
 				/>
 			</div>
-			<div className="flex flex-col md:flex-row gap-4 justify-center items-center">
+			{/* Botões - Ocultos no mobile */}
+			<div className="hidden md:flex flex-col md:flex-row gap-4 justify-center items-center">
 				<Button className="min-w-[280px] transform animate-pulse rounded-full bg-gradient-to-r from-red-600 to-red-800 px-8 py-4 font-bold text-lg text-white shadow-lg transition-all duration-700 hover:scale-105 hover:from-red-700 hover:to-red-900">
 					<a
 						href="#produtos"
@@ -236,11 +241,11 @@ export default function BlackFridayPage() {
 				</Button>
 			</div>
 
-			<div className="wrapper col max-w-7xl items-center gap-20 p-5">
+			<div className="wrapper col max-w-7xl items-center gap-12 md:gap-20 px-4 md:p-5">
 				{/* Copywriting impactante */}
 				<section className="flex justify-center gap-10 relative">
 					<div className="flex-1 text-center">
-						<h2 className="text-4xl md:text-5xl font-bold text-white mb-6 leading-tight">
+						<h2 className="text-2xl md:text-4xl lg:text-5xl font-bold text-white mb-4 md:mb-6 leading-tight">
 							<span className="text-red-500">Quem chega primeiro</span>
 							<br />
 							<span className="text-white">garante a melhor condição.</span>
@@ -248,55 +253,55 @@ export default function BlackFridayPage() {
 							<span className="text-red-400">Matricule-se!</span>
 						</h2>
 
-						<p className="text-xl md:text-2xl text-white mb-8 font-medium leading-relaxed">
+						<p className="text-lg md:text-xl lg:text-2xl text-white mb-6 md:mb-8 font-medium leading-relaxed">
 							Durante o mês de novembro, os preços mudam — e só quem age primeiro garante o melhor valor!
 						</p>
 
 						{/* Informações das Semanas */}
-						<div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-							<div className="bg-cyan-900/30 border border-cyan-500/50 rounded-lg p-4 flex justify-center items-center">
+						<div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 mb-6 md:mb-8">
+							<div className="bg-cyan-900/30 border border-cyan-500/50 rounded-lg p-4 md:p-4 flex justify-center items-center">
 								<Image
 									src="/DIAMANTE.svg"
 									alt="Descontos máximos da Semana Diamante"
 									width={200}
 									height={100}
-									className="w-150 h-80 rounded-md"
+									className="w-full max-w-sm md:w-150 h-32 md:h-80 rounded-md object-contain"
 								/>
 							</div>
 
-							<div className="bg-yellow-900/30 border border-yellow-500/50 rounded-lg p-4 flex justify-center items-center">
+							<div className="bg-yellow-900/30 border border-yellow-500/50 rounded-lg p-4 md:p-4 flex justify-center items-center">
 								<Image
 									src="/OURO.svg"
 									alt="Descontos expressivos da Semana Ouro"
 									width={180}
 									height={90}
-									className="w-115 h-80 rounded-md"
+									className="w-full max-w-sm md:w-115 h-32 md:h-80 rounded-md object-contain"
 								/>
 							</div>
 
-							<div className="bg-gray-700/30 border border-gray-400/50 rounded-lg p-4 flex justify-center items-center">
+							<div className="bg-gray-700/30 border border-gray-400/50 rounded-lg p-4 md:p-4 flex justify-center items-center">
 								<Image
 									src="/PRATA.svg"
 									alt="Bons descontos da Semana Prata"
 									width={200}
 									height={100}
-									className="w-125 h-80 rounded-md"
+									className="w-full max-w-sm md:w-125 h-32 md:h-80 rounded-md object-contain"
 								/>
 							</div>
 
-							<div className="bg-orange-900/30 border border-orange-500/50 rounded-lg p-4 flex justify-center items-center">
+							<div className="bg-orange-900/30 border border-orange-500/50 rounded-lg p-4 md:p-4 flex justify-center items-center">
 								<Image
 									src="/BRONZE.svg"
 									alt="Última chance de descontos da Semana Bronze"
 									width={200}
 									height={100}
-									className="w-150 h-80 rounded-md"
+									className="w-full max-w-sm md:w-150 h-32 md:h-80 rounded-md object-contain"
 								/>
 							</div>
 						</div>
 
-						<div className="bg-red-900/30 border border-red-500/50 rounded-lg p-6">
-							<p className="text-red-300 font-bold text-lg">
+						<div className="bg-red-900/30 border border-red-500/50 rounded-lg p-4 md:p-6">
+							<p className="text-red-300 font-bold text-base md:text-lg">
 								No mês de dezembro, os preços voltam ao normal, não perca as oportunidades!
 							</p>
 						</div>
@@ -315,22 +320,22 @@ export default function BlackFridayPage() {
 				/>
 			</div>
 
-			<div className="wrapper col max-w-7xl items-center gap-20 p-5">
+			<div className="wrapper col max-w-7xl items-center gap-12 md:gap-20 px-4 md:p-5">
 				{/* Indicador de Progresso de Novembro */}
-				<div className="p-6 relative border border-gray-600 rounded-xl shadow-2xl bg-gray-800/50 backdrop-blur-sm">
+				<div className="mx-2 md:mx-auto max-w-2xl p-4 md:p-6 relative border border-gray-600 rounded-xl shadow-2xl bg-gray-800/50 backdrop-blur-sm">
 					<div className="relative z-10">
-						<h3 className="text-white text-xl font-bold mb-4 text-center">
+						<h3 className="text-white text-lg md:text-xl font-bold mb-3 md:mb-4 text-center">
 							Minha Black MeuCurso - Categoria {progressData.tierName}
 						</h3>
 
-						<div className="flex justify-center items-center mb-6">
-							<div className="flex items-center justify-center w-24 h-24">
+						<div className="flex justify-center items-center mb-4 md:mb-6">
+							<div className="flex items-center justify-center w-16 md:w-24 h-16 md:h-24">
 								<Image
 									src={progressData.currentTier?.image || "/icons/diamante.png"}
 									alt={progressData.currentTier?.name || "Diamante"}
 									width={64}
 									height={64}
-									className="w-16 h-16"
+									className="w-12 md:w-16 h-12 md:h-16"
 								/>
 							</div>
 						</div>
@@ -346,7 +351,7 @@ export default function BlackFridayPage() {
 							</div>
 						</div>
 
-						<div className="grid grid-cols-4 gap-2 text-sm text-gray-300 mb-4">
+						<div className="grid grid-cols-2 md:grid-cols-4 gap-2 text-xs md:text-sm text-gray-300 mb-4">
 							{progressData.allTiers?.map((tier, index) => (
 								<div
 									key={tier.name}
@@ -364,7 +369,7 @@ export default function BlackFridayPage() {
 											alt={tier.name}
 											width={24}
 											height={24}
-											className="w-6 h-6"
+											className="w-5 md:w-6 h-5 md:h-6"
 										/>
 									</div>
 									<div className="text-xs">{tier.name}</div>
@@ -373,15 +378,15 @@ export default function BlackFridayPage() {
 						</div>
 
 						<div className="text-center">
-							<p className="text-white text-lg font-semibold mb-2">
+							<p className="text-white text-base md:text-lg font-semibold mb-2">
 								Dia {progressData.dayOfMonth} de {progressData.totalDays} -
 								Novembro
 							</p>
-							<p className="text-yellow-400 font-bold animate-pulse">
+							<p className="text-yellow-400 font-bold animate-pulse text-sm md:text-base">
 								⚡ Categoria {progressData.tierName} ativa - Descontos especiais
 								disponíveis!
 							</p>
-							<p className="text-gray-300 text-sm mt-2">
+							<p className="text-gray-300 text-xs md:text-sm mt-2">
 								Os descontos diminuem semanalmente. Aproveite enquanto está na
 								categoria {progressData.tierName}!
 							</p>
@@ -396,7 +401,7 @@ export default function BlackFridayPage() {
 					id="produtos"
 					className="w-full"
 				>
-					<h3 className="text-3xl font-bold text-white mb-8 text-center">
+					<h3 className="text-2xl md:text-3xl font-bold text-white mb-6 md:mb-8 text-center">
 						Comece a Estudar!
 					</h3>
 				</div>
@@ -405,7 +410,7 @@ export default function BlackFridayPage() {
 						key={cat.urlKey}
 						className="w-full"
 					>
-						<h2 className="text-2xl font-bold text-white mb-4 text-center">
+						<h2 className="text-xl md:text-2xl font-bold text-white mb-3 md:mb-4 text-center">
 							{cat.name}
 						</h2>
 						<ProductCarouselRender
@@ -427,7 +432,7 @@ export default function BlackFridayPage() {
 				/>
 			</div>
 
-			<div className="wrapper col max-w-7xl items-center gap-20 p-5">
+			<div className="wrapper col max-w-7xl items-center gap-12 md:gap-20 px-4 md:p-5">
 				<Blog isDarkBackground />
 				<AccordionMarkdown
 					className="w-full text-white"
@@ -435,17 +440,7 @@ export default function BlackFridayPage() {
 				/>
 			</div>
 
-			{/* Floating Action Button para Mobile */}
-			<div className="fixed bottom-2 left-4 right-4 z-50 md:hidden">
-				<Button className="w-full bg-gradient-to-r from-red-600 to-red-800 hover:from-red-700 hover:to-red-900 py-4 text-lg font-bold animate-bounce shadow-2xl border-2 border-yellow-500">
-					<Link
-						href="/cursos"
-						className="text-white flex items-center justify-center gap-2"
-					>
-						🔥 COMPRAR AGORA - CATEGORIA {progressData.tierName.toUpperCase()}
-					</Link>
-				</Button>
-			</div>
+			{/* Floating Action Button removido do mobile */}
 
 			{/* Indicador de urgência flutuante no desktop */}
 			<div className="hidden md:block fixed top-30 right-4 z-40 bg-red-600 text-white px-4 py-3 rounded-full shadow-2xl border-2 border-yellow-500 animate-pulse">
