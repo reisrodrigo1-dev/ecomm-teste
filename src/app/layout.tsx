@@ -4,7 +4,6 @@ import "./globals.css";
 import { Footer } from "@/components/footer/footer";
 import { MobileFooter } from "@/components/mobile/mobile-footer";
 import { EventButton } from "@/components/special/event-button";
-import { ToggleSwitcher } from "@/components/ui/toggle-switcher";
 import { ContextWrapper } from "@/context/context-wrapper";
 import { GoogleTagManager } from "@next/third-parties/google";
 import { Header } from "../components/header/header";
@@ -94,6 +93,7 @@ export default function RootLayout({
 	return (
 		<html
 			lang="pt-BR"
+			className="dark"
 			suppressHydrationWarning
 		>
 			<body
@@ -104,8 +104,8 @@ export default function RootLayout({
 						<Header />
 						<main className="col relative min-h-screen flex-1 items-center">
 							{children}
+							{/* <ToggleSwitcher /> */}
 							<EventButton type="mobile" />
-							<ToggleSwitcher />
 							<WhatsappButton />
 						</main>
 						<Footer />

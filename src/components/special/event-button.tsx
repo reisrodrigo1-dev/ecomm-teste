@@ -38,7 +38,7 @@ const EventButton = ({ type = "normal" }: EventButtonProps) => {
 		return (
 			<Link
 				href={url}
-				className="fixed right-5 bottom-25 z-50 flex size-12 items-center justify-center rounded-full border border-white/30 sm:hidden" // ← added relative
+				className="fixed right-4 bottom-35 z-50 flex size-12 items-center justify-center rounded-full border border-white/30 sm:hidden" // ← added relative
 			>
 				<span className="absolute inset-0 animate-ping rounded-full bg-red-600 duration-2000 sm:hidden" />
 				<Image
