@@ -71,14 +71,19 @@ const PopUpBlack = (props: PopUpBlackProps) => {
 				className={`h-[500px] gap-0 bg-[url(/black/black-bg.svg)] sm:h-[600px] sm:max-w-[900px] ${weeks[week()].shadow}`}
 			>
 				<DialogTitle hidden>PopUp Black</DialogTitle>
-				<div className="flex items-center justify-center">
-					<Image
-						width={800}
-						height={200}
-						src={weeks[week()].image}
-						alt={weeks[week()].text}
-					/>
-				</div>
+				<Link
+					href={"/black"}
+					prefetch
+				>
+					<div className="flex items-center justify-center">
+						<Image
+							width={800}
+							height={200}
+							src={weeks[week()].image}
+							alt={weeks[week()].text}
+						/>
+					</div>
+				</Link>
 
 				<div className="col flex-col-reverse self-end sm:flex-row sm:gap-20">
 					<DialogClose asChild>
@@ -91,6 +96,7 @@ const PopUpBlack = (props: PopUpBlackProps) => {
 					</DialogClose>
 					<DialogClose asChild>
 						<Link
+							prefetch
 							className={buttonVariants({
 								variant: "mc",
 								className: `w-full text-white ${weeks[week()].bg} uppercase italic`,
