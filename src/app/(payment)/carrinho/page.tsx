@@ -14,6 +14,7 @@ export default function CarrinhoPage() {
 	useEffect(() => {
 		if (couponName) resetCoupon();
 	}, []);
+
 	return (
 		<div className="col relative gap-4 text-primary">
 			{products.length <= 0 && "Não há items em seu carrinho."}
