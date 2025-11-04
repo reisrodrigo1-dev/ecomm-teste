@@ -18,8 +18,9 @@ const deleteCartItem = async ({
 const addCartItemService = async (item: CartProductRequest) => {
 	const session = await serviceSession();
 
-	if (!session)
+	if (!session) {
 		throw new Error("Sessão expirada. Por favor, faça login novamente.");
+	}
 
 	const res = await fetch(`${API_URL}/BIPEStore/AddToCart`, {
 		method: "POST",
@@ -31,7 +32,6 @@ const addCartItemService = async (item: CartProductRequest) => {
 			Authorization: `Bearer ${session.user.Token}`,
 			"Content-Type": "application/json",
 		},
-		cache: "no-cache",
 	});
 
 	if (!res.ok) {
@@ -40,12 +40,13 @@ const addCartItemService = async (item: CartProductRequest) => {
 			case 401:
 				message =
 					"[401]: Erro ao autenticar a sessão. Por favor, faça login novamente.";
-				await logout();
 				break;
 			default:
 				message = await res.text();
 				break;
 		}
+
+		await logout();
 
 		return {
 			ok: false,

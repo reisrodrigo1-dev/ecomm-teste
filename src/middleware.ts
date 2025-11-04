@@ -1,7 +1,11 @@
 import { auth } from "@/auth";
-import { PROTECTED_ROUTES, REDIRECT_ROUTES } from "@/routes";
+import {
+	PROTECTED_ROUTES,
+	REDIRECT_ROUTES,
+	REQUIRED_ORDER_ID_ROUTES,
+} from "@/routes";
 import { getRedirect } from "@/services/service-redirect";
-// import { createId } from "@paralleldrive/cuid2";
+import { createId } from "@paralleldrive/cuid2";
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 
@@ -9,16 +13,16 @@ export default auth(async (req) => {
 	const isLoggedIn = !!req.auth;
 	const { nextUrl } = req;
 	const cookiesStore = await cookies();
-	// const orderId = cookiesStore.get("order-id")?.value;
-	// const searchCookieId = cookiesStore.get("search-cookie-id")?.value;
+	const orderId = cookiesStore.get("order-id")?.value;
+	const searchCookieId = cookiesStore.get("search-cookie-id")?.value;
 	const requestHeaders = new Headers(req.headers);
 
 	requestHeaders.set("x-pathname", req.nextUrl.pathname);
 
-	// if (!searchCookieId) {
-	// 	const cookieId = createId();
-	// 	cookiesStore.set({ name: "search-cookie-id", value: cookieId });
-	// }
+	if (!searchCookieId) {
+		const cookieId = createId();
+		cookiesStore.set({ name: "search-cookie-id", value: cookieId });
+	}
 
 	const redirects = await getRedirect();
 
@@ -27,7 +31,7 @@ export default auth(async (req) => {
 	);
 	const redirect = redirects.find((r) => nextUrl.pathname === r.FromUrl);
 
-	// const isCheckoutRoute = REQUIRED_ORDER_ID_ROUTES.includes(nextUrl.pathname);
+	const isCheckoutRoute = REQUIRED_ORDER_ID_ROUTES.includes(nextUrl.pathname);
 	const isPrivateRoute = PROTECTED_ROUTES.includes(nextUrl.pathname);
 
 	if (redirect) return NextResponse.redirect(new URL(redirect.ToUrl, nextUrl));
@@ -35,8 +39,8 @@ export default auth(async (req) => {
 	if (redirectLocal)
 		return NextResponse.redirect(new URL(redirectLocal.ToUrl, nextUrl));
 
-	// if (isCheckoutRoute && !orderId)
-	// 	return NextResponse.redirect(new URL("/", nextUrl));
+	if (isCheckoutRoute && !orderId)
+		return NextResponse.redirect(new URL("/", nextUrl));
 
 	if (isPrivateRoute && !isLoggedIn)
 		return NextResponse.redirect(new URL("/", nextUrl));
