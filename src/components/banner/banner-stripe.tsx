@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 const BannerStripe = async () => {
-	const url = "https://conteudo.meucurso.com.br/oab2fase";
+	const url = "/jornada45";
 	const image = "https://campanhas.meucurso.com.br/tripa/TRIPA.png";
 	return (
 		<Link

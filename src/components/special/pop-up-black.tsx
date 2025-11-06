@@ -62,8 +62,6 @@ const PopUpBlack = (props: PopUpBlackProps) => {
 		},
 	};
 
-	if (process.env.NODE_ENV === "development") return null;
-
 	return (
 		<Dialog
 			open={isOpen}

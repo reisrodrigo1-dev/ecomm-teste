@@ -18,6 +18,10 @@ const nextConfig: NextConfig = {
 				protocol: "https",
 				hostname: "api.openpix.com.br",
 			},
+			{
+				protocol: "https",
+				hostname: "api.woovi.com"
+			}
 		],
 	},
 };
