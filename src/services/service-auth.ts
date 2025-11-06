@@ -1,6 +1,7 @@
 "use server";
 import { API_URL } from "@/env";
 import { signIn, signOut } from "../auth";
+import { AuthError } from "next-auth";
 
 interface APISignInSchema {
 	email: string;
@@ -23,12 +24,28 @@ const signInService = async (data: APISignInSchema) => {
 	return await res.json();
 };
 
-const login = async (value: APISignInSchema) =>
-	await signIn("credentials", {
-		email: value.email,
-		password: value.password,
-		redirect: false,
-	});
+const login = async (value: APISignInSchema) => {
+	try {
+		await signIn("credentials", {
+			email: value.email,
+			password: value.password,
+			redirect: false,
+		});
+
+		return { ok: true, data: null };
+	} catch (e) {
+		if (e instanceof AuthError) {
+			switch (e.type) {
+				case "CredentialsSignin":
+					return { ok: false, data: "Credenciais inválidas" };
+				case "CallbackRouteError":
+					return { ok: false, data: "Credenciais inválidas" };
+				default:
+					return { ok: false, data: "Ocorreu um erro ao fazer login" };
+			}
+		}
+	}
+};
 
 const logout = async () => {
 	await signOut({ redirectTo: "https://meucurso.com.br", redirect: true });

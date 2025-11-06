@@ -12,13 +12,10 @@ import { Input } from "@/components/ui/input";
 import { PasswordInput } from "@/components/ui/password-input";
 import { type LoginSchemaType, loginSchema } from "@/lib/form-validation";
 import { useLogin } from "@/services/client/service-auth-client";
-import { useCart } from "@/store/cart-store";
 import { useModal } from "@/store/modal-store";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
-import { toast } from "sonner";
 
 const LoginForm = ({
 	onLoginStart,
@@ -35,10 +32,9 @@ const LoginForm = ({
 		},
 	});
 	const { mutateAsync: login, isPending } = useLogin();
-	const { fetchCart } = useCart();
+
 	const { handleLoginModalOpen } = useModal();
 	const { refresh } = useRouter();
-	const { update } = useSession();
 
 	const handleLogin = async (data: LoginSchemaType) => {
 		const { success, data: credentials } = loginSchema.safeParse(data);
@@ -50,13 +46,9 @@ const LoginForm = ({
 					email: credentials.email,
 					password: credentials.password,
 				});
-				await update();
-				await fetchCart();
+
 				refresh();
 				handleLoginModalOpen();
-			} catch (error) {
-				if (error instanceof Error) toast.error(error.message);
-				console.error("Login error:", error);
 			} finally {
 				onLoginEnd?.();
 			}
