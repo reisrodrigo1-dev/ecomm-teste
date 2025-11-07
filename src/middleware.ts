@@ -1,8 +1,5 @@
 import { auth } from "@/auth";
-import {
-	PROTECTED_ROUTES,
-	REDIRECT_ROUTES,
-} from "@/routes";
+import { PROTECTED_ROUTES, REDIRECT_ROUTES } from "@/routes";
 import { getRedirect } from "@/services/service-redirect";
 import { createId } from "@paralleldrive/cuid2";
 import { cookies } from "next/headers";
@@ -28,19 +25,14 @@ export default auth(async (req) => {
 	const redirectLocal = REDIRECT_ROUTES.find(
 		(r) => nextUrl.pathname === r.FromUrl,
 	);
-
 	const redirect = redirects.find((r) => nextUrl.pathname === r.FromUrl);
 
-	// const isCheckoutRoute = REQUIRED_ORDER_ID_ROUTES.includes(nextUrl.pathname);
 	const isPrivateRoute = PROTECTED_ROUTES.includes(nextUrl.pathname);
 
 	if (redirect) return NextResponse.redirect(new URL(redirect.ToUrl, nextUrl));
 
 	if (redirectLocal)
 		return NextResponse.redirect(new URL(redirectLocal.ToUrl, nextUrl));
-
-	// if (isCheckoutRoute && !orderId)
-	// 	return NextResponse.redirect(new URL("/", nextUrl));
 
 	if (isPrivateRoute && !isLoggedIn)
 		return NextResponse.redirect(new URL("/", nextUrl));
