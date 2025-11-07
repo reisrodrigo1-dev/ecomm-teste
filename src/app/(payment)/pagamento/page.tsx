@@ -12,7 +12,6 @@ import { useCart } from "@/store/cart-store";
 import { useCoupon } from "@/store/coupon-store";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { BarcodeIcon, CreditCardIcon } from "@phosphor-icons/react/dist/ssr";
-import { useEffect } from "react";
 
 import { useForm } from "react-hook-form";
 
@@ -56,11 +55,11 @@ export default function CheckoutPage() {
 
 	const pixSelected = form.watch("paymentMethod") === "pix";
 
-	useEffect(() => {
-		if (pixSelected) handlePixDiscount();
+	// useEffect(() => {
+	// 	if (pixSelected) handlePixDiscount();
 
-		if (pixState) handlePixDiscount();
-	}, [handlePixDiscount, pixSelected, pixState]);
+	// 	if (pixState) handlePixDiscount();
+	// }, [handlePixDiscount, pixSelected, pixState]);
 
 	if (products.length <= 0 || !OrderId) return null;
 
