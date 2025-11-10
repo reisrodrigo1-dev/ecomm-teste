@@ -5,6 +5,7 @@ import { ProductCardFloating } from "@/components/product/card/product-card-floa
 import { ProductHeader } from "@/components/product/header/product-header";
 import { GtmTrigger } from "@/components/special/gtm-trigger";
 import { TeacherCarousel } from "@/components/teacher/teacher-carousel";
+import type { FrontendType } from "@/constants/categories-data";
 import { productsInfo } from "@/constants/common/commom-products-data";
 import { getSingleProductBySlug } from "@/services/service-products";
 import type { Metadata } from "next";
@@ -62,7 +63,9 @@ export default async function PageProduct({
 					<section className="mt-10 w-auto ">
 						<AccordionMarkdown
 							backgroundColor="background"
-							items={productsInfo}
+							items={
+								productsInfo[product.ApiEcommerceFrontEndTypes as FrontendType]
+							}
 						/>
 					</section>
 				</div>
