@@ -36,7 +36,7 @@ const aboutHelp: InfoChild[] = [
 	{ infoTitle: "Parceiros", infoLink: "/" },
 	{
 		infoTitle: "Trabalhe Conosco",
-		infoLink: "https://meucurso.solides.jobs",
+		infoLink: "https://meucurso.vagas.solides.com.br/",
 		openNewTab: true,
 	},
 	{ infoTitle: "/Professor", infoLink: "/Professor" },
