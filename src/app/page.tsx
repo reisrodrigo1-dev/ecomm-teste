@@ -18,6 +18,7 @@ export default async function Home() {
 	return (
 		<div className="col w-full items-center justify-center">
 			<BannerCarouselRender
+			stripe
 				id={BannerId.HOME}
 			/>
 
