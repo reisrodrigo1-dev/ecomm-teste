@@ -363,3 +363,48 @@
 		pointer-events: auto !important;
 	}
 }
+
+/* Testimonials Carousel Animations */
+@keyframes scroll-left {
+	0% { 
+		transform: translateX(0); 
+	}
+	100% { 
+		transform: translateX(-50%); 
+	}
+}
+
+@keyframes scroll-right {
+	0% { 
+		transform: translateX(-50%); 
+	}
+	100% { 
+		transform: translateX(0); 
+	}
+}
+
+.animate-testimonial-left {
+	animation: scroll-left 40s linear infinite;
+}
+
+.animate-testimonial-right {
+	animation: scroll-right 35s linear infinite;
+}
+
+.testimonial-carousel:hover .animate-testimonial-left,
+.testimonial-carousel:hover .animate-testimonial-right {
+	animation-play-state: paused;
+}
+
+/* Red theme colors */
+.text-primary-red {
+	color: #A31217;
+}
+
+.bg-primary-red {
+	background-color: #A31217;
+}
+
+.bg-primary-red-light {
+	background-color: #FFE5E6;
+}
