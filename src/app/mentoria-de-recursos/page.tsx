@@ -20,23 +20,24 @@ const categories = [
 
 const faqData = [
 	{
-		title: "Como funciona a mentoria de recursos?",
-		content: "Nossa mentoria oferece acompanhamento personalizado com profissionais experientes, materiais atualizados e estratégias comprovadas para sua aprovação.",
+		title: "Como funciona o recurso contra o resultado da 2ª fase OAB?",
+		content: `O recurso é interposto diretamente no site da OAB/FGV, no ambiente de acesso restrito do candidato (com o login e senha).\n\nO prazo recursal contra o resultado preliminar do 44º Exame de Ordem é de 12 a 14 de novembro de 2025.\n\nO resultado definitivo (com a análise dos recursos) será publicado em 26/11/2025.`,
 	},
 	{
-		title: "Quais áreas do direito são cobertas?",
-		content:
-			"Atendemos todas as principais áreas: Direito Civil, Penal, Trabalhista, Tributário, Constitucional, Administrativo e Processual.",
+		title: "Quais as chances de passar com recurso?",
+		content: `As chances de aprovação com recurso dependem muito do motivo da reprovação e da margem recursal.\n\n**a)** Reprovação por eliminação – candidato que, durante a prova, praticou conduta vedada pelo edital – nesses casos, as chances de recurso são baixas, pois é necessário demonstrar que o fato não ocorreu.\n\n**b)** Reprovação por inadequação da peça – candidato reprovado por ter elaborado peça diversa daquela prevista no gabarito – no 44º Exame não há discussão acerca do cabimento das peças e, portanto, as chances de recurso são baixas.\n\n**c)** Reprovação por insuficiência de nota – candidato que não atingiu a nota 6. Nesse caso, importante verificar a margem recursal (itens com correção errada ou notas que não foram atribuídas). A plataforma do MeuCurso faz o cálculo da margem recursal.`,
 	},
 	{
-		title: "Posso combinar diferentes cursos?",
-		content:
-			"Sim, você pode montar seu plano de estudos personalizado combinando diferentes cursos e mentorias conforme suas necessidades.",
+		title: "Como funciona a mentoria de recursos no MeuCurso?",
+		content: `Caso você deseje ter um suporte pessoal na interposição do recurso, é possível contratar uma mentoria (com os professores com vagas disponíveis) para ter a análise da prova e elaboração do recurso.\n\nA mentoria é contratada diretamente no site MeuCurso e, dentro do prazo de interposição, o Professor entra em contato com o aluno (via Whatsapp) para agendamento da sessão ou troca de arquivos (importante manter número do Whatsapp atualizado na Plataforma).`,
 	},
 	{
-		title: "Como funciona o suporte aos alunos?",
-		content:
-			"Oferecemos suporte completo com tutores especializados, grupos de estudo e acompanhamento individual do seu progresso.",
+		title: "Como funciona a plataforma gratuita de recursos?",
+		content: `Acesse a área do aluno (quem não tem cadastro é só CRIAR) e, logo na home, encontrará a seleção da área de 2ª fase.\n\nPreencha o espelho no site (com as notas que você recebeu em cada item). Indique os itens em que a correção não foi justa.\n\nFaça o upload da prova (em único arquivo).\n\nApós enviar, a resposta retornará em até 2 horas, com o cálculo da margem recursal e a minuta do recurso (para ser interposto no site da OAB/FGV).\n\nVocê poderá encontrar a resposta no item "PROVAS" do Menu Principal.\n\nA equipe MeuCurso não pede senha ou acesso à área restrito. O recurso deve ser interposto pelo próprio candidato.`,
+	},
+	{
+		title: "Como faço para ter suporte?",
+		content: `Só chamar nossa equipe de suporte pelo Whatsapp [http://meucurso.com.br/suporte](http://meucurso.com.br/suporte)`,
 	},
 ];
 
@@ -119,7 +120,7 @@ export default function MentoriaPage() {
 							</div>
 
 							<div className="bg-white rounded-xl p-6 shadow-2xl hover:shadow-3xl transition-shadow" style={{ borderTop: "4px solid #8B1538" }}>
-								<h3 className="text-xl font-bold mb-3" style={{ color: "#C8102E" }}>📅 Período de Inscrição</h3>
+								<h3 className="text-xl font-bold mb-3" style={{ color: "#C8102E" }}>📅 Período de Recurso</h3>
 								<div className="text-2xl font-bold mb-2" style={{ color: "#C8102E" }}>
 									11/11 A 14/11
 								</div>
@@ -131,11 +132,7 @@ export default function MentoriaPage() {
 						</div>
 					</div>
 
-					<div className="text-center">
-						<div className="text-white px-6 py-3 rounded-lg font-bold text-lg" style={{ backgroundColor: "#8B1538" }}>
-							 NÃO DEIXE SUA APROVAÇÃO PARA DEPOIS! AGORA É A HORA!
-						</div>
-					</div>
+					
 				</div>
 			</div>
 
