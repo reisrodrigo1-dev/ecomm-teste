@@ -38,15 +38,15 @@ const categoriesOab2: Categories = {
 		color: "bg-course-oab-primary",
 		title: "COMECE SEUS ESTUDOS AGORA!",
 	},
-	// MENTORIAS: {
-	// 	id: CategoryIds.OAB_2_MENTOR,
-	// 	name: "Mentorias",
-	// 	urlKey: "",
-	// 	categoryUrlKey: "",
-	// 	color: "bg-course-oab-primary",
-	// 	title: "COMECE SEUS ESTUDOS AGORA!",
-	// 	frontendType: FrontendType.OAB_2,
-	// },
+	MENTORIAS: {
+		id: CategoryIds.OAB_2_MENTOR,
+		name: "Mentorias",
+		urlKey: "",
+		categoryUrlKey: "",
+		color: "bg-course-oab-primary",
+		title: "COMECE SEUS ESTUDOS AGORA!",
+		frontendType: FrontendType.OAB_2,
+	},
 } as const;
 
 const oab2Slides = [
@@ -90,94 +90,106 @@ const oab2Slides = [
 const calendarOab2: Calendar[] = [
 	{
 		id: 1,
-		content: "Publicação do Edital",
-		day: "01",
-		month: "Out",
-	},
-	{
-		id: 2,
-		content: "Período de inscrições",
-		day: "06 a 13",
-		month: "Out",
-	},
-	{
-		id: 3,
-		content: "Resultado definitivo da análise de solicitações de isenção da taxa",
-		day: "11",
-		month: "Nov",
-	},
-	{
-		id: 4,
-		content: "Prazo limite para pagamento da taxa de inscrição",
-		day: "27",
-		month: "Nov",
-	},
-	{
-		id: 5,
-		content: "Publicação do Edital complementar (reaproveitamento da 1ª fase)",
+		content:
+			"	Publicação do Edital Complementar (reaproveitamento da 1ª fase)",
 		day: "10",
 		month: "Nov",
 	},
 	{
+		id: 2,
+		content: "Resultado Preliminar 2a fase 44º",
+		day: "11",
+		month: "Nov",
+	},
+	{
+		id: 3,
+		content: "Início dos Cursos de 2a Fase Repescagem",
+		day: "13",
+		month: "Nov",
+	},
+	{
+		id: 4,
+		content:
+			"Prazo de inscrição para reaproveitamento da 1ª fase do 44º Exame de Ordem Unificado",
+		day: "24",
+		month: "Nov",
+	},
+	{
+		id: 5,
+		content: "Resultado definitivo da 2a Fase 44º",
+		day: "26",
+		month: "Nov",
+	},
+	{
 		id: 6,
+		content: "Prazo limite para pagamento da taxa de inscrição 1ª Fase 45º",
+		day: "27",
+		month: "Dez",
+	},
+	{
+		id: 7,
+		content: "Início novas turmas de 2a Fase Repescagem",
+		day: "27",
+		month: "Nov",
+	},
+	{
+		id: 8,
 		content: "Realização da 1ª fase (prova objetiva)",
 		day: "21",
 		month: "Dez",
 	},
 	{
-		id: 7,
+		id: 9,
+		content: "Início das turmas de 2a Fase Regular",
+		day: "22",
+		month: "Dez",
+	},
+	{
+		id: 10,
 		content: "Prazo recursal contra o gabarito preliminar da 1ª fase",
 		day: "23 a 26",
 		month: "Dez",
 	},
 	{
-		id: 8,
-		content: "Divulgação do gabarito definitivo da 1ª fase e resposta aos recursos",
+		id: 11,
+		content:
+			"Divulgação do gabarito definitivo da 1ª fase e resposta aos recursos",
 		day: "19",
 		month: "Jan",
 	},
 	{
-		id: 9,
+		id: 12,
 		content: "Resultado preliminar da 1ª fase",
 		day: "19",
 		month: "Jan",
 	},
 	{
-		id: 10,
-		content: "Divulgação do resultado final da 1ª fase (prova objetiva)",
+		id: 13,
+		content: "Prazo limite para pagamento de rearoveitamento",
+		day: "21",
+		month: "Jan",
+	},
+	{
+		id: 14,
+		content:
+			"Divulgação do resultado final da 1ª fase (prova objetiva)",
 		day: "30",
 		month: "Jan",
 	},
 	{
-		id: 11,
-		content: "Realização da 2ª fase (prova prático-profissional)",
+		id: 15,
+		content:
+			"Realização da 2ª fase (prova prático-profissional)",
 		day: "22",
 		month: "Fev",
-	},
-	{
-		id: 12,
-		content: "Divulgação do padrão de resposta preliminar da prova prático-profissional",
-		day: "22",
-		month: "Fev",
-	},
-	{
-		id: 13,
-		content: "Divulgação do padrão de respostas definitivo e do resultado preliminar da 2ª fase (prova prático-profissional)",
-		day: "17",
-		month: "Mar",
 	},
 	{
 		id: 14,
-		content: "Prazo recursal acerca do resultado preliminar da 2ª fase",
-		day: "18 a 20",
-		month: "Mar",
-	},
-	{
-		id: 15,
-		content: "Decisão dos recursos acerca do resultado preliminar e divulgação do resultado final do Exame",
-		day: "19",
-		month: "Abr",
-	},
+		content:
+			"Divulgação do padrão de resposta preliminar da prova prático-profissional",
+		day: "22",
+		month: "Fev",
+	}
 ];
 
 const recommendedCards = [
