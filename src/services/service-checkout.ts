@@ -57,18 +57,20 @@ const checkoutPix = async (paymentRequest: PaymentPixRequest) => {
 	if (!paymentRequest.OrderId)
 		return { error: "A OrderId não existe", data: null };
 
+	const payload = JSON.stringify({
+		...paymentRequest,
+		BillingAddressId: addressId ?? 0,
+		ShippingAddressId: addressId ?? 0,
+		OrderShippingPackage: [],
+	});
+
 	const res = await fetch(`${API_URL}/BIPEStore/ProcessPaymentPix`, {
 		method: "POST",
 		headers: {
 			Authorization: `Bearer ${session?.user.Token}`,
 			"Content-Type": "application/json",
 		},
-		body: JSON.stringify({
-			...paymentRequest,
-			BillingAddressId: addressId,
-			ShippingAddressId: addressId,
-			OrderShippingPackage: [],
-		}),
+		body: payload,
 	});
 
 	return {

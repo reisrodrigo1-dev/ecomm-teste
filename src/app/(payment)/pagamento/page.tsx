@@ -19,11 +19,7 @@ export default function CheckoutPage() {
 	const { orderId: OrderId, products } = useCart();
 	const { mutate: handlePayment } = usePayment();
 
-	const {
-		couponName,
-		handlePixDiscount,
-		isPixSelected: pixState,
-	} = useCoupon();
+	const { couponName } = useCoupon();
 
 	const form = useForm<TCheckoutSchema>({
 		resolver: zodResolver(checkoutSchema),

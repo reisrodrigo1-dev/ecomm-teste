@@ -104,6 +104,7 @@ const useCart = create<Cart>()((set, get) => ({
 			);
 
 			set({ orderId: fetchedProducts.OrderId, products: processedProducts });
+
 			updateSubtotal();
 		} catch (e) {
 			console.error("Erro ao buscar o carrinho:", e);
@@ -155,10 +156,13 @@ async function addProductToCart(
 
 	const data = res.data;
 
+	console.log(data);
+
 	set({
 		orderId: data?.OrderId,
 		products: [...get().products, { ...singleProduct, qty: 1 }],
 	});
+
 	updateSubtotal();
 
 	sendGTMEvent({
