@@ -20,11 +20,11 @@ const PopUpBlack = (props: PopUpBlackProps) => {
 		switch (true) {
 			case date.getDate() < 7:
 				return 1;
-			case date.getDate() < 14:
+			case date.getDate() < 15:
 				return 2;
-			case date.getDate() < 21:
+			case date.getDate() < 22:
 				return 3;
-			case date.getDate() < 30:
+			case date.getDate() < 31:
 				return 4;
 			default:
 				return 4;
