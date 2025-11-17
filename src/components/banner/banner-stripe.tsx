@@ -3,17 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 
 const BannerStripe = async () => {
-	const date = new Date();
-
-	const url =
-		date.getDate() <= 14
-			? "https://www.meucurso.com.br/mentoria-de-recursos"
-			: "https://lp.meucurso.com.br/oab/jornada45/";
-
-	const image =
-		date.getDate() <= 14
-			? "https://campanhas.meucurso.com.br/tripa/TRIPA.png"
-			: "/tripa/tripa.png";
+	const url = "https://lp.meucurso.com.br/oab/jornada45/";
+	const image = "/tripa/TRIPA.png";
 
 	return (
 		<Link
