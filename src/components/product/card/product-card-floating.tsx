@@ -1,6 +1,5 @@
 "use client";
 import { Sku } from "@/components/SKU/sku";
-import { CourseAttributes } from "@/components/pages/attributes/course-attributes";
 import { Button } from "@/components/ui/button";
 import { buyButtonText, colorMap } from "@/constants/products-data";
 import { useHandleAddToCart } from "@/hooks/handle-add-to-cart";
@@ -53,9 +52,7 @@ const ProductCardFloating = ({ product }: ProductCardFloatingProps) => {
 						{!isLoading && buyButtonText}
 						{isLoading && <SpinnerGapIcon className="animate-spin" />}
 					</Button>
-					<CourseAttributes
-						ProductEcommerceAttributes={product.ProductEcommerceAttributes}
-					/>
+
 					<Sku SKU={product.SKU} />
 				</div>
 			)}

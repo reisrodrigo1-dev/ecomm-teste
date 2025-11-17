@@ -27,7 +27,7 @@ const ProductTree = () => {
 
 	const { addCartItem } = useCart();
 
-	const { register, watch } = useForm({});
+	const { register, watch } = useForm();
 	const { push } = useRouter();
 
 	const { isOpen, product, handleTreeOpen } = useProductTree();
@@ -37,6 +37,9 @@ const ProductTree = () => {
 	const selectedProduct =
 		product?.Children.find((item) => item.ProductChildSku === selectedSku) ??
 		product?.Children[0];
+
+
+	console.log(product)
 
 	const isDeepPmg = product?.Children.find(
 		(item) => item.ProductGroupId === productGroup.PMG,

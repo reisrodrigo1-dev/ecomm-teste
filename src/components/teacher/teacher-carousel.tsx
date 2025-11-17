@@ -18,9 +18,7 @@ const TeacherCarousel = ({ teachers }: TeacherCarouselProps) => {
 	const [openOverView, setOpenOverView] = useState<number | null>(null);
 
 	const handleOpen = (teacherId: number) => {
-		if (teacherId === openOverView) {
-			return setOpenOverView(null);
-		}
+		if (teacherId === openOverView) return setOpenOverView(null);
 
 		return setOpenOverView(teacherId);
 	};
@@ -44,6 +42,7 @@ const TeacherCarousel = ({ teachers }: TeacherCarouselProps) => {
 						<TeacherCard
 							openOverView={openOverView === item.TeacherId}
 							teacher={item}
+							IsCoordinator={item.IsCoordinator}
 						/>
 					</CarouselItem>
 				))}

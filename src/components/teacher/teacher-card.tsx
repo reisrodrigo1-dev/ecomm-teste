@@ -1,4 +1,5 @@
 "use client";
+import { TeacherCoordinatorBadge } from "@/components/teacher/teacher-coordinator-badge";
 import { ChevronDown } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -6,9 +7,14 @@ import Link from "next/link";
 interface TeacherCardProps {
 	teacher: Teacher;
 	openOverView: boolean;
+	IsCoordinator?: boolean;
 }
 
-const TeacherCard = ({ teacher, openOverView }: TeacherCardProps) => {
+const TeacherCard = ({
+	teacher,
+	openOverView,
+	IsCoordinator,
+}: TeacherCardProps) => {
 	const instagram = teacher.Instagram?.replace("@", "");
 
 	return (
@@ -24,11 +30,14 @@ const TeacherCard = ({ teacher, openOverView }: TeacherCardProps) => {
 						/>
 					</picture>
 					<div className="col justify-center text-start">
-						<h3 className="font-semibold text-lg">{teacher.Name}</h3>
+						<div className="flex items-center gap-5">
+							<h3 className="font-semibold text-lg">{teacher.Name}</h3>
+							{IsCoordinator && <TeacherCoordinatorBadge />}
+						</div>
 						<Link
 							target="_blank"
 							href={`https://instagram.com/${instagram}`}
-							className="font-light text-blue-700 text-sm underline dark:text-blue-500"
+							className="font-light text-blue-700 text-sm underline dark:text-sky-300"
 						>
 							@{instagram}
 						</Link>

@@ -6,6 +6,8 @@ interface ProductChildren {
 	Price: number;
 	SpecialPrice: number;
 	Name: string;
+	Description?: string
+	ShortDescription?: string
 	ProductGroupId: number;
 	Selected: boolean;
 	SKU: string;

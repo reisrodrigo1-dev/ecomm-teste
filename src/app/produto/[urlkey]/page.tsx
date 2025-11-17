@@ -1,5 +1,6 @@
 import { AccordionMarkdown } from "@/components/accordion/accordion-markdown";
 import { ButtonLead } from "@/components/buttons/button-lead";
+import { CourseAttributes } from "@/components/pages/attributes/course-attributes";
 import { ProductAbout } from "@/components/product/about/product-about";
 import { ProductCardFloating } from "@/components/product/card/product-card-floating";
 import { ProductHeader } from "@/components/product/header/product-header";
@@ -35,6 +36,21 @@ export default async function PageProduct({
 
 	if (!product) return redirect("/");
 
+	const formattedTeachers = product.Teachers.map((item) => {
+		// Divide o nome do coordenador em palavras
+		const coordenadorPalavras = product.CoordinatorName?.split(" ") || [];
+
+		// Verifica se todas as palavras do coordenador estão no nome do professor
+		const isCoordinator = coordenadorPalavras.every((palavra) =>
+			item.Name.toLowerCase().includes(palavra.toLowerCase()),
+		);
+
+		if (isCoordinator) {
+			return { ...item, IsCoordinator: true };
+		}
+		return item;
+	}).sort((a, b) => (b.IsCoordinator ? 1 : 0) - (a.IsCoordinator ? 1 : 0));
+
 	return (
 		<div className="col w-full items-center">
 			<ProductHeader items={product} />
@@ -44,6 +60,9 @@ export default async function PageProduct({
 				</div>
 				<div className="col w-auto">
 					<section className="col center justify-start gap-10 md:items-start">
+						<CourseAttributes
+							attributes={product.ProductEcommerceAttributes}
+						/>
 						<ProductAbout description={product.ShortDescription} />
 						{product.DescriptionFileUrl && (
 							<ButtonLead
@@ -56,7 +75,7 @@ export default async function PageProduct({
 						{product.Teachers.length > 0 && (
 							<div className="col py-10 ">
 								<p className="font-medium text-2xl">Conheça os professores</p>
-								<TeacherCarousel teachers={product.Teachers} />
+								<TeacherCarousel teachers={formattedTeachers} />
 							</div>
 						)}
 					</section>
