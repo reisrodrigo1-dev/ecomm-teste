@@ -37,17 +37,14 @@ export default async function PageProduct({
 	if (!product) return redirect("/");
 
 	const formattedTeachers = product.Teachers.map((item) => {
-		// Divide o nome do coordenador em palavras
 		const coordenadorPalavras = product.CoordinatorName?.split(" ") || [];
 
-		// Verifica se todas as palavras do coordenador estão no nome do professor
 		const isCoordinator = coordenadorPalavras.every((palavra) =>
 			item.Name.toLowerCase().includes(palavra.toLowerCase()),
 		);
 
-		if (isCoordinator) {
-			return { ...item, IsCoordinator: true };
-		}
+		if (isCoordinator) return { ...item, IsCoordinator: true };
+
 		return item;
 	}).sort((a, b) => (b.IsCoordinator ? 1 : 0) - (a.IsCoordinator ? 1 : 0));
 
@@ -60,9 +57,7 @@ export default async function PageProduct({
 				</div>
 				<div className="col w-auto">
 					<section className="col center justify-start gap-10 md:items-start">
-						<CourseAttributes
-							attributes={product.ProductEcommerceAttributes}
-						/>
+						<CourseAttributes attributes={product.ProductEcommerceAttributes} />
 						<ProductAbout description={product.ShortDescription} />
 						{product.DescriptionFileUrl && (
 							<ButtonLead

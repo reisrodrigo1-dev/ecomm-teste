@@ -60,7 +60,7 @@ const BlogCard = ({
 			>
 				<h1
 					className={cn(
-						"break-keep font-bold text-lg text-muted-foreground leading-[1] lg:text-justify lg:text-2xl",
+						"break-keep font-bold text-lg text-muted-foreground leading-none lg:text-justify lg:text-2xl",
 						isDarkBackground && "text-muted dark:text-muted-foreground",
 					)}
 				>

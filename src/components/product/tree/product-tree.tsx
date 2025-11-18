@@ -6,14 +6,16 @@ import {
 	Dialog,
 	DialogContent,
 	DialogDescription,
+	DialogFooter,
 	DialogHeader,
 	DialogTitle,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Separator } from "@/components/ui/separator";
 import { productGroup } from "@/constants/products-data";
 import { toastData } from "@/constants/toast-data";
-import { priceBr, selectPmg } from "@/lib/utils";
+import { cn, priceBr, selectPmg } from "@/lib/utils";
 import { useCart } from "@/store/cart-store";
 import { useProductTree } from "@/store/product-tree-store";
 import Image from "next/image";
@@ -24,6 +26,7 @@ import { toast } from "sonner";
 
 const ProductTree = () => {
 	const [loading, setLoading] = useState(false);
+	const [isDescriptionShow, setIsDescriptionShow] = useState(false);
 
 	const { addCartItem } = useCart();
 
@@ -37,9 +40,6 @@ const ProductTree = () => {
 	const selectedProduct =
 		product?.Children.find((item) => item.ProductChildSku === selectedSku) ??
 		product?.Children[0];
-
-
-	console.log(product)
 
 	const isDeepPmg = product?.Children.find(
 		(item) => item.ProductGroupId === productGroup.PMG,
@@ -84,25 +84,30 @@ const ProductTree = () => {
 				{product && (
 					<section className="flex w-full justify-between gap-20">
 						<div className="col h-full flex-1 justify-between">
-							<AspectRatio
-								ratio={16 / 9}
-								className="w-full "
-							>
-								<Image
-									alt={product.Name}
-									fill
-									className="rounded-xl"
-									src={product.SmallImageUrl}
-								/>
-							</AspectRatio>
+							<div>
+								<AspectRatio
+									ratio={16 / 9}
+									className="w-full "
+								>
+									<Image
+										alt={product.Name}
+										fill
+										className="rounded-xl"
+										src={product.SmallImageUrl}
+									/>
+								</AspectRatio>
+								<span className="font-extralight font-poppins text-foreground/40 text-xs italic">
+									SKU: {selectedProduct?.ProductChildSku}
+								</span>
+							</div>
 							{selectedProduct?.SpecialPrice && (
-								<p className="col text-end text-muted-foreground text-sm">
+								<p className="col text-muted-foreground text-sm">
 									<span>{priceBr(selectedProduct.SpecialPrice)}</span>
 									<span>
-										12x{" "}
 										<strong className="text-2xl">
 											{priceBr(selectedProduct.SpecialPrice / 12)}
-										</strong>
+										</strong>{" "}
+										12x
 									</span>
 								</p>
 							)}
@@ -159,21 +164,49 @@ const ProductTree = () => {
 										</div>
 									))}
 							</div>
-							<div className="flex justify-end">
-								<Button
-									className="text-white"
-									form="tree-form"
-									variant={"mc"}
-									type="submit"
-									disabled={loading}
-								>
-									{loading && <Spinner />}
-									{!loading && "Selecionar item"}
-								</Button>
-							</div>
 						</form>
 					</section>
 				)}
+				<DialogFooter className="sm:flex-col">
+					<div
+						className={cn(
+							"flex items-center gap-5",
+							selectedProduct?.Description ? "justify-between" : "justify-end",
+						)}
+					>
+						{selectedProduct?.Description && (
+							<>
+								<Button
+									onClick={() => setIsDescriptionShow(!isDescriptionShow)}
+									variant={"link"}
+									className="p-0"
+								>
+									Ver detalhes do produto
+								</Button>
+								<Separator className="w-full shrink" />
+							</>
+						)}
+						<Button
+							className="self-end text-white"
+							form="tree-form"
+							variant={"mc"}
+							type="submit"
+							disabled={loading}
+						>
+							{loading && <Spinner />}
+							{!loading && "Selecionar item"}
+						</Button>
+					</div>
+					{isDescriptionShow && (
+						<p
+							className="text-justify"
+							// biome-ignore lint/security/noDangerouslySetInnerHtml: <explanation>
+							dangerouslySetInnerHTML={{
+								__html: selectedProduct?.Description ?? "",
+							}}
+						/>
+					)}
+				</DialogFooter>
 			</DialogContent>
 		</Dialog>
 	);

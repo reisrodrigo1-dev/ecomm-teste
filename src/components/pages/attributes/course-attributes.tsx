@@ -1,7 +1,7 @@
 import { VerifiedIcon } from "lucide-react";
 
 interface CourseAttributesProps {
-	attributes: Pick<Product, "ProductEcommerceAttributes">[];
+	attributes: Pick<Product, "ProductEcommerceAttributes">[] | JSON | string;
 }
 
 const CourseAttributes = ({ attributes }: CourseAttributesProps) => {
@@ -19,7 +19,7 @@ const CourseAttributes = ({ attributes }: CourseAttributesProps) => {
 						>
 							<VerifiedIcon className="text-accent-primary" />
 							<div className="col items-center">
-								<p className="font-bold text-lg">
+								<p className="font-black text-xl">
 									{(Object.values(item)[0] as string) || ""}
 								</p>
 								<p className="h-12 max-w-36 text-center">
