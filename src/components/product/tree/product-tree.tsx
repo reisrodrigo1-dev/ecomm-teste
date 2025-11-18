@@ -26,7 +26,7 @@ import { toast } from "sonner";
 
 const ProductTree = () => {
 	const [loading, setLoading] = useState(false);
-	const [isDescriptionShow, setIsDescriptionShow] = useState(false);
+	const [isDescriptionShow, setIsDescriptionShow] = useState(true);
 
 	const { addCartItem } = useCart();
 
