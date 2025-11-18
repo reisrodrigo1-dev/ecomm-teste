@@ -156,8 +156,6 @@ async function addProductToCart(
 
 	const data = res.data;
 
-	console.log(data);
-
 	set({
 		orderId: data?.OrderId,
 		products: [...get().products, { ...singleProduct, qty: 1 }],
