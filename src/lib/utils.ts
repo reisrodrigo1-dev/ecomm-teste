@@ -51,7 +51,10 @@ const removeDuplicateProducts = (productArrays: ProductList[][]) => {
 const selectPmg = ({
 	product,
 	selectedSku,
-}: { product: Product; selectedSku: string }): Product => {
+}: {
+	product: Product;
+	selectedSku: string;
+}): Product => {
 	const updated: Product = {
 		...product,
 		Children: product.Children?.map((item) => {
@@ -79,4 +82,22 @@ const selectPmg = ({
 	return updated;
 };
 
-export { cn, priceBr, isPmg, selectPmg, removeDuplicateProducts };
+const parseAttributes = (attributes: string): Attributes[] => {
+	const parsedAttributes: PlainAttributes[] = JSON.parse(attributes as string);
+
+	return parsedAttributes
+		.map((item: { [s: string]: string }) => ({
+			title: Object.values(item)[0] as string,
+			value: Object.values(item)[1] as string,
+		}))
+		.filter((item) => item.title !== "" && item.value !== "");
+};
+
+export {
+	cn,
+	priceBr,
+	isPmg,
+	selectPmg,
+	removeDuplicateProducts,
+	parseAttributes,
+};
