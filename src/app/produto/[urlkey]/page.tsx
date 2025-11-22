@@ -36,18 +36,24 @@ export default async function PageProduct({
 
 	if (!product) return redirect("/");
 
-	const formattedTeachers = product.Teachers.map((item) => {
-		const coordenadorPalavras = product.CoordinatorName?.split(" ") || [];
+	const coordinator = product.CoordinatorName?.split(" ") || [];
 
-		const isCoordinator = coordenadorPalavras.every((palavra) =>
-			item.Name.toLowerCase().includes(palavra.toLowerCase()),
+	console.log(coordinator)
+
+	const formattedTeachers = product.Teachers.map((item) => {
+
+
+		if (!coordinator.length) return item
+
+
+		const isCoordinator = coordinator.every((name) =>
+			item.Name.toLowerCase().includes(name.toLowerCase()),
 		);
 
 		if (isCoordinator) return { ...item, IsCoordinator: true };
 
 		return item;
 	}).sort((a, b) => (b.IsCoordinator ? 1 : 0) - (a.IsCoordinator ? 1 : 0));
-
 
 	return (
 		<div className="col w-full items-center">
