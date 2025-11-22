@@ -38,13 +38,8 @@ export default async function PageProduct({
 
 	const coordinator = product.CoordinatorName?.split(" ") || [];
 
-	console.log(coordinator)
-
 	const formattedTeachers = product.Teachers.map((item) => {
-
-
 		if (!coordinator.length) return item
-
 
 		const isCoordinator = coordinator.every((name) =>
 			item.Name.toLowerCase().includes(name.toLowerCase()),
