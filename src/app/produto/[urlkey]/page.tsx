@@ -11,6 +11,12 @@ import { productsInfo } from "@/constants/common/commom-products-data";
 import { getSingleProductBySlug } from "@/services/service-products";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
+import { cache } from "react";
+
+const getProduct = cache(
+	async ({ urlkey }: { urlkey: string }) =>
+		await getSingleProductBySlug(urlkey),
+);
 
 export async function generateMetadata({
 	params,
@@ -19,7 +25,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
 	const { urlkey } = await params;
 
-	const product = await getSingleProductBySlug(urlkey);
+	const product = await getProduct({ urlkey });
 
 	return {
 		title: product.MetaTitle ?? product.Name,
@@ -29,17 +35,19 @@ export async function generateMetadata({
 
 export default async function PageProduct({
 	params,
-}: { params: Promise<{ categoryName: string; urlkey: string }> }) {
+}: {
+	params: Promise<{ categoryName: string; urlkey: string }>;
+}) {
 	const { urlkey } = await params;
 
-	const product = await getSingleProductBySlug(urlkey);
+	const product = await getProduct({ urlkey });
 
 	if (!product) return redirect("/");
 
 	const coordinator = product.CoordinatorName?.split(" ") || [];
 
 	const formattedTeachers = product.Teachers.map((item) => {
-		if (!coordinator.length) return item
+		if (!coordinator.length) return item;
 
 		const isCoordinator = coordinator.every((name) =>
 			item.Name.toLowerCase().includes(name.toLowerCase()),
