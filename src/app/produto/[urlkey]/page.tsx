@@ -48,6 +48,7 @@ export default async function PageProduct({
 		return item;
 	}).sort((a, b) => (b.IsCoordinator ? 1 : 0) - (a.IsCoordinator ? 1 : 0));
 
+
 	return (
 		<div className="col w-full items-center">
 			<ProductHeader items={product} />
