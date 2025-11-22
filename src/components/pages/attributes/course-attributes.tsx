@@ -15,10 +15,10 @@ const CourseAttributes = ({ attributes }: CourseAttributesProps) => {
 			{parsedAttributes.map((item, i) => (
 				<div
 					key={i + item.title}
-					className="col aspect-square w-32 flex-1 items-center gap-5 font-medium"
+					className="col w-32 flex-1 items-center gap-5 font-medium"
 				>
 					<VerifiedIcon className="text-accent-primary" />
-					<div className="col items-center">
+					<div className="col aspect-square items-center">
 						<p className="text-center font-black text-xl">{item.title}</p>
 						<p className="h-12 max-w-36 text-center">{item.value}</p>
 					</div>
