@@ -59,7 +59,7 @@ export default function CourseOab2Page() {
 					</CategoryTabs>
 				</section>
 				<section>
-					<div className="col h-full justify-between gap-5 pb-10 sm:flex-row ">
+					<div className="col h-full justify-between gap-5 pb-10 sm:flex-row">
 						{recommendedCards.map((item) => (
 							<RecomendationCard
 								key={item.id}
