@@ -105,12 +105,6 @@ const calendarOab: Record<"exame" | "cronograma", Calendar[]> = {
 	],
 	cronograma: [
 		{
-			content: "TOP 10 - Início",
-			day: "17",
-			month: "Nov",
-			id: 1,
-		},
-		{
 			content: "Regular FDS OAB 46º Exame",
 			day: "22",
 			month: "Nov",
