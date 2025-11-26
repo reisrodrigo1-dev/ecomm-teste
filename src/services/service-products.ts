@@ -77,8 +77,7 @@ const getProductsAdvDoFuturo = async ({
 	const [first, second, third] = await Promise.all(
 		coursesIds.map(async (id) => {
 			try {
-				const data = await getProducts(id);
-				return data;
+				return await getProducts(id);
 			} catch (e) {
 				return [];
 			}
