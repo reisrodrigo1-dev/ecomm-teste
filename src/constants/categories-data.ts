@@ -45,6 +45,7 @@ enum CategoryIds {
 	EBOOK = 220,
 	LIBR = 13,
 	PRACT = 12,
+	PRACT_BLACK = 217,
 	SIM = 159,
 	DESTAQUES = 296,
 	RETA_FINAL = 327,
