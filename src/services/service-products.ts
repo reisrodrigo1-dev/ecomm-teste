@@ -87,8 +87,6 @@ const getProductsAdvDoFuturo = async ({
 
 	const uniqueProducts = removeDuplicateProducts([first, second, third]);
 
-	console.log(uniqueProducts);
-
 	return uniqueProducts;
 };
 
