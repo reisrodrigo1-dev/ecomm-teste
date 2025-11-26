@@ -32,7 +32,7 @@ const usePayment = () => {
 		},
 
 		onSuccess: ({ data, type }) => {
-			if (type === "card" || type === "free") {
+			if (type === "card" && prevState.subtotal > 0) {
 				sendGTMEvent({
 					event: "purchase",
 					ecommerce: {
