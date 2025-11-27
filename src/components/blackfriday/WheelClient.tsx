@@ -2,21 +2,21 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 
-type OutcomeKey = "7OFF" | "10OFF" | "5OFF";
+type OutcomeKey = "15OFF" | "10OFF" | "5OFF";
 
 const SEGMENTS = 8;
 const SEGMENT_ANGLE = 360 / SEGMENTS;
 
 const OUTCOMES: Record<OutcomeKey, { label: string; code?: string }> = {
-  "7OFF": { label: "7% OFF", code: "OMG7BLACK" },
+  "15OFF": { label: "15% OFF", code: "OMG15BLACK" },
   "10OFF": { label: "10% OFF", code: "YAY10BLACK" },
   "5OFF": { label: "5% OFF", code: "LUCKY5BF" },
 };
 
 function pickOutcomeByProbability(): OutcomeKey {
-  // Probabilities: 7OFF 5%, 10OFF 5%, 5OFF 90%
+  // Probabilities: 15OFF 5%, 10OFF 5%, 5OFF 90%
   const r = Math.random() * 100;
-  if (r < 5) return "7OFF";
+  if (r < 5) return "15OFF";
   if (r < 10) return "10OFF";
   return "5OFF";
 }
@@ -159,7 +159,7 @@ export default function WheelClient() {
   // Build segments mapping (distribute special slices)
   const segments = useMemo(() => {
     // 8 segments: distribute prizes (no TRY)
-    return ["5OFF", "5OFF", "10OFF", "5OFF", "5OFF", "7OFF", "5OFF", "5OFF"] as OutcomeKey[];
+    return ["5OFF", "5OFF", "10OFF", "5OFF", "5OFF", "15OFF", "5OFF", "5OFF"] as OutcomeKey[];
   }, []);
 
   useEffect(() => {
@@ -427,6 +427,7 @@ export default function WheelClient() {
                         {result != null && (
                           <div className="mt-3">
                             <div className="text-amber-300 font-extrabold text-xl sm:text-2xl">PARABÉNS! VOCÊ GANHOU {OUTCOMES[result].label}!</div>
+                            <div className="text-red-400 font-extrabold text-lg sm:text-xl mt-2">VOCÊ GANHOU {OUTCOMES[result].label} EXTRA (ALÉM DA BLACK)!</div>
                             <div className="mt-2 flex items-center gap-2">
                               <div className="bg-gray-900 px-3 py-2 rounded text-amber-300 font-mono text-sm border border-amber-700">{OUTCOMES[result].code}</div>
                               <button
