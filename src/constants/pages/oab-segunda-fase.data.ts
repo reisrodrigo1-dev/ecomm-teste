@@ -1,9 +1,13 @@
 const data = {
 	title: "A metodologia que vai te levar à aprovação na 2ª fase OAB",
 	description: `
-No MeuCurso, acreditamos que a educação de qualidade é a chave para o sucesso. Nosso compromisso é oferecer uma preparação completa e eficaz, com foco em disciplinas essenciais como a meteorologia.
+No MeuCurso, a preparação para a 2a fase OAB é baseada em uma metodologia eficiente para a aprovação na prova prático-profissional.
 
-Proporcionamos um ambiente de aprendizado interativo e dinâmico, onde os estudantes podem acompanhar seu progresso e revisar conteúdos conforme necessário. Nossa plataforma é projetada para manter os alunos engajados e motivados, oferecendo uma experiência de estudo personalizada e eficiente.
+
+Foco na peça e nas questões, com técnicas essenciais para o desenvolvimento da prova como: peças-mestras, interpretação de enunciados, fórmula de rascunho e esqueleto, marcação do vademecum.
+
+
+O curso possui aulas com professores altamente especializados na prova de 2a fase, com muito treino (simulados com correção individual), correção de provas anteriores, material de apoio (com modelos de peças) e aulas especiais de revisão.
 `,
 };
 

@@ -90,99 +90,67 @@ const oab2Slides = [
 const calendarOab2: Calendar[] = [
 	{
 		id: 1,
-		content:
-			"	Publicação do Edital Complementar (reaproveitamento da 1ª fase)",
-		day: "10",
-		month: "Nov",
-	},
-	{
-		id: 2,
-		content: "Resultado Preliminar 2a fase 44º",
-		day: "11",
-		month: "Nov",
-	},
-	{
-		id: 3,
-		content: "Início dos Cursos de 2a Fase Repescagem",
-		day: "13",
-		month: "Nov",
-	},
-	{
-		id: 4,
-		content:
-			"Prazo de inscrição para reaproveitamento da 1ª fase do 44º Exame de Ordem Unificado",
-		day: "24",
-		month: "Nov",
-	},
-	{
-		id: 5,
-		content: "Resultado definitivo da 2a Fase 44º",
-		day: "26",
-		month: "Nov",
-	},
-	{
-		id: 6,
 		content: "Prazo limite para pagamento da taxa de inscrição 1ª Fase 45º",
 		day: "27",
 		month: "Dez",
 	},
 	{
-		id: 7,
-		content: "Início novas turmas de 2a Fase Repescagem",
+		id: 2,
+		content: "Início novas turmas de 2a Fase Repescagem (Cronograma 90 dias)",
 		day: "27",
 		month: "Nov",
 	},
 	{
-		id: 8,
+		id: 3,
 		content: "Realização da 1ª fase (prova objetiva)",
 		day: "21",
 		month: "Dez",
 	},
 	{
-		id: 9,
+		id: 4,
 		content: "Início das turmas de 2a Fase Regular",
 		day: "22",
 		month: "Dez",
 	},
 	{
-		id: 10,
+		id: 5,
 		content: "Prazo recursal contra o gabarito preliminar da 1ª fase",
 		day: "23 a 26",
 		month: "Dez",
 	},
 	{
-		id: 11,
+		id: 6,
 		content:
 			"Divulgação do gabarito definitivo da 1ª fase e resposta aos recursos",
 		day: "19",
 		month: "Jan",
 	},
 	{
-		id: 12,
+		id: 7,
 		content: "Resultado preliminar da 1ª fase",
 		day: "19",
 		month: "Jan",
 	},
 	{
-		id: 13,
+		id: 8,
 		content: "Prazo limite para pagamento de rearoveitamento",
 		day: "21",
 		month: "Jan",
 	},
 	{
-		id: 14,
+		id: 9,
 		content: "Divulgação do resultado final da 1ª fase (prova objetiva)",
 		day: "30",
 		month: "Jan",
 	},
 	{
-		id: 15,
+		id: 10,
 		content: "Realização da 2ª fase (prova prático-profissional)",
 		day: "22",
 		month: "Fev",
 	},
 	{
-		id: 16,
+		id: 11,
 		content:
 			"Divulgação do padrão de resposta preliminar da prova prático-profissional",
 		day: "22",
