@@ -7,7 +7,7 @@ const WhatsappButton = () => {
 		<Button
 			asChild
 			type="button"
-			className="fixed right-5 bottom-20 z-10 mb-2 size-10 self-end rounded-full bg-background p-2 transition-all sm:sticky sm:right-10 sm:bottom-15"
+			className="fixed right-5 bottom-32 z-10 mb-2 size-10 self-end rounded-full bg-background p-2 transition-all sm:sticky sm:right-10 sm:bottom-15"
 		>
 			<Link
 				target="_blank"
