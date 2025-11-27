@@ -59,11 +59,17 @@ function getNovemberProgress() {
 		dayInCurrentWeek = dayOfMonth - 14;
 		weekDays = 7;
 		progressPercentage = (dayOfMonth / 30) * 100;
+	} else if (dayOfMonth == 28) {
+		// SUPERBLACK: Dia 28 (28/11)
+		weekNumber = 4;
+		dayInCurrentWeek = 1;
+		weekDays = 1;
+		progressPercentage = (dayOfMonth / 30) * 100;
 	} else if (dayOfMonth >= 22 && dayOfMonth <= 30) {
-		// Semana BRONZE: Dias 22-30 (22 à 30/11)
+		// Semana BRONZE: Dias 22-27, 29-30 (22 à 30/11 exceto 28)
 		weekNumber = 3;
-		dayInCurrentWeek = dayOfMonth - 21;
-		weekDays = 9;
+		dayInCurrentWeek = dayOfMonth <= 27 ? dayOfMonth - 21 : dayOfMonth - 22; // adjust for the missing day
+		weekDays = 9; // still 9 days total
 		progressPercentage = (dayOfMonth / 30) * 100;
 	}
 
@@ -100,6 +106,13 @@ function getNovemberProgress() {
 			color: "from-orange-400 to-red-600",
 			bgColor: "bg-orange-600",
 			icon: "🥉",
+			image: "/icons/bron.png",
+		},
+		{
+			name: "SUPER BLACK",
+			color: "from-red-600 to-black",
+			bgColor: "bg-red-600",
+			icon: "⭐",
 			image: "/icons/bron.png",
 		},
 	];
@@ -245,18 +258,34 @@ export default function BlackFridayPage() {
 				{/* Copywriting impactante */}
 				<section className="flex justify-center gap-10 relative">
 					<div className="flex-1 text-center">
-						<h2 className="text-2xl md:text-4xl lg:text-5xl font-bold text-white mb-4 md:mb-6 leading-tight">
-							<span className="text-red-500">Quem chega primeiro</span>
-							<br />
-							<span className="text-white">garante a melhor condição.</span>
-							<br />
-							<span className="text-red-400">Matricule-se!</span>
-						</h2>
+						{progressData.tierName === "SUPER BLACK" ? (
+							<h2 className="text-2xl md:text-4xl lg:text-5xl font-bold text-white mb-4 md:mb-6 leading-tight">
+								<span className="text-red-500">DIA ÚNICO SUPER BLACK</span>
+								<br />
+								<span className="text-white">COM SUPER DESCONTOS!</span>
+								<br />
+								<span className="text-red-400">Aproveite agora!</span>
+							</h2>
+						) : (
+							<h2 className="text-2xl md:text-4xl lg:text-5xl font-bold text-white mb-4 md:mb-6 leading-tight">
+								<span className="text-red-500">Quem chega primeiro</span>
+								<br />
+								<span className="text-white">garante a melhor condição.</span>
+								<br />
+								<span className="text-red-400">Matricule-se!</span>
+							</h2>
+						)}
 
-						<p className="text-lg md:text-xl lg:text-2xl text-white mb-6 md:mb-8 font-medium leading-relaxed">
-							Durante o mês de novembro, os preços mudam — e só quem age
-							primeiro garante o melhor valor!
-						</p>
+						{progressData.tierName === "SUPER BLACK" ? (
+							<p className="text-lg md:text-xl lg:text-2xl text-white mb-6 md:mb-8 font-medium leading-relaxed">
+								Hoje, 28 de novembro, é o dia único de novembro com super descontos. Não perca essa oportunidade exclusiva!
+							</p>
+						) : (
+							<p className="text-lg md:text-xl lg:text-2xl text-white mb-6 md:mb-8 font-medium leading-relaxed">
+								Durante o mês de novembro, os preços mudam — e só quem age
+								primeiro garante o melhor valor!
+							</p>
+						)}
 
 						{/* Informações das Semanas */}
 						<div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 mb-6 md:mb-8">
@@ -353,7 +382,7 @@ export default function BlackFridayPage() {
 							</div>
 						</div>
 
-						<div className="grid grid-cols-2 md:grid-cols-4 gap-2 text-xs md:text-sm text-gray-300 mb-4">
+						<div className="grid grid-cols-2 md:grid-cols-5 gap-2 text-xs md:text-sm text-gray-300 mb-4">
 							{progressData.allTiers?.map((tier, index) => (
 								<div
 									key={tier.name}
