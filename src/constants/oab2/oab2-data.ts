@@ -89,12 +89,6 @@ const oab2Slides = [
 
 const calendarOab2: Calendar[] = [
 	{
-		id: 1,
-		content: "Prazo limite para pagamento da taxa de inscrição 1ª Fase 45º",
-		day: "27",
-		month: "Dez",
-	},
-	{
 		id: 2,
 		content: "Início novas turmas de 2a Fase Repescagem (Cronograma 90 dias)",
 		day: "27",
