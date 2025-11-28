@@ -437,7 +437,6 @@ export default function WheelClient() {
                                 {copied ? "COPIADO" : "COPIAR CUPOM"}
                               </button>
                             </div>
-                            <div className="mt-2 text-sm text-gray-300">Após selecionar o curso desejado, acesse o carrinho e coloque o cupom para gerar o desconto extra.</div>
                             <div className="mt-4">
                               <Link href="/black">
                                 <button className="w-full py-3 bg-amber-500 text-black font-bold rounded-lg hover:bg-amber-400 transition">
