@@ -6,6 +6,7 @@ import { CategoryIds } from "@/constants/categories-data";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import WheelClient from "@/components/blackfriday/WheelClient";
 
 export const metadata: Metadata = {
 	title: "Promoções de Novembro - Ofertas Especiais em Cursos Jurídicos",
@@ -482,6 +483,8 @@ export default function BlackFridayPage() {
 					<div className="text-xs">Ofertas limitadas!</div>
 				</div>
 			</div>
+
+			<WheelClient />
 		</div>
 	);
 }
