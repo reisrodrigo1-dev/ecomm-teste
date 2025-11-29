@@ -99,7 +99,7 @@ const categories: Categories = {
 		gradient: "gradient-oab",
 	},
 	POS: {
-		id: CategoryIds.POS,
+		id: CategoryIds.POS_CURSOS,
 		name: "PÓS-GRADUAÇÃO",
 		urlKey: "pos",
 		frontendType: FrontendType.POS,
@@ -132,7 +132,7 @@ const categories: Categories = {
 		title: "Concursos Públicos",
 	},
 	PRATICA: {
-		id: CategoryIds.PRACT,
+		id: CategoryIds.PRACT_BLACK,
 		name: "PRÁTICA NA ADVOCACIA",
 		urlKey: "atualizacao-e-pratica",
 		frontendType: FrontendType.PRACT,

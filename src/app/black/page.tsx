@@ -279,7 +279,8 @@ export default function BlackFridayPage() {
 
 						{progressData.tierName === "SUPER BLACK" ? (
 							<p className="text-lg md:text-xl lg:text-2xl text-white mb-6 md:mb-8 font-medium leading-relaxed">
-								Hoje, 28 de novembro, é o dia único de novembro com super descontos. Não perca essa oportunidade exclusiva!
+								Hoje, 28 de novembro, é o dia único de novembro com super
+								descontos. Não perca essa oportunidade exclusiva!
 							</p>
 						) : (
 							<p className="text-lg md:text-xl lg:text-2xl text-white mb-6 md:mb-8 font-medium leading-relaxed">

@@ -1,3 +1,4 @@
+/** biome-ignore-all lint/style/noNonNullAssertion: <explanation> */
 "use client";
 import { Spinner } from "@/components/special/spinner";
 import { FormField, FormItem } from "@/components/ui/form";
@@ -10,13 +11,13 @@ import {
 } from "@/components/ui/select";
 import type { TCheckoutSchema } from "@/lib/checkout-validation";
 import { priceBr } from "@/lib/utils";
-import { useFetch } from "@/services/client/service-fetch";
 import { getAddressId } from "@/services/service-address";
 import { getInstallments } from "@/services/service-cart";
 import { useCart } from "@/store/cart-store";
 import { useCoupon } from "@/store/coupon-store";
 import { useQuery } from "@tanstack/react-query";
 import type { Control, Path } from "react-hook-form";
+import { toast } from "sonner";
 
 interface InputInstallmentsProps {
 	control: Control<TCheckoutSchema>;
@@ -30,8 +31,6 @@ const InputInstallments = ({
 	control,
 	name,
 	className,
-	label,
-	placeholder,
 }: InputInstallmentsProps) => {
 	const { orderId } = useCart();
 	const { couponName } = useCoupon();
@@ -41,10 +40,21 @@ const InputInstallments = ({
 		queryFn: () => getAddressId(),
 	});
 
-	const { data, isLoading } = useFetch<InstallmentFetch[]>({
-		key: "installments",
-		// biome-ignore lint/style/noNonNullAssertion: <explanation>
-		fn: () => getInstallments({ orderId: orderId!, coupon: couponName }),
+	const { data, isLoading, isError, error } = useQuery<InstallmentFetch[]>({
+		queryKey: ["installments"],
+		queryFn: async () => {
+			const { data, message, ok } = await getInstallments({
+				orderId: orderId!,
+				coupon: couponName,
+			});
+
+			if (!ok) {
+				toast.error(message);
+				throw new Error(message!);
+			}
+
+			return data;
+		},
 	});
 
 	return (
@@ -55,7 +65,7 @@ const InputInstallments = ({
 			render={({ field }) => (
 				<FormItem className={className}>
 					<Select onValueChange={field.onChange}>
-						<SelectTrigger disabled={!addressId}>
+						<SelectTrigger disabled={!addressId || isError}>
 							<SelectValue placeholder={"Selecione o numero de parcelas."} />
 						</SelectTrigger>
 						<SelectContent>
@@ -69,6 +79,7 @@ const InputInstallments = ({
 								</SelectItem>
 							))}
 						</SelectContent>
+						{isError && <p className="text-red-700 text-xl">{error.message}</p>}
 					</Select>
 				</FormItem>
 			)}

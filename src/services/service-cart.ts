@@ -84,15 +84,35 @@ const getInstallments = async ({
 	orderId: number;
 	coupon: string;
 }) => {
-	const address = await getAddress();
-	const addressId = address.find(
-		(item) => item.StudentAddressId,
-	)?.StudentAddressId;
+	const session = await serviceSession();
+	if (!session)
+		return { ok: false, message: "Faça login novamente.", data: null };
 
-	return await api.get<InstallmentFetch[]>(
-		`/BIPEStore/ListInstallments?OrderId=${orderId}&Coupon=${coupon}&PaymentOperatorId=9&PaymentMethodId=2&StudentAddressId=${addressId}`,
-		{ auth: "session" },
-	);
+	try {
+		const address = await getAddress();
+		const addressId = address.find(
+			(item) => item.StudentAddressId,
+		)?.StudentAddressId;
+
+		const data = await fetch(
+			`${API_URL}/BIPEStore/ListInstallments?OrderId=${orderId}&Coupon=${coupon}&PaymentOperatorId=9&PaymentMethodId=2&StudentAddressId=${addressId}`,
+			{
+				headers: {
+					Authorization: `Bearer ${session.user.Token}`,
+					"Content-Type": "application/json",
+				},
+			},
+		);
+
+		if (!data.ok) throw new Error(await data.text());
+
+		return { ok: true, message: null, data: await data.json() };
+	} catch (e) {
+		if (e instanceof Error)
+			return { ok: false, message: e.message, data: null };
+
+		return { ok: false, message: "Erro desconhecido", data: null };
+	}
 };
 
 export { getInstallments, deleteCartItem, fetchCartItems, addCartItemService };

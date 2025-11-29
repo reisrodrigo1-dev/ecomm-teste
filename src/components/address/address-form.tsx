@@ -46,6 +46,7 @@ const AddressForm = () => {
 	};
 
 	const postalCode = form.watch("postalCode").replace(/\D/g, "");
+	const { refetch } = useAddressId();
 
 	const {
 		isLoading,
@@ -66,8 +67,8 @@ const AddressForm = () => {
 						return res;
 					}
 					return null;
-				} catch (error) {
-					toast.error(toastData.address.error.fetch);
+				} catch (e) {
+					if (e instanceof Error) toast.error(e.message);
 					return null;
 				}
 			}
@@ -95,7 +96,7 @@ const AddressForm = () => {
 		onSuccess: () => {
 			toast.success(toastData.address.success);
 			handleAddressModalOpen();
-			useAddressId().refetch();
+			refetch();
 			refresh();
 		},
 		onError: (e) => toast.error(e.message),
