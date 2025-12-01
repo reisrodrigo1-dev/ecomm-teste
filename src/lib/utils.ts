@@ -83,6 +83,8 @@ const selectPmg = ({
 };
 
 const parseAttributes = (attributes: string): Attributes[] => {
+	if (!attributes) return [];
+
 	const parsedAttributes: PlainAttributes[] = JSON.parse(attributes as string);
 
 	return parsedAttributes
