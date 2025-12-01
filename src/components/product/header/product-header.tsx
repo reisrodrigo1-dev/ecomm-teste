@@ -25,10 +25,7 @@ const ProductHeader = ({
 	const headerColor =
 		colorMap[items.ApiEcommerceFrontEndTypes]?.gradient || null;
 
-	const typeofProduct = items.Name.split(" ")[0];
-
-	const category =
-		categoryTitle[items.ApiEcommerceFrontEndTypes] ?? typeofProduct;
+	const category = categoryTitle[items.ApiEcommerceFrontEndTypes] ?? null;
 	const categoryUrlkey =
 		categoryCourseUrl[items.ApiEcommerceFrontEndTypes] || "/";
 

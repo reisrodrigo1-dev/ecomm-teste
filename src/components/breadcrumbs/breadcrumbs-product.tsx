@@ -25,10 +25,15 @@ const BreadcrumbsProduct = ({
 					<BreadcrumbLink href="/">Início</BreadcrumbLink>
 				</BreadcrumbItem>
 				<BreadcrumbSeparator />
-				<BreadcrumbItem>
-					<BreadcrumbLink href={urlkey}>{cateogoryTitle}</BreadcrumbLink>
-				</BreadcrumbItem>
-				<BreadcrumbSeparator />
+				{cateogoryTitle && (
+					<>
+						<BreadcrumbItem>
+							<BreadcrumbLink href={urlkey}>{cateogoryTitle}</BreadcrumbLink>
+						</BreadcrumbItem>
+
+						<BreadcrumbSeparator />
+					</>
+				)}
 				<BreadcrumbItem>
 					<BreadcrumbPage>{productName}</BreadcrumbPage>
 				</BreadcrumbItem>
