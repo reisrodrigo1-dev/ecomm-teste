@@ -51,9 +51,6 @@ export default async function Home() {
 				<Blog />
 			</div>
 
-			{/* Black Friday wheel client component (auto-opens on first visit; also has floating button) */}
-			<WheelClient />
-
 			<GtmTrigger
 				event={{
 					event: "homeView",
