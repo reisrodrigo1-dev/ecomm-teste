@@ -8,6 +8,7 @@ import { ContextWrapper } from "@/context/context-wrapper";
 import { GoogleTagManager } from "@next/third-parties/google";
 import { Header } from "../components/header/header";
 import { WhatsappButton } from "@/components/special/whatsapp-button";
+import { ToggleSwitcher } from "@/components/ui/toggle-switcher";
 
 const openSans = Inter({
 	weight: ["300", "400", "500", "600", "700", "800"],
@@ -93,7 +94,6 @@ export default function RootLayout({
 	return (
 		<html
 			lang="pt-BR"
-			className="dark"
 			suppressHydrationWarning
 		>
 			<body
@@ -104,7 +104,7 @@ export default function RootLayout({
 						<Header />
 						<main className="col relative min-h-screen flex-1 items-center">
 							{children}
-							{/* <ToggleSwitcher /> */}
+							<ToggleSwitcher />
 							<EventButton type="mobile" />
 							<WhatsappButton />
 						</main>

@@ -7,6 +7,7 @@ import { Button } from "./button";
 const ToggleSwitcher = () => {
 	const { theme, setTheme } = useTheme();
 	const handleOnClick = () => {
+		console.log(theme);
 		switch (theme) {
 			case "dark":
 				return setTheme("light");
