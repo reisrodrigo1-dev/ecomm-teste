@@ -78,13 +78,15 @@ export default async function PageProduct({
 					</section>
 					<section className="w-auto">
 						{product.Teachers.length > 0 && (
-							<div className="col py-10 ">
-								<p className="font-medium text-2xl">Conheça os professores</p>
+							<div className="col py-10">
+								<p className="font-medium text-2xl">
+									Conheça nosso time de professores
+								</p>
 								<TeacherCarousel teachers={formattedTeachers} />
 							</div>
 						)}
 					</section>
-					<section className="mt-10 w-auto ">
+					<section className="mt-10 w-auto">
 						<AccordionMarkdown
 							backgroundColor="background"
 							items={
