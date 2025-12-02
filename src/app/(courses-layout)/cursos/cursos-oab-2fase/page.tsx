@@ -36,7 +36,7 @@ export default function CourseOab2Page() {
 						}}
 					/>
 				</section>
-				<section className="center flex">
+				<section className="col justify-center gap-10 md:flex-row">
 					<Calendar
 						title="Cronograma MeuCurso - 45º Exame de Ordem"
 						calendar={calendarOab2}

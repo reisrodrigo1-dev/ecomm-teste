@@ -1,6 +1,7 @@
 import {
 	Table,
 	TableBody,
+	TableCaption,
 	TableCell,
 	TableHead,
 	TableHeader,
@@ -16,14 +17,15 @@ interface CalendarProps {
 
 const Calendar = ({
 	calendar,
+	caption,
 	title = "Cronograma",
-	caption = "Cronograma",
 }: CalendarProps) => {
 	return (
-		<div className="col w-full gap-4 md:max-w-6xl">
+		<div className="col w-full gap-4 md:max-w-7xl">
 			<h3 className="text-center font-bold text-lg">{title}</h3>
 			<div className="overflow-hidden rounded-xl shadow-sm">
 				<Table className="rounded-xl text-center">
+					{caption && <TableCaption>{caption}</TableCaption>}
 					<TableHeader>
 						<TableRow className="bg-red-800 *:text-center *:text-white hover:bg-red-800">
 							<TableHead>Datas</TableHead>
