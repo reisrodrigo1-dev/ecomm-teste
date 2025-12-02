@@ -1,6 +1,6 @@
-import { AspectRatio } from "@/components/ui/aspect-ratio";
 import Image from "next/image";
 import Link from "next/link";
+import { AspectRatio } from "@/components/ui/aspect-ratio";
 
 const BannerStripe = async () => {
 	const url = "https://lp.meucurso.com.br/oab/jornada45/";
