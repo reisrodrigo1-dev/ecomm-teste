@@ -82,7 +82,10 @@ export default async function PageProduct({
 								<p className="font-medium text-2xl">
 									Conheça nosso time de professores
 								</p>
-								<TeacherCarousel teachers={formattedTeachers} />
+								<TeacherCarousel
+									ApiEcommerceFrontEndTypes={product.ApiEcommerceFrontEndTypes}
+									teachers={formattedTeachers}
+								/>
 							</div>
 						)}
 					</section>

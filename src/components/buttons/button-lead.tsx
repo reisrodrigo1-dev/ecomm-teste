@@ -1,9 +1,9 @@
 "use client";
 
+import { Button } from "../ui/button";
 import { colorMap } from "@/constants/products-data";
 import { cn } from "@/lib/utils";
 import { captureLeadService } from "@/services/service-lead";
-import { Button } from "../ui/button";
 
 interface ButtonLeadProps {
 	captureLead: boolean;

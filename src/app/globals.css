@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-@plugin 'tailwindcss-animate';
+@plugin "tailwindcss-animate";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -175,8 +175,8 @@
 
 	--animate-fill-slow: fill-slow 9s linear;
 
-	--animate-appear: appear .3s ease-out forwards;
-	--animate-disappear: disappear .3s ease-out forwards;
+	--animate-appear: appear 0.3s ease-out forwards;
+	--animate-disappear: disappear 0.3s ease-out forwards;
 
 	/* KEYFRAMES  */
 
@@ -324,7 +324,7 @@
 		interpolate-size: allow-keywords;
 		height: 50px;
 		overflow: hidden;
-		transition: height .2s ease;
+		transition: height 0.2s ease;
 		text-overflow: ellipsis;
 	}
 
@@ -366,20 +366,20 @@
 
 /* Testimonials Carousel Animations */
 @keyframes scroll-left {
-	0% { 
-		transform: translateX(0); 
+	0% {
+		transform: translateX(0);
 	}
-	100% { 
-		transform: translateX(-50%); 
+	100% {
+		transform: translateX(-50%);
 	}
 }
 
 @keyframes scroll-right {
-	0% { 
-		transform: translateX(-50%); 
+	0% {
+		transform: translateX(-50%);
 	}
-	100% { 
-		transform: translateX(0); 
+	100% {
+		transform: translateX(0);
 	}
 }
 
@@ -398,13 +398,13 @@
 
 /* Red theme colors */
 .text-primary-red {
-	color: #A31217;
+	color: #a31217;
 }
 
 .bg-primary-red {
-	background-color: #A31217;
+	background-color: #a31217;
 }
 
 .bg-primary-red-light {
-	background-color: #FFE5E6;
+	background-color: #ffe5e6;
 }

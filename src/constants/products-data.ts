@@ -2,36 +2,44 @@ import { categories } from "@/constants/categories-data";
 
 const colorMap = {
 	[categories.CONCURSOS.frontendType]: {
-		color: categories.CONCURSOS.color,
-		gradient: categories.CONCURSOS.color,
+		color: categories.CONCURSOS.colors?.primary,
+		gradient: categories.CONCURSOS.colors?.gradient,
+		teacher: categories.CONCURSOS.colors?.teacher,
 	},
 	[categories.OAB.frontendType]: {
-		color: categories.OAB.color,
-		gradient: categories.OAB.gradient,
+		color: categories.OAB.colors?.primary,
+		gradient: categories.OAB.colors?.gradient,
+		teacher: categories.OAB.colors?.teacher,
 	},
 	[categories.POS.frontendType]: {
-		color: categories.POS.color,
-		gradient: categories.POS.gradient,
+		color: categories.POS.colors?.primary,
+		gradient: categories.POS.colors?.gradient,
+		teacher: categories.POS.colors?.teacher,
 	},
 	[categories.PRATICA.frontendType]: {
-		color: categories.PRATICA.color,
-		gradient: categories.PRATICA.gradient,
+		color: categories.PRATICA.colors?.primary,
+		gradient: categories.PRATICA.colors?.gradient,
+		teacher: categories.PRATICA.colors?.teacher,
 	},
 	[categories.OAB2.frontendType]: {
-		color: categories.OAB2.color,
-		gradient: categories.OAB2.gradient,
+		color: categories.OAB2.colors?.primary,
+		gradient: categories.OAB2.colors?.gradient,
+		teacher: categories.OAB2.colors?.teacher,
 	},
 	[categories.POS_EXCLUSIVA.frontendType]: {
-		color: categories.POS_EXCLUSIVA.color,
-		gradient: categories.POS_EXCLUSIVA.gradient,
+		color: categories.POS_EXCLUSIVA.colors?.primary,
+		gradient: categories.POS_EXCLUSIVA.colors?.gradient,
+		teacher: categories.POS_EXCLUSIVA.colors?.teacher,
 	},
 	[categories.ASS.frontendType]: {
-		color: categories.ASS.color,
-		gradient: categories.ASS.gradient,
+		color: categories.ASS.colors?.primary,
+		gradient: categories.ASS.colors?.gradient,
+		teacher: categories.ASS.colors?.teacher,
 	},
 	0: {
-		color: categories.OAB.color,
-		gradient: categories.OAB.gradient,
+		color: categories.OAB.colors?.primary,
+		gradient: categories.OAB.colors?.gradient,
+		teacher: categories.OAB.colors?.teacher,
 	},
 };
 

@@ -9,7 +9,7 @@ const CategoryNames = {
 
 enum CategoryIds {
 	// OAB
-	OAB = 203,
+	OAB = 1,
 	OAB_ASS = 133,
 	OAB_EVENT = 134,
 	OAB_EXAME_43 = 279,
@@ -56,6 +56,16 @@ enum CategoryIds {
 	POS_ADV_FUTURO = 248,
 	PRACT_ADV_FUTURO = 258,
 	FIRST_STEPS_ADV_FUTURO = 238,
+
+	// Páginas
+
+	// Home
+
+	HOME_EXAM_ORDEM = 340,
+	HOME_POS = 341,
+	HOME_CONCURSOS = 342,
+	HOME_ATT_PRACT = 343,
+	HOME_DESTAQUES = 344,
 }
 
 type CategoryUrlKey =
@@ -84,9 +94,12 @@ const categories: Categories = {
 		urlKey: "oab", // Category URL KEY
 		frontendType: FrontendType.OAB, // Frontend Type
 		categoryUrlKey: "oab-1-fase-destaques", // Url who is used in 'ver mais' in product carousels
-		color: "bg-course-oab-primary",
 		courseUrl: "/cursos/cursos-oab-1fase",
-		gradient: "gradient-oab",
+		colors: {
+			primary: "bg-course-oab-primary",
+			gradient: "gradient-oab",
+			teacher: "bg-gradient-to-bl from-rose-700 to-rose-900",
+		},
 	},
 	OAB2: {
 		id: CategoryIds.OAB_2,
@@ -94,9 +107,11 @@ const categories: Categories = {
 		urlKey: "oab2",
 		frontendType: FrontendType.OAB_2,
 		categoryUrlKey: "oab-2-fase-todas-as-areas",
-		color: "bg-course-oab-primary",
+		colors: {
+			primary: "bg-course-oab-primary",
+			gradient: "gradient-oab",
+		},
 		courseUrl: "/cursos/cursos-oab-2fase",
-		gradient: "gradient-oab",
 	},
 	POS: {
 		id: CategoryIds.POS_CURSOS,
@@ -104,9 +119,8 @@ const categories: Categories = {
 		urlKey: "pos",
 		frontendType: FrontendType.POS,
 		categoryUrlKey: "pos-graduacao",
-		color: "bg-course-pos-primary",
+		colors: { primary: "bg-course-pos-primary", gradient: "gradient-pos" },
 		courseUrl: "/adv-do-futuro",
-		gradient: "gradient-pos",
 		title: "Pós-Graduação FADEG",
 	},
 	POS_EXCLUSIVA: {
@@ -117,8 +131,10 @@ const categories: Categories = {
 		categoryUrlKey: "pos-graduacao",
 		title: "Pós-Graduação FADEG",
 		courseUrl: "/adv-do-futuro",
-		color: "bg-course-pos-exclusive-primary",
-		gradient: "gradient-pos-exclusive",
+		colors: {
+			primary: "bg-course-pos-exclusive-primary",
+			gradient: "gradient-pos-exclusive",
+		},
 	},
 	CONCURSOS: {
 		id: CategoryIds.CONT,
@@ -126,9 +142,11 @@ const categories: Categories = {
 		urlKey: "concursos",
 		frontendType: FrontendType.CONT,
 		categoryUrlKey: "concursos-publicos-home-procuradorias",
-		color: "bg-course-contests-primary",
+		colors: {
+			primary: "bg-course-contests-primary",
+			gradient: "gradient-contests",
+		},
 		courseUrl: "/cursos/concursos-publicos",
-		gradient: "gradient-contests",
 		title: "Concursos Públicos",
 	},
 	PRATICA: {
@@ -137,9 +155,11 @@ const categories: Categories = {
 		urlKey: "atualizacao-e-pratica",
 		frontendType: FrontendType.PRACT,
 		categoryUrlKey: "atualizacao-e-pratica",
-		color: "bg-course-practical-primary",
+		colors: {
+			primary: "bg-course-practical-primary",
+			gradient: "gradient-practical",
+		},
 		courseUrl: "/adv-do-futuro",
-		gradient: "gradient-practical",
 		title: "Atualizações e Práticas",
 	},
 	EBOOK: {
@@ -149,7 +169,7 @@ const categories: Categories = {
 		frontendType: FrontendType.DEFAULT,
 		courseUrl: "/livraria",
 		urlKey: "",
-		color: "teste",
+		colors: { primary: "teste" },
 	},
 	ASS: {
 		id: CategoryIds.ASS,
@@ -157,16 +177,19 @@ const categories: Categories = {
 		categoryUrlKey: "assinatura",
 		frontendType: FrontendType.ASS,
 		urlKey: "assinatura",
-		color: "bg-accent-primary",
+		colors: {
+			primary: "bg-accent-primary",
+
+			gradient: "bg-linear-to-r from-black to-red-500",
+		},
 		courseUrl: "/cursos/cursos-oab-1fase",
-		gradient: "bg-linear-to-r from-black to-red-500",
 	},
 	DESTAQUES: {
 		id: CategoryIds.DESTAQUES,
 		name: "DESTAQUES",
 		urlKey: "destaques-HOME",
 		categoryUrlKey: "destaques-HOME",
-		color: "bg-course-oab-primary",
+		colors: { primary: "bg-course-oab-primary" },
 		frontendType: 0,
 	},
 } as const;

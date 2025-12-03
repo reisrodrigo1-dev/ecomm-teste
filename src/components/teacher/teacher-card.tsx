@@ -2,25 +2,32 @@
 import Image from "next/image";
 import Link from "next/link";
 import { TeacherCoordinatorBadge } from "@/components/teacher/teacher-coordinator-badge";
+import { cn } from "@/lib/utils";
 
 interface TeacherCardProps {
 	teacher: Teacher;
 	openOverView: boolean;
 	IsCoordinator?: boolean;
+	color?: string;
 }
 
-const TeacherCard = ({ teacher, IsCoordinator }: TeacherCardProps) => {
+const TeacherCard = ({ teacher, IsCoordinator, color }: TeacherCardProps) => {
 	const instagram = teacher.Instagram?.replace("@", "");
 
 	return (
-		<div className="group relative flex h-45 w-120 items-center overflow-hidden rounded-lg border transition-all duration-150">
-			<div className="absolute inset-0 z-20 flex flex-col gap-2 bg-background p-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+		<div
+			className={cn(
+				"group relative flex h-45 w-120 items-center overflow-hidden rounded-lg border text-white transition-all duration-150",
+				color,
+			)}
+		>
+			<div className="absolute inset-0 z-20 flex flex-col gap-2 p-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
 				<p className="line-clamp-4 text-ellipsis">{teacher.About}</p>
 				{instagram && (
 					<Link
 						target="_blank"
 						href={`https://instagram.com/${instagram}`}
-						className="w-max font-light text-blue-700 underline dark:text-sky-300"
+						className="w-max font-semibold text-sky-300 underline dark:text-sky-300"
 					>
 						@{instagram}
 					</Link>
