@@ -13,7 +13,11 @@ interface ICategoryTabs {
 	children: ({
 		id,
 		urlkey,
-	}: { id: number; urlkey: string; itemsPerView?: number }) => ReactNode;
+	}: {
+		id: number;
+		urlkey: string;
+		itemsPerView?: number;
+	}) => ReactNode;
 	textColor?: string;
 }
 
@@ -35,7 +39,7 @@ const CategoryTabs = ({
 							className="cursor-pointer rounded-full font-bold data-[state=active]:text-white sm:px-4 sm:py-3"
 							key={item.id}
 							value={item.id.toString()}
-							data-color={item.color}
+							data-color={item.colors?.primary}
 						>
 							{item.name}
 						</TabsTrigger>

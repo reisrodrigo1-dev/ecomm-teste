@@ -8,7 +8,7 @@ const categoriesOab2: Categories = {
 		frontendType: FrontendType.OAB_2,
 		urlKey: "OAB2",
 		title: "COMECE SEUS ESTUDOS AGORA!",
-		color: "bg-course-oab-primary",
+		colors: { primary: "bg-course-oab-primary" },
 		itemsPerView: 4,
 	},
 	// RETA: {
@@ -35,7 +35,7 @@ const categoriesOab2: Categories = {
 		categoryUrlKey: "oab-2-fase-pacotes-de-simulados",
 		frontendType: FrontendType.OAB_2,
 		urlKey: "OAB2",
-		color: "bg-course-oab-primary",
+		colors: { primary: "bg-course-oab-primary" },
 		title: "COMECE SEUS ESTUDOS AGORA!",
 	},
 	MENTORIAS: {
@@ -43,7 +43,7 @@ const categoriesOab2: Categories = {
 		name: "Mentorias",
 		urlKey: "",
 		categoryUrlKey: "",
-		color: "bg-course-oab-primary",
+		colors: { primary: "bg-course-oab-primary" },
 		title: "COMECE SEUS ESTUDOS AGORA!",
 		frontendType: FrontendType.OAB_2,
 	},

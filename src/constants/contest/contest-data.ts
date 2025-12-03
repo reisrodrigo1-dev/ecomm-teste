@@ -7,7 +7,7 @@ const categoriesCont: Categories = {
 		categoryUrlKey: "concursos-publicos-tribunais---mp",
 		frontendType: FrontendType.CONT,
 		urlKey: "",
-		color: "bg-course-contests-primary",
+		colors: { primary: "bg-course-contests-primary" },
 		title: "COMECE SEUS ESTUDOS AGORA!",
 	},
 
@@ -17,7 +17,7 @@ const categoriesCont: Categories = {
 		categoryUrlKey: "concursos-publicos-procuradorias",
 		frontendType: FrontendType.CONT,
 		urlKey: "",
-		color: "bg-course-contests-primary",
+		colors: { primary: "bg-course-contests-primary" },
 		title: "COMECE SEUS ESTUDOS AGORA!",
 	},
 	ENAM: {
@@ -26,7 +26,7 @@ const categoriesCont: Categories = {
 		categoryUrlKey: "enam",
 		frontendType: FrontendType.CONT,
 		urlKey: "",
-		color: "bg-course-contests-primary",
+		colors: { primary: "bg-course-contests-primary" },
 		title: "COMECE SEUS ESTUDOS AGORA!",
 	},
 	ASSINATURAS: {
@@ -35,7 +35,7 @@ const categoriesCont: Categories = {
 		categoryUrlKey: "concursos-publicos-planos-de-assinatura",
 		frontendType: FrontendType.CONT,
 		urlKey: "",
-		color: "bg-course-contests-primary",
+		colors: { primary: "bg-course-contests-primary" },
 		title: "COMECE SEUS ESTUDOS AGORA!",
 	},
 } as const;

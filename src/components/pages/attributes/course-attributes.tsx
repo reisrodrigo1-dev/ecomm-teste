@@ -11,7 +11,7 @@ const CourseAttributes = ({ attributes }: CourseAttributesProps) => {
 	if (!parsedAttributes.length) return null;
 
 	return (
-		<div className="flex w-full gap-2 divide-x-3 divide-foreground/50 rounded-2xl border-3 border-foreground/50 p-5 text-justify">
+		<div className="col w-full items-center gap-5 divide-y-2 divide-foreground/50 rounded-2xl border-3 border-foreground/50 p-5 text-justify md:flex-row md:gap-2 md:divide-x-3">
 			{parsedAttributes.map((item, i) => (
 				<div
 					key={i + item.title}

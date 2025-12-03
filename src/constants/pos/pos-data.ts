@@ -7,9 +7,8 @@ const categoriesPos: Categories = {
 		categoryUrlKey: "pos-graduacao",
 		frontendType: FrontendType.POS,
 		urlKey: "",
-		color: "bg-course-pos-primary",
+		colors: { primary: "bg-course-pos-primary" },
 		title: "Cursos em Destaque",
-		gradient: "",
 	},
 	MODULAR: {
 		id: CategoryIds.POS_MODULES,
@@ -17,9 +16,8 @@ const categoriesPos: Categories = {
 		categoryUrlKey: "",
 		frontendType: FrontendType.POS,
 		urlKey: "",
-		color: "bg-course-pos-primary",
+		colors: { primary: "bg-course-pos-primary" },
 		title: "Pós Modular",
-		gradient: "",
 	},
 	EVENTS: {
 		id: CategoryIds.POS_EVENTS_2,
@@ -27,9 +25,8 @@ const categoriesPos: Categories = {
 		categoryUrlKey: "",
 		frontendType: FrontendType.POS,
 		urlKey: "",
-		color: "bg-course-pos-primary",
+		colors: { primary: "bg-course-pos-primary" },
 		title: "Eventos",
-		gradient: "",
 	},
 } as const;
 

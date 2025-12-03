@@ -7,7 +7,7 @@ const categories: Categories = {
 		categoryUrlKey: "",
 		frontendType: FrontendType.OAB,
 		urlKey: "",
-		color: "bg-events-primary",
+		colors: { primary: "bg-events-primary" },
 		title: "EVENTOS",
 	},
 } as const;
