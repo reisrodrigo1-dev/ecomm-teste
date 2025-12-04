@@ -64,69 +64,114 @@ const categoryEnumOAB = Object.values(categoriesOab).filter(
 	(item) => item.active,
 );
 
-const calendarOab: Record<"exame" | "cronograma", Calendar[]> = {
-	exame: [
+const calendarOab: Record<"exame45" | "exame46", Calendar[]> = {
+	exame45: [
 		{
-			content: "Edital de Abertura",
-			day: "01",
-			id: 1,
-			month: "Out",
-		},
-		{
-			content: "Período de inscrições",
-			day: "06 a 13",
 			id: 2,
-			month: "Out",
-		},
-		{
-			content: "Exame 44º - Edital Complementar da Repescagem",
-			day: "10",
-			id: 3,
-			month: "Nov",
-		},
-		{
-			content: "Inscrições na Repescagem - Reprovados no Exame 44º",
-			day: "17 a 24",
-			id: 4,
-			month: "Nov",
-		},
-		{
-			content: "Prova Objetiva - 1ª fase",
+			content: "Realização da 1ª fase (prova objetiva)",
 			day: "21",
-			id: 5,
 			month: "Dez",
 		},
 		{
-			content: "Prova - 2ªfase",
+			id: 3,
+			content: "Início das turmas de 2ª Fase Regular",
 			day: "22",
+			month: "Dez",
+		},
+		{
+			id: 4,
+			content: "Prazo recursal contra o gabarito preliminar da 1ª fase",
+			day: "23 a 26",
+			month: "Dez",
+		},
+		{
+			id: 5,
+			content:
+				"Divulgação do gabarito definitivo da 1ª fase e resposta aos recursos",
+			day: "19",
+			month: "Jan",
+		},
+		{
 			id: 6,
+			content: "Resultado preliminar da 1ª fase",
+			day: "19",
+			month: "Jan",
+		},
+		{
+			id: 7,
+			content: "Prazo limite para pagamento de reaproveitamento",
+			day: "21",
+			month: "Jan",
+		},
+		{
+			id: 8,
+			content: "Divulgação do resultado final da 1ª fase (prova objetiva)",
+			day: "30",
+			month: "Jan",
+		},
+		{
+			id: 9,
+			content: "Realização da 2ª fase (prova prático-profissional)",
+			day: "22",
 			month: "Fev",
 		},
-	],
-	cronograma: [
 		{
-			content: "Regular FDS OAB 46º Exame",
+			id: 10,
+			content:
+				"Divulgação do padrão de resposta preliminar da prova prático-profissional",
 			day: "22",
-			month: "Nov",
+			month: "Fev",
+		},
+		{
+			id: 11,
+			content:
+				"Divulgação do padrão de respostas definitivo e do resultado preliminar da 2ª fase",
+			day: "17",
+			month: "Mar",
+		},
+		{
+			id: 12,
+			content: "Prazo recursal acerca do resultado preliminar da 2ª fase",
+			day: "18 a 20",
+			month: "Mar",
+		},
+		{
+			id: 13,
+			content:
+				"Decisão dos recursos acerca do resultado preliminar e divulgação do resultado final do Exame",
+			day: "01",
+			month: "Abr",
+		},
+	],
+	exame46: [
+		{
 			id: 2,
+			content: "Regular",
+			day: "06",
+			month: "Dez",
 		},
 		{
-			content: "Intensivo Semanal OAB 46º Exame",
-			day: "24",
-			month: "Nov",
 			id: 3,
+			content: "Intensivo",
+			day: "08",
+			month: "Dez",
 		},
-
 		{
-			content: "Top 10",
-			day: "24",
-			month: "Nov",
 			id: 4,
+			content: "Edital",
+			day: "29",
+			month: "Jan",
 		},
 		{
-			content: "Extensivo 46º Exame",
-			day: "Início imediato",
 			id: 5,
+			content: "Prova Objetiva - 1ª fase (Previsão)",
+			day: "26/Abril ou 03/Maio",
+		},
+		{
+			id: 6,
+			content: "Prova - 2ª fase (Previsão)",
+			day: "14 ou 21",
+			month: "Jun",
 		},
 	],
 } as const;

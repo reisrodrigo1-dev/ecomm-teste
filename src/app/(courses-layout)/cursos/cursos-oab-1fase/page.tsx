@@ -43,12 +43,12 @@ export default async function CourseOab1Page() {
 				</section>
 				<section className="col justify-between gap-10 md:flex-row">
 					<Calendar
-						title="Cronograma MeuCurso - 45º Exame de Ordem (Cursos)"
-						calendar={calendarOab.cronograma}
+						title="EXAME 45 - TOP 10 Início Imediato"
+						calendar={calendarOab.exame45}
 					/>
 					<Calendar
-						title="Calendário Exame de Ordem - 45º"
-						calendar={calendarOab.exame}
+						title="Cronograma 180 dias extensivo - início imediato"
+						calendar={calendarOab.exame46}
 					/>
 				</section>
 				<section className="col">
