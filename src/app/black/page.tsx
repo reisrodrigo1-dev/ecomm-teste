@@ -9,7 +9,7 @@ import Link from "next/link";
 import WheelClient from "@/components/blackfriday/WheelClient";
 
 export const metadata: Metadata = {
-	title: "Promoções de Novembro - Ofertas Especiais em Cursos Jurídicos",
+	title: "Promoções de Dezembro - Ofertas Especiais em Cursos Jurídicos",
 	description:
 		"Aproveite todo o mês de novembro com ofertas especiais em cursos preparatórios para OAB, Pós-Graduação e Concursos Públicos. Categorias Diamante, Ouro, Prata e Bronze com descontos exclusivos!",
 };
