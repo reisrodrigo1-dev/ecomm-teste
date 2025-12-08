@@ -67,6 +67,12 @@ const categoryEnumOAB = Object.values(categoriesOab).filter(
 const calendarOab: Record<"exame45" | "exame46", Calendar[]> = {
 	exame45: [
 		{
+			id: 1,
+			content: "Inicio das novas turmas do TOP10",
+			day: "Inicio Imediato",
+			month: "Dez",
+		},
+		{
 			id: 2,
 			content: "Realização da 1ª fase (prova objetiva)",
 			day: "21",
@@ -144,6 +150,12 @@ const calendarOab: Record<"exame45" | "exame46", Calendar[]> = {
 		},
 	],
 	exame46: [
+		{
+			id: 1,
+			content: "Inicio das turmas do Extensivo 46",
+			day: "Inicio Imediato",
+			month: "Dez",
+		},
 		{
 			id: 2,
 			content: "Regular",
